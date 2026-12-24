@@ -1,0 +1,17 @@
+:root {
+  --paper: #fff8ea;
+  --ink: #2a221d;
+  --rust: #8a3d22;
+  --forest: #293d2c;
+  --midnight: #152843;
+  --brass: #ab6a2e;
+  --muted: #6f6256;
+  --rule: #ded0b8;
+  --paper-edge: #f1e4ce;
+  --surround: #ddd0c4;
+  --serif: Georgia, 'Noto Serif Devanagari', 'Kohinoor Devanagari', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --page-gutter: 58px;
+}
+@media (max-width: 600px) { :root { --page-gutter: 24px; } }
+@media (max-width: 350px) { :root { --page-gutter: 20px; } }

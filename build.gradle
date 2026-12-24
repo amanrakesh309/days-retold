@@ -1,0 +1,38 @@
+plugins { id 'base' }
+
+def npmCommand = System.getProperty('os.name').toLowerCase().contains('windows') ? 'npm.cmd' : 'npm'
+
+tasks.register('webInstall', Exec) {
+    workingDir 'web'
+    environment 'NPM_CONFIG_CACHE', layout.projectDirectory.dir('.npm-cache').asFile.absolutePath
+    commandLine npmCommand, 'ci', '--no-audit', '--no-fund'
+    inputs.files('web/package.json', 'web/package-lock.json')
+    outputs.file('web/node_modules/.package-lock.json')
+}
+tasks.register('webCheck', Exec) {
+    dependsOn 'webInstall'
+    workingDir 'web'
+    commandLine npmCommand, 'run', 'typecheck'
+}
+tasks.register('webTest', Exec) {
+    dependsOn 'webInstall'
+    workingDir 'web'
+    commandLine npmCommand, 'test', '--', '--run'
+}
+tasks.register('webBuild', Exec) {
+    dependsOn 'webInstall'
+    workingDir 'web'
+    commandLine npmCommand, 'run', 'build'
+    inputs.dir('web/src')
+    inputs.files(fileTree('web/public'))
+    inputs.dir('contracts')
+    inputs.dir('fixtures')
+    inputs.files('web/index.html', 'web/package.json', 'web/package-lock.json', 'web/vite.config.ts', 'web/tsconfig.json')
+    outputs.dir('web/dist')
+}
+tasks.register('providerStubTest', Exec) {
+    commandLine 'node', '--test', 'tools/provider-stub.test.mjs'
+}
+tasks.named('check') { dependsOn ':server:check', 'webCheck', 'webTest', 'providerStubTest' }
+tasks.register('bootJar') { dependsOn ':server:bootJar' }
+tasks.named('clean') { dependsOn ':server:clean'; delete 'web/dist' }

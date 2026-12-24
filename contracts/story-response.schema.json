@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:twisted-diary:story-response:1",
+  "title": "Twisted Diary story response revision 1",
+  "description": "Prepared contract; model-boundary validation and story dispatch begin in P2. Cross-field style and cue alignment checks also require application validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "scene", "proposal"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "scene": { "type": "string", "minLength": 1, "maxLength": 800 },
+    "cues": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sentence", "emotion", "soundAfter"],
+        "properties": {
+          "sentence": { "type": "integer", "minimum": 0 },
+          "emotion": { "enum": [null, "happy", "sad", "angry", "fear", "confused", "lust", "whisper", "shout"] },
+          "soundAfter": { "enum": [null, "LAUGH", "CRY", "SIGH", "COUGH"] }
+        }
+      }
+    },
+    "proposal": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bookTitle", "alias", "detail", "recap", "thread"],
+          "properties": {
+            "bookTitle": { "type": ["string", "null"], "minLength": 1, "maxLength": 80 },
+            "alias": { "type": ["string", "null"], "minLength": 1, "maxLength": 80 },
+            "detail": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/fact" }] },
+            "recap": { "type": "string", "maxLength": 240 },
+            "thread": { "type": ["string", "null"], "maxLength": 160 }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "fact"],
+      "properties": {
+        "kind": { "enum": ["person", "place", "object"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fact": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    }
+  }
+}

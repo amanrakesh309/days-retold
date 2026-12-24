@@ -1,0 +1,82 @@
+{
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "application": "packaged Spring Boot JAR",
+  "physicalDevice": false,
+  "externalRequests": 0,
+  "apiRequests": 0,
+  "results": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "today",
+      "route": "/",
+      "title": "Days Retold",
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/mobile-today.png",
+      "capture": "Chromium viewport emulation, full page"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "sample",
+      "route": "/sample",
+      "title": "Days Retold",
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/mobile-sample.png",
+      "capture": "Chromium viewport emulation, full page"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "today",
+      "route": "/",
+      "title": "Days Retold",
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/tablet-today.png",
+      "capture": "Chromium viewport emulation, full page"
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "sample",
+      "route": "/sample",
+      "title": "Days Retold",
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/tablet-sample.png",
+      "capture": "Chromium viewport emulation, full page"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "today",
+      "route": "/",
+      "title": "Days Retold",
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/desktop-today.png",
+      "capture": "Chromium viewport emulation, full page"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "sample",
+      "route": "/sample",
+      "title": "Days Retold",
+      "horizontalOverflow": false,
+      "screenshot": "screenshots/desktop-sample.png",
+      "capture": "Chromium viewport emulation, full page"
+    }
+  ]
+}

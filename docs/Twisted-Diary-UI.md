@@ -1,0 +1,121 @@
+# Twisted Diary · Interface design
+
+**Bulbul v4 Pro revision · Mobile first · 24 December 2026**
+
+The same moment has two spaces. The writer sees their own sentence in a quiet paper diary. Opening fantasy reveals a full-width twilight illustration and a typeset story. Going back always brings the writer home to the same entry.
+
+## 1 · The two pages
+
+| | Today | Fantasy preview |
+|---|---|---|
+| First thing the eye finds | “What stayed with you today?” | The illuminated Blue Door |
+| Page | Warm paper, date, hairline with a small diamond, generous writing space | Deep blue sky, ink-wash edge, parchment reading area, chapter ornament |
+| Text | “I finally let someone hear the story I wrote.” | “The Architect slipped a story under the Blue Door. Halfway down the stairs, a knock came from the other side. Then another.” |
+| Primary action | Save entry | Add to my book |
+| Secondary action | Record | Listen and choose a voice |
+| Navigation | Today, Diary, My Book | Back to diary, Preview marker |
+
+These are two states of one journey. The writer saves the entry, taps **Twist this**, reviews the outgoing material and chooses **Create story** before seeing the second page. Ordinary writing never opens the reader by itself.
+
+## 2 · Journey and decisions
+
+```mermaid
+flowchart TD
+    A["Start"] --> B["Start my diary"]
+    A --> C["Try a sample"]
+    B --> D["Choose a world or skip"]
+    D --> E["Today"]
+    E --> F["Saved entry"]
+    F --> G["Review excerpt and style"]
+    G --> H["Fantasy preview"]
+    G --> I["Dry comedy"]
+    H --> J["Review book memory"]
+    J --> K["My Book"]
+    H --> F
+    I --> F
+    C --> L["Prepared book and saved audio"]
+```
+
+| Surface | Content and interactions | Exit and persistence |
+|---|---|---|
+| Welcome | Small open-book mark, the promise in one sentence, **Start my diary** and **Try a sample**. Explain local storage and cloud sharing in plain language | Sample opens a labelled, separate copy. Personal setup waits until requested |
+| First page | “What kind of world would you like your story to unfold in?” One short field. Example “A floating city where letters travel by kite.” Show the proposed default beside **Skip and start writing** | **Use my world** saves locally. Blank or Skip chooses The City of Doors. Never generate a chapter here |
+| Today | Date from the device, a single prompt, an editable page and Record. On return, a collapsible line from the last accepted chapter sits above the writing area | **Save entry** commits locally. Show saved status once committed, then offer **Twist this** or **Done**. No AI action on save |
+| Recording | Replace the Record row with elapsed time, a 30-second limit, Stop and Cancel. After Stop, explain where the clip goes and offer **Transcribe** or **Discard** | Show an editable transcript. Let the writer insert it into existing text. Never silently overwrite typed words |
+| Diary | Dated entries with a short first line and available story styles. Open the original first. Show Edit and Delete in the entry menu | Choosing a take opens its saved version. Return to the previous date and scroll position |
+| Story review | Editable excerpt copied from the entry. Single-choice controls for Epic fantasy or Dry comedy and English or Hindi. Preview the actual destination and fields | Fantasy shows the world and a removable continuity section. Comedy clears that section from the request. **Create story** starts one operation |
+| Fantasy preview | Illustrated opening, Back to diary, Preview, title, scene and narration row. Offer translation and **What the book will remember** beneath the text | **Add to my book** opens a concise memory review. **Confirm chapter** saves locally. **Back** preserves the preview without changing the book |
+| Dry comedy | Use the paper reader with a smaller typographic flourish, understated title and audio. Retain the same passage on narrator change | Offer the other style from the reviewed excerpt. Keep comedy out of the book |
+| My Book | Book title and alias once accepted, chapter list in acceptance order, small recap, previous and next chapter controls. Show approved history only | A saved chapter has its number instead of Preview. Quiet empty state “Your first chapter can begin with any entry.” with **Open Diary** |
+| Edit or remove | Show the affected entry date, dependent chapter count and exactly which content survives. Recalculate if another tab has changed the book | Explicit confirmation and an equally easy Cancel. On rollbacks retain the world. Full clear explains that setup will return |
+
+In the public sample, show **Sample · saved scenes and audio** throughout. A preview of a sample feature must never imply that a visitor’s own words were transcribed or narrated. Public visitors can write locally. When live services are unavailable, replace the paid action with a clear explanation and a route to the sample.
+
+### Reader detail · Listen to this scene
+
+Keep playback inside the paper reader, immediately below the last sentence and above translation and memory review. The chapter title, prose and **Add to my book** remain available while audio loads. On mobile, keep controls in the document flow so they never cover the story. On desktop keep them aligned with the text column.
+
+| Row | Example on a phone | Interaction |
+|---|---|---|
+| Story | *The Blue Door... it knocked back.* | Clean text only. The reader never displays spoken markup or model JSON |
+| Narrator | **Narrator · Rustom** ▾ | Open a small labelled choice sheet. Mark the current option and saved recordings. Selecting an option costs nothing |
+| Delivery | **Directed** / Plain | Show only when this version has valid cues and the model supports them. Directed is the default for eligible stories |
+| Player | **Listen** · 2 parts | State that new audio sends the displayed passage in parts to Sarvam. Use **Replay** for a complete local copy |
+| Source | Bulbul v4 Pro · Saved on this device | Derive the label from actual audio metadata. Identify Flash and sample audio explicitly |
+
+**Choosing a voice.** Offer up to two verified voices for the current language. Use a human name and a short description based on an actual audition. Remember the choice separately for fantasy and comedy. Never start generation from a selection. When changing language, stop playback and show the matching voice list. A translation starts with plain delivery. Returning to the original restores its previous choice.
+
+**Listening states**
+
+| State | Visible copy and controls | Required behaviour |
+|---|---|---|
+| Preparing | “Preparing part 2 of 3…” · **Cancel** | Announce each part once in a polite live region. Keep reading and chapter actions available |
+| Ready | **Play** | Use when a second tap is required. No extra request |
+| Playing | **Pause** · Part 1 of 3 | Resume from the same point. On completion offer **Replay** |
+| Partial failure | “Part 2 didn’t finish. Part 1 is saved.” · **Retry missing audio** | Explain that missing parts may cost credits. For uncertain charges, wait for operator review |
+| Cancelled | “Audio stopped. Your story is here.” | Keep completed parts. Ignore any late audio and never auto-resume |
+| Warning | “Some voice directions were adjusted.” | Use only for an adjustment. For incomplete checks say “Audio quality checks were incomplete.” Keep valid audio playable |
+| Pro unavailable | “This voice is unavailable.” | Offer saved audio or reading. Show a verified Flash alternative by name only when configured. Never switch silently |
+| Too long | “This passage can’t be voiced in this form.” | Offer a valid plain version where possible. Keep every written word |
+
+**Demo without a new screen.** In the fictional sample, use the same player to compare Plain then Directed with one narrator, then switch narrator while Directed remains selected. Only show combinations that have matching saved clips. Identify the source as recorded and keep the sample offline. Put technical details and feedback in the evaluation notes, outside the diary.
+
+**Accessibility and review.** Keep the primary control at least 44 × 44 CSS pixels. Wrap the secondary row at 320 px. Use labelled radio groups for narrator and delivery, restore focus when the sheet closes and keep keyboard focus stable when parts change. Test cancellation, a switch during preparation, reload after partial failure and full cached replay offline. Verify no cue is visible, copied into the story or announced by a screen reader.
+
+## 3 · Visual system
+
+| Role | Starting value | Application |
+|---|---|---|
+| Paper and ink | `#FFF8EA` and `#2A221D` | The default canvas and body copy |
+| Rust | `#8A3D22` | Date, active tab and focus detail |
+| Forest | `#293D2C` | Save entry, paired with ivory |
+| Midnight | `#152843` | Reader controls and chapter confirmation |
+| Brass | `#AB6A2E` | Decorative ornament and rule only |
+| Title | Georgia with a local serif fallback, 32–38 px on phones | Two lines are fine. Avoid forced line breaks |
+| Body | Readable serif at 18–20 px, 1.55–1.7 line height | Keep the story text selectable. Use a tested Devanagari fallback such as Noto Serif Devanagari and allow extra line height |
+| Controls | System sans or sturdy book serif, 16 px minimum | Visible labels, keyboard focus, 44 px minimum interactive area |
+
+Use the handwritten treatment from the concept only for a short illustrative sample. Use readable, editable text in the real diary. Rules should recede or disappear when they clash with Hindi marks, line wrapping or text zoom. The full UI must remain usable without the illustration. Use a reusable twilight header with a dark backing for the top controls. No runtime image requests, autoplay, counters, streaks or reward messages.
+
+**Phone.** Design around 390 px with 20–24 px gutters. Verify 320 px and 430 px. Put the writing controls above the three labelled destinations. Keep the active line visible with the keyboard open. In the reader, the illustration occupies about the upper third of the first viewport. Allow normal scrolling on shorter screens. Avoid fixed buttons covering the passage.
+
+**Desktop.** Centre the writing page within a 680–760 px column. In Diary, pair a narrow date list with the open entry when space allows. Keep reading lines near 60–70 characters and the illustration aligned with the page. Navigation stays in the same order at every width.
+
+**Transition.** The date rule can fade into the horizon of the illustration in about 200 ms. Return focus to the originating control. Respect reduced motion with an immediate transition. Show the passage as soon as it is ready, independent of artwork or narration.
+
+## 4 · Conditions the mockup cannot show
+
+| State | What the writer sees | What remains possible |
+|---|---|---|
+| Mic denied | “The microphone is unavailable. You can still write here.” | Type and save |
+| Local save failed | “This entry hasn’t been saved. Your words are still here.” | Keep the editor open, copy or retry |
+| Generating | “Writing your scene…” with Cancel | Keep the original and last good scene |
+| AI unavailable | “Your entry is saved. You can try the story again later.” | Read saved content or return to Diary |
+| Context changed | “Your book has a newer chapter. Review the details before adding this one.” | Read or refresh the preview |
+| Audio loading or failed | Follow the listening states above | Read the text and access approved history |
+| Language switched | Show the selected language and provide **Show original story** | Keep chapter number and story identity unchanged |
+| Destructive edit | “This edit will remove chapters 2 and 3. Your later diary entries will stay.” | Cancel or confirm the specific change |
+
+**Review standard.** Test keyboard and screen-reader labels, text at 200% zoom, Hindi vowel marks, long names, double taps, reduced motion, safe areas, back navigation, shared-browser disclosure and the transition from a labelled sample to a fresh diary. A visual concept does not establish that these checks pass.
+
+[Sarvam Bulbul v4 Pro beta guide](https://sarvam-preview-01a2a6dd-b898-7320-b77f-85dbd2eaa570.docs.buildwithfern.com/api/api-guides-tutorials/text-to-speech/bulbul-v4-pro) · Preview reviewed 24 December 2026. Recheck access, speaker availability and billing at kickoff.

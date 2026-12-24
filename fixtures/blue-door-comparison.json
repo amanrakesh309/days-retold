@@ -1,0 +1,21 @@
+{
+  "fixtureVersion": 1,
+  "fictional": true,
+  "title": "A Knock in Reply",
+  "sourceEntry": "I finally let someone hear the story I wrote.",
+  "scene": "The Architect slipped a story under the Blue Door. Halfway down the stairs, a knock came from the other side. Then another.",
+  "language": "en-IN",
+  "comparison": {
+    "text": "The Blue Door... it knocked back.",
+    "rulesVersion": 1,
+    "model": "bulbul:v4-pro",
+    "arms": [
+      { "id": "A", "candidateVoiceId": "rustom_en_suspense", "delivery": "plain", "emotion": null, "soundAfter": null },
+      { "id": "B", "candidateVoiceId": "rustom_en_suspense", "delivery": "directed", "emotion": "whisper", "soundAfter": null },
+      { "id": "C", "candidateVoiceId": "varun_en_suspense", "delivery": "directed", "emotion": "whisper", "soundAfter": null }
+    ],
+    "voiceVerification": "pending",
+    "audioStatus": "unavailable",
+    "note": "Synthetic text only. These candidate voices are not verified or exposed as playable choices. No audio generated."
+  }
+}

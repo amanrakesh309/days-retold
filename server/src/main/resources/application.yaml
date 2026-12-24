@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: twisted-diary
+  profiles:
+    default: mock
+  mvc:
+    log-request-details: false
+  servlet:
+    multipart:
+      enabled: false
+server:
+  address: 127.0.0.1
+  port: 8087
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+  tomcat:
+    accesslog:
+      enabled: false
+logging:
+  level:
+    org.springframework.web: WARN
+    org.apache.coyote: WARN
+twisted-diary:
+  ollama:
+    base-url: http://127.0.0.1:11434
+    model: qwen3:8b
+  # Deliberately descriptive only: no environment property can enable P0 traffic.
+  bulbul:
+    model: bulbul:v4-pro
+    enabled: false

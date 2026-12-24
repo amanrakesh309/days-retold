@@ -1,0 +1,62 @@
+import type { Capabilities, ApiError as ApiErrorResponse } from '../../../contracts/api';
+
+export class ApiRequestError extends Error {
+  constructor(public readonly status: number, public readonly response: ApiErrorResponse) {
+    super(response.message);
+    this.name = 'ApiRequestError';
+  }
+}
+
+function safeError(value: unknown): value is ApiErrorResponse {
+  if (typeof value !== 'object' || value === null) return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.code === 'string' && typeof item.message === 'string'
+    && typeof item.retryable === 'boolean' && typeof item.operationId === 'string';
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isLanguage(value: unknown): boolean { return value === 'en-IN' || value === 'hi-IN'; }
+
+function isCapabilities(value: unknown): value is Capabilities {
+  if (!isObject(value) || !isObject(value.story) || !isObject(value.narration)) return false;
+  const story = value.story;
+  const narration = value.narration;
+  return value.schemaVersion === 1
+    && typeof value.serverProfile === 'string' && ['mock', 'local', 'sarvam'].includes(value.serverProfile)
+    && typeof value.mode === 'string' && ['mock', 'local', 'restricted'].includes(value.mode)
+    && Array.isArray(value.allowedOperations) && value.allowedOperations.every((item) => typeof item === 'string')
+    && Array.isArray(value.languages) && value.languages.every(isLanguage)
+    && (value.csrfToken === null || typeof value.csrfToken === 'string')
+    && typeof story.provider === 'string' && ['fixture', 'ollama', 'disabled'].includes(story.provider)
+    && typeof story.model === 'string' && typeof story.available === 'boolean'
+    && narration.capabilitiesVersion === 1 && narration.model === 'bulbul:v4-pro'
+    && ['paidAvailable', 'cachedReplayAvailable', 'directionEnabled'].every((key) => typeof narration[key] === 'boolean')
+    && narration.rulesVersion === 1 && narration.maxPartCharacters === 500 && narration.maxParts === 8
+    && (narration.codec === null || typeof narration.codec === 'string')
+    && Array.isArray(narration.voices) && narration.voices.every((voice) => isObject(voice)
+      && typeof voice.id === 'string' && typeof voice.label === 'string' && isLanguage(voice.language))
+    && isObject(narration.defaults) && ['fantasy', 'comedy'].every((key) => {
+      const item = (narration.defaults as Record<string, unknown>)[key];
+      return item === null || typeof item === 'string';
+    });
+}
+
+/** Same-origin contract boundary. Reading capabilities never submits diary material. */
+export async function getCapabilities(signal?: AbortSignal): Promise<Capabilities> {
+  const response = await fetch('/api/v1/capabilities', {
+    method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store', credentials: 'same-origin', signal,
+  });
+  const json: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new ApiRequestError(response.status, safeError(json) ? json : {
+      code: 'SERVICE_UNAVAILABLE', message: 'The service is unavailable. Please try again later.', retryable: true, operationId: '',
+    });
+  }
+  if (!isCapabilities(json)) {
+    throw new ApiRequestError(502, { code: 'INVALID_RESPONSE', message: 'The service returned an unsupported response.', retryable: false, operationId: '' });
+  }
+  return json;
+}

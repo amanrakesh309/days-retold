@@ -1,0 +1,34 @@
+package com.twisteddiary.api;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.ErrorResponse;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public final class ApiExceptionHandler {
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiError> handle(Exception exception, HttpServletRequest request) {
+        int status = exception instanceof ErrorResponse error ? error.getStatusCode().value() : 500;
+        if (status < 400 || status > 599) status = 500;
+        return response(status, request);
+    }
+
+    static ResponseEntity<ApiError> response(int status, HttpServletRequest request) {
+        String code = switch (status) {
+            case 400 -> "INVALID_REQUEST"; case 401 -> "UNAUTHENTICATED"; case 403 -> "ACCESS_DENIED";
+            case 404 -> "NOT_FOUND"; case 405 -> "METHOD_NOT_ALLOWED"; case 406 -> "NOT_ACCEPTABLE";
+            case 413 -> "REQUEST_TOO_LARGE"; case 415 -> "UNSUPPORTED_MEDIA_TYPE";
+            default -> status >= 500 ? "SERVICE_UNAVAILABLE" : "INVALID_REQUEST";
+        };
+        String message = status == 404 ? "This resource was not found." : status >= 500
+                ? "This service is unavailable. Please try again later." : "This request could not be completed.";
+        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON)
+                .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .body(new ApiError(code, message, status >= 500, RequestBoundaryFilter.operationId(request)));
+    }
+}
