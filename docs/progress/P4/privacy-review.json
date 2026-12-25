@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "sourceFilesScanned": 242,
+  "credentialPatternScan": "no match",
+  "successfulTestLogClasses": 22,
+  "syntheticRequestAndCredentialMarkersChecked": 7,
+  "markerMatches": 0,
+  "generatedOperatorPassword": false,
+  "artifactSha256": "41683758e3a4d094d72997341b7b7f50ea801f850d077960b9f30f4762901002",
+  "scope": "Pattern checks and successful server/test output only; no real keys were opened. This is not a hosting or external-provider log audit.",
+  "isolatedOperatorBrowserLogMarkerCheck": true
+}

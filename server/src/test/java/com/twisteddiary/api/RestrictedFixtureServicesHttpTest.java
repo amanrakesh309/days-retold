@@ -1,5 +1,7 @@
 package com.twisteddiary.api;
 
+import static com.twisteddiary.api.FixtureRequests.post;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -18,7 +20,7 @@ class RestrictedFixtureServicesHttpTest {
     @Test void restrictedServicesRejectBeforeParsingAndCannotExposePayloadsOrVoices() throws Exception {
         for (String route : new String[]{"transcriptions?mode=codemix", "translations", "narrations"}) {
             mvc.perform(post("/api/v1/" + route).contentType(MediaType.APPLICATION_JSON).content("{SYNTHETIC_PRIVATE_MARKER"))
-                    .andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.code").value("OPERATIONS_DISABLED"))
+                    .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"))
                     .andExpect(result -> assertThat(result.getResponse().getContentAsString()).doesNotContain("SYNTHETIC_PRIVATE_MARKER"));
         }
         mvc.perform(get("/api/v1/capabilities")).andExpect(status().isOk())

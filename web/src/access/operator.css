@@ -1,0 +1,11 @@
+.operator-access { max-width: 680px; padding-top: 30px; padding-bottom: 40px; }
+.operator-access > .eyebrow { margin-bottom: 18px; }
+.operator-access > p { line-height: 1.65; }
+.operator-access > p + p { margin-top: 20px; }
+.operator-access h1 { overflow-wrap: anywhere; }
+.operator-access form { display: grid; gap: 12px; margin-block: 28px; }
+.operator-access input { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 2px; background: transparent; color: inherit; font: inherit; }
+.operator-access form .button { justify-self: start; margin-top: 8px; }
+.operator-access .operator-review-note { margin-top: 28px; font-size: 15px; line-height: 1.6; }
+.operator-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; }
+.operator-links a { display: inline-flex; align-items: center; min-height: 44px; }

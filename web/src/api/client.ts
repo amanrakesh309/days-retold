@@ -7,6 +7,16 @@ export class ApiRequestError extends Error {
   }
 }
 
+// Session material stays in memory; legacy fixture capabilities may have no token.
+let csrfToken: string | null = null;
+export function csrfHeaders(): Record<string, string> {
+  return csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {};
+}
+export function sessionReviewError(status: number, operationId = ''): ApiRequestError {
+  csrfToken = null;
+  return new ApiRequestError(status, { code: 'SESSION_REVIEW_REQUIRED', message: 'Your session changed or access is unavailable. Refresh the page and review the action before sending again. Your writing stays available.', retryable: false, operationId });
+}
+
 function safeError(value: unknown): value is ApiErrorResponse {
   if (typeof value !== 'object' || value === null) return false;
   const item = value as Record<string, unknown>;
@@ -26,11 +36,13 @@ function isCapabilities(value: unknown): value is Capabilities {
   const narration = value.narration;
   return value.schemaVersion === 1
     && typeof value.serverProfile === 'string' && ['mock', 'local', 'sarvam'].includes(value.serverProfile)
-    && typeof value.mode === 'string' && ['mock', 'local', 'restricted'].includes(value.mode)
+    && typeof value.mode === 'string' && ['mock', 'local', 'sarvam', 'restricted'].includes(value.mode)
     && Array.isArray(value.allowedOperations) && value.allowedOperations.every((item) => typeof item === 'string')
     && Array.isArray(value.languages) && value.languages.every(isLanguage)
-    && (value.csrfToken === null || typeof value.csrfToken === 'string')
-    && typeof story.provider === 'string' && ['fixture', 'ollama', 'disabled'].includes(story.provider)
+    && (value.csrfToken === null || (typeof value.csrfToken === 'string' && value.csrfToken.length > 0 && value.csrfToken.length <= 4096 && !/[^\x21-\x7E]/u.test(value.csrfToken)))
+    && (value.access === undefined || (isObject(value.access) && typeof value.access.operatorLoginAvailable === 'boolean' && typeof value.access.authenticated === 'boolean'))
+    && (value.mode !== 'sarvam' || (value.serverProfile === 'sarvam' && isObject(value.access) && value.access.authenticated === true))
+    && typeof story.provider === 'string' && ['fixture', 'ollama', 'sarvam', 'disabled'].includes(story.provider)
     && typeof story.model === 'string' && typeof story.available === 'boolean'
     && narration.capabilitiesVersion === 1 && typeof narration.model === 'string' && narration.model.length > 0 && narration.model.length <= 100
     && (narration.provider === undefined || ['fixture', 'disabled', 'sarvam'].includes(narration.provider as string))
@@ -53,12 +65,15 @@ export async function getCapabilities(signal?: AbortSignal): Promise<Capabilitie
   });
   const json: unknown = await response.json().catch(() => null);
   if (!response.ok) {
+    csrfToken = null;
     throw new ApiRequestError(response.status, safeError(json) ? json : {
       code: 'SERVICE_UNAVAILABLE', message: 'The service is unavailable. Please try again later.', retryable: true, operationId: '',
     });
   }
   if (!isCapabilities(json)) {
+    csrfToken = null;
     throw new ApiRequestError(502, { code: 'INVALID_RESPONSE', message: 'The service returned an unsupported response.', retryable: false, operationId: '' });
   }
+  csrfToken = json.csrfToken;
   return json;
 }

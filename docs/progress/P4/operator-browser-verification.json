@@ -1,0 +1,179 @@
+{
+  "application": "isolated packaged Spring Boot JAR",
+  "artifactSha256": "41683758e3a4d094d72997341b7b7f50ea801f850d077960b9f30f4762901002",
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "profile": "sarvam",
+  "mode": "restricted",
+  "data": "fictional isolated browser contexts",
+  "physicalDevice": false,
+  "transport": "loopback HTTP; Chromium accepted and sent the Secure loopback cookie. Hosted HTTPS, proxy settings and other browsers remain untested.",
+  "credentialSource": "new fictional BCrypt hash generated locally using Java 21 and the cached Spring Security crypto dependency; no real configuration read",
+  "temporaryApplicationStopped": true,
+  "syntheticSensitiveMarkersAbsentFromLogs": true,
+  "evidence": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "operator-login-form",
+      "screenshot": "screenshots/narrow-operator-login-form.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "operator-signed-in",
+      "screenshot": "screenshots/narrow-operator-signed-in.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "operator-login-form",
+      "screenshot": "screenshots/mobile-operator-login-form.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "operator-signed-in",
+      "screenshot": "screenshots/mobile-operator-signed-in.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "operator-login-form",
+      "screenshot": "screenshots/wide-mobile-operator-login-form.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "operator-signed-in",
+      "screenshot": "screenshots/wide-mobile-operator-signed-in.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "operator-login-form",
+      "screenshot": "screenshots/tablet-operator-login-form.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "operator-signed-in",
+      "screenshot": "screenshots/tablet-operator-signed-in.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "operator-login-form",
+      "screenshot": "screenshots/desktop-operator-login-form.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "operator-signed-in",
+      "screenshot": "screenshots/desktop-operator-signed-in.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "network": [
+    {
+      "viewport": "narrow",
+      "loginPosts": 1,
+      "logoutPosts": 1,
+      "aiPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalAndWorkspacePreserved": true,
+      "authenticatedStillRestricted": true,
+      "csrfAfterLoginAndLogout": true,
+      "cookieHttpOnly": true,
+      "cookieSecure": true,
+      "cookieSameSite": "Strict"
+    },
+    {
+      "viewport": "mobile",
+      "loginPosts": 1,
+      "logoutPosts": 1,
+      "aiPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalAndWorkspacePreserved": true,
+      "authenticatedStillRestricted": true,
+      "csrfAfterLoginAndLogout": true,
+      "cookieHttpOnly": true,
+      "cookieSecure": true,
+      "cookieSameSite": "Strict"
+    },
+    {
+      "viewport": "wide-mobile",
+      "loginPosts": 1,
+      "logoutPosts": 1,
+      "aiPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalAndWorkspacePreserved": true,
+      "authenticatedStillRestricted": true,
+      "csrfAfterLoginAndLogout": true,
+      "cookieHttpOnly": true,
+      "cookieSecure": true,
+      "cookieSameSite": "Strict"
+    },
+    {
+      "viewport": "tablet",
+      "loginPosts": 1,
+      "logoutPosts": 1,
+      "aiPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalAndWorkspacePreserved": true,
+      "authenticatedStillRestricted": true,
+      "csrfAfterLoginAndLogout": true,
+      "cookieHttpOnly": true,
+      "cookieSecure": true,
+      "cookieSameSite": "Strict"
+    },
+    {
+      "viewport": "desktop",
+      "loginPosts": 1,
+      "logoutPosts": 1,
+      "aiPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalAndWorkspacePreserved": true,
+      "authenticatedStillRestricted": true,
+      "csrfAfterLoginAndLogout": true,
+      "cookieHttpOnly": true,
+      "cookieSecure": true,
+      "cookieSameSite": "Strict"
+    }
+  ],
+  "paidProviderRequests": 0
+}

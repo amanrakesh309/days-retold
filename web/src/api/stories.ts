@@ -1,5 +1,5 @@
 import type { Fact, RuntimeMode, StoryRequest, StoryResponse, StoryStyle } from '../../../contracts/api';
-import { ApiRequestError } from './client';
+import { ApiRequestError, csrfHeaders, sessionReviewError } from './client';
 import { validateCues } from '../domain/narration/planner';
 export interface StoryResult { story: StoryResponse; provider: string; model: string; operationId: string }
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -44,16 +44,18 @@ export async function createStory(request: StoryRequest, mode: RuntimeMode, oper
   const controller = new AbortController(); let timedOut = false;
   const abort = () => controller.abort();
   if (signal?.aborted) controller.abort(); else signal?.addEventListener('abort', abort, { once: true });
-  const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 60000);
+  const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, mode === 'sarvam' ? 30000 : 60000);
   try {
-  const response = await fetch('/api/v1/stories', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Expected-Mode': mode, 'Idempotency-Key': operationId }, body: JSON.stringify(request), cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+  const response = await fetch('/api/v1/stories', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Expected-Mode': mode, 'Idempotency-Key': operationId, ...csrfHeaders() }, body: JSON.stringify(request), cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+  if (response.status === 401 || response.status === 403) throw sessionReviewError(response.status, operationId);
   const value: unknown = await response.json().catch(() => null);
   if (!response.ok) {
     const error = object(value) && typeof value.code === 'string' && typeof value.message === 'string' && typeof value.retryable === 'boolean' && typeof value.operationId === 'string' ? value as unknown as { code: string; message: string; retryable: boolean; operationId: string } : { code: 'SERVICE_UNAVAILABLE', message: 'Your entry is saved. You can try the story again later.', retryable: true, operationId };
     throw new ApiRequestError(response.status, error);
   }
   const provider = response.headers.get('X-Provider'); const model = response.headers.get('X-Model'); const returnedId = response.headers.get('X-Operation-Id');
-  if (returnedId !== operationId || (mode === 'mock' ? provider !== 'fixture' || model !== 'fixture-v1' : mode !== 'local' || provider !== 'ollama' || model !== 'qwen3:8b')) throw invalidResponse();
+  const expected = mode === 'mock' ? ['fixture', 'fixture-v1'] : mode === 'local' ? ['ollama', 'qwen3:8b'] : mode === 'sarvam' ? ['sarvam', 'sarvam-105b'] : null;
+  if (returnedId !== operationId || !expected || provider !== expected[0] || model !== expected[1]) throw invalidResponse();
   return { story: validateStoryResponse(value, request.style), provider: provider!, model: model!, operationId: returnedId };
   } catch (error) {
     if (timedOut) throw new ApiRequestError(504, { code: 'STORY_TIMEOUT', message: 'The story took too long. Your entry and earlier retelling are still here. You can try again.', retryable: true, operationId });

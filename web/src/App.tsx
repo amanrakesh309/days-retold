@@ -7,6 +7,7 @@ import { Diary } from './diary/Diary';
 import { Book } from './book/Book';
 import { SampleReader } from './book/SampleReader';
 import { Today } from './diary/Today';
+import { OperatorAccess } from './access/OperatorAccess';
 import { WorkspaceProvider, useWorkspace } from './app/WorkspaceContext';
 import { WorkspaceControls } from './app/WorkspaceControls';
 import { RecoveredWordsNotice } from './app/RecoveredWordsNotice';
@@ -50,6 +51,7 @@ function DiaryShell() {
           <Route path="/diary" element={<Diary/>}/>
           <Route path="/book" element={<Book/>}/>
           <Route path="/sample" element={<SampleReader/>}/>
+          <Route path="/operator" element={<OperatorAccess/>}/>
           <Route path="*" element={<div className="page-content empty-page"><p className="eyebrow">A PAGE OUT OF PLACE</p><h1>This page wandered off.</h1><Link className="button" to="/">Return to the diary</Link></div>}/>
         </Routes>}
       </main>

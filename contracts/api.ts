@@ -1,6 +1,6 @@
 /** Application contracts, revision 1. No provider credentials or diary storage API. */
 export type ServerProfile = 'mock' | 'local' | 'sarvam';
-export type RuntimeMode = 'mock' | 'local' | 'restricted';
+export type RuntimeMode = 'mock' | 'local' | 'sarvam' | 'restricted';
 export type Language = 'en-IN' | 'hi-IN';
 export type StoryStyle = 'fantasy' | 'comedy';
 export type Delivery = 'plain' | 'directed';
@@ -21,8 +21,9 @@ export interface Capabilities {
   allowedOperations: string[];
   languages: Language[];
   csrfToken: string | null;
+  access?: { operatorLoginAvailable: boolean; authenticated: boolean };
   story: {
-    provider: 'fixture' | 'ollama' | 'disabled';
+    provider: 'fixture' | 'ollama' | 'sarvam' | 'disabled';
     model: string;
     available: boolean;
   };

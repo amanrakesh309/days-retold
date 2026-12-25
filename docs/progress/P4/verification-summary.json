@@ -1,0 +1,52 @@
+{
+  "artifactSha256": "41683758e3a4d094d72997341b7b7f50ea801f850d077960b9f30f4762901002",
+  "artifactBytes": 32540972,
+  "p3PublishedCommit": "3c39c92447e81aafc45a06bb69c8d73e5c42868b",
+  "branch": "feat/p4-provider-controls",
+  "backend": {
+    "tests": 120,
+    "classes": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "tests": 198,
+    "files": 27,
+    "typecheck": "pass",
+    "productionBuild": "pass",
+    "modules": 70
+  },
+  "packagedBrowser": {
+    "tests": 39,
+    "seconds": 9.4,
+    "failures": 0,
+    "physicalMicrophone": false
+  },
+  "runtimeScenarios": 13,
+  "screenshots": 25,
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "cleanSourceArtifactMatches": true,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "productionAdapterGrant": false,
+  "exposedProductionVoices": 0,
+  "approvedNarrations": 0,
+  "audioEvidence": "real WAV and MP3 decoding of generated silence only; no narration or audition",
+  "sessionExpiryEvidence": "simulated invalidation, not real-time ten-minute wait",
+  "httpsSecureCookieBrowserVerified": false,
+  "deployment": false,
+  "scope": "P4 loopback rehearsal and packaged mock verification before owner-authorised publication; separate owner documents preserved.",
+  "unwritableLedgerFilesAndParentVerified": true,
+  "packagedOperatorBrowserJourneys": 5,
+  "operatorLoginAndLogoutPreserveWorkspace": true,
+  "authenticatedProductionStillRestricted": true,
+  "secureCookieChromiumLoopbackVerified": true,
+  "p4PublishedAtVerification": false
+}

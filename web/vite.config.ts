@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     port: 5177,
     strictPort: true,
-    proxy: Object.fromEntries(['/api', '/login', '/logout'].map((path) => [path, {
+    proxy: Object.fromEntries(['/api', '/session'].map((path) => [path, {
       target: 'http://127.0.0.1:8087',
       changeOrigin: false,
     }])),

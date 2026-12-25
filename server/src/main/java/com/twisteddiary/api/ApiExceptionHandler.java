@@ -20,6 +20,10 @@ public final class ApiExceptionHandler {
             case "REQUEST_TOO_LARGE" -> "This request is too large.";
             case "INVALID_AUDIO" -> "This recording could not be read. Record again or continue typing.";
             case "INVALID_TRANSLATION_REQUEST" -> "Review the displayed passage and language pair before translating.";
+            case "INVALID_NARRATION_REQUEST", "UNSUPPORTED_VOICE" -> "This narration setting is unavailable. Review the voice, language and passage.";
+            case "PROVIDER_TIMEOUT" -> "The service did not finish. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_QUOTA_EXHAUSTED", "BUDGET_EXHAUSTED", "SPENDING_STOPPED", "SPENDING_UNAVAILABLE", "PRICE_UNAVAILABLE" -> "New processing is paused. Saved text and cached playback remain available.";
+            case "PROVIDER_ACCESS_UNAVAILABLE", "PROVIDER_AUDIO_UNAVAILABLE", "PROVIDER_UNAVAILABLE" -> "This service is unavailable. Your saved writing remains available; review before trying again.";
             case "FIXTURE_UNAVAILABLE" -> "No matching fictional example is available. Your current text is unchanged.";
             case "LOCAL_MODEL_TIMEOUT" -> "The local story did not finish in time. Your saved entry is unchanged.";
             case "LOCAL_MODEL_UNAVAILABLE" -> "The local story service is unavailable. Your saved entry is unchanged.";

@@ -11,6 +11,9 @@ import java.util.UUID;
 final class ReviewedOperation {
     private ReviewedOperation() {}
     static UUID action(HttpServletRequest request, RuntimeMode runtime) {
+        return action(request,runtime.effectiveMode());
+    }
+    static UUID action(HttpServletRequest request, String effectiveMode) {
         String mode = header(request, "X-Expected-Mode");
         String id = header(request, "Idempotency-Key");
         UUID operation;
@@ -19,7 +22,7 @@ final class ReviewedOperation {
             if (!operation.toString().equals(id.toLowerCase(java.util.Locale.ROOT))) throw new IllegalArgumentException();
         } catch (IllegalArgumentException ignored) { throw new StoryFailure(400, "INVALID_REQUEST", false); }
         request.setAttribute(RequestBoundaryFilter.OPERATION_ID, operation.toString());
-        if (!mode.equals(runtime.effectiveMode())) throw new StoryFailure(409, "MODE_CHANGED", false);
+        if (!mode.equals(effectiveMode)) throw new StoryFailure(409, "MODE_CHANGED", false);
         return operation;
     }
     static byte[] body(HttpServletRequest request, int maxBytes) throws IOException {

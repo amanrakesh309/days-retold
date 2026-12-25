@@ -2,7 +2,7 @@ package com.twisteddiary.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static com.twisteddiary.api.FixtureRequests.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import org.junit.jupiter.api.Test;
@@ -40,6 +40,8 @@ class FoundationHttpTest {
                 .andExpect(jsonPath("$.narration.rulesVersion").value(1))
                 .andExpect(jsonPath("$.narration.voices").isEmpty());
         assertThat(context.getBeansOfType(RestClient.class)).isEmpty();
+        assertThat(context.getBeansOfType(com.twisteddiary.budget.SpendingLedger.class)).isEmpty();
+        assertThat(context.getBean(com.twisteddiary.access.PaidProcessing.class).configured()).isFalse();
         assertThat(context.getBeanDefinitionNames()).noneMatch(name -> name.toLowerCase().contains("sarvamclient"));
     }
 

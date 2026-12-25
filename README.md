@@ -8,7 +8,7 @@ Choose an optional story world, recover unfinished drafts, explicitly save origi
 
 Review an editable excerpt, choose fantasy or dry comedy in English or Hindi, and keep each retelling beside the original. The default mock profile returns labelled fictional fixtures. The local profile calls only loopback Ollama with `qwen3:8b`. A replacement must pass validation and revision checks before it replaces a saved take.
 
-P3 adds recording up to 30 seconds, explicit transcription consent, editable transcript insertion and paired example translations. These services return labelled fictional fixtures in mock/local mode; the transcript is independent of what was recorded. The reader includes ordered playback and exact local replay caching, but **no matching speech recordings or narrator voices are approved yet**. Narration therefore stays unavailable. Chapter acceptance and live provider adapters remain later work.
+P3 adds recording up to 30 seconds, explicit transcription consent, editable transcript insertion and paired example translations. These services return labelled fictional fixtures in mock/local mode; the transcript is independent of what was recorded. The reader includes ordered playback and exact local replay caching, but **no matching speech recordings or narrator voices are approved yet**. Narration therefore stays unavailable. P4 adds loopback-tested REST adapters, operator sessions, CSRF and durable spending controls. Chapter acceptance remains later work; paid traffic stays disabled.
 
 Twisted Diary is the internal codename. The Java packages, JAR name and original design-document filenames retain it; the public product is Days Retold.
 
@@ -54,9 +54,9 @@ curl -i http://127.0.0.1:8087/api/v1/capabilities
 curl -i -H 'Accept: text/html' http://127.0.0.1:8087/api/v1/not-a-route
 ```
 
-The root check includes backend JUnit/MockMvc, frontend type checking, storage/UI Vitest tests, and the standalone HTTP fixture test. The production JAR includes the React build. Known UI routes `/`, `/today`, `/diary`, `/book` and `/sample` support direct navigation. Unknown APIs and unknown frontend routes return a safe JSON error rather than the HTML shell.
+The root check includes backend JUnit/MockMvc, frontend type checking, storage/UI Vitest tests, and the standalone HTTP fixture test. The production JAR includes the React build. Known UI routes `/`, `/today`, `/diary`, `/book`, `/sample` and `/operator` support direct navigation. Unknown APIs and unknown frontend routes return a safe JSON error rather than the HTML shell.
 
-With the packaged app running, verify the browser journey and capture the three required viewports:
+With the packaged app running, verify the browser journey and capture the phase viewports:
 
 ```sh
 cd web
@@ -75,7 +75,7 @@ The last two scripts also require Python 3. Packaged verification uses a separat
 
 Exactly one profile may be selected: `mock`, `local` or `sarvam`. Other or conflicting profiles stop startup.
 
-| Profile | P3 provider behaviour |
+| Profile | P4 provider behaviour |
 | --- | --- |
 | `mock` (default) | Deterministic story/transcript examples and exact paired translations; no network clients. |
 | `local` | Stories through loopback Ollama (`qwen3:8b`); transcription and translation use the same labelled fixtures. No cloud fallback. |
@@ -85,7 +85,21 @@ To use local generation, install Ollama from its official source, turn off **Exp
 
 With that exact model installed, `python3 tools/verify-local-story.py --java "$JAVA_HOME/bin/java"` starts a temporary local-profile application and makes two explicit fictional text requests, with no retry. It records the observed responses and latency separately from mock evidence. JSON validation does not establish literary quality; inspect each preview before using it.
 
-P3 has **no paid provider adapters, key binding, live session, pricing table or spending ledger**. No environment variable enables live work. Only stories and fixture transcription/translation are available in mock/local. Narration dispatch remains disabled, and capabilities advertise no verified voices. Bulbul v4 Pro is disabled in code. Do not set real keys during P0–P6. `.env.example` contains placeholders/documentation only and is not automatically loaded.
+P4 includes REST adapters for Sarvam 105B, Saaras v4, Mayura v1, Bulbul v4 Pro and a separately selected plain Flash path. Their only construction path accepts a literal loopback endpoint and an explicitly fictional credential. The packaged application grants no adapter access: no profile, environment flag, key or login can enable paid work in P0–P6. Mock/local create no Sarvam client or ledger. Narration remains unavailable and production exposes no voices. Do not set real keys. `.env.example` contains documentation only and is not automatically loaded.
+
+Every processing POST, including WAV, requires a session CSRF token from capabilities. The API clients send it in `X-CSRF-TOKEN`. `/operator` provides the separate operator screen; login is unavailable by default. A configured operator can sign in with a BCrypt password hash in a sarvam deployment, but paid operations remain disabled by the P4 grant. Login/logout refresh the token and never submit waiting content. API errors use safe JSON, with same-origin checks, rate limits and a ten-minute session. A sarvam session cookie is Secure, HttpOnly and SameSite Strict. HTTPS proxy behavior remains a deployment check.
+
+The H2 ledger is spending metadata only. It reserves integer bounds before dispatch, keeps integration (30), beta (20) and demonstration (40) credits independent, rejects duplicate action IDs and retains uncertain debits. A separately preserved anchor detects counter resets and an older/replaced database. Neither store is created during application startup. Provisioning alone enables no traffic; see [P4 budget design](docs/progress/P4/budget-design.md) for the independent-storage requirement and rollback limits.
+
+To rehearse provisioning on disposable, already-created sibling directories, run this explicit command with absolute paths. It refuses an existing database or anchor and prints the ledger UUID to pin privately:
+
+```sh
+./gradlew :server:provisionBudget \
+  -PbudgetDatabase=/absolute/volume/event-budget \
+  -PbudgetAnchor=/independent/anchor/event-state
+```
+
+The local JUnit HTTP stubs exercise the adapters, login, spending race, restart, quota, timeout and per-part narration paths. No live cost conversion or Pro rate is configured. Test audio is generated silence used for decoding checks, never an approved narration or an audition.
 
 The optional offline provider stub uses only fictional responses, binds exclusively to loopback, and never forwards traffic:
 
@@ -114,8 +128,8 @@ Do not log original text, generated prose, recordings, credentials or raw provid
 
 ## Deploy the packaged application
 
-Build with Java 21 and Node 26 using the commands above. Copy `server/build/libs/twisted-diary.jar` to a Java 21 host and launch the same JAR with `--spring.profiles.active=mock`. No separate frontend server or application database is needed in P0. Keep a stable host name and serve through an HTTPS reverse proxy. Configure the proxy to forward to the loopback port 8087 on the same host. A remote container host must explicitly bind its private interface using `--server.address=0.0.0.0`; protect it behind the platform proxy.
+Build with Java 21 and Node 26 using the commands above. Copy `server/build/libs/twisted-diary.jar` to a Java 21 host and launch the same JAR with `--spring.profiles.active=mock`. No separate frontend server or application database is needed for mock/local. Keep a stable host name and serve through an HTTPS reverse proxy. Configure the proxy to forward to the loopback port 8087 on the same host. A remote container host must explicitly bind its private interface using `--server.address=0.0.0.0`; protect it behind the platform proxy.
 
-Forward API statuses and JSON errors unchanged. Use a same-origin deployment and avoid logging request bodies or sensitive headers. P0 needs no persistent server volume; future authorised paid work requires a separately provisioned existing ledger on a persistent writable volume, verified prices, operator session and the full access/budget controls from Architecture §7. A `sarvam` profile alone remains insufficient.
+Forward API statuses and JSON errors unchanged. Use a same-origin deployment and avoid logging request bodies or sensitive headers. Mock/local need no persistent server volume; future authorised paid work requires a separately provisioned existing ledger on a persistent writable volume, verified prices, operator session and the full access/budget controls from Architecture §7. A `sarvam` profile alone remains insufficient.
 
 No HTTPS host, physical phone or public deployment is authorised or verified by this local phase. Do not publish, push or submit without explicit authorisation.

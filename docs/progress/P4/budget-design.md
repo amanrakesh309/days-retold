@@ -1,0 +1,17 @@
+# P4 spending ledger
+
+The ledger contains spending metadata only. It has independent integration, beta and demonstration ceilings of 30, 20 and 40 credits. One credit is 1,000,000 integer subunits. The ten-credit buffer is outside the ledger. No live rates or real account balances are included.
+
+`BudgetProvisioner` is a separate command entry point, never called during application startup. It requires existing parent directories, refuses an existing database or anchor, creates exactly one random ledger identity and prints that identity for the operator to pin independently. A partial provisioning failure deliberately leaves unusable files for review rather than deleting or resetting them.
+
+`SpendingLedger.open(databaseBase, anchor, expectedId)` opens embedded H2 with `IFEXISTS=TRUE`, `AUTO_SERVER=FALSE`, `DB_CLOSE_ON_EXIT=FALSE` and `WRITE_DELAY=0`. It never creates a schema, bucket, anchor or missing volume. The anchor must be outside the database directory and deployment must place it on independently preserved storage. An exclusive anchor lock prevents two application instances from using it together. H2 is neither a network server nor a web console.
+
+The database stores a control record, three allowance records and operations containing only UUID, allowance, service, amount, timestamp and state. The control record has a schema version, ledger UUID, monotonic sequence and a safe global stop category. Startup and every action validate the pinned UUID, exact ceilings, nonnegative totals, operation sums and the independent anchor. The anchor stores the UUID, sequence, reserved totals, operation count and stop state. File identity, existence and writability are also checked during the running process.
+
+Reservation inserts the unique operation and conditionally increases the selected allowance in one transaction. Its committed debit is retained at completion. After the database commit, the anchor is written and forced before the reservation is returned to the dispatcher. Failure or interruption between these writes produces a mismatch and disables further work. A duplicate never yields another reservation. There is no reset, refund, automatic reconciliation or retry API.
+
+An unfinished reservation found at restart becomes uncertain and pauses every allowance. Explicit timeout, cancellation after dispatch, uncertain billing and HTTP 402 use a retained reservation and a global stop. Saved browser content and free sample behavior are independent of this component. Recovery requires operator review; restarting, replacing the database, or rolling back only its snapshot cannot restore capacity.
+
+The external anchor protects against a missing, replaced or older database while the independent anchor survives. Restoring both the database and its independent anchor to the same older state cannot be detected by any local comparison; deployment must preserve the anchor separately and never restore it with an application rollback. This does not protect against an administrator deliberately changing all trusted accounting evidence.
+
+`PriceBounds` has no rates by default. Its explicitly supplied rates must already include verified credit conversion, taxes, rounding units and minimum charges. It rounds rational costs upwards with checked integer arithmetic. Story bounds cover the entire serialized input plus every billed output and reasoning token. Zero, unknown and overflowing bounds fail closed. P4 rehearsal rates are synthetic and cannot establish real pricing or authorise paid traffic.

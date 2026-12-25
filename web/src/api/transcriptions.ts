@@ -1,5 +1,5 @@
 import type { RuntimeMode, TranscriptionResponse } from '../../../contracts/api';
-import { ApiRequestError } from './client';
+import { ApiRequestError, csrfHeaders, sessionReviewError } from './client';
 export type TranscriptionMode = 'transcribe' | 'codemix';
 export interface TranscriptionResult extends TranscriptionResponse { provider: string; model: string; operationId: string }
 const object = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -12,7 +12,7 @@ function transcript(value: unknown): value is TranscriptionResponse {
 }
 /** Called only after explicit consent; the caller cannot select a provider or destination. */
 export async function transcribeRecording(wav: Blob, mode: TranscriptionMode, runtime: RuntimeMode, operationId: string, signal?: AbortSignal): Promise<TranscriptionResult> {
-  if (!['mock', 'local'].includes(runtime) || !['transcribe', 'codemix'].includes(mode) || wav.type !== 'audio/wav' || wav.size < 46 || wav.size > 960044) {
+  if (!['mock', 'local', 'sarvam'].includes(runtime) || !['transcribe', 'codemix'].includes(mode) || wav.type !== 'audio/wav' || wav.size < 46 || wav.size > 960044) {
     throw new ApiRequestError(422, { code: 'INVALID_TRANSCRIPTION_REQUEST', message: 'This recording is unavailable. You can record again or keep typing.', retryable: false, operationId });
   }
   const controller = new AbortController(); let timedOut = false;
@@ -20,14 +20,16 @@ export async function transcribeRecording(wav: Blob, mode: TranscriptionMode, ru
   if (signal?.aborted) controller.abort(); else signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 20000);
   try {
-    const response = await fetch(`/api/v1/transcriptions?mode=${mode}`, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'audio/wav', 'X-Expected-Mode': runtime, 'Idempotency-Key': operationId }, body: wav, cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+    const response = await fetch(`/api/v1/transcriptions?mode=${mode}`, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'audio/wav', 'X-Expected-Mode': runtime, 'Idempotency-Key': operationId, ...csrfHeaders() }, body: wav, cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+    if (response.status === 401 || response.status === 403) throw sessionReviewError(response.status, operationId);
     const value: unknown = await response.json().catch(() => null);
     if (!response.ok) {
       const safe = object(value) && typeof value.code === 'string' && typeof value.message === 'string' && typeof value.retryable === 'boolean' && typeof value.operationId === 'string';
       throw new ApiRequestError(response.status, safe ? value as unknown as { code: string; message: string; retryable: boolean; operationId: string } : { code: 'TRANSCRIPTION_UNAVAILABLE', message: 'The transcript is unavailable. Your typed words are still here.', retryable: true, operationId });
     }
-    if (!transcript(value) || response.headers.get('X-Provider') !== 'fixture' || response.headers.get('X-Model') !== 'fixture-v1' || response.headers.get('X-Operation-Id') !== operationId) throw invalid();
-    return { ...value, provider: 'fixture', model: 'fixture-v1', operationId };
+    const provider = runtime === 'sarvam' ? 'sarvam' : 'fixture'; const model = runtime === 'sarvam' ? 'saaras:v4' : 'fixture-v1';
+    if (!transcript(value) || response.headers.get('X-Provider') !== provider || response.headers.get('X-Model') !== model || response.headers.get('X-Operation-Id') !== operationId) throw invalid();
+    return { ...value, provider, model, operationId };
   } catch (error) {
     if (timedOut) throw new ApiRequestError(504, { code: 'TRANSCRIPTION_TIMEOUT', message: 'Transcription took too long. Your typed words are still here. Retry only when you choose.', retryable: true, operationId });
     throw error;

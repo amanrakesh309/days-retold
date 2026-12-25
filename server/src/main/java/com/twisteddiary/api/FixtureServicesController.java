@@ -1,6 +1,8 @@
 package com.twisteddiary.api;
 
 import com.twisteddiary.config.RuntimeMode;
+import com.twisteddiary.access.PaidProcessing;
+import com.twisteddiary.access.ProcessingMode;
 import com.twisteddiary.providers.FixtureServices;
 import com.twisteddiary.speech.Transcriber;
 import com.twisteddiary.speech.WavValidator;
@@ -19,12 +21,15 @@ import org.springframework.web.bind.annotation.RestController;
 public final class FixtureServicesController {
     private final RuntimeMode runtime;
     private final FixtureServices service;
-    public FixtureServicesController(RuntimeMode runtime, FixtureServices service) {
+    private final PaidProcessing paid;
+    private final ProcessingMode mode;
+    public FixtureServicesController(RuntimeMode runtime, FixtureServices service, PaidProcessing paid, ProcessingMode mode) {
         this.runtime = runtime; this.service = service;
+        this.paid=paid; this.mode=mode;
     }
     @PostMapping(value="/api/v1/transcriptions", consumes="audio/wav")
     public ResponseEntity<Transcriber.Response> transcribe(HttpServletRequest request) throws IOException {
-        UUID operation = ReviewedOperation.action(request, runtime);
+        UUID operation = ReviewedOperation.action(request, mode.current());
         var parameters = request.getParameterMap();
         String[] modeValues = parameters.get("mode");
         if (parameters.size() != 1 || modeValues == null || modeValues.length != 1) throw new StoryFailure(400, "INVALID_REQUEST", false);
@@ -35,18 +40,19 @@ public final class FixtureServicesController {
         };
         byte[] wav = ReviewedOperation.body(request, WavValidator.MAX_BYTES);
         WavValidator.validate(wav);
-        return fixture(operation, service.transcribe(operation, new Transcriber.Request(wav, mode)));
+        var body=new Transcriber.Request(wav,mode);
+        return result(operation,"saaras:v4", runtime.profile().equals("sarvam") ? paid.transcribe(operation,body) : service.transcribe(operation,body));
     }
     @PostMapping(value="/api/v1/translations", consumes=MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Translator.Response> translate(HttpServletRequest request) throws IOException {
-        UUID operation = ReviewedOperation.action(request, runtime);
+        UUID operation = ReviewedOperation.action(request, mode.current());
         if (!request.getParameterMap().isEmpty()) throw new StoryFailure(400, "INVALID_REQUEST", false);
         var body = TranslationValidator.request(ReviewedOperation.body(request, 32768));
-        return fixture(operation, service.translate(operation, body));
+        return result(operation,"mayura:v1", runtime.profile().equals("sarvam") ? paid.translate(operation,body) : service.translate(operation,body));
     }
-    private static <T> ResponseEntity<T> fixture(UUID operation, T body) {
+    private <T> ResponseEntity<T> result(UUID operation, String model, T body) {
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).header("Cache-Control", "no-store")
-                .header("X-Provider", "fixture").header("X-Model", "fixture-v1")
+                .header("X-Provider", runtime.profile().equals("sarvam") ? "sarvam" : "fixture").header("X-Model", runtime.profile().equals("sarvam") ? model : "fixture-v1")
                 .header("X-Operation-Id", operation.toString()).body(body);
     }
 }

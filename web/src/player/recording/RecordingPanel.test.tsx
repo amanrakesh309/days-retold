@@ -26,9 +26,9 @@ beforeEach(() => {
   vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => { sent.push({ url, init }); return url.endsWith('capabilities') ? new Response(JSON.stringify(capabilities)) : reply(init); });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
-function Harness({ isCurrent = async () => true }: { isCurrent?: () => Promise<boolean> }) {
+function Harness({ isCurrent = async () => true, profile = 'mock' }: { isCurrent?: () => Promise<boolean>; profile?: 'mock' | 'local' | 'sarvam' }) {
   const [text, setText] = useState('Typed before recording.');
-  return <><label>Typed entry<textarea value={text} onChange={event => setText(event.target.value)}/></label><RecordingPanel profile="mock" sourceKey="fictional-entry:1" isCurrent={isCurrent} onInsert={transcript => setText(previous => previous ? `${previous}\n\n${transcript}` : transcript)}/></>;
+  return <><label>Typed entry<textarea value={text} onChange={event => setText(event.target.value)}/></label><RecordingPanel profile={profile} sourceKey="fictional-entry:1" isCurrent={isCurrent} onInsert={transcript => setText(previous => previous ? `${previous}\n\n${transcript}` : transcript)}/></>;
 }
 async function record() {
   fireEvent.click(screen.getByRole('button', { name: 'Record' }));
@@ -37,6 +37,22 @@ async function record() {
   await screen.findByRole('button', { name: 'Transcribe' });
 }
 describe('explicit recording and transcript review', () => {
+  it('discloses Sarvam only for explicit live capabilities and never sends a clip on session discovery', async () => {
+    const live = { ...capabilities, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, story: { provider: 'sarvam', model: 'sarvam-105b', available: true } };
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      sent.push({ url, init });
+      return url.endsWith('capabilities') ? new Response(JSON.stringify(live)) : new Response(JSON.stringify({ transcript: FIXTURE, detectedLanguage: null }), { headers: { 'X-Provider': 'sarvam', 'X-Model': 'saaras:v4', 'X-Operation-Id': (init?.headers as Record<string, string>)['Idempotency-Key'] } });
+    });
+    render(<Harness profile="sarvam"/>);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Record' })).toBeEnabled());
+    await record();
+    expect(screen.getByText(/this clip.*Sarvam/i)).toBeVisible();
+    expect(sent.filter(item => item.init?.method === 'POST')).toEqual([]);
+    fireEvent.click(screen.getByRole('button', { name: 'Transcribe' }));
+    expect(await screen.findByRole('textbox', { name: 'Transcript' })).toHaveValue(FIXTURE);
+    expect(screen.getByText(/Transcribed by Sarvam/)).toBeVisible();
+    expect(screen.queryByText(/Fictional transcript/)).not.toBeInTheDocument();
+  });
   it('waits for consent, labels the fixed example, and appends the edited transcript to the latest draft', async () => {
     render(<Harness/>); await record();
     expect(sent).toEqual([]); expect(tracksStopped).toBe(1);

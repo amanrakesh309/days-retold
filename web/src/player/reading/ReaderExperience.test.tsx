@@ -9,16 +9,51 @@ import { audioCacheKey, DiaryDatabase, DiaryRepository } from '../../storage';
 const databases: DiaryDatabase[] = [];
 afterEach(async () => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); await Promise.all(databases.splice(0).map(db => db.delete())); });
 const caps = { schemaVersion: 1, serverProfile: 'mock', mode: 'mock', allowedOperations: ['stories','translations','transcriptions'], languages: ['en-IN','hi-IN'], csrfToken: null, story: { provider: 'fixture', model: 'fixture-v1', available: true }, narration: { capabilitiesVersion: 1, model: 'bulbul:v4-pro', provider: 'disabled', fixtureAvailable: false, paidAvailable: false, cachedReplayAvailable: true, directionEnabled: false, rulesVersion: 1, codec: null, maxPartCharacters: 500, maxParts: 8, voices: [], defaults: { fantasy: null, comedy: null } } };
-async function setup() {
+async function setup(profile: 'mock' | 'sarvam' = 'mock') {
   const db = new DiaryDatabase(`p3-reader-${crypto.randomUUID()}`); databases.push(db); const repository = new DiaryRepository(db);
-  const diary = await repository.openWorkspace('mock','personal'); await repository.completeSetup(diary.diaryId,'A city of lanterns.');
+  const diary = await repository.openWorkspace(profile,'personal'); await repository.completeSetup(diary.diaryId,'A city of lanterns.');
   const draft = await repository.createDraft(diary.diaryId,'2026-12-25'); const entry = await repository.saveEntry(diary.diaryId,draft.entryId,'ORIGINAL_ONLY: I did not send the proposal.',0,0);
   const snapshot = await repository.getStorySnapshot(diary.diaryId,entry.entryId,'fantasy');
-  const take = await repository.commitTake(snapshot.guard,'A fictional light.','en-IN',{story:{ title:'A Quiet Road',scene:'The traveller did not send the proposal.',proposal:{bookTitle:'The Road',alias:'The Traveller',detail:null,recap:'A proposal stayed unsent.',thread:null}},provider:'fixture',model:'fixture-v1',operationId:'fictional'});
+  const take = await repository.commitTake(snapshot.guard,'A fictional light.','en-IN',{story:{ title:'A Quiet Road',scene:'The traveller did not send the proposal.',proposal:{bookTitle:'The Road',alias:'The Traveller',detail:null,recap:'A proposal stayed unsent.',thread:null}},provider: profile === 'sarvam' ? 'sarvam' : 'fixture',model: profile === 'sarvam' ? 'sarvam-105b' : 'fixture-v1',operationId:'fictional'});
   return {db,repository,diary,entry,take};
 }
 async function readHindi() { const button=await screen.findByRole('button',{name:'Read in Hindi'}); await waitFor(()=>expect(button).toBeEnabled()); await userEvent.click(button); }
 describe('reader control and translation', () => {
+  it('surfaces a changed live session and blocks fresh narration until the story is reopened', async () => {
+    const { repository, entry } = await setup('sarvam'); let posts = 0;
+    const live = { ...caps, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, allowedOperations: ['narrations'], story: { provider: 'sarvam', model: 'sarvam-105b', available: true }, narration: { ...caps.narration, provider: 'sarvam', paidAvailable: true, codec: 'mp3', voices: [{ id: 'fictional-verified', label: 'Fictional verified', language: 'en-IN' }], defaults: { fantasy: 'fictional-verified', comedy: null } } };
+    vi.stubGlobal('fetch', async (url: string) => { if (url.endsWith('capabilities')) return new Response(JSON.stringify(live)); posts++; return new Response('{}', { status: 403 }); });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
+    const listen = await screen.findByRole('button', { name: 'Listen' }); await waitFor(() => expect(listen).toBeEnabled());
+    await userEvent.click(listen);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/refresh.*review/i);
+    expect(screen.getByRole('button', { name: 'Retry missing audio' })).toBeDisabled(); expect(posts).toBe(1);
+    expect(screen.getByText('The traveller did not send the proposal.')).toBeVisible();
+  });
+  it('shows explicit live disclosure and requests matching live narration only on Listen', async () => {
+    const { repository, entry } = await setup('sarvam'); let posts = 0;
+    const live = { ...caps, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, allowedOperations: ['stories', 'translations', 'narrations'], story: { provider: 'sarvam', model: 'sarvam-105b', available: true }, narration: { ...caps.narration, provider: 'sarvam', paidAvailable: true, codec: 'mp3', voices: [{ id: 'fictional-verified', label: 'Fictional verified', language: 'en-IN' }], defaults: { fantasy: 'fictional-verified', comedy: null } } };
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      if (url.endsWith('capabilities')) return new Response(JSON.stringify(live));
+      posts++; return new Response(new Uint8Array([73, 68, 51, 0]), { headers: { 'Content-Type': 'audio/mpeg', 'X-Provider': 'sarvam', 'X-Model': 'bulbul:v4-pro', 'X-Operation-Id': (init?.headers as Record<string, string>)['Idempotency-Key'] } });
+    });
+    vi.stubGlobal('AudioContext', class { async decodeAudioData() { return { duration: 1, numberOfChannels: 1 }; } async close() {} });
+    vi.stubGlobal('Audio', class { src = ''; currentTime = 0; preload = ''; onended = null; onerror = null; async play() {} pause() {} load() {} removeAttribute() { this.src = ''; } });
+    const OriginalURL = URL; vi.stubGlobal('URL', class extends OriginalURL { static createObjectURL() { return 'blob:synthetic-live-test'; } static revokeObjectURL() {} });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
+    expect(await screen.findByText(/Generated with Sarvam/)).toBeVisible();
+    expect(await screen.findByText(/Listen sends.*Sarvam/)).toBeVisible();
+    const listen = await screen.findByRole('button', { name: 'Listen' });
+    await waitFor(() => expect(listen).toBeEnabled()); expect(posts).toBe(0);
+    await userEvent.click(listen); await screen.findByRole('button', { name: 'Pause' }); expect(posts).toBe(1);
+  });
+
+  it('names the live destination in an explicit story review without submitting it', async () => {
+    const { repository, entry } = await setup('sarvam'); let posts = 0;
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => { if (init?.method === 'POST') posts++; return new Response(JSON.stringify({ ...caps, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, story: { provider: 'sarvam', model: 'sarvam-105b', available: true } })); });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=review&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
+    expect(await screen.findByText(/app server to Sarvam.*sarvam-105b/i)).toBeVisible(); expect(posts).toBe(0);
+  });
   it('translates the scene only, preserves the title/original, returns to source and reuses the saved translation', async () => {
     const {db,repository,entry,take} = await setup(); const sent: unknown[] = [];
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {

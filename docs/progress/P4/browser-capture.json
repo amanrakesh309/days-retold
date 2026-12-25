@@ -1,0 +1,190 @@
+{
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "application": "packaged Spring Boot JAR",
+  "artifactSha256": "41683758e3a4d094d72997341b7b7f50ea801f850d077960b9f30f4762901002",
+  "mode": "mock",
+  "operatorLoginAvailable": false,
+  "physicalDevice": false,
+  "microphoneUsed": false,
+  "data": "fictional isolated browser contexts",
+  "evidence": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "operator-unavailable",
+      "screenshot": "screenshots/narrow-operator-unavailable.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "preserved-original",
+      "screenshot": "screenshots/narrow-preserved-original.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "public-sample",
+      "screenshot": "screenshots/narrow-public-sample.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "operator-unavailable",
+      "screenshot": "screenshots/mobile-operator-unavailable.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "preserved-original",
+      "screenshot": "screenshots/mobile-preserved-original.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "public-sample",
+      "screenshot": "screenshots/mobile-public-sample.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "operator-unavailable",
+      "screenshot": "screenshots/wide-mobile-operator-unavailable.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "preserved-original",
+      "screenshot": "screenshots/wide-mobile-preserved-original.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "public-sample",
+      "screenshot": "screenshots/wide-mobile-public-sample.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "operator-unavailable",
+      "screenshot": "screenshots/tablet-operator-unavailable.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "preserved-original",
+      "screenshot": "screenshots/tablet-preserved-original.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "public-sample",
+      "screenshot": "screenshots/tablet-public-sample.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "operator-unavailable",
+      "screenshot": "screenshots/desktop-operator-unavailable.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "preserved-original",
+      "screenshot": "screenshots/desktop-preserved-original.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "public-sample",
+      "screenshot": "screenshots/desktop-public-sample.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "network": [
+    {
+      "viewport": "narrow",
+      "providerPosts": 0,
+      "sessionPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalPreservedAfterSample": true
+    },
+    {
+      "viewport": "mobile",
+      "providerPosts": 0,
+      "sessionPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalPreservedAfterSample": true
+    },
+    {
+      "viewport": "wide-mobile",
+      "providerPosts": 0,
+      "sessionPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalPreservedAfterSample": true
+    },
+    {
+      "viewport": "tablet",
+      "providerPosts": 0,
+      "sessionPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalPreservedAfterSample": true
+    },
+    {
+      "viewport": "desktop",
+      "providerPosts": 0,
+      "sessionPosts": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "originalPreservedAfterSample": true
+    }
+  ]
+}

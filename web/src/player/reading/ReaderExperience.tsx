@@ -16,6 +16,9 @@ import './reading.css';
 interface GuardedSelection extends PlaybackSelection { guard: TakeGuard }
 interface VoiceChoice { key: string; id: string; label: string; provider: string; model: string; format: string; saved: boolean }
 const matchingGuard = (left: TakeGuard, right: TakeGuard) => left.diaryId === right.diaryId && left.takeId === right.takeId && left.sourceRevision === right.sourceRevision && left.draftRevision === right.draftRevision && left.translationRevision === right.translationRevision;
+function narrationAvailable(caps: Capabilities | null): boolean {
+  return Boolean(caps?.allowedOperations.includes('narrations') && (caps.mode === 'sarvam' ? caps.narration.provider === 'sarvam' && caps.narration.paidAvailable : ['mock', 'local'].includes(caps.mode) && caps.narration.provider === 'fixture' && caps.narration.fixtureAvailable));
+}
 export function UnavailableNarration() {
   return <section className="reading-audio" aria-label="Narration"><div className="reading-unavailable"><Icon name="sound"/><div><p>Narration is not available yet.</p><span>No approved recording matches this passage.</span></div></div><button className="quiet-button" disabled>Listen unavailable</button></section>;
 }
@@ -60,11 +63,11 @@ export function ReaderExperience({ take, capabilities }: { take: Take; capabilit
   }
   return <>
     <p className="story-prose" lang={language === 'hi-IN' ? 'hi' : 'en'}>{text}</p>
-    <p className="generation-source">{displayedTranslation ? displayedTranslation.provider === 'fixture' ? 'Fictional translation example · paired with this scene.' : 'Saved translation.' : current.provider === 'fixture' ? 'Fictional fixture · fixed example, independent of your words.' : 'Generated locally · Ollama qwen3:8b.'} Saved in this browser.</p>
+    <p className="generation-source">{displayedTranslation ? displayedTranslation.provider === 'fixture' ? 'Fictional translation example · paired with this scene.' : displayedTranslation.provider === 'sarvam' ? 'Translated with Sarvam · Mayura v1.' : 'Saved translation.' : current.provider === 'fixture' ? 'Fictional fixture · fixed example, independent of your words.' : current.provider === 'sarvam' ? 'Generated with Sarvam · sarvam-105b.' : current.provider === 'ollama' ? 'Generated locally · Ollama qwen3:8b.' : 'Saved story.'} Saved in this browser.</p>
     {snapshot && diary ? <NarrationPlayer snapshot={snapshot} text={text} language={language} translated={Boolean(displayedTranslation)} capabilities={capabilities}/> : <UnavailableNarration/>}
     <section className="reading-translation" aria-label="Story language">
       {translated ? <button className="quiet-button" onClick={() => { cancelTranslation(); setTranslated(false); setError(''); }}>Show original story</button> : <button className="quiet-button" disabled={busy || !snapshot || (!current.translation && !capabilities?.allowedOperations.includes('translations'))} onClick={() => void translate()}>Read in {alternate === 'hi-IN' ? 'Hindi' : 'English'}</button>}
-      {!translated && <p className="field-help">{current.translation ? 'The saved translation opens locally.' : 'Only this story’s scene and language pair are sent to the app server. Mock and local mode use matching fictional translation examples.'}</p>}
+      {!translated && <p className="field-help">{current.translation ? 'The saved translation opens locally.' : capabilities?.mode === 'sarvam' ? 'Only this story’s scene and language pair are sent through the app server to Sarvam. Translation may use paid credits.' : 'Only this story’s scene and language pair are sent to the app server. Mock and local mode use matching fictional translation examples.'}</p>}
       {busy && <div className="reading-actions"><p role="status">Preparing a translation…</p><button className="quiet-button" onClick={cancelTranslation}>Cancel translation</button></div>}
       {error && <p className="form-error" role="alert">{error}</p>}
     </section>
@@ -73,10 +76,11 @@ export function ReaderExperience({ take, capabilities }: { take: Take; capabilit
 
 function NarrationPlayer({ snapshot, text, language, translated, capabilities }: { snapshot: TakeSnapshot; text: string; language: Language; translated: boolean; capabilities: Capabilities | null }) {
   const { repository } = useWorkspace(); const [cached, setCached] = useState<AudioClip[]>([]); const [choiceKey, setChoiceKey] = useState('');
+  const [accessNotice, setAccessNotice] = useState('');
   const [delivery, setDelivery] = useState<Delivery>('plain'); const [cachedComplete, setCachedComplete] = useState(false); const [choose, setChoose] = useState(false);
   const preferenceScope = useRef('');
   const narratorButton = useRef<HTMLButtonElement>(null); const sheet = useRef<HTMLDivElement>(null); const rememberedDelivery = useRef(new Map<string, Delivery>());
-  const refs = useRef({ snapshot, capabilities }); refs.current = { snapshot, capabilities };
+  const refs = useRef({ snapshot, capabilities, accessNotice }); refs.current = { snapshot, capabilities, accessNotice };
   const selectedRef = useRef<GuardedSelection | null>(null); const [, render] = useReducer(value => value + 1, 0);
   const controller = useMemo(() => {
     const media = browserMedia();
@@ -84,14 +88,19 @@ function NarrationPlayer({ snapshot, text, language, translated, capabilities }:
       key: audioCacheKey,
       async load(identity) { const clip = await repository.getCachedAudio(identity.diaryId, audioCacheKey(identity)); if (!clip) return undefined; try { await validateAudioBlob(clip.blob, identity.format); return clip; } catch { return undefined; } },
       async save(selection, clip, signal) { const guard = (selection as GuardedSelection).guard; if (!guard) throw new Error('Story changed'); await repository.saveAudio(guard, clip, signal); },
-      canRequest(selection) { const caps = refs.current.capabilities; return Boolean(caps?.mode !== 'restricted' && caps?.narration.fixtureAvailable && caps.narration.provider === 'fixture' && caps.allowedOperations.includes('narrations') && selection.provider === 'fixture' && caps.narration.voices.some(voice => voice.id === selection.voiceId && voice.language === selection.language)); },
+      canRequest(selection) { const caps = refs.current.capabilities; return Boolean(!refs.current.accessNotice && narrationAvailable(caps) && caps && selection.provider === caps.narration.provider && selection.model === caps.narration.model && selection.format === caps.narration.codec && caps.narration.voices.some(voice => voice.id === selection.voiceId && voice.language === selection.language)); },
       async request(selection, part, operationId, playbackId, signal) {
         const caps = refs.current.capabilities; if (!caps) throw new Error('Unavailable');
         const fresh = await getCapabilities(signal); const guarded = selection as GuardedSelection;
         const latest = await repository.getTakeSnapshot(selection.diaryId, selection.takeId);
-        if (fresh.mode !== caps.mode || fresh.serverProfile !== latest.diary.profile || fresh.narration.provider !== 'fixture' || !fresh.narration.fixtureAvailable || !fresh.allowedOperations.includes('narrations') || !fresh.narration.voices.some(voice => voice.id === selection.voiceId && voice.language === selection.language) || !matchingGuard(guarded.guard, latest.guard)) throw new Error('Unavailable');
+        if (fresh.mode !== caps.mode || fresh.serverProfile !== latest.diary.profile || !narrationAvailable(fresh) || fresh.narration.provider !== selection.provider || fresh.narration.model !== selection.model || fresh.narration.codec !== selection.format || !fresh.narration.voices.some(voice => voice.id === selection.voiceId && voice.language === selection.language) || !matchingGuard(guarded.guard, latest.guard)) throw new Error('Unavailable');
         const plan = planNarration({ text: selection.text, cues: selection.cues, delivery: selection.delivery, rulesVersion: selection.rulesVersion });
-        return requestNarration({ playbackId, partIndex: part.index, partCount: plan.parts.length, language: selection.language, voiceId: selection.voiceId, delivery: selection.delivery, text: part.text, emotion: part.emotion, soundAfter: part.soundAfter, rulesVersion: 1 }, fresh.mode, operationId, { provider: selection.provider, model: selection.model, format: selection.format }, signal);
+        try {
+          return await requestNarration({ playbackId, partIndex: part.index, partCount: plan.parts.length, language: selection.language, voiceId: selection.voiceId, delivery: selection.delivery, text: part.text, emotion: part.emotion, soundAfter: part.soundAfter, rulesVersion: 1 }, fresh.mode, operationId, { provider: selection.provider, model: selection.model, format: selection.format }, signal);
+        } catch (caught) {
+          if (caught instanceof ApiRequestError && (caught.status === 401 || caught.status === 403)) setAccessNotice(caught.message);
+          throw caught;
+        }
       },
       media: { ...media, async play(index, restart) {
         const selected = selectedRef.current;
@@ -145,12 +154,14 @@ function NarrationPlayer({ snapshot, text, language, translated, capabilities }:
   function closeSheet() { setChoose(false); narratorButton.current?.focus(); }
   useEffect(() => { if (choose) sheet.current?.querySelector<HTMLInputElement>('input:checked, input')?.focus(); }, [choose]);
   if (!voice) return <UnavailableNarration/>;
-  const state = controller.state; const canPrepare = Boolean(capabilities?.narration.fixtureAvailable && capabilities.narration.provider === 'fixture' && capabilities.allowedOperations.includes('narrations'));
+  const state = controller.state; const canPrepare = !accessNotice && narrationAvailable(capabilities) && voice.provider === capabilities?.narration.provider && voice.model === capabilities?.narration.model && voice.format === capabilities?.narration.codec;
   return <section className="reading-audio" aria-label="Narration">
     <button className="quiet-button narrator-button" ref={narratorButton} aria-expanded={choose} onClick={() => setChoose(true)}>Narrator · {voice.label} <span aria-hidden="true">⌄</span></button>
     {directed && <fieldset className="reading-delivery"><legend>Delivery</legend>{(['directed', 'plain'] as const).map(value => <label key={value}><input type="radio" name="delivery" checked={delivery === value} onChange={() => { rememberedDelivery.current.set(language, value); setDelivery(value); }}/>{value === 'directed' ? 'Directed' : 'Plain'}</label>)}</fieldset>}
     <div className="reading-actions">{state.phase === 'preparing' ? <button className="quiet-button" onClick={() => controller.cancel()}>Cancel audio</button> : state.phase === 'playing' ? <button className="button" onClick={() => controller.pause()}>Pause</button> : state.phase === 'paused' || state.phase === 'ready' ? <button className="button" onClick={() => void controller.play()}>{state.phase === 'paused' ? 'Resume' : 'Play'}</button> : state.phase === 'failed' ? <button className="button" disabled={!canPrepare && !cachedComplete} onClick={() => void controller.listen({ allowRequest: !cachedComplete })}>{cachedComplete ? 'Retry saved audio' : 'Retry missing audio'}</button> : <button className="button" disabled={!cachedComplete && !canPrepare} onClick={() => void controller.listen({ allowRequest: !cachedComplete })}>{cachedComplete || state.phase === 'complete' ? 'Replay' : 'Listen'}</button>}</div>
     <p className="reading-status" role="status" aria-live="polite">{state.message}</p>
+    {accessNotice && <p className="form-error" role="alert">{accessNotice}</p>}
+    {canPrepare && capabilities?.mode === 'sarvam' && !cachedComplete && <p className="field-help">Listen sends this displayed passage in ordered parts through the app server to Sarvam. Preparing missing audio may use paid credits.</p>}
     {state.phase === 'failed' && <p className="field-help">Saved parts stay here. Preparing missing audio may cost credits when a live service is enabled. Retry only when you choose.</p>}
     {state.warning && <p className="field-help">{state.warning === 'adjusted-direction' ? 'Some voice directions were adjusted.' : 'Audio quality checks were incomplete.'}</p>}
     <p className="field-help">{voice.provider === 'fixture' ? 'Recorded fixture' : voice.model} · {cachedComplete ? 'Saved in this browser' : 'Only matching recordings can play'}</p>

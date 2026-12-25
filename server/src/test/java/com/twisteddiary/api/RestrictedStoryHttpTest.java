@@ -1,5 +1,7 @@
 package com.twisteddiary.api;
 
+import static com.twisteddiary.api.FixtureRequests.post;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,7 +22,7 @@ class RestrictedStoryHttpTest {
                 .andExpect(jsonPath("$.allowedOperations").isEmpty())
                 .andExpect(jsonPath("$.story.available").value(false));
         mvc.perform(post("/api/v1/stories").contentType(MediaType.APPLICATION_JSON).content("{SYNTHETIC_PRIVATE_MARKER"))
-                .andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.code").value("OPERATIONS_DISABLED"))
+                .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"))
                 .andExpect(result -> assertThat(result.getResponse().getContentAsString()).doesNotContain("SYNTHETIC_PRIVATE_MARKER"));
     }
 }

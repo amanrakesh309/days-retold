@@ -1,5 +1,7 @@
 package com.twisteddiary.api;
 
+import static com.twisteddiary.api.FixtureRequests.post;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;

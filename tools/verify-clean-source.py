@@ -11,7 +11,7 @@ import tempfile
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--java-home', required=True)
-parser.add_argument('--report', default='docs/progress/P3/clean-source-build.json')
+parser.add_argument('--report', default='docs/progress/P4/clean-source-build.json')
 args = parser.parse_args()
 files = ['AGENTS.md', 'README.md', '.gitignore', '.gitattributes', '.env.example', 'build.gradle',
          'settings.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat']

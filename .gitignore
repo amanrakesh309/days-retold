@@ -25,6 +25,7 @@ runtime/
 *.trace.db
 *.wav
 *.mp3
+!server/src/test/resources/com/twisteddiary/providers/sarvam/silence.mp3
 *.ogg
 *.webm
 *.pem

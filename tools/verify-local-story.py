@@ -7,6 +7,7 @@ import pathlib
 import subprocess
 import tempfile
 import time
+import http.cookiejar
 import urllib.error
 import urllib.request
 import uuid
@@ -17,6 +18,8 @@ parser.add_argument('--java', default='java')
 parser.add_argument('--port', type=int, default=18088)
 args = parser.parse_args()
 base = f'http://127.0.0.1:{args.port}'
+opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+csrf_token = None
 destination = ROOT / 'docs/progress/P2/local-model-verification.json'
 destination.parent.mkdir(parents=True, exist_ok=True)
 
@@ -30,9 +33,9 @@ if model is None:
 def request(path, data=None):
     operation = str(uuid.uuid4())
     req = urllib.request.Request(base + path, data=None if data is None else json.dumps(data).encode(),
-        headers={'Content-Type': 'application/json', 'X-Expected-Mode': 'local', 'Idempotency-Key': operation})
+        headers={'Content-Type': 'application/json', 'X-Expected-Mode': 'local', 'Idempotency-Key': operation, **({'X-CSRF-TOKEN': csrf_token} if csrf_token else {})})
     try:
-        response = urllib.request.urlopen(req, timeout=65)
+        response = opener.open(req, timeout=65)
     except urllib.error.HTTPError as error:
         response = error
     with response:
@@ -59,6 +62,7 @@ with tempfile.TemporaryFile() as log:
             raise AssertionError('Local application readiness timed out.')
         status, _, capabilities = request('/api/v1/capabilities')
         assert status == 200 and capabilities['mode'] == 'local'
+        csrf_token = capabilities['csrfToken']
         assert capabilities['story']['model'] == 'qwen3:8b'
         cases = [
             {'excerpt': 'A fictional traveller left a paper boat beside the window.',

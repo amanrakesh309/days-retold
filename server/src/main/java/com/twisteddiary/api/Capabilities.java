@@ -4,7 +4,8 @@ import java.util.List;
 
 public record Capabilities(
         int schemaVersion, String serverProfile, String mode, List<String> allowedOperations,
-        List<String> languages, String csrfToken, Story story, Narration narration) {
+        List<String> languages, String csrfToken, Story story, Narration narration, Access access) {
+    public record Access(boolean operatorLoginAvailable, boolean authenticated) {}
     public record Story(String provider, String model, boolean available) {}
     public record Voice(String id, String label, String language) {}
     public record Defaults(String fantasy, String comedy) {}

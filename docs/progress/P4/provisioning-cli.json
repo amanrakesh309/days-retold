@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "entryPoint": ":server:provisionBudget",
+  "separateFromApplicationStartup": true,
+  "fictionalTemporaryLedgerOnly": true,
+  "firstExit": 0,
+  "repeatRejected": true,
+  "databaseAndAnchorUnchangedAfterRepeat": true,
+  "temporaryFilesRemovedAfterCheck": true,
+  "paidRequests": 0
+}

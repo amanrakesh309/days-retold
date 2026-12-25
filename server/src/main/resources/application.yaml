@@ -11,6 +11,12 @@ spring:
 server:
   address: 127.0.0.1
   port: 8087
+  servlet:
+    session:
+      timeout: 10m
+      cookie:
+        http-only: true
+        same-site: strict
   error:
     include-message: never
     include-binding-errors: never
@@ -27,7 +33,7 @@ twisted-diary:
   ollama:
     base-url: http://127.0.0.1:11434
     model: qwen3:8b
-  # Deliberately descriptive only: no environment property can enable P0 traffic.
+  # Deliberately descriptive only: no environment property can enable P0–P6 paid traffic.
   bulbul:
     model: bulbul:v4-pro
     enabled: false
