@@ -1,0 +1,16 @@
+{
+  "artifactSha256": "0dd5f81de116a2147a8eb9405520e6ae3e0c7460a1e74adff6ae5fdbbb1de483",
+  "approvedClips": 23,
+  "supportedSampleClips": 20,
+  "comparisonRehearsalClips": 3,
+  "bytes": 4380540,
+  "renderer": "Installed macOS system voices through /usr/bin/say; no provider API",
+  "ownerApproval": "Explicit approval in this conversation for local system-voice recordings of the fictional sample",
+  "allHashesMatch": true,
+  "nonemptyMonoPCM16": true,
+  "browserPlayback": "20 supported sample clips decoded and played through the application; media time advanced",
+  "physicalSpeakerAudition": false,
+  "sarvamOrBulbulAudio": false,
+  "liveB06": "pending",
+  "sarvamCredits": 0
+}

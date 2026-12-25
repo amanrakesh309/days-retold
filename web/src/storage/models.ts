@@ -11,6 +11,7 @@ export interface Diary {
   latestChapterNumber: number;
   bookRevision: number;
   activeDraftId: string | null;
+  sampleVersion?: number;
   createdAt: string;
   updatedAt: string;
   narratorPreferences?: Partial<Record<StoryStyle, Partial<Record<Language, string>>>>;

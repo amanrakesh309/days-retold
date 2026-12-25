@@ -1,0 +1,4 @@
+arm,mode,model,voice_id,language,delivery,exact_clean_text,access_verified,clarity_1_to_5,emotional_fit_1_to_5,cold_latency_ms,actual_debit,warning_category,observations
+A,live Pro pending,bulbul:v4-pro,rustom_en_suspense,en-IN,plain,The Blue Door... it knocked back.,pending,,,,,,
+B,live Pro pending,bulbul:v4-pro,rustom_en_suspense,en-IN,directed whisper,The Blue Door... it knocked back.,pending,,,,,,
+C,live Pro pending,bulbul:v4-pro,varun_en_suspense,en-IN,directed whisper,The Blue Door... it knocked back.,pending,,,,,,

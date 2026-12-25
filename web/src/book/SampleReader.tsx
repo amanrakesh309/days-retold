@@ -1,38 +1,47 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Icon } from '../components/Icon';
-import blueDoor from '../assets/blue-door.svg';
-import sample from '../../../fixtures/blue-door-comparison.json';
+import { liveQuery } from 'dexie';
+import { Link, useLocation } from 'react-router-dom';
 import { useWorkspace } from '../app/WorkspaceContext';
-import { UnavailableNarration } from '../player/reading/ReaderExperience';
+import type { BookSnapshot } from '../storage';
+import { FantasyReader } from './FantasyReader';
+import { diaryPosition, storyPath } from '../diary/story-path';
+import sample from '../../../fixtures/blue-door-comparison.json';
 
 export function SampleReader() {
-  const { diary, repository, path } = useWorkspace();
-  const [entryId, setEntryId] = useState<string>();
+  const { diary, repository, path, unavailable } = useWorkspace();
+  const { search } = useLocation();
+  const [book, setBook] = useState<BookSnapshot | null>(null);
+  const [error, setError] = useState(false);
   useEffect(() => {
+    setBook(null); setError(false);
     if (!diary) return;
-    let active = true;
-    repository.listEntries(diary.diaryId).then(entries => {
-      const original = entries.find(entry => entry.originalText === sample.sourceEntry) ?? entries.at(-1);
-      if (active) setEntryId(original?.entryId);
-    }).catch(() => undefined);
-    return () => { active = false; };
+    const subscription = liveQuery(() => repository.getBookSnapshot(diary.diaryId)).subscribe({ next: setBook, error: () => setError(true) });
+    return () => subscription.unsubscribe();
   }, [diary?.diaryId, repository]);
-  const from = path('/diary', entryId);
-  return <article className="sample-reader" aria-labelledby="chapter-title">
-    <div className="reader-illustration">
-      <img src={blueDoor} alt="An illuminated blue door above quiet rooftops in a moonlit city." width="760" height="370"/>
-      <header className="reader-topbar"><Link className="back-link" to={from} state={{ returnFocus: 'sample-opener' }}><Icon name="arrow"/>Back to diary</Link><span className="sample-badge">Prepared scene</span></header>
-    </div>
-    <div className="reader-content">
-      <p className="eyebrow">THE CITY OF DOORS · EPIC FANTASY</p>
-      <div className="chapter-ornament" aria-hidden="true"><span/><Icon name="leaf"/><span/></div>
-      <h1 id="chapter-title">{sample.title}</h1>
-      <p className="story-prose">{sample.scene}</p>
-      <UnavailableNarration/>
-      <details className="source-entry"><summary>The moment behind the story</summary><p className="note-label">FICTIONAL ORIGINAL</p><blockquote>“{sample.sourceEntry}”</blockquote></details>
-      <p className="sample-disclosure">A prepared fictional scene. Opening it makes no AI request and adds nothing to your book.</p>
-      <Link className="text-link" to={from} state={{ returnFocus: 'sample-opener' }}><Icon name="arrow"/>Return to the diary</Link>
-    </div>
+  if (unavailable || error || (book && !book.chapters.length)) return <article className="page-content sample-fallback">
+    <p className="eyebrow">PREPARED FICTIONAL SCENE</p><h1>{sample.title}</h1><p className="story-prose">{sample.scene}</p>
+    <p className="field-help" role="status">{unavailable || error ? 'Local storage is unavailable. This read-only example stays separate from your diary; sample playback needs working local storage.' : 'This sample copy has no accepted chapters. Reset sample to restore the two prepared chapters. Your personal diary stays untouched.'}</p>
+    <Link className="text-link" to={path('/diary')}>Back to diary</Link>
   </article>;
+  if (!book || book.diary.diaryId !== diary?.diaryId) return <section className="page-content opening-page"><p role="status">Opening the saved sample…</p></section>;
+  const query = new URLSearchParams(search);
+  const requested = query.get('chapter');
+  const requestedEntry = query.get('entry');
+  const selected = requested ? book.chapters.find(row => String(row.chapter.number) === requested)
+    : requestedEntry ? book.chapters.find(row => row.chapter.entryId === requestedEntry) : book.chapters.at(-1);
+  if (!selected) return <section className="page-content empty-page"><h1>This sample chapter is no longer here.</h1><p>Your changes are saved in this sample copy. Reset sample to restore the prepared book.</p><Link className="text-link" to={path('/diary')}>Back to diary</Link></section>;
+  const index = book.chapters.indexOf(selected), previous = book.chapters[index - 1], next = book.chapters[index + 1];
+  const from = path('/diary', selected.chapter.entryId);
+  return <FantasyReader key={selected.take.takeId} take={selected.take} chapterNumber={selected.chapter.number} backTo={from} backLabel="Back to diary"
+    backState={{ returnFocus: 'sample-opener', returnScroll: diaryPosition(from) }} capabilities={null}>
+    <p className="sample-disclosure">Sample · saved scenes and audio. The words, translations and local system speech were prepared from fiction. Browsing makes no provider request.</p>
+    <details className="source-entry"><summary>The moment behind the story</summary><p className="note-label">FICTIONAL ORIGINAL</p><blockquote>“{selected.take.reviewedExcerpt}”</blockquote></details>
+    <nav className="chapter-pagination" aria-label="Sample chapters">
+      {previous && <Link className="text-link" to={`/sample?chapter=${previous.chapter.number}`}>← Previous chapter</Link>}
+      <span className="field-help">Chapter {selected.chapter.number} of {book.chapters.length}</span>
+      {next && <Link className="text-link" to={`/sample?chapter=${next.chapter.number}`}>Next chapter →</Link>}
+    </nav>
+    <div className="story-actions"><Link className="text-link" to={storyPath(from, 'story', 'comedy')}>Read dry comedy</Link><Link className="text-link" to={path('/book')}>Open sample book</Link></div>
+    <Link className="text-link" to={from} state={{ returnFocus: 'sample-opener', returnScroll: diaryPosition(from) }}>Return to the diary</Link>
+  </FantasyReader>;
 }

@@ -1,0 +1,467 @@
+{
+  "application": "packaged Spring Boot JAR",
+  "artifactSha256": "0dd5f81de116a2147a8eb9405520e6ae3e0c7460a1e74adff6ae5fdbbb1de483",
+  "browser": "Playwright Chromium",
+  "mode": "mock",
+  "data": "fictional isolated profiles only",
+  "evidence": [
+    {
+      "file": "screenshots/narrow-sample-english.png",
+      "state": "sample-english",
+      "screenshotScope": "full page at scroll zero",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageFictional sampleSaved scenes and local sample speech. A separate diary for exploring.Lea"
+    },
+    {
+      "file": "screenshots/narrow-sample-hindi.png",
+      "state": "sample-hindi",
+      "screenshotScope": "full page at scroll zero",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Show original story"
+    },
+    {
+      "file": "screenshots/narrow-narrator-focus.png",
+      "state": "narrator-focus",
+      "screenshotScope": "actual viewport",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": ""
+    },
+    {
+      "file": "screenshots/narrow-audio-loading.png",
+      "state": "audio-loading",
+      "screenshotScope": "full page at scroll zero",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel audio"
+    },
+    {
+      "file": "screenshots/narrow-offline-replay.png",
+      "state": "offline-replay",
+      "screenshotScope": "full page at scroll zero",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Pause",
+      "loadedPageOffline": true
+    },
+    {
+      "file": "screenshots/narrow-partial-failure.png",
+      "state": "partial-failure",
+      "screenshotScope": "full page at scroll zero",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Retry missing audio",
+      "simulated": "one bundled file unavailable; real matching first clip cached"
+    },
+    {
+      "file": "screenshots/narrow-sample-book.png",
+      "state": "sample-book",
+      "screenshotScope": "full page at scroll zero",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageDays RetoldA LITTLE WONDER, EVERY DAYFictional sampleSaved scenes and local sample speec"
+    },
+    {
+      "file": "screenshots/narrow-correction-impact.png",
+      "state": "correction-impact",
+      "screenshotScope": "actual viewport",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel"
+    },
+    {
+      "file": "screenshots/narrow-focus-return.png",
+      "state": "focus-return",
+      "screenshotScope": "actual viewport",
+      "width": 320,
+      "scrollWidth": 320,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Delete"
+    },
+    {
+      "file": "screenshots/mobile-sample-english.png",
+      "state": "sample-english",
+      "screenshotScope": "full page at scroll zero",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageFictional sampleSaved scenes and local sample speech. A separate diary for exploring.Lea"
+    },
+    {
+      "file": "screenshots/mobile-sample-hindi.png",
+      "state": "sample-hindi",
+      "screenshotScope": "full page at scroll zero",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Show original story"
+    },
+    {
+      "file": "screenshots/mobile-narrator-focus.png",
+      "state": "narrator-focus",
+      "screenshotScope": "actual viewport",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": ""
+    },
+    {
+      "file": "screenshots/mobile-audio-loading.png",
+      "state": "audio-loading",
+      "screenshotScope": "full page at scroll zero",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel audio"
+    },
+    {
+      "file": "screenshots/mobile-offline-replay.png",
+      "state": "offline-replay",
+      "screenshotScope": "full page at scroll zero",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Pause",
+      "loadedPageOffline": true
+    },
+    {
+      "file": "screenshots/mobile-partial-failure.png",
+      "state": "partial-failure",
+      "screenshotScope": "full page at scroll zero",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Retry missing audio",
+      "simulated": "one bundled file unavailable; real matching first clip cached"
+    },
+    {
+      "file": "screenshots/mobile-sample-book.png",
+      "state": "sample-book",
+      "screenshotScope": "full page at scroll zero",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageDays RetoldA LITTLE WONDER, EVERY DAYFictional sampleSaved scenes and local sample speec"
+    },
+    {
+      "file": "screenshots/mobile-correction-impact.png",
+      "state": "correction-impact",
+      "screenshotScope": "actual viewport",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel"
+    },
+    {
+      "file": "screenshots/mobile-focus-return.png",
+      "state": "focus-return",
+      "screenshotScope": "actual viewport",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Delete"
+    },
+    {
+      "file": "screenshots/wide-mobile-sample-english.png",
+      "state": "sample-english",
+      "screenshotScope": "full page at scroll zero",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageFictional sampleSaved scenes and local sample speech. A separate diary for exploring.Lea"
+    },
+    {
+      "file": "screenshots/wide-mobile-sample-hindi.png",
+      "state": "sample-hindi",
+      "screenshotScope": "full page at scroll zero",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Show original story"
+    },
+    {
+      "file": "screenshots/wide-mobile-narrator-focus.png",
+      "state": "narrator-focus",
+      "screenshotScope": "actual viewport",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": ""
+    },
+    {
+      "file": "screenshots/wide-mobile-audio-loading.png",
+      "state": "audio-loading",
+      "screenshotScope": "full page at scroll zero",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel audio"
+    },
+    {
+      "file": "screenshots/wide-mobile-offline-replay.png",
+      "state": "offline-replay",
+      "screenshotScope": "full page at scroll zero",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Pause",
+      "loadedPageOffline": true
+    },
+    {
+      "file": "screenshots/wide-mobile-partial-failure.png",
+      "state": "partial-failure",
+      "screenshotScope": "full page at scroll zero",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Retry missing audio",
+      "simulated": "one bundled file unavailable; real matching first clip cached"
+    },
+    {
+      "file": "screenshots/wide-mobile-sample-book.png",
+      "state": "sample-book",
+      "screenshotScope": "full page at scroll zero",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageDays RetoldA LITTLE WONDER, EVERY DAYFictional sampleSaved scenes and local sample speec"
+    },
+    {
+      "file": "screenshots/wide-mobile-correction-impact.png",
+      "state": "correction-impact",
+      "screenshotScope": "actual viewport",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel"
+    },
+    {
+      "file": "screenshots/wide-mobile-focus-return.png",
+      "state": "focus-return",
+      "screenshotScope": "actual viewport",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Delete"
+    },
+    {
+      "file": "screenshots/desktop-sample-english.png",
+      "state": "sample-english",
+      "screenshotScope": "full page at scroll zero",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageFictional sampleSaved scenes and local sample speech. A separate diary for exploring.Lea"
+    },
+    {
+      "file": "screenshots/desktop-sample-hindi.png",
+      "state": "sample-hindi",
+      "screenshotScope": "full page at scroll zero",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Show original story"
+    },
+    {
+      "file": "screenshots/desktop-narrator-focus.png",
+      "state": "narrator-focus",
+      "screenshotScope": "actual viewport",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": ""
+    },
+    {
+      "file": "screenshots/desktop-audio-loading.png",
+      "state": "audio-loading",
+      "screenshotScope": "full page at scroll zero",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel audio"
+    },
+    {
+      "file": "screenshots/desktop-offline-replay.png",
+      "state": "offline-replay",
+      "screenshotScope": "full page at scroll zero",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Pause",
+      "loadedPageOffline": true
+    },
+    {
+      "file": "screenshots/desktop-partial-failure.png",
+      "state": "partial-failure",
+      "screenshotScope": "full page at scroll zero",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Retry missing audio",
+      "simulated": "one bundled file unavailable; real matching first clip cached"
+    },
+    {
+      "file": "screenshots/desktop-sample-book.png",
+      "state": "sample-book",
+      "screenshotScope": "full page at scroll zero",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageDays RetoldA LITTLE WONDER, EVERY DAYFictional sampleSaved scenes and local sample speec"
+    },
+    {
+      "file": "screenshots/desktop-correction-impact.png",
+      "state": "correction-impact",
+      "screenshotScope": "actual viewport",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Cancel"
+    },
+    {
+      "file": "screenshots/desktop-focus-return.png",
+      "state": "focus-return",
+      "screenshotScope": "actual viewport",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "devicePixelRatio": 1,
+      "focus": "Delete"
+    },
+    {
+      "file": "screenshots/zoom-200-hindi-reader.png",
+      "state": "hindi-reader",
+      "screenshotScope": "actual viewport",
+      "width": 640,
+      "scrollWidth": 640,
+      "height": 450,
+      "devicePixelRatio": 2,
+      "focus": "Show original story",
+      "zoom": "Chromium page zoom 200%; selected in native settings",
+      "before": {
+        "width": 1280,
+        "ratio": 1
+      },
+      "after": {
+        "width": 640,
+        "ratio": 2
+      }
+    },
+    {
+      "file": "screenshots/zoom-200-correction-impact.png",
+      "state": "correction-impact",
+      "screenshotScope": "actual viewport",
+      "width": 640,
+      "scrollWidth": 640,
+      "height": 450,
+      "devicePixelRatio": 2,
+      "focus": "Cancel",
+      "controls": [
+        {
+          "text": "Cancel",
+          "x": 309.9453125,
+          "y": 363.1875,
+          "right": 377.3125,
+          "bottom": 413.5859375,
+          "visible": true
+        },
+        {
+          "text": "Delete entry",
+          "x": 392.3125,
+          "y": 363.1875,
+          "right": 531,
+          "bottom": 413.5859375,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "network": [
+    {
+      "viewport": "narrow",
+      "providerPosts": 0,
+      "external": 0,
+      "errors": []
+    },
+    {
+      "viewport": "mobile",
+      "providerPosts": 0,
+      "external": 0,
+      "errors": []
+    },
+    {
+      "viewport": "wide-mobile",
+      "providerPosts": 0,
+      "external": 0,
+      "errors": []
+    },
+    {
+      "viewport": "desktop",
+      "providerPosts": 0,
+      "external": 0,
+      "errors": []
+    }
+  ],
+  "zoom": {
+    "nativeBrowserZoom": 200,
+    "before": {
+      "width": 1280,
+      "ratio": 1
+    },
+    "after": {
+      "width": 640,
+      "ratio": 2
+    },
+    "hindiAndCorrectionUsable": true,
+    "disposableProfileRemoved": true
+  },
+  "actualMicrophone": false,
+  "physicalSpeakerAudition": false,
+  "paidRequests": 0,
+  "sarvamCredits": 0
+}

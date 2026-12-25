@@ -3,6 +3,7 @@ import Dexie from 'dexie';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DiaryDatabase } from './database';
 import { DiaryRepository } from './repository';
+import sampleFixture from '../../../fixtures/public-sample.json';
 
 let db: DiaryDatabase;
 let repository: DiaryRepository;
@@ -30,7 +31,7 @@ describe('workspace ownership', () => {
     const restricted = await repository.openWorkspace('sarvam', 'personal');
     expect(new Set([personal.diaryId, sample.diaryId, local.diaryId, restricted.diaryId]).size).toBe(4);
     expect(await repository.listEntries(personal.diaryId)).toEqual([]);
-    expect((await repository.listEntries(sample.diaryId)).map(entry => entry.originalText)).toEqual(['I finally let someone hear the story I wrote.']);
+    expect((await repository.listEntries(sample.diaryId)).map(entry => entry.originalText)).toEqual(sampleFixture.chapters.map(row => row.original).reverse());
     expect((await repository.getDiary(personal.diaryId))?.setupComplete).toBe(false);
   });
 });
@@ -257,11 +258,12 @@ describe('safe corrections and workspace reset', () => {
     const marker = await savedEntry(personal.diaryId, 'PERSONAL_FICTIONAL_MARKER');
     const sample = await repository.openWorkspace('mock', 'sample');
     const sampleEntry = (await repository.listEntries(sample.diaryId))[0];
-    await repository.saveEntry(sample.diaryId, sampleEntry.entryId, 'SAMPLE_FICTIONAL_MARKER', 1, 0);
+    const impact = await repository.previewCorrection(sample.diaryId, sampleEntry.entryId, 1, 0);
+    await repository.saveEntry(sample.diaryId, sampleEntry.entryId, 'SAMPLE_FICTIONAL_MARKER', 1, 0, impact);
     const reset = await repository.resetWorkspace('mock', 'sample', sample.diaryId);
     expect(reset.diaryId).not.toBe(sample.diaryId);
     expect(reset).toMatchObject({ setting: 'A city where hidden doors appear at dusk.', setupComplete: true });
-    expect((await repository.listEntries(reset.diaryId)).map(row => row.originalText)).toEqual(['I finally let someone hear the story I wrote.']);
+    expect((await repository.listEntries(reset.diaryId)).map(row => row.originalText)).toEqual(sampleFixture.chapters.map(row => row.original).reverse());
     expect((await repository.getEntry(personal.diaryId, marker.entryId))?.originalText).toBe('PERSONAL_FICTIONAL_MARKER');
     expect((await repository.getDiary(personal.diaryId))?.setting).toBe('A city where hidden doors appear at dusk.');
   });
@@ -280,13 +282,13 @@ describe('safe corrections and workspace reset', () => {
   it('rolls back an entire sample reset when reseeding fails', async () => {
     const sample = await repository.openWorkspace('mock', 'sample');
     const original = (await repository.listEntries(sample.diaryId))[0];
-    await seedDerivatives(sample.diaryId, original.entryId);
+    const before = await repository.getBookSnapshot(sample.diaryId);
     db.entries.hook('creating', () => { throw new DOMException('FICTIONAL_SEED_FAILURE', 'QuotaExceededError'); });
     await expect(repository.resetWorkspace('mock', 'sample', sample.diaryId)).rejects.toMatchObject({ code: 'STORAGE_UNAVAILABLE' });
     expect((await repository.openWorkspace('mock', 'sample')).diaryId).toBe(sample.diaryId);
     expect((await repository.getEntry(sample.diaryId, original.entryId))?.originalText).toBe('I finally let someone hear the story I wrote.');
-    expect(await db.takes.count()).toBe(1);
-    expect(await db.audio.count()).toBe(2);
+    expect(await repository.getBookSnapshot(sample.diaryId)).toEqual(before);
+    expect(await db.takes.count()).toBe(4);
   });
 
   it('maps denied IndexedDB access to a safe failure without exposing native payloads', async () => {

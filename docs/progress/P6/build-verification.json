@@ -1,0 +1,21 @@
+{
+  "artifactSha256": "0dd5f81de116a2147a8eb9405520e6ae3e0c7460a1e74adff6ae5fdbbb1de483",
+  "artifactBytes": 36251838,
+  "command": "JAVA_HOME=<Java 21> GRADLE_USER_HOME=$PWD/.gradle-user-home NPM_CONFIG_CACHE=$PWD/.npm-cache ./gradlew check bootJar --console=plain",
+  "pass": true,
+  "junit": {
+    "tests": 122,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitestPassed": 266,
+  "vitestFiles": 35,
+  "typescript": "passed",
+  "viteProductionBuild": "passed",
+  "cleanSourceArtifactMatches": true,
+  "finalBrowserCommand": "cd web && PLAYWRIGHT_BROWSERS_PATH=$PWD/.browsers npm run test:e2e",
+  "playwrightPassed": 57,
+  "browserSeconds": 11.2,
+  "sourceState": "published P5 commit plus local uncommitted P6 changes"
+}

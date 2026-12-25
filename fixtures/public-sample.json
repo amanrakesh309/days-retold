@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "fictional": true,
+  "setting": "A city where hidden doors appear at dusk.",
+  "bookTitle": "The City of Doors",
+  "alias": "The Architect",
+  "chapters": [
+    {
+      "id": "door-chosen",
+      "date": "2026-12-25",
+      "original": "I had three ideas. I chose one and called it the Blue Door.",
+      "title": "The Door Chosen",
+      "scene": "The Architect chose the Blue Door at dusk. A paper boat waited beside the step.",
+      "cues": [{ "sentence": 1, "emotion": "whisper", "soundAfter": null }],
+      "hindi": "वास्तुकार ने शाम ढलते ही नीला दरवाज़ा चुना। सीढ़ी के पास कागज़ की एक नाव रखी थी।",
+      "comedyTitle": "A Very Important Door",
+      "comedy": "The writer chose one of three ideas. The other two immediately requested a follow-up meeting.",
+      "comedyHindi": "लेखक ने तीन विचारों में से एक चुना। बाकी दोनों ने तुरंत अगली बैठक की माँग कर दी।",
+      "recap": "The Architect chose the Blue Door and found a paper boat beside it.",
+      "thread": "Who left the paper boat?"
+    },
+    {
+      "id": "knock-in-reply",
+      "date": "2026-12-26",
+      "original": "I finally let someone hear the story I wrote.",
+      "title": "A Knock in Reply",
+      "scene": "The Architect slipped a story under the Blue Door. Halfway down the stairs, a knock came from the other side. Then another.",
+      "cues": [{ "sentence": 2, "emotion": "whisper", "soundAfter": null }],
+      "hindi": "वास्तुकार ने नीले दरवाज़े के नीचे से एक कहानी सरका दी। वह आधी सीढ़ियाँ ही उतरा था कि दूसरी ओर से दस्तक आई। फिर एक और।",
+      "comedyTitle": "A Capacity Crowd",
+      "comedy": "The writer's first reading drew a capacity crowd. The kitchen had one spare chair.",
+      "comedyHindi": "लेखक के पहले पाठ में सारी सीटें भर गईं। रसोई में बस एक खाली कुर्सी थी।",
+      "recap": "The Architect shared a story through the Blue Door and heard two knocks in reply.",
+      "thread": "Who answered from the other side?"
+    }
+  ]
+}

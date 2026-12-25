@@ -24,6 +24,7 @@ runtime/
 *.mv.db
 *.trace.db
 *.wav
+!web/src/assets/sample-audio/*.wav
 *.mp3
 !server/src/test/resources/com/twisteddiary/providers/sarvam/silence.mp3
 *.ogg

@@ -5,7 +5,7 @@ import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose, SavedTransla
 import { audioCacheKey } from './audio-identity';
 import { planNarration } from '../domain/narration/planner';
 import type { StoryResult } from '../api/stories';
-import sample from '../../../fixtures/blue-door-comparison.json';
+import { preparedSample } from './prepared-sample';
 import { previewMemory, MemoryReviewError, type MemoryDecision } from '../domain/book/memory';
 export type { MemoryDecision } from '../domain/book/memory';
 export { proposeMemory, previewMemory, MemoryReviewError } from '../domain/book/memory';
@@ -117,12 +117,14 @@ export class DiaryRepository {
       setting: purpose === 'sample' ? DEFAULT_WORLD_SETTING : null, setupComplete: purpose === 'sample',
       latestChapterNumber: 0, bookRevision: 0, activeDraftId: null, createdAt: now, updatedAt: now };
   }
-  private async seedSample(diary: Diary): Promise<void> {
-    if (diary.purpose !== 'sample') return;
-    const timestamp = '2026-12-25T00:00:00.000Z';
-    await this.db.entries.add({ diaryId: diary.diaryId, entryId: crypto.randomUUID(), localDate: '2026-12-25',
-      createdAt: timestamp, updatedAt: timestamp, originalText: sample.sourceEntry, draftText: null,
-      revision: 1, draftRevision: 0, savedAt: timestamp });
+  private async seedSample(diary: Diary): Promise<Diary> {
+    if (diary.purpose !== 'sample') return diary;
+    const prepared = preparedSample(diary);
+    await this.db.entries.bulkAdd(prepared.entries);
+    await this.db.takes.bulkAdd(prepared.takes);
+    await this.db.chapters.bulkAdd(prepared.chapters);
+    await this.db.diaries.put(prepared.diary);
+    return prepared.diary;
   }
   private async activeDiary(diaryId: string): Promise<Diary> {
     const diary = await this.db.diaries.get(diaryId);
@@ -130,13 +132,12 @@ export class DiaryRepository {
     return diary;
   }
   async openWorkspace(profile: ServerProfile, purpose: WorkspacePurpose): Promise<Diary> {
-    return this.storage(() => this.db.transaction('rw', this.db.diaries, this.db.entries, async () => {
+    return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
       const existing = await this.db.diaries.where('workspaceKey').equals(`${profile}:${purpose}`).first();
       if (existing) return existing;
       const diary = this.newDiary(profile, purpose);
       await this.db.diaries.add(diary);
-      await this.seedSample(diary);
-      return diary;
+      return this.seedSample(diary);
     }));
   }
   async completeSetup(diaryId: string, answer: string): Promise<Diary> {
@@ -477,8 +478,7 @@ export class DiaryRepository {
       await this.db.diaries.delete(expectedDiaryId);
       const replacement = this.newDiary(profile, purpose);
       await this.db.diaries.add(replacement);
-      await this.seedSample(replacement);
-      return replacement;
+      return this.seedSample(replacement);
     }));
   }
 }

@@ -12,6 +12,7 @@ export function FantasyReader({ take, chapterNumber, backTo, backState, backLabe
   take: Take; chapterNumber?: number; backTo: string; backState?: unknown; backLabel?: string; children?: ReactNode; capabilities?: Capabilities | null;
 }) {
   const titleId = useId();
+  const [artwork, setArtwork] = useState(true);
   const [loadedCapabilities, setLoadedCapabilities] = useState<Capabilities | null>(null);
   useEffect(() => {
     if (capabilities !== undefined) return;
@@ -21,8 +22,8 @@ export function FantasyReader({ take, chapterNumber, backTo, backState, backLabe
   }, [capabilities]);
   const badge = chapterNumber === undefined ? 'Preview' : `Chapter ${chapterNumber}`;
   return <article className="story-reader fantasy-reader" aria-labelledby={titleId}>
-    <div className="reader-illustration">
-      <img src={blueDoor} alt="An illuminated blue door above quiet rooftops in a moonlit city." width="760" height="370"/>
+    <div className={`reader-illustration${artwork ? '' : ' reader-illustration--fallback'}`}>
+      {artwork && <img src={blueDoor} alt="An illuminated blue door above quiet rooftops in a moonlit city." width="760" height="370" onError={() => setArtwork(false)}/>}
       <header className="reader-topbar"><Link className="back-link" to={backTo} state={backState}><Icon name="arrow"/>{backLabel ?? (chapterNumber === undefined ? 'Back to diary' : 'Back to my book')}</Link><span className="sample-badge">{badge}</span></header>
     </div>
     <div className="reader-content">

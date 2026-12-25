@@ -320,7 +320,7 @@ test('opening the sample first leaves personal setup and book history untouched'
     expect(own.setting).toBeNull();
     expect(rows.entries.filter((row) => row.diaryId === own.diaryId && row.originalText !== null)).toEqual([]);
   }
-  expect(rows.chapters).toEqual([]);
+  expect(rows.chapters.filter(row => row.diaryId === own?.diaryId)).toEqual([]);
 });
 
 /** Seed only inert fictional derived records to exercise the full clear boundary before those UIs exist. */

@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "0dd5f81de116a2147a8eb9405520e6ae3e0c7460a1e74adff6ae5fdbbb1de483",
+  "states": [
+    {
+      "file": "screenshots/mobile-warning.png",
+      "state": "warning",
+      "simulated": "browser-intercepted fictional capabilities, story and narration responses; approved exact local WAV; safe warning header",
+      "forwardedProcessingPosts": 0,
+      "simulatedStoryPosts": 1,
+      "simulatedNarrationPosts": 1,
+      "paidRequests": 0
+    },
+    {
+      "file": "screenshots/narrow-artwork-unavailable.png",
+      "state": "artwork unavailable",
+      "simulated": "bundled SVG request aborted",
+      "storyReadable": true,
+      "controlsReachable": true
+    }
+  ],
+  "privateDataInspected": false,
+  "sarvamCredits": 0
+}

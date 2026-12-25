@@ -1,0 +1,12 @@
+{
+  "artifactSha256": "0dd5f81de116a2147a8eb9405520e6ae3e0c7460a1e74adff6ae5fdbbb1de483",
+  "scope": "Current changed P6 source, fixtures and evidence; final mock app log and JUnit XML; recognisable-pattern scan only",
+  "textFilesScanned": 41,
+  "recognisableSecretFindings": [],
+  "syntheticContentMarkersInApplicationOrJUnitLogs": [],
+  "ownerDocumentsPreserved": true,
+  "privateBrowserDataInspected": false,
+  "realProviderKeysRead": false,
+  "sarvamCredits": 0,
+  "finalPhaseReportIncluded": true
+}

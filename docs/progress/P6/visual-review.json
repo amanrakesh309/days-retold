@@ -1,0 +1,36 @@
+{
+  "artifactSha256": "0dd5f81de116a2147a8eb9405520e6ae3e0c7460a1e74adff6ae5fdbbb1de483",
+  "capturedScreenshots": 40,
+  "visuallyInspectedRepresentativeScreenshots": [
+    "screenshots/narrow-sample-english.png",
+    "screenshots/mobile-sample-hindi.png",
+    "screenshots/wide-mobile-partial-failure.png",
+    "screenshots/desktop-sample-book.png",
+    "screenshots/narrow-correction-impact.png",
+    "screenshots/mobile-narrator-focus.png",
+    "screenshots/zoom-200-hindi-reader.png",
+    "screenshots/zoom-200-correction-impact.png",
+    "screenshots/mobile-warning.png",
+    "screenshots/narrow-artwork-unavailable.png",
+    "screenshots/desktop-audio-loading.png",
+    "screenshots/narrow-offline-replay.png",
+    "screenshots/mobile-focus-return.png"
+  ],
+  "allRequiredViewportWidths": [
+    320,
+    390,
+    430,
+    1440
+  ],
+  "nativeBrowserZoom": 200,
+  "nativeZoomCoordinateCorrection": "Chromium layoutViewport DIP coordinates used, avoiding cropped CSS-coordinate screenshots",
+  "inAppBrowserReview": {
+    "viewportWidth": 390,
+    "hindiLineHeight": "37px",
+    "narratorSheetSelectedRadioFocused": true,
+    "closingSheetReturnedFocus": true
+  },
+  "automatedLayoutAssertions": "38 main captures plus explicit missing-artwork check; warning is a clearly labelled simulated provider response",
+  "physicalDeviceTested": false,
+  "screenReaderConformanceClaim": false
+}

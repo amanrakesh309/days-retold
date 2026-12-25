@@ -48,7 +48,7 @@ describe('the local diary journey', () => {
     await userEvent.click(await screen.findByRole('link', { name: /Try a sample/ }));
     expect(await screen.findByRole('heading', { name: 'A Knock in Reply' })).toBeVisible();
     expect(screen.getByText('Fictional sample')).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Listen unavailable' })).toBeDisabled();
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Listen$/ })).toBeEnabled());
     expect(request).not.toHaveBeenCalled();
     expect((await database.diaries.where('workspaceKey').equals('mock:personal').first())?.setupComplete).toBe(false);
   });
@@ -72,12 +72,13 @@ describe('the local diary journey', () => {
     expect(screen.getByRole('link', { name: 'My Book' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('renders a direct sample route with unavailable playback and no acceptance action', async () => {
+  it('opens an already accepted sample with local speech and no acceptance action', async () => {
     openApp('/sample');
     expect(await screen.findByRole('heading', { name: 'A Knock in Reply' })).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Listen unavailable' })).toBeDisabled();
+    await waitFor(() => expect(screen.getByRole('button', { name: /^Listen$/ })).toBeEnabled());
     expect(screen.queryByRole('button', { name: /Add to my book|Save/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/adds nothing to your book/)).toBeVisible();
+    expect(screen.getByText(/Browsing makes no provider request/)).toBeVisible();
+    expect(screen.getByText('Chapter 2 of 2')).toBeVisible();
   });
 
   it('preserves literal control-like text as an original only after an explicit committed save', async () => {

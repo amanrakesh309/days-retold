@@ -11,6 +11,7 @@ import { Icon } from '../../components/Icon';
 import { PlaybackController, type PlaybackSelection } from './controller';
 import { browserMedia, withPlaybackLock } from './browser-media';
 import { validateAudioBlob } from './audio';
+import { hasSamplePlan, loadSamplePart, sampleVoices } from './sample-audio';
 import './reading.css';
 
 interface GuardedSelection extends PlaybackSelection { guard: TakeGuard }
@@ -63,11 +64,11 @@ export function ReaderExperience({ take, capabilities }: { take: Take; capabilit
   }
   return <>
     <p className="story-prose" lang={language === 'hi-IN' ? 'hi' : 'en'}>{text}</p>
-    <p className="generation-source">{displayedTranslation ? displayedTranslation.provider === 'fixture' ? 'Fictional translation example · paired with this scene.' : displayedTranslation.provider === 'sarvam' ? 'Translated with Sarvam · Mayura v1.' : 'Saved translation.' : current.provider === 'fixture' ? 'Fictional fixture · fixed example, independent of your words.' : current.provider === 'sarvam' ? 'Generated with Sarvam · sarvam-105b.' : current.provider === 'ollama' ? 'Generated locally · Ollama qwen3:8b.' : 'Saved story.'} Saved in this browser.</p>
+    <p className="generation-source">{displayedTranslation ? displayedTranslation.provider === 'fixture' ? 'Fictional translation example · paired with this scene.' : displayedTranslation.provider === 'sarvam' ? 'Translated with Sarvam · Mayura v1.' : 'Saved translation.' : current.model === 'prepared-sample-v1' ? 'Prepared fictional sample · no generation request.' : current.provider === 'fixture' ? 'Fictional fixture · fixed example, independent of your words.' : current.provider === 'sarvam' ? 'Generated with Sarvam · sarvam-105b.' : current.provider === 'ollama' ? 'Generated locally · Ollama qwen3:8b.' : 'Saved story.'} Saved in this browser.</p>
     {snapshot && diary ? <NarrationPlayer snapshot={snapshot} text={text} language={language} translated={Boolean(displayedTranslation)} capabilities={capabilities}/> : <UnavailableNarration/>}
     <section className="reading-translation" aria-label="Story language">
-      {translated ? <button className="quiet-button" onClick={() => { cancelTranslation(); setTranslated(false); setError(''); }}>Show original story</button> : <button className="quiet-button" disabled={busy || !snapshot || (!current.translation && !capabilities?.allowedOperations.includes('translations'))} onClick={() => void translate()}>Read in {alternate === 'hi-IN' ? 'Hindi' : 'English'}</button>}
-      {!translated && <p className="field-help">{current.translation ? 'The saved translation opens locally.' : capabilities?.mode === 'sarvam' ? 'Only this story’s scene and language pair are sent through the app server to Sarvam. Translation may use paid credits.' : 'Only this story’s scene and language pair are sent to the app server. Mock and local mode use matching fictional translation examples.'}</p>}
+      {translated ? <button className="quiet-button" onClick={() => { cancelTranslation(); setTranslated(false); setError(''); }}>Show original story</button> : <button className="quiet-button" disabled={busy || !snapshot || (!current.translation && (purpose === 'sample' || !capabilities?.allowedOperations.includes('translations')))} onClick={() => void translate()}>Read in {alternate === 'hi-IN' ? 'Hindi' : 'English'}</button>}
+      {!translated && <p className="field-help">{current.translation ? 'The saved translation opens locally.' : purpose === 'sample' ? 'No saved translation matches this sample passage.' : capabilities?.mode === 'sarvam' ? 'Only this story’s scene and language pair are sent through the app server to Sarvam. Translation may use paid credits.' : 'Only this story’s scene and language pair are sent to the app server. Mock and local mode use matching fictional translation examples.'}</p>}
       {busy && <div className="reading-actions"><p role="status">Preparing a translation…</p><button className="quiet-button" onClick={cancelTranslation}>Cancel translation</button></div>}
       {error && <p className="form-error" role="alert">{error}</p>}
     </section>
@@ -88,8 +89,17 @@ function NarrationPlayer({ snapshot, text, language, translated, capabilities }:
       key: audioCacheKey,
       async load(identity) { const clip = await repository.getCachedAudio(identity.diaryId, audioCacheKey(identity)); if (!clip) return undefined; try { await validateAudioBlob(clip.blob, identity.format); return clip; } catch { return undefined; } },
       async save(selection, clip, signal) { const guard = (selection as GuardedSelection).guard; if (!guard) throw new Error('Story changed'); await repository.saveAudio(guard, clip, signal); },
-      canRequest(selection) { const caps = refs.current.capabilities; return Boolean(!refs.current.accessNotice && narrationAvailable(caps) && caps && selection.provider === caps.narration.provider && selection.model === caps.narration.model && selection.format === caps.narration.codec && caps.narration.voices.some(voice => voice.id === selection.voiceId && voice.language === selection.language)); },
+      canRequest(selection) {
+        if (refs.current.snapshot.diary.purpose === 'sample') return hasSamplePlan(selection);
+        const caps = refs.current.capabilities; return Boolean(!refs.current.accessNotice && narrationAvailable(caps) && caps && selection.provider === caps.narration.provider && selection.model === caps.narration.model && selection.format === caps.narration.codec && caps.narration.voices.some(voice => voice.id === selection.voiceId && voice.language === selection.language));
+      },
       async request(selection, part, operationId, playbackId, signal) {
+        if (refs.current.snapshot.diary.purpose === 'sample') {
+          const latest = await repository.getTakeSnapshot(selection.diaryId, selection.takeId);
+          if (!matchingGuard((selection as GuardedSelection).guard, latest.guard) || !hasSamplePlan(selection)) throw new Error('Sample changed.');
+          const plan = planNarration({ text: selection.text, cues: selection.cues, delivery: selection.delivery, rulesVersion: selection.rulesVersion });
+          return loadSamplePart(selection, part, plan.parts.length, signal);
+        }
         const caps = refs.current.capabilities; if (!caps) throw new Error('Unavailable');
         const fresh = await getCapabilities(signal); const guarded = selection as GuardedSelection;
         const latest = await repository.getTakeSnapshot(selection.diaryId, selection.takeId);
@@ -117,8 +127,9 @@ function NarrationPlayer({ snapshot, text, language, translated, capabilities }:
   useEffect(() => controller.subscribe(render), [controller]);
   useEffect(() => () => controller.dispose(), [controller]);
   useEffect(() => { const subscription = liveQuery(() => repository.listAudio(snapshot.diary.diaryId, snapshot.take.takeId)).subscribe({ next: setCached, error: () => setCached([]) }); return () => subscription.unsubscribe(); }, [repository, snapshot.diary.diaryId, snapshot.take.takeId]);
-  const voices: VoiceChoice[] = [];
-  for (const voice of capabilities?.narration.voices.filter(voice => voice.language === language).slice(0, 2) ?? []) {
+  const isSample = snapshot.diary.purpose === 'sample';
+  const voices: VoiceChoice[] = isSample ? sampleVoices(text, language) : [];
+  for (const voice of !isSample ? capabilities?.narration.voices.filter(voice => voice.language === language).slice(0, 2) ?? [] : []) {
     const provider = capabilities?.narration.provider ?? 'disabled'; const model = capabilities!.narration.model; const format = capabilities?.narration.codec ?? '';
     voices.push({ key: JSON.stringify([voice.id, provider, model, format]), id: voice.id, label: voice.label, provider, model, format, saved: false });
   }
@@ -129,7 +140,9 @@ function NarrationPlayer({ snapshot, text, language, translated, capabilities }:
   const voiceKeys = JSON.stringify(voices.map(voice => voice.key));
   useEffect(() => { let active = true; const scope = `${snapshot.diary.diaryId}:${snapshot.take.style}:${language}`; const changed = preferenceScope.current !== scope; preferenceScope.current = scope; repository.getNarratorPreference(snapshot.diary.diaryId, snapshot.take.style, language).then(preference => { if (active) setChoiceKey(previous => !changed && voices.some(voice => voice.key === previous) ? previous : (voices.find(voice => voice.id === preference) ?? voices.find(voice => voice.id === capabilities?.narration.defaults[snapshot.take.style]) ?? voices[0])?.key ?? ''); }).catch(() => { if (active) setChoiceKey(voices[0]?.key ?? ''); }); return () => { active = false; }; }, [repository, snapshot.diary.diaryId, snapshot.take.style, language, voiceKeys]);
   const voice = voices.find(value => value.key === choiceKey);
-  const directed = !translated && validateCues(text, snapshot.take.cues).some(cue => cue.emotion || cue.soundAfter) && Boolean(capabilities?.narration.directionEnabled || cached.some(clip => clip.text === text && clip.language === language && clip.voiceId === voice?.id && clip.provider === voice?.provider && clip.model === voice?.model && clip.format === voice?.format && clip.delivery === 'directed'));
+  const localDirected = isSample && voice && hasSamplePlan({ diaryId: snapshot.diary.diaryId, takeId: snapshot.take.takeId,
+    text, language, cues: snapshot.take.cues, voiceId: voice.id, provider: voice.provider, model: voice.model, format: voice.format, delivery: 'directed', rulesVersion: 1 });
+  const directed = !translated && validateCues(text, snapshot.take.cues).some(cue => cue.emotion || cue.soundAfter) && Boolean(localDirected || (!isSample && capabilities?.narration.directionEnabled) || cached.some(clip => clip.text === text && clip.language === language && clip.voiceId === voice?.id && clip.provider === voice?.provider && clip.model === voice?.model && clip.format === voice?.format && clip.delivery === 'directed'));
   useEffect(() => { setDelivery(translated ? 'plain' : rememberedDelivery.current.get(language) ?? (directed ? 'directed' : 'plain')); }, [language, translated, directed]);
   const selection: GuardedSelection | null = voice ? { diaryId: snapshot.diary.diaryId, takeId: snapshot.take.takeId, guard: snapshot.guard, text, language, cues: translated ? [] : snapshot.take.cues, voiceId: voice.id, provider: voice.provider, model: voice.model, format: voice.format, delivery: directed ? delivery : 'plain', rulesVersion: 1 } : null;
   const selectionKey = JSON.stringify(selection);
@@ -154,7 +167,7 @@ function NarrationPlayer({ snapshot, text, language, translated, capabilities }:
   function closeSheet() { setChoose(false); narratorButton.current?.focus(); }
   useEffect(() => { if (choose) sheet.current?.querySelector<HTMLInputElement>('input:checked, input')?.focus(); }, [choose]);
   if (!voice) return <UnavailableNarration/>;
-  const state = controller.state; const canPrepare = !accessNotice && narrationAvailable(capabilities) && voice.provider === capabilities?.narration.provider && voice.model === capabilities?.narration.model && voice.format === capabilities?.narration.codec;
+  const state = controller.state; const canPrepare = isSample ? Boolean(selection && hasSamplePlan(selection)) : !accessNotice && narrationAvailable(capabilities) && voice.provider === capabilities?.narration.provider && voice.model === capabilities?.narration.model && voice.format === capabilities?.narration.codec;
   return <section className="reading-audio" aria-label="Narration">
     <button className="quiet-button narrator-button" ref={narratorButton} aria-expanded={choose} onClick={() => setChoose(true)}>Narrator · {voice.label} <span aria-hidden="true">⌄</span></button>
     {directed && <fieldset className="reading-delivery"><legend>Delivery</legend>{(['directed', 'plain'] as const).map(value => <label key={value}><input type="radio" name="delivery" checked={delivery === value} onChange={() => { rememberedDelivery.current.set(language, value); setDelivery(value); }}/>{value === 'directed' ? 'Directed' : 'Plain'}</label>)}</fieldset>}
@@ -162,9 +175,10 @@ function NarrationPlayer({ snapshot, text, language, translated, capabilities }:
     <p className="reading-status" role="status" aria-live="polite">{state.message}</p>
     {accessNotice && <p className="form-error" role="alert">{accessNotice}</p>}
     {canPrepare && capabilities?.mode === 'sarvam' && !cachedComplete && <p className="field-help">Listen sends this displayed passage in ordered parts through the app server to Sarvam. Preparing missing audio may use paid credits.</p>}
-    {state.phase === 'failed' && <p className="field-help">Saved parts stay here. Preparing missing audio may cost credits when a live service is enabled. Retry only when you choose.</p>}
+    {state.phase === 'failed' && <p className="field-help">{isSample ? 'Your saved parts stay here. Retry loads only the missing local sample recording.' : capabilities?.mode === 'sarvam' ? 'Saved parts stay here. Preparing missing audio may cost credits. Retry only when you choose.' : 'Your saved parts stay here. Retry only when you choose.'}</p>}
     {state.warning && <p className="field-help">{state.warning === 'adjusted-direction' ? 'Some voice directions were adjusted.' : 'Audio quality checks were incomplete.'}</p>}
-    <p className="field-help">{voice.provider === 'fixture' ? 'Recorded fixture' : voice.model} · {cachedComplete ? 'Saved in this browser' : 'Only matching recordings can play'}</p>
+    <p className="field-help">{voice.model === 'macos-system-speech' ? 'Local system speech · recorded fictional sample' : voice.provider === 'fixture' ? 'Recorded fixture' : voice.model} · {cachedComplete ? 'Saved in this browser' : 'Only matching recordings can play'}</p>
+    {localDirected && <p className="field-help">Directed sample · a slower, softer final sentence.</p>}
     {choose && <div className="narrator-sheet" role="dialog" aria-modal="true" aria-label="Choose a narrator" ref={sheet} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); closeSheet(); } else if (event.key === 'Tab') { const targets = [...(sheet.current?.querySelectorAll<HTMLElement>('input, button') ?? [])]; const first = targets[0]; const last = targets.at(-1); if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } } }}><fieldset><legend>Choose a narrator</legend>{[voice, ...voices.filter(value => value.key !== voice.key)].slice(0, 2).map(value => <label key={value.key}><input type="radio" name="narrator" checked={choiceKey === value.key} onChange={() => { controller.cancel(); setChoiceKey(value.key); void repository.setNarratorPreference(snapshot.diary.diaryId, snapshot.take.style, language, value.id).catch(() => undefined); }}/>{value.label}{value.saved ? ' · saved recordings' : ''}</label>)}</fieldset><button className="quiet-button" onClick={closeSheet}>Done</button></div>}
   </section>;
 }

@@ -1,15 +1,16 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 
-export function ConfirmDialog({ title, children, confirmLabel, busy, onCancel, onConfirm }: {
+export function ConfirmDialog({ title, children, confirmLabel, busy, onCancel, onConfirm, returnFocus }: {
   title: string; children: ReactNode; confirmLabel: string; busy?: boolean;
+  returnFocus?: RefObject<HTMLElement | null>;
   onCancel(): void; onConfirm(): void;
 }) {
   const cancel = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const origin = document.activeElement as HTMLElement | null;
+    const origin = returnFocus?.current ?? document.activeElement as HTMLElement | null;
     cancel.current?.focus();
-    return () => origin?.focus();
+    return () => { if (origin?.isConnected) origin.focus({ preventScroll: true }); };
   }, []);
   return <div className="dialog-backdrop" onClick={event => { if (event.target === event.currentTarget && !busy) onCancel(); }}>
     <div className="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" ref={panel}

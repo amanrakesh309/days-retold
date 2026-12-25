@@ -63,7 +63,10 @@ export function validateCues(text: string, value: unknown): NarrationCue[] {
 export interface NarrationPart { index: number; text: string; finalScript: string; emotion: NarrationCue['emotion']; soundAfter: NarrationCue['soundAfter'] }
 export interface NarrationPlan { rulesVersion: 1; delivery: 'plain' | 'directed'; parts: NarrationPart[] }
 export interface NarrationPlanInput { text: string; cues?: unknown; delivery: 'plain' | 'directed'; rulesVersion?: number }
-export class NarrationPlanError extends Error { constructor(public readonly code: string) { super('Narration unavailable for this text.'); } }
+export class NarrationPlanError extends Error {
+  readonly code: string;
+  constructor(code: string) { super('Narration unavailable for this text.'); this.code = code; }
+}
 const unsafeText = /[<>\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]|\[(?:[A-Z][A-Z0-9_]*|happy|sad|angry|fear|confused|lust|whisper|shout)\]/u;
 const malformedSurrogate = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u;
 
