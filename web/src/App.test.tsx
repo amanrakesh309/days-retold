@@ -48,7 +48,7 @@ describe('the local diary journey', () => {
     await userEvent.click(await screen.findByRole('link', { name: /Try a sample/ }));
     expect(await screen.findByRole('heading', { name: 'A Knock in Reply' })).toBeVisible();
     expect(screen.getByText('Fictional sample')).toBeVisible();
-    expect(screen.getByText(/No audio has been generated/)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Listen unavailable' })).toBeDisabled();
     expect(request).not.toHaveBeenCalled();
     expect((await database.diaries.where('workspaceKey').equals('mock:personal').first())?.setupComplete).toBe(false);
   });
@@ -68,14 +68,15 @@ describe('the local diary journey', () => {
     expect(nav).toBeVisible();
     expect(screen.getByRole('link', { name: 'Today' })).toHaveAttribute('aria-current', 'page');
     await userEvent.click(screen.getByRole('link', { name: 'My Book' }));
-    expect(screen.getByRole('heading', { name: /Your first chapter/ })).toBeVisible();
+    expect(await screen.findByRole('heading', { name: /Your first chapter/ })).toBeVisible();
     expect(screen.getByRole('link', { name: 'My Book' })).toHaveAttribute('aria-current', 'page');
   });
 
-  it('renders a direct sample route without inventing playback or acceptance actions', async () => {
+  it('renders a direct sample route with unavailable playback and no acceptance action', async () => {
     openApp('/sample');
     expect(await screen.findByRole('heading', { name: 'A Knock in Reply' })).toBeVisible();
-    expect(screen.queryByRole('button', { name: /Listen|Add to my book|Save/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Listen unavailable' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /Add to my book|Save/ })).not.toBeInTheDocument();
     expect(screen.getByText(/adds nothing to your book/)).toBeVisible();
   });
 
@@ -107,8 +108,12 @@ describe('the local diary journey', () => {
     openApp('/today', repository);
     await screen.findByRole('alert');
     await userEvent.click(screen.getByRole('button', { name: 'Retry storage' }));
-    expect(await screen.findByRole('textbox', { name: 'What stayed with you today?' })).toBeVisible();
-    expect(screen.queryByText('Opening your page…')).not.toBeInTheDocument();
+    await waitFor(() => {
+      const field = screen.getByRole('textbox', { name: 'What stayed with you today?' });
+      expect(field).toBeVisible();
+      expect(field).not.toHaveAttribute('id', 'volatile-entry');
+      expect(screen.queryByText('Opening your page…')).not.toBeInTheDocument();
+    });
   });
 
   it('recovers volatile words into a separate page instead of overwriting an earlier draft', async () => {

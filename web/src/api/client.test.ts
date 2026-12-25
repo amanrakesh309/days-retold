@@ -38,4 +38,17 @@ describe('capabilities API boundary', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ schemaVersion: 1 }))));
     await expect(getCapabilities()).rejects.toMatchObject({ status: 502, response: { code: 'INVALID_RESPONSE' } });
   });
+
+  it('accepts explicitly identified fixture narration without labelling it as Pro', async () => {
+    const fixture = { ...capabilities, narration: { ...capabilities.narration, model: 'approved-recording-v1', provider: 'fixture', fixtureAvailable: false, cachedReplayAvailable: true } };
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify(fixture)));
+    expect((await getCapabilities()).narration.model).toBe('approved-recording-v1');
+  });
+
+  it('rejects malformed optional narration metadata before enabling any action', async () => {
+    for (const metadata of [{ provider: 'https://untrusted.invalid' }, { fixtureAvailable: 'yes' }, { model: '' }]) {
+      vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ ...capabilities, narration: { ...capabilities.narration, ...metadata } })));
+      await expect(getCapabilities()).rejects.toMatchObject({ status: 502 });
+    }
+  });
 });

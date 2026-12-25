@@ -13,6 +13,7 @@ export interface Diary {
   activeDraftId: string | null;
   createdAt: string;
   updatedAt: string;
+  narratorPreferences?: Partial<Record<StoryStyle, Partial<Record<Language, string>>>>;
 }
 export interface Entry {
   diaryId: string;
@@ -39,9 +40,16 @@ export interface Take {
   scene: string;
   cues?: NarrationCue[];
   proposal: StoryResponse['proposal'];
-  translation?: { text: string; language: Language } | null;
+  translation?: SavedTranslation | null;
+  translationRevision?: number;
   provider: string;
   model: string;
+}
+export interface SavedTranslation {
+  text: string;
+  language: Language;
+  provider?: string;
+  model?: string;
 }
 export interface MemorySnapshot {
   bookTitle: string;

@@ -5,6 +5,7 @@ import hashlib
 import json
 import pathlib
 import subprocess
+import struct
 import tempfile
 import time
 import urllib.error
@@ -15,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--java', default='java')
 parser.add_argument('--port', type=int, default=18087)
-parser.add_argument('--report', default='docs/progress/P0/runtime-verification.json')
+parser.add_argument('--report', default='docs/progress/P3/runtime-verification.json')
 args = parser.parse_args()
 base = f'http://127.0.0.1:{args.port}'
 jar = ROOT / 'server/build/libs/twisted-diary.jar'
@@ -70,11 +71,14 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
             assert capabilities['serverProfile'] == expected
             assert capabilities['mode'] == ('restricted' if expected == 'sarvam' else expected)
             enabled = expected in ['mock', 'local']
-            assert capabilities['allowedOperations'] == (['stories'] if enabled else [])
+            assert capabilities['allowedOperations'] == (['stories', 'transcriptions', 'translations'] if enabled else [])
             assert capabilities['story']['available'] is enabled
             assert capabilities['narration']['paidAvailable'] is False
             assert capabilities['narration']['directionEnabled'] is False
             assert capabilities['narration']['voices'] == []
+            assert capabilities['narration']['cachedReplayAvailable'] is True
+            assert capabilities['narration']['fixtureAvailable'] is False
+            assert capabilities['narration']['provider'] == 'disabled'
             assert capabilities['narration']['rulesVersion'] == 1
             assert headers.get('Cache-Control') == 'no-store'
             for route in ['/', '/today', '/diary', '/book', '/sample']:
@@ -86,7 +90,7 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
                 error = json.loads(error_body)
                 assert set(error) == {'code', 'message', 'retryable', 'operationId'}, route
                 assert b'<html' not in error_body.lower(), route
-            for route in ['/api/v1/transcriptions', '/api/v1/translations', '/api/v1/narrations']:
+            for route in ['/api/v1/narrations']:
                 write_status, _, write_body = request(route, method='POST', accept='text/html', data=b'{"excerpt":"P0_SYNTHETIC_DO_NOT_LOG"}')
                 assert write_status == 503 and json.loads(write_body)['code'] == 'OPERATIONS_DISABLED'
             story_headers = {'X-Expected-Mode': capabilities['mode'], 'Idempotency-Key': str(uuid.uuid4())}
@@ -113,6 +117,22 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
                     data=b'{"excerpt":"fictional","style":"comedy","language":"en-IN","context":null}',
                     extra_headers={**story_headers, 'Idempotency-Key': str(uuid.uuid4())})
                 assert malformed_status in [400, 422]
+                # Synthetic silent samples exercise admission only; they are never presented as narration.
+                samples = bytes(320 * 2)
+                wav = b'RIFF' + struct.pack('<I', 36 + len(samples)) + b'WAVEfmt ' + struct.pack('<IHHIIHH', 16, 1, 1, 16000, 32000, 2, 16) + b'data' + struct.pack('<I', len(samples)) + samples
+                audio_status, audio_headers, audio_body = request('/api/v1/transcriptions?mode=codemix', method='POST', data=wav,
+                    extra_headers={**story_headers, 'Idempotency-Key': str(uuid.uuid4()), 'Content-Type': 'audio/wav'})
+                assert audio_status == 200 and json.loads(audio_body)['transcript'] == 'Aaj Sthira ke teen tests chale. Do pass hue. Teesra abhi fix nahi hua.'
+                assert audio_headers.get('X-Provider') == 'fixture' and audio_headers.get('X-Model') == 'fixture-v1'
+                translated_status, translated_headers, translated_body = request('/api/v1/translations', method='POST',
+                    data=json.dumps({'text': 'I did not send the proposal.', 'sourceLanguage': 'en-IN', 'targetLanguage': 'hi-IN'}).encode(),
+                    extra_headers={**story_headers, 'Idempotency-Key': str(uuid.uuid4())})
+                assert translated_status == 200 and json.loads(translated_body)['text'] == 'मैंने प्रस्ताव नहीं भेजा।'
+                assert translated_headers.get('X-Provider') == 'fixture' and translated_headers.get('X-Model') == 'fixture-v1'
+            else:
+                for route in ['/api/v1/transcriptions?mode=codemix', '/api/v1/translations']:
+                    disabled_status, _, _ = request(route, method='POST', data=b'fictional-invalid-body', extra_headers=story_headers)
+                    assert disabled_status == 503
             log.seek(0)
             log_text = log.read().decode('utf8', errors='replace')
             assert 'P0_SYNTHETIC_DO_NOT_LOG' not in log_text
@@ -120,7 +140,8 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
             assert 'p0-dummy-not-a-real-key' not in log_text
             results.append({'case': profile or 'default', 'pass': True, 'dummyKeyPresent': dummy_key,
                             'mode': capabilities['mode'], 'knownUiRoutes': 5,
-                            'safeErrorRoutes': 5, 'blockedProcessingRoutes': 3,
+                            'safeErrorRoutes': 5, 'blockedProcessingRoutes': 1 if enabled else 4,
+                            'fixtureTranscription': enabled, 'pairedNegationTranslation': enabled,
                             'storyRoute': 'fixture' if expected == 'mock' else 'unavailable or restricted',
                             'modeMismatchRejected': enabled, 'comedyContextRejected': enabled,
                             'environmentFlagsIgnored': True, 'syntheticMarkersAbsentFromLogs': True})
@@ -145,7 +166,7 @@ verify_profile('local', ['--twisted-diary.ollama.base-url=https://example.invali
 output = {'artifact': 'server/build/libs/twisted-diary.jar',
           'artifactSha256': hashlib.sha256(jar.read_bytes()).hexdigest(), 'transport': 'loopback only',
           'checks': results, 'paidProviderRequests': 0,
-          'scope': 'P2 story dispatch only. Local startup checks use an absent loopback service. No physical-device, hosted or paid-provider verification.'}
+          'scope': 'P3 fixture transcription/translation plus P2 stories. Local story startup checks use an absent loopback service. Silent WAV is an admission fixture only. No physical-device, hosted or paid-provider verification.'}
 destination = ROOT / args.report
 destination.parent.mkdir(parents=True, exist_ok=True)
 destination.write_text(json.dumps(output, indent=2) + '\n')

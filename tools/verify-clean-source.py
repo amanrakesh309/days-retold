@@ -11,7 +11,7 @@ import tempfile
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--java-home', required=True)
-parser.add_argument('--report', default='docs/progress/P0/clean-source-build.json')
+parser.add_argument('--report', default='docs/progress/P3/clean-source-build.json')
 args = parser.parse_args()
 files = ['AGENTS.md', 'README.md', '.gitignore', '.gitattributes', '.env.example', 'build.gradle',
          'settings.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat']
@@ -19,7 +19,7 @@ directories = ['gradle', 'server', 'web', 'contracts', 'fixtures', 'tools', 'doc
 ignored = shutil.ignore_patterns('build', 'dist', 'node_modules', '.browsers', '.playwright',
                                 'test-results', 'playwright-report', 'coverage', '*.log',
                                 '.env', '.env.local', '.env.production')
-with tempfile.TemporaryDirectory(prefix='twisted-diary-p0-clean-', dir='/private/tmp') as directory:
+with tempfile.TemporaryDirectory(prefix='days-retold-clean-', dir='/private/tmp') as directory:
     clean = Path(directory)
     for name in files:
         shutil.copy2(root / name, clean / name)

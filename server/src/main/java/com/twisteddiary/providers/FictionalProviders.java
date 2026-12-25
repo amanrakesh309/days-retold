@@ -30,18 +30,18 @@ public final class FictionalProviders {
 
     public static final class Transcription implements Transcriber {
         @Override public Response transcribe(Request request) {
-            return new Response("Aaj Sthira ke teen tests chale. Do pass hue. Teesra abhi fix nahi hua.", null);
+            return new Response(ServiceExamples.BUNDLED.transcript, null);
         }
     }
 
     public static final class Translation implements Translator {
         @Override public Response translate(Request request) {
-            String en = "The Blue Door... it knocked back.";
-            String hi = "नीले दरवाज़े ने... जवाब में दस्तक दी।";
-            if (request.sourceLanguage() == StoryContracts.Language.EN_IN
-                    && request.targetLanguage() == StoryContracts.Language.HI_IN && en.equals(request.text())) return new Response(hi);
-            if (request.sourceLanguage() == StoryContracts.Language.HI_IN
-                    && request.targetLanguage() == StoryContracts.Language.EN_IN && hi.equals(request.text())) return new Response(en);
+            for (var pair : ServiceExamples.BUNDLED.translations) {
+                if (request.sourceLanguage() == StoryContracts.Language.EN_IN
+                        && request.targetLanguage() == StoryContracts.Language.HI_IN && pair.en().equals(request.text())) return new Response(pair.hi());
+                if (request.sourceLanguage() == StoryContracts.Language.HI_IN
+                        && request.targetLanguage() == StoryContracts.Language.EN_IN && pair.hi().equals(request.text())) return new Response(pair.en());
+            }
             throw new ProviderUnavailableException();
         }
     }

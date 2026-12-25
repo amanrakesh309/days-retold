@@ -1,0 +1,19 @@
+.reading-audio { position: relative; margin: 24px 0; padding: 20px 0; border-top: 1px solid var(--line, #dfcdb5); border-bottom: 1px solid var(--line, #dfcdb5); font-family: var(--font-ui, system-ui, sans-serif); }
+.reading-unavailable { display: flex; align-items: flex-start; gap: 12px; color: #6d6155; }
+.reading-unavailable p { margin: 0 0 4px; font-size: 16px; }
+.reading-unavailable span { font-size: 13px; line-height: 1.6; }
+.reading-unavailable + button { margin-top: 12px; }
+.reading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.reading-status:empty { display: none; }
+.reading-status { font-size: 14px; line-height: 1.6; color: #6d6155; }
+.reading-translation { margin: 24px 0; }
+.reading-translation .field-help { max-width: 60ch; }
+.reading-delivery { border: 0; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 20px; font-size: 16px; }
+.reading-delivery legend { font-size: 13px; color: #6d6155; margin-bottom: 8px; }
+.reading-delivery label, .narrator-sheet label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.narrator-button { width: 100%; display: flex; justify-content: space-between; text-align: left; }
+.narrator-sheet { position: fixed; z-index: 20; inset: auto 16px 16px; max-width: 620px; max-height: 80vh; overflow: auto; margin: auto; padding: 24px; background: #fff8ea; border: 1px solid #bba58a; border-radius: 6px; box-shadow: 0 0 0 100vmax #15284366; font: 16px/1.6 system-ui, sans-serif; }
+.narrator-sheet fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+.narrator-sheet legend { font: 24px Georgia, serif; margin-bottom: 12px; }
+.narrator-sheet label { padding: 8px 0; overflow-wrap: anywhere; }
+@media (min-width: 700px) { .narrator-sheet { bottom: 32px; } }

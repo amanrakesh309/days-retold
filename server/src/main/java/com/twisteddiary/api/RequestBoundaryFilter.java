@@ -30,9 +30,9 @@ public final class RequestBoundaryFilter extends OncePerRequestFilter {
         if (request.getRequestURI().startsWith("/api") || request.getRequestURI().equals("/error")) {
             response.setHeader("Cache-Control", "no-store");
         }
-        boolean story = request.getMethod().equals("POST") && request.getRequestURI().equals("/api/v1/stories")
+        boolean implemented = request.getMethod().equals("POST") && java.util.Set.of("/api/v1/stories", "/api/v1/transcriptions", "/api/v1/translations").contains(request.getRequestURI())
                 && !runtime.profile().equals("sarvam");
-        if (!story && !request.getMethod().equals("GET") && !request.getMethod().equals("HEAD") && !request.getMethod().equals("OPTIONS")) {
+        if (!implemented && !request.getMethod().equals("GET") && !request.getMethod().equals("HEAD") && !request.getMethod().equals("OPTIONS")) {
             response.setStatus(503);
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setHeader("Cache-Control", "no-store");

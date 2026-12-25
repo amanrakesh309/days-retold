@@ -17,11 +17,13 @@ dependencyLocking { lockAllConfigurations() }
 tasks.named('test') {
     useJUnitPlatform()
     inputs.file(rootProject.layout.projectDirectory.file('fixtures/narration-planner-v1.json'))
+    inputs.file(rootProject.layout.projectDirectory.file('fixtures/service-examples.json'))
 }
 tasks.named('processResources') {
     dependsOn rootProject.tasks.named('webBuild')
     from(rootProject.layout.projectDirectory.dir('web/dist')) { into 'static' }
     from(rootProject.layout.projectDirectory.file('contracts/story-response.schema.json')) { into 'contracts' }
+    from(rootProject.layout.projectDirectory.file('fixtures/service-examples.json')) { into 'fixtures' }
 }
 tasks.named('bootJar') { archiveFileName = 'twisted-diary.jar' }
 tasks.named('jar') { enabled = false }

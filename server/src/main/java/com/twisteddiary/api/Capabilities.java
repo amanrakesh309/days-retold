@@ -10,5 +10,6 @@ public record Capabilities(
     public record Defaults(String fantasy, String comedy) {}
     public record Narration(int capabilitiesVersion, String model, boolean paidAvailable,
             boolean cachedReplayAvailable, boolean directionEnabled, int rulesVersion,
-            String codec, int maxPartCharacters, int maxParts, List<Voice> voices, Defaults defaults) {}
+            String codec, int maxPartCharacters, int maxParts, List<Voice> voices, Defaults defaults,
+            String provider, boolean fixtureAvailable) {}
 }

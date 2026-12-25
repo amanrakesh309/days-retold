@@ -1,7 +1,9 @@
 import type { Language, ServerProfile, StoryStyle } from '../../../contracts/api';
 import Dexie, { type Transaction } from 'dexie';
 import { DiaryDatabase } from './database';
-import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose } from './models';
+import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose, SavedTranslation, AudioClip } from './models';
+import { audioCacheKey } from './audio-identity';
+import { planNarration } from '../domain/narration/planner';
 import type { StoryResult } from '../api/stories';
 import sample from '../../../fixtures/blue-door-comparison.json';
 
@@ -18,6 +20,10 @@ export interface StorySnapshot {
   diary: Diary; entry: Entry; takes: Take[]; memory: MemorySnapshot | null;
   accepted: boolean; guard: StoryGuard;
 }
+export interface TakeGuard {
+  diaryId: string; entryId: string; takeId: string; sourceRevision: number; draftRevision: number; translationRevision: number;
+}
+export interface TakeSnapshot { diary: Diary; entry: Entry; take: Take; guard: TakeGuard }
 
 export class DiaryRepository {
   constructor(public readonly db = new DiaryDatabase()) {}
@@ -83,6 +89,128 @@ export class DiaryRepository {
   }
   async listTakes(diaryId: string, entryId: string): Promise<Take[]> {
     return this.storage(() => this.db.takes.where('[diaryId+entryId]').equals([diaryId, entryId]).toArray());
+  }
+  async getTakeSnapshot(diaryId: string, takeId: string): Promise<TakeSnapshot> {
+    return this.storage(() => this.db.transaction('r', this.db.diaries, this.db.entries, this.db.takes, async () => {
+      const diary = await this.activeDiary(diaryId);
+      const take = await this.db.takes.get([diaryId, takeId]);
+      if (!take) throw new StorageError('NOT_FOUND');
+      const entry = await this.db.entries.get([diaryId, take.entryId]);
+      if (!entry || entry.originalText === null || entry.revision !== take.sourceRevision) throw new StorageError('NOT_FOUND');
+      return { diary, entry, take, guard: { diaryId, takeId, entryId: entry.entryId, sourceRevision: entry.revision,
+        draftRevision: entry.draftRevision, translationRevision: take.translationRevision ?? 0 } };
+    }));
+  }
+  private async checkedTake(guard: TakeGuard) {
+    await this.activeDiary(guard.diaryId);
+    const entry = await this.db.entries.get([guard.diaryId, guard.entryId]);
+    const take = await this.db.takes.get([guard.diaryId, guard.takeId]);
+    if (!entry || entry.originalText === null || !take) throw new StorageError('NOT_FOUND');
+    if (take.entryId !== guard.entryId || take.sourceRevision !== guard.sourceRevision
+      || entry.revision !== guard.sourceRevision || entry.draftRevision !== guard.draftRevision) throw new StorageError('CONFLICT');
+    return take;
+  }
+  private async cancellableWrite<T>(signal: AbortSignal | undefined, action: () => Promise<T>): Promise<T> {
+    let transaction: Transaction | undefined;
+    const abort = () => transaction?.abort();
+    signal?.addEventListener('abort', abort, { once: true });
+    try { return await this.db.transaction('rw', this.db.tables, async () => {
+      transaction = Dexie.currentTransaction;
+      if (signal?.aborted) throw new StorageError('CONFLICT');
+      const result = await action();
+      if (signal?.aborted) throw new StorageError('CONFLICT');
+      return result;
+    }); } catch (error) { if (signal?.aborted) throw new StorageError('CONFLICT'); throw error; }
+    finally { signal?.removeEventListener('abort', abort); }
+  }
+  async saveTranslation(guard: TakeGuard, value: SavedTranslation & { provider: string; model: string }, signal?: AbortSignal): Promise<Take> {
+    if (!value.text.trim() || [...value.text].length > 4000 || !value.provider || !value.model) throw new StorageError('CONFLICT');
+    return this.storage(() => this.cancellableWrite(signal, async () => {
+      const take = await this.checkedTake(guard);
+      if ((take.translationRevision ?? 0) !== guard.translationRevision || value.language === take.language
+        || !['en-IN', 'hi-IN'].includes(value.language)) throw new StorageError('CONFLICT');
+      const updated: Take = { ...take, translation: { ...value }, translationRevision: guard.translationRevision + 1 };
+      await this.db.audio.where('[diaryId+takeId]').equals([guard.diaryId, guard.takeId])
+        .filter(clip => clip.language !== take.language).delete();
+      await this.db.takes.put(updated);
+      return updated;
+    }));
+  }
+  async getNarratorPreference(diaryId: string, style: StoryStyle, language: Language): Promise<string | null> {
+    return this.storage(async () => (await this.activeDiary(diaryId)).narratorPreferences?.[style]?.[language] ?? null);
+  }
+  async setNarratorPreference(diaryId: string, style: StoryStyle, language: Language, voiceId: string): Promise<void> {
+    if (!voiceId || voiceId.length > 128 || !['fantasy', 'comedy'].includes(style) || !['en-IN', 'hi-IN'].includes(language)) throw new StorageError('CONFLICT');
+    return this.storage(() => this.db.transaction('rw', this.db.diaries, async () => {
+      const diary = await this.activeDiary(diaryId);
+      await this.db.diaries.put({ ...diary, narratorPreferences: { ...diary.narratorPreferences,
+        [style]: { ...diary.narratorPreferences?.[style], [language]: voiceId } } });
+    }));
+  }
+  async listAudio(diaryId: string, takeId: string): Promise<AudioClip[]> {
+    return this.storage(async () => {
+      await this.activeDiary(diaryId);
+      return this.db.audio.where('[diaryId+takeId]').equals([diaryId, takeId]).toArray();
+    });
+  }
+  async getCachedAudio(diaryId: string, cacheKey: string): Promise<AudioClip | undefined> {
+    return this.storage(async () => {
+      await this.activeDiary(diaryId);
+      const clip = await this.db.audio.get(cacheKey);
+      return clip?.diaryId === diaryId ? clip : undefined;
+    });
+  }
+  async touchAudio(diaryId: string, cacheKey: string): Promise<void> {
+    return this.storage(() => this.db.transaction('rw', this.db.diaries, this.db.audio, async () => {
+      await this.activeDiary(diaryId);
+      const clip = await this.db.audio.get(cacheKey);
+      if (clip?.diaryId === diaryId) await this.db.audio.update(cacheKey, { lastPlayedAt: new Date().toISOString() });
+    }));
+  }
+  private checkAudio(take: Take, guard: TakeGuard, clip: AudioClip) {
+    const translated = clip.language !== take.language;
+    const text = translated ? take.translation?.language === clip.language ? take.translation.text : undefined : take.scene;
+    if (clip.diaryId !== guard.diaryId || clip.takeId !== guard.takeId || text !== clip.text
+      || (translated && (take.translationRevision ?? 0) !== guard.translationRevision)
+      || !clip.voiceId || clip.voiceId.length > 128 || !clip.model || !clip.provider
+      || clip.cacheKey !== audioCacheKey(clip) || !clip.blob || clip.blob.size !== clip.size
+      || clip.size < 1 || clip.size > 5 * 1024 * 1024
+      || !((clip.format === 'wav' && clip.blob.type === 'audio/wav') || (clip.format === 'mp3' && clip.blob.type === 'audio/mpeg'))) throw new StorageError('CONFLICT');
+    try {
+      const plan = planNarration({ text: clip.text, cues: translated ? [] : take.cues, delivery: clip.delivery, rulesVersion: clip.rulesVersion });
+      if (translated && clip.delivery !== 'plain') throw new StorageError('CONFLICT');
+      if (plan.delivery !== clip.delivery || plan.parts[clip.partIndex]?.finalScript !== clip.finalScript) throw new StorageError('CONFLICT');
+    } catch { throw new StorageError('CONFLICT'); }
+  }
+  async saveAudio(guard: TakeGuard, clip: AudioClip, signal?: AbortSignal): Promise<void> {
+    return this.storage(async () => {
+      const write = () => this.cancellableWrite(signal, async () => {
+        const take = await this.checkedTake(guard); this.checkAudio(take, guard, clip);
+        if (await this.db.audio.get(clip.cacheKey)) return;
+        const existing = await this.db.audio.where('diaryId').equals(guard.diaryId).toArray();
+        let total = existing.reduce((sum, value) => sum + (Number.isFinite(value.size) ? value.size : 0), clip.size);
+        for (const old of existing.sort((a, b) => (a.lastPlayedAt ?? '').localeCompare(b.lastPlayedAt ?? '') || a.cacheKey.localeCompare(b.cacheKey))) {
+          if (total <= 20 * 1024 * 1024) break;
+          await this.db.audio.delete(old.cacheKey); total -= old.size;
+        }
+        await this.db.audio.put(clip);
+      });
+      try { await write(); }
+      catch (error) {
+        if ((error as { name?: string })?.name !== 'QuotaExceededError' || signal?.aborted) throw error;
+        // A single local storage retry after evicting old replay. Never retry a provider request.
+        await this.cancellableWrite(signal, async () => {
+          const take = await this.checkedTake(guard); this.checkAudio(take, guard, clip);
+          const existing = await this.db.audio.where('diaryId').equals(guard.diaryId).toArray();
+          let freed = 0;
+          for (const old of existing.sort((a, b) => (a.lastPlayedAt ?? '').localeCompare(b.lastPlayedAt ?? '') || a.cacheKey.localeCompare(b.cacheKey))) {
+            await this.db.audio.delete(old.cacheKey); freed += old.size;
+            if (freed >= clip.size) break;
+          }
+        });
+        await write();
+      }
+    });
   }
   async getStorySnapshot(diaryId: string, entryId: string, style: StoryStyle): Promise<StorySnapshot> {
     return this.storage(() => this.db.transaction('r', this.db.tables, async () => {

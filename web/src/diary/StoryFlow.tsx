@@ -11,6 +11,7 @@ import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Icon } from '../components/Icon';
 import blueDoor from '../assets/blue-door.svg';
 import { diaryPosition, storyPath } from './story-path';
+import { ReaderExperience } from '../player/reading/ReaderExperience';
 
 export function StoryFlow({ entryId }: { entryId: string }) {
   const { diary, repository, path, purpose } = useWorkspace(); const location = useLocation(); const navigate = useNavigate();
@@ -94,9 +95,7 @@ export function StoryFlow({ entryId }: { entryId: string }) {
   if (purpose === 'sample') return <section className="page-content story-review"><h1>The sample is ready to read.</h1><p>Prepared sample scenes make no provider requests.</p><Link className="text-link" to="/sample">Read the fictional sample</Link></section>;
   if (view === 'story' && take) return <article className={`story-reader ${style === 'fantasy' ? 'fantasy-reader' : 'comedy-reader'}`} aria-labelledby="story-title">
     {style === 'fantasy' ? <div className="reader-illustration"><img src={blueDoor} alt="An illuminated blue door above quiet rooftops in a moonlit city." width="760" height="370"/><header className="reader-topbar"><Link className="back-link" to={base} state={backState}><Icon name="arrow"/>Back to diary</Link><span className="sample-badge">Preview</span></header></div> : <div className="comedy-topbar"><Link className="text-link" to={base} state={backState}><Icon name="arrow"/>Back to diary</Link><span className="eyebrow">A STANDALONE RETELLING</span></div>}
-    <div className="reader-content"><p className="eyebrow">{style === 'fantasy' ? 'EPIC FANTASY · PREVIEW' : 'DRY COMEDY'}</p><div className="chapter-ornament" aria-hidden="true"><span/><Icon name="leaf"/><span/></div><h1 id="story-title" lang={take.language === 'hi-IN' ? 'hi' : 'en'}>{take.title}</h1><p className="story-prose" lang={take.language === 'hi-IN' ? 'hi' : 'en'}>{take.scene}</p>
-      <p className="generation-source">{take.provider === 'fixture' ? 'Fictional fixture · fixed example, independent of your words.' : 'Generated locally · Ollama qwen3:8b.'} Saved in this browser.</p>
-      <div className="narration-unavailable"><Icon name="sound"/><div><p>Narration is not available yet.</p><span>Your story is ready to read. No audio request has been made.</span></div></div>
+    <div className="reader-content"><p className="eyebrow">{style === 'fantasy' ? 'EPIC FANTASY · PREVIEW' : 'DRY COMEDY'}</p><div className="chapter-ornament" aria-hidden="true"><span/><Icon name="leaf"/><span/></div><h1 id="story-title" lang={take.language === 'hi-IN' ? 'hi' : 'en'}>{take.title}</h1><ReaderExperience key={take.takeId} take={take} capabilities={caps}/>
       {style === 'fantasy' && take.proposal && <details className="source-entry"><summary>What this preview proposes</summary><p className="field-help">These details have not been added to your book.</p>{take.proposal.bookTitle && <p>Book title: {take.proposal.bookTitle}</p>}{take.proposal.alias && <p>Alias: {take.proposal.alias}</p>}{take.proposal.detail && <p>{take.proposal.detail.name}: {take.proposal.detail.fact}</p>}<p>{take.proposal.recap}</p>{take.proposal.thread && <p>{take.proposal.thread}</p>}</details>}
       <details className="source-entry"><summary>The reviewed excerpt</summary><blockquote>{take.reviewedExcerpt}</blockquote></details>
       <div className="story-actions"><Link className="text-link" to={storyPath(base, 'review', style === 'fantasy' ? 'comedy' : 'fantasy', style)}>{style === 'fantasy' ? 'Try dry comedy' : 'Try epic fantasy'}</Link>{!snapshot.accepted && <Link className="text-link" to={storyPath(base, 'review', style)}>Review and regenerate</Link>}</div>

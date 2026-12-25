@@ -15,9 +15,12 @@ public final class ApiExceptionHandler {
     @ExceptionHandler(StoryFailure.class)
     public ResponseEntity<ApiError> story(StoryFailure failure, HttpServletRequest request) {
         String message = switch (failure.code()) {
-            case "MODE_CHANGED" -> "The processing mode changed. Review this story again.";
+            case "MODE_CHANGED" -> "The processing mode changed. Review this action again.";
             case "DUPLICATE_OPERATION" -> "This action was already submitted. Check the previous result.";
             case "REQUEST_TOO_LARGE" -> "This request is too large.";
+            case "INVALID_AUDIO" -> "This recording could not be read. Record again or continue typing.";
+            case "INVALID_TRANSLATION_REQUEST" -> "Review the displayed passage and language pair before translating.";
+            case "FIXTURE_UNAVAILABLE" -> "No matching fictional example is available. Your current text is unchanged.";
             case "LOCAL_MODEL_TIMEOUT" -> "The local story did not finish in time. Your saved entry is unchanged.";
             case "LOCAL_MODEL_UNAVAILABLE" -> "The local story service is unavailable. Your saved entry is unchanged.";
             case "INVALID_PROVIDER_RESPONSE" -> "The story response could not be used. Your saved entry is unchanged.";

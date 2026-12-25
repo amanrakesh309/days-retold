@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "disclosure": "Fixed fictional examples, independent of microphone audio or personal diary content. No live transcription, translation or narration quality is established.",
+  "transcription": {
+    "transcript": "Aaj Sthira ke teen tests chale. Do pass hue. Teesra abhi fix nahi hua.",
+    "detectedLanguage": null
+  },
+  "translations": [
+    {
+      "id": "mock-fantasy",
+      "en": "The Traveller took a first step into the evening light. A small idea became a lantern for the road. The next page was still unwritten.",
+      "hi": "यात्री ने शाम की रोशनी में पहला कदम रखा। एक छोटा विचार रास्ते का दीप बन गया। आगे की कहानी अभी लिखी जानी थी।"
+    },
+    {
+      "id": "mock-comedy",
+      "en": "The writer completed the day's task. The list promptly offered another one.",
+      "hi": "लेखक ने दिन का काम पूरा किया। सूची ने तुरंत एक और काम पेश कर दिया।"
+    },
+    {
+      "id": "blue-door-comparison",
+      "en": "The Blue Door... it knocked back.",
+      "hi": "नीले दरवाज़े ने... जवाब में दस्तक दी।"
+    },
+    {
+      "id": "negation",
+      "en": "I did not send the proposal.",
+      "hi": "मैंने प्रस्ताव नहीं भेजा।"
+    }
+  ]
+}

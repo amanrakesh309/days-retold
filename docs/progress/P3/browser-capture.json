@@ -1,0 +1,239 @@
+{
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "application": "packaged Spring Boot JAR",
+  "artifactSha256": "ef56e48f58845bf101a91ac742230b35a5031d711979f558a986b069e74071b6",
+  "mode": "mock",
+  "physicalDevice": false,
+  "microphone": "Chromium virtual recording device; no physical microphone used",
+  "data": "fictional isolated browser contexts",
+  "evidence": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "today",
+      "screenshot": "screenshots/narrow-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "recording-consent",
+      "screenshot": "screenshots/narrow-recording-consent.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "transcript-review",
+      "screenshot": "screenshots/narrow-transcript-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "translated-reader",
+      "screenshot": "screenshots/narrow-translated-reader.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "today",
+      "screenshot": "screenshots/mobile-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "recording-consent",
+      "screenshot": "screenshots/mobile-recording-consent.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "transcript-review",
+      "screenshot": "screenshots/mobile-transcript-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "translated-reader",
+      "screenshot": "screenshots/mobile-translated-reader.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "today",
+      "screenshot": "screenshots/wide-mobile-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "recording-consent",
+      "screenshot": "screenshots/wide-mobile-recording-consent.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "transcript-review",
+      "screenshot": "screenshots/wide-mobile-transcript-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "translated-reader",
+      "screenshot": "screenshots/wide-mobile-translated-reader.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "today",
+      "screenshot": "screenshots/tablet-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "recording-consent",
+      "screenshot": "screenshots/tablet-recording-consent.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "transcript-review",
+      "screenshot": "screenshots/tablet-transcript-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "translated-reader",
+      "screenshot": "screenshots/tablet-translated-reader.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "today",
+      "screenshot": "screenshots/desktop-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "recording-consent",
+      "screenshot": "screenshots/desktop-recording-consent.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "transcript-review",
+      "screenshot": "screenshots/desktop-transcript-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "translated-reader",
+      "screenshot": "screenshots/desktop-translated-reader.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "network": [
+    {
+      "viewport": "narrow",
+      "fixtureTranscriptions": 1,
+      "fixtureStories": 1,
+      "pairedFixtureTranslations": 1,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "mobile",
+      "fixtureTranscriptions": 1,
+      "fixtureStories": 1,
+      "pairedFixtureTranslations": 1,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "wide-mobile",
+      "fixtureTranscriptions": 1,
+      "fixtureStories": 1,
+      "pairedFixtureTranslations": 1,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "tablet",
+      "fixtureTranscriptions": 1,
+      "fixtureStories": 1,
+      "pairedFixtureTranslations": 1,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "desktop",
+      "fixtureTranscriptions": 1,
+      "fixtureStories": 1,
+      "pairedFixtureTranslations": 1,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    }
+  ]
+}

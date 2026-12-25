@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "rulesVersion": 1,
   "clips": [],
-  "status": "No approved matching recordings are available in P0.",
+  "status": "No approved matching speech recordings are available. Narration remains unavailable until matching recordings are explicitly approved.",
   "requiredClipFields": ["id", "fixtureId", "exactText", "language", "voiceId", "provider", "model", "delivery", "rulesVersion", "partIndex", "partCount", "codec", "mimeType", "localPath", "sha256", "approval"],
   "policy": "Only explicitly approved matching local recordings may be added. Missing combinations remain unavailable. Never substitute unrelated audio."
 }

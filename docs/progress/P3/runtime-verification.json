@@ -1,0 +1,151 @@
+{
+  "artifact": "server/build/libs/twisted-diary.jar",
+  "artifactSha256": "ef56e48f58845bf101a91ac742230b35a5031d711979f558a986b069e74071b6",
+  "transport": "loopback only",
+  "checks": [
+    {
+      "case": "default",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "mock",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 1,
+      "fixtureTranscription": true,
+      "pairedNegationTranslation": true,
+      "storyRoute": "fixture",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "mock",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "mock",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 1,
+      "fixtureTranscription": true,
+      "pairedNegationTranslation": true,
+      "storyRoute": "fixture",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "local",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "local",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 1,
+      "fixtureTranscription": true,
+      "pairedNegationTranslation": true,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "sarvam",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "restricted",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 4,
+      "fixtureTranscription": false,
+      "pairedNegationTranslation": false,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": false,
+      "comedyContextRejected": false,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "mock",
+      "pass": true,
+      "dummyKeyPresent": false,
+      "mode": "mock",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 1,
+      "fixtureTranscription": true,
+      "pairedNegationTranslation": true,
+      "storyRoute": "fixture",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "local",
+      "pass": true,
+      "dummyKeyPresent": false,
+      "mode": "local",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 1,
+      "fixtureTranscription": true,
+      "pairedNegationTranslation": true,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "sarvam",
+      "pass": true,
+      "dummyKeyPresent": false,
+      "mode": "restricted",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 4,
+      "fixtureTranscription": false,
+      "pairedNegationTranslation": false,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": false,
+      "comedyContextRejected": false,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "mock,local",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "mock,sarvam",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "local,sarvam",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "mock,local,sarvam",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "production",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "local",
+      "rejectedStartup": true,
+      "pass": true
+    }
+  ],
+  "paidProviderRequests": 0,
+  "scope": "P3 fixture transcription/translation plus P2 stories. Local story startup checks use an absent loopback service. Silent WAV is an admission fixture only. No physical-device, hosted or paid-provider verification."
+}

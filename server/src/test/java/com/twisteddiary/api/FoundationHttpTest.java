@@ -61,8 +61,8 @@ class FoundationHttpTest {
         }
     }
 
-    @Test void writesAreDisabledBeforeReadingOrEchoingContent() throws Exception {
-        for (String operation : new String[]{"transcriptions", "translations", "narrations", "not-implemented"}) {
+    @Test void unimplementedWritesAreDisabledBeforeReadingOrEchoingContent() throws Exception {
+        for (String operation : new String[]{"narrations", "not-implemented"}) {
             mvc.perform(post("/api/v1/" + operation).contentType(MediaType.APPLICATION_JSON)
                             .content("{\"excerpt\":\"SYNTHETIC_PRIVATE_MARKER\"}").accept(MediaType.TEXT_HTML))
                     .andExpect(status().isServiceUnavailable())

@@ -1,0 +1,48 @@
+{
+  "artifactSha256": "ef56e48f58845bf101a91ac742230b35a5031d711979f558a986b069e74071b6",
+  "artifactBytes": 22227273,
+  "backend": {
+    "tests": 59,
+    "failures": 0,
+    "errors": 0
+  },
+  "frontend": {
+    "observedTests": 181,
+    "observedFiles": 24,
+    "typecheck": "pass",
+    "productionBuild": "pass"
+  },
+  "packagedBrowser": {
+    "observedTests": 35,
+    "failures": 0,
+    "seconds": 8.7,
+    "browserVersion": "161.0.8219.4",
+    "physicalMicrophone": false,
+    "captureDevice": "Chromium virtual device",
+    "wavBoundary": "RIFF/WAVE PCM16 mono16kHz; real Blob upload accepted by strict packaged endpoint"
+  },
+  "runtimeScenarios": 13,
+  "screenshots": 20,
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "cleanSourceArtifactMatches": true,
+  "approvedSpeechRecordings": 0,
+  "exposedNarratorVoices": 0,
+  "browserCaptureNarrationRequests": 0,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "playbackEvidence": "isolated synthetic audio, media/decoder adapters and IndexedDB tests; no heard speech or live quality claim",
+  "skipLinkCaptureDiagnostic": {
+    "focused": false,
+    "viewportTop": -80,
+    "viewportBottom": -33,
+    "captureCorrectedByScrollingToTop": true,
+    "productionCssChanged": false
+  },
+  "scope": "P3 verification before owner-authorised publication; no deployment. Separate user documentation preserved."
+}

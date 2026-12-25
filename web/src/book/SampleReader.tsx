@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon';
 import blueDoor from '../assets/blue-door.svg';
 import sample from '../../../fixtures/blue-door-comparison.json';
 import { useWorkspace } from '../app/WorkspaceContext';
+import { UnavailableNarration } from '../player/reading/ReaderExperience';
 
 export function SampleReader() {
   const { diary, repository, path } = useWorkspace();
@@ -28,7 +29,7 @@ export function SampleReader() {
       <div className="chapter-ornament" aria-hidden="true"><span/><Icon name="leaf"/><span/></div>
       <h1 id="chapter-title">{sample.title}</h1>
       <p className="story-prose">{sample.scene}</p>
-      <div className="narration-unavailable"><Icon name="sound"/><div><p>Narration is not available yet.</p><span>This sample is ready to read. No audio has been generated.</span></div></div>
+      <UnavailableNarration/>
       <details className="source-entry"><summary>The moment behind the story</summary><p className="note-label">FICTIONAL ORIGINAL</p><blockquote>“{sample.sourceEntry}”</blockquote></details>
       <p className="sample-disclosure">A prepared fictional scene. Opening it makes no AI request and adds nothing to your book.</p>
       <Link className="text-link" to={from} state={{ returnFocus: 'sample-opener' }}><Icon name="arrow"/>Return to the diary</Link>

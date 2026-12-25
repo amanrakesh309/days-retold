@@ -28,7 +28,9 @@ export interface Capabilities {
   };
   narration: {
     capabilitiesVersion: 1;
-    model: 'bulbul:v4-pro';
+    model: string;
+    provider?: 'fixture' | 'disabled' | 'sarvam';
+    fixtureAvailable?: boolean;
     paidAvailable: boolean;
     cachedReplayAvailable: boolean;
     directionEnabled: boolean;

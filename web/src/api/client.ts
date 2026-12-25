@@ -32,7 +32,9 @@ function isCapabilities(value: unknown): value is Capabilities {
     && (value.csrfToken === null || typeof value.csrfToken === 'string')
     && typeof story.provider === 'string' && ['fixture', 'ollama', 'disabled'].includes(story.provider)
     && typeof story.model === 'string' && typeof story.available === 'boolean'
-    && narration.capabilitiesVersion === 1 && narration.model === 'bulbul:v4-pro'
+    && narration.capabilitiesVersion === 1 && typeof narration.model === 'string' && narration.model.length > 0 && narration.model.length <= 100
+    && (narration.provider === undefined || ['fixture', 'disabled', 'sarvam'].includes(narration.provider as string))
+    && (narration.fixtureAvailable === undefined || typeof narration.fixtureAvailable === 'boolean')
     && ['paidAvailable', 'cachedReplayAvailable', 'directionEnabled'].every((key) => typeof narration[key] === 'boolean')
     && narration.rulesVersion === 1 && narration.maxPartCharacters === 500 && narration.maxParts === 8
     && (narration.codec === null || typeof narration.codec === 'string')

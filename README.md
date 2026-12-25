@@ -6,7 +6,9 @@ An ordinary memory, another way of telling it. A personal paper diary will becom
 
 Choose an optional story world, recover unfinished drafts, explicitly save originals, browse dated entries, and edit or delete entries that have no accepted chapters. Multiple entries can share a date. Personal and fictional sample workspaces stay separate, including when either is cleared or reset.
 
-P2 adds an editable excerpt review, fantasy and dry comedy in English or Hindi, and saved retellings. The default mock profile returns labelled fictional fixtures. The local profile calls only loopback Ollama with `qwen3:8b`. A replacement must pass validation and revision checks before it replaces a saved take. Recording, translation, chapter acceptance and playback belong to later phases. The Blue Door sample contains synthetic text and an original bundled illustration. No matching audio is approved yet.
+Review an editable excerpt, choose fantasy or dry comedy in English or Hindi, and keep each retelling beside the original. The default mock profile returns labelled fictional fixtures. The local profile calls only loopback Ollama with `qwen3:8b`. A replacement must pass validation and revision checks before it replaces a saved take.
+
+P3 adds recording up to 30 seconds, explicit transcription consent, editable transcript insertion and paired example translations. These services return labelled fictional fixtures in mock/local mode; the transcript is independent of what was recorded. The reader includes ordered playback and exact local replay caching, but **no matching speech recordings or narrator voices are approved yet**. Narration therefore stays unavailable. Chapter acceptance and live provider adapters remain later work.
 
 Twisted Diary is the internal codename. The Java packages, JAR name and original design-document filenames retain it; the public product is Days Retold.
 
@@ -62,28 +64,28 @@ export PLAYWRIGHT_BROWSERS_PATH="$PWD/.browsers"
 npx playwright install chromium
 npm run test:e2e
 cd ..
-node tools/capture-p2.mjs
-python3 tools/verify-packaged.py --java "$JAVA_HOME/bin/java" --report docs/progress/P2/runtime-verification.json
-python3 tools/verify-clean-source.py --java-home "$JAVA_HOME" --report docs/progress/P2/clean-source-build.json
+node tools/capture-p3.mjs
+python3 tools/verify-packaged.py --java "$JAVA_HOME/bin/java" --report docs/progress/P3/runtime-verification.json
+python3 tools/verify-clean-source.py --java-home "$JAVA_HOME" --report docs/progress/P3/clean-source-build.json
 ```
 
-The last two scripts also require Python 3. Packaged verification uses a separate loopback port 18087 and synthetic values only; its unavailable-local-service checks never invoke an installed model. The clean-source check builds a temporary copy without prior outputs or node modules, reusing download caches. Browser tooling uses full Chromium with `--disable-gpu` to avoid the observed Mac headless-shell compositor hang. Phase evidence is in [the P0 report](docs/progress/P0-report.md), [the P1 report](docs/progress/P1-report.md) and [the P2 report](docs/progress/P2-report.md).
+The last two scripts also require Python 3. Packaged verification uses a separate loopback port 18087 and synthetic values only; its unavailable-local-service checks never invoke an installed model. The clean-source check builds a temporary copy without prior outputs or node modules, reusing download caches. Browser tooling uses full Chromium with `--disable-gpu` to avoid the observed Mac headless-shell compositor hang. P3 capture uses Chromium’s virtual recording device, never a physical microphone. Phase evidence is in the [P0](docs/progress/P0-report.md), [P1](docs/progress/P1-report.md), [P2](docs/progress/P2-report.md) and [P3](docs/progress/P3-report.md) reports.
 
 ## Provider modes and zero spend
 
 Exactly one profile may be selected: `mock`, `local` or `sarvam`. Other or conflicting profiles stop startup.
 
-| Profile | P2 provider behaviour |
+| Profile | P3 provider behaviour |
 | --- | --- |
-| `mock` (default) | Deterministic fictional story fixtures; no network clients. |
-| `local` | Story generation through loopback Ollama (`qwen3:8b`). No cloud fallback. |
+| `mock` (default) | Deterministic story/transcript examples and exact paired translations; no network clients. |
+| `local` | Stories through loopback Ollama (`qwen3:8b`); transcription and translation use the same labelled fixtures. No cloud fallback. |
 | `sarvam` | Restricted mode. Every new processing operation stays disabled; the bundled sample remains available. |
 
 To use local generation, install Ollama from its official source, turn off **Expose Ollama to the network**, and verify it listens on `127.0.0.1:11434`. Download the exact model with `ollama pull qwen3:8b`, then launch `java -jar server/build/libs/twisted-diary.jar --spring.profiles.active=local`. Generation happens only after an explicit reviewed action. Stopped or missing models return a safe error and keep the original and last good take. Another model is never substituted.
 
 With that exact model installed, `python3 tools/verify-local-story.py --java "$JAVA_HOME/bin/java"` starts a temporary local-profile application and makes two explicit fictional text requests, with no retry. It records the observed responses and latency separately from mock evidence. JSON validation does not establish literary quality; inspect each preview before using it.
 
-P2 has **no paid provider adapters, key binding, live session, pricing table or spending ledger**. No environment variable enables live work. Only story generation is available in mock/local; narration and all other processing remain disabled. Capabilities advertise no verified voices. Bulbul v4 Pro is disabled in code. Do not set real keys during P0–P6. `.env.example` contains placeholders/documentation only and is not automatically loaded.
+P3 has **no paid provider adapters, key binding, live session, pricing table or spending ledger**. No environment variable enables live work. Only stories and fixture transcription/translation are available in mock/local. Narration dispatch remains disabled, and capabilities advertise no verified voices. Bulbul v4 Pro is disabled in code. Do not set real keys during P0–P6. `.env.example` contains placeholders/documentation only and is not automatically loaded.
 
 The optional offline provider stub uses only fictional responses, binds exclusively to loopback, and never forwards traffic:
 
@@ -96,13 +98,17 @@ Its speech route returns an honest 503 because the [approved clip manifest](fixt
 
 ## Data and boundaries
 
-The browser owns the diary and book. Dexie manages versioned IndexedDB stores for diaries, entries, takes, chapters and replay audio. P2 writes local setup, drafts, originals and validated takes; later phases enable chapter acceptance and cached audio. A draft is separate from its saved original, and only a completed explicit save receives a saved state. Original text is preserved exactly, including literal control-like text.
+The browser owns the diary and book. Dexie manages versioned IndexedDB stores for diaries, entries, takes, chapters and replay audio. P3 adds translation provenance, narrator preferences and revision-checked replay caching to the local originals and takes. A draft is separate from its saved original, and only a completed explicit save receives a saved state. Original text is preserved exactly, including literal control-like text.
 
 Each server profile and purpose has its own workspace ID. Clear my diary removes only the selected personal workspace, rotates its ID and brings back setup. Reset sample restores only the fictional workspace. There is no server diary CRUD, cloud sync, account system or encrypted vault. Anyone sharing this browser profile can see its diary; clearing site data or browser eviction can lose it. Cloud processing will require a separate reviewed action and disclosure.
 
 The app reads capability metadata at startup to select its workspace. Choosing a world, typing, saving, editing, deleting and reopening never dispatch provider operations. Review shows the exact outgoing excerpt, style, language and fantasy context; comedy has no world or memory fields. The story request is bound to the reviewed runtime mode. If the connection fails, a known cached profile permits local access; an unknown profile or denied storage offers volatile writing with an explicit unsaved warning. No environment variable enables paid processing.
 
-The pure narration planner validates optional cues, preserves every written word, and bounds each planned script to 500 Unicode code points and UTF-16 units. It generates no audio and dispatches no requests in P2. Bad cue sets leave valid prose readable. Shared Java/TypeScript fixtures cover Hindi, emoji, unsafe markup and length boundaries.
+Recording begins only on Record. Stop/Cancel release microphone tracks; the browser decodes its actual recording format and prepares mono 16 kHz PCM16 WAV. Transcribe explicitly sends only that clip to this app server. Recordings stay in memory and are cleared after success, discard, cancellation or leaving; a failed request may retain the consented clip on the page for explicit retry. No raw microphone clip enters IndexedDB. A transcript is reviewed and inserted into the current draft, never silently written over the saved original.
+
+Translation sends only the generated scene and its language pair. The [paired examples](fixtures/service-examples.json) preserve known fixture text and negation. Arbitrary local scenes may have no paired translation; the app keeps the source readable and reports unavailable. Returning to the source keeps the same take, title and chapter count.
+
+The narration planner validates optional cues, preserves every written word, and bounds each planned script to 500 Unicode code points and UTF-16 units. The player prepares missing parts in order and stops on failure, selection changes or cancellation. Replay keys include the exact passage, take, language, provider, model, voice, format, delivery, rules, part index and final script. Local cache limits are 5 MiB per clip and 20 MiB per diary; old replay is evicted first. Completed replay may work with fresh processing disabled. An empty [approved recording manifest](fixtures/approved-audio-manifest.json) currently keeps production narration unavailable; test-only media adapters do not establish voice quality.
 
 Do not log original text, generated prose, recordings, credentials or raw provider errors. Fixtures, reports and screenshots must remain fictional. Public sample browsing must never issue provider calls. See [AGENTS.md](AGENTS.md) and the four [approved documents](docs/Twisted-Diary-Codex-Prompts.md) before extending the app.
 
