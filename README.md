@@ -8,7 +8,11 @@ Choose an optional story world, recover unfinished drafts, explicitly save origi
 
 Review an editable excerpt, choose fantasy or dry comedy in English or Hindi, and keep each retelling beside the original. The default mock profile returns labelled fictional fixtures. The local profile calls only loopback Ollama with `qwen3:8b`. A replacement must pass validation and revision checks before it replaces a saved take.
 
-P3 adds recording up to 30 seconds, explicit transcription consent, editable transcript insertion and paired example translations. These services return labelled fictional fixtures in mock/local mode; the transcript is independent of what was recorded. The reader includes ordered playback and exact local replay caching, but **no matching speech recordings or narrator voices are approved yet**. Narration therefore stays unavailable. P4 adds loopback-tested REST adapters, operator sessions, CSRF and durable spending controls. Chapter acceptance remains later work; paid traffic stays disabled.
+P3 adds recording up to 30 seconds, explicit transcription consent, editable transcript insertion and paired example translations. These services return labelled fictional fixtures in mock/local mode; the transcript is independent of what was recorded. The reader includes ordered playback and exact local replay caching, but **no matching speech recordings or narrator voices are approved yet**. Narration therefore stays unavailable. P4 adds loopback-tested REST adapters, operator sessions, CSRF and durable spending controls. P5 adds local chapter acceptance, approved memory and correction rollback; paid traffic stays disabled.
+
+My Book contains only fantasy chapters you explicitly confirm. Review the first book title and alias, up to three recurring details, a recap and an optional thread before acceptance. A repeated confirmation returns the existing chapter. New fantasy review uses accepted memory only; leaving a detail out clears the outgoing recap/thread and blocks sending while its name still appears in the visible material. Name corrections require an explicit regenerated preview.
+
+Editing or deleting an accepted source shows its dependent chapter range first. Confirmation removes that suffix and its derived fantasy/audio, restores the previous memory and preserves the world, later originals and unrelated comedy. A failed transaction preserves the prior book and the edited words. Acceptance and correction send no provider request. The prepared Blue Door sequence uses exact labelled fictional inputs from [book-sequence.json](fixtures/book-sequence.json); arbitrary entries keep the generic mock response.
 
 Twisted Diary is the internal codename. The Java packages, JAR name and original design-document filenames retain it; the public product is Days Retold.
 
@@ -112,7 +116,7 @@ Its speech route returns an honest 503 because the [approved clip manifest](fixt
 
 ## Data and boundaries
 
-The browser owns the diary and book. Dexie manages versioned IndexedDB stores for diaries, entries, takes, chapters and replay audio. P3 adds translation provenance, narrator preferences and revision-checked replay caching to the local originals and takes. A draft is separate from its saved original, and only a completed explicit save receives a saved state. Original text is preserved exactly, including literal control-like text.
+The browser owns originals, approved memory, accepted chapters and replay. Dexie manages versioned IndexedDB stores for diaries, entries, takes, chapters and replay audio. P3 adds translation provenance, narrator preferences and revision-checked replay caching. P5 accepts chapters and applies source corrections in guarded IndexedDB transactions; no new server content store is introduced. A draft is separate from its saved original, and only a completed explicit save receives a saved state. Original text is preserved exactly, including literal control-like text.
 
 Each server profile and purpose has its own workspace ID. Clear my diary removes only the selected personal workspace, rotates its ID and brings back setup. Reset sample restores only the fictional workspace. There is no server diary CRUD, cloud sync, account system or encrypted vault. Anyone sharing this browser profile can see its diary; clearing site data or browser eviction can lose it. Cloud processing will require a separate reviewed action and disclosure.
 
@@ -133,3 +137,12 @@ Build with Java 21 and Node 26 using the commands above. Copy `server/build/libs
 Forward API statuses and JSON errors unchanged. Use a same-origin deployment and avoid logging request bodies or sensitive headers. Mock/local need no persistent server volume; future authorised paid work requires a separately provisioned existing ledger on a persistent writable volume, verified prices, operator session and the full access/budget controls from Architecture §7. A `sarvam` profile alone remains insufficient.
 
 No HTTPS host, physical phone or public deployment is authorised or verified by this local phase. Do not publish, push or submit without explicit authorisation.
+
+P5 verification helpers (fictional isolated profiles only):
+
+```sh
+node tools/capture-p5.mjs
+node tools/verify-local-book.mjs "$JAVA_HOME/bin/java"
+```
+
+The local-book helper requires the exact installed `qwen3:8b`, uses up to three explicit story calls without automatic retries, and reports actual local output separately from fixtures. It fails when the observed continuity is unusable. It does not enable Sarvam. See [P5 evidence](docs/progress/P5-report.md) for observed results and limits.

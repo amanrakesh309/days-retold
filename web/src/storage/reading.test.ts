@@ -38,7 +38,7 @@ describe('take-owned translations and preferences', () => {
     await expect(repository.saveTranslation(snapshot.guard, translation, controller.signal)).rejects.toMatchObject({ code: 'CONFLICT' });
     await repository.writeDraft(diary.diaryId, entry.entryId, 'An unfinished edit.', entry.revision, entry.draftRevision);
     await expect(repository.saveTranslation(snapshot.guard, translation)).rejects.toMatchObject({ code: 'CONFLICT' });
-    await repository.deleteEntry(diary.diaryId, entry.entryId, entry.revision);
+    await repository.deleteEntry(diary.diaryId, entry.entryId, entry.revision, (await repository.getEntry(diary.diaryId, entry.entryId))!.draftRevision);
     await expect(repository.saveTranslation(snapshot.guard, translation)).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await repository.resetWorkspace('mock', 'personal', diary.diaryId);
     await expect(repository.saveTranslation(snapshot.guard, translation)).rejects.toMatchObject({ code: 'WORKSPACE_CHANGED' });
@@ -118,7 +118,7 @@ describe('exact local replay ownership', () => {
     await expect(repository.saveAudio(guard, wrong)).rejects.toMatchObject({ code: 'CONFLICT' });
     const clip = await clipFor(guard); const controller = new AbortController(); controller.abort();
     await expect(repository.saveAudio(guard, clip, controller.signal)).rejects.toMatchObject({ code: 'CONFLICT' });
-    await repository.deleteEntry(diary.diaryId, entry.entryId, entry.revision);
+    await repository.deleteEntry(diary.diaryId, entry.entryId, entry.revision, (await repository.getEntry(diary.diaryId, entry.entryId))!.draftRevision);
     await expect(repository.saveAudio(guard, clip)).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await repository.resetWorkspace('mock', 'personal', diary.diaryId);
     await expect(repository.saveAudio(guard, clip)).rejects.toMatchObject({ code: 'WORKSPACE_CHANGED' });

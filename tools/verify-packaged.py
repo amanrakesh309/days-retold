@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--java', default='java')
 parser.add_argument('--port', type=int, default=18087)
-parser.add_argument('--report', default='docs/progress/P4/runtime-verification.json')
+parser.add_argument('--report', default='docs/progress/P5/runtime-verification.json')
 args = parser.parse_args()
 base = f'http://127.0.0.1:{args.port}'
 jar = ROOT / 'server/build/libs/twisted-diary.jar'
@@ -220,7 +220,7 @@ verify_profile('local', ['--twisted-diary.ollama.base-url=https://example.invali
 output = {'artifact': 'server/build/libs/twisted-diary.jar',
           'artifactSha256': hashlib.sha256(jar.read_bytes()).hexdigest(), 'transport': 'loopback HTTP only; synthetic session cookie carried explicitly; hosted HTTPS and browser Secure-cookie behaviour untested',
           'checks': results, 'paidProviderRequests': 0,
-          'scope': 'P4 session/CSRF/origin admission and fixture processing. Thirteen profile/startup scenarios; local story checks use an absent loopback service. Silent WAV is admission-only. Production paid processing remains restricted despite dummy-key/environment flags. No real keys, physical device, hosted HTTPS or paid-provider verification.'}
+          'scope': 'P5 packaged security/profile admission and fixture processing; browser-owned chapter behavior is verified separately. Thirteen profile/startup scenarios; local story checks use an absent loopback service. Silent WAV is admission-only. Production paid processing remains restricted despite dummy-key/environment flags. No real keys, physical device, hosted HTTPS or paid-provider verification.'}
 destination = ROOT / args.report
 destination.parent.mkdir(parents=True, exist_ok=True)
 destination.write_text(json.dumps(output, indent=2) + '\n')

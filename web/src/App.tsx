@@ -34,10 +34,11 @@ function DiaryShell() {
   }, [currentPath, state]);
   const sample = pathname === '/sample';
   const storyReader = pathname === '/diary' && new URLSearchParams(search).get('view') === 'story' && new URLSearchParams(search).get('style') !== 'comedy';
+  const bookReader=pathname==='/book' && new URLSearchParams(search).has('chapter');
   return <>
     <a className="skip-link" href="#main">Skip to page</a>
-    <div className={`journal ${sample || storyReader ? 'journal--reader' : ''}`}>
-      {!sample && !storyReader && <header className="masthead">
+    <div className={`journal ${sample || storyReader || bookReader ? 'journal--reader' : ''}`}>
+      {!sample && !storyReader && !bookReader && <header className="masthead">
         <Link className="brand" to="/" aria-label="Days Retold home"><Icon name="book"/><span>Days Retold</span></Link>
         <span className="edition">A LITTLE WONDER, EVERY DAY</span>
       </header>}

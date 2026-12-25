@@ -1,0 +1,47 @@
+{
+  "fixtureVersion": 1,
+  "fictional": true,
+  "inputs": {
+    "first": "I had three ideas. I chose one and called it the Blue Door.",
+    "rejected": "I drew a red tower on the back of an envelope.",
+    "continuation": "Aaj pehli baar kisi aur ne meri banayi hui kahani suni."
+  },
+  "responses": {
+    "first": {
+      "title": "The Door Chosen",
+      "scene": "The Architect chose the Blue Door at dusk. A paper boat waited beside the step.",
+      "cues": [],
+      "proposal": {
+        "bookTitle": "The City of Doors",
+        "alias": "The Architect",
+        "detail": { "kind": "place", "name": "Blue Door", "fact": "It was chosen at dusk." },
+        "recap": "The Architect chose the Blue Door.",
+        "thread": null
+      }
+    },
+    "rejected": {
+      "title": "The Unkept Tower",
+      "scene": "The Architect considered a red tower across the square. It remained a passing idea.",
+      "cues": [],
+      "proposal": {
+        "bookTitle": null,
+        "alias": null,
+        "detail": { "kind": "place", "name": "Red Tower", "fact": "It stood across the square." },
+        "recap": "The Architect considered the Red Tower.",
+        "thread": null
+      }
+    },
+    "continuation": {
+      "title": "A Knock in Reply",
+      "scene": "The Architect returned to the Blue Door. From the other side came one quiet knock.",
+      "cues": [],
+      "proposal": {
+        "bookTitle": null,
+        "alias": null,
+        "detail": null,
+        "recap": "The Architect returned to the Blue Door and heard a knock.",
+        "thread": null
+      }
+    }
+  }
+}

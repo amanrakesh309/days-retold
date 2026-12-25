@@ -1,0 +1,74 @@
+{
+  "pass": false,
+  "failure": "The local first response did not propose the requested usable Blue Door identity/detail. No invented replacement or retake was used.",
+  "artifactSha256": "cd087f28cf6030c504396257a9e51577a51c0f051be97b08cb10cdcb867d9d0a",
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "modelBytes": 5225388164,
+  "fixture": false,
+  "transport": "packaged local application at127.0.0.1:18088; exact Ollama qwen3:8b at127.0.0.1:11434",
+  "data": "fictional isolated browser context",
+  "automaticRetries": 0,
+  "explicitStoryCalls": 1,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "quality": {
+    "firstProposesBlueDoor": false,
+    "firstProposesUsableIdentity": true,
+    "continuationMentionsApprovedDoor": false,
+    "continuationOmitsRejectedTower": false
+  },
+  "chapterCounts": [],
+  "reviewedContinuation": null,
+  "requests": [
+    {
+      "input": "first",
+      "seconds": 11.91,
+      "status": 200,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "request": {
+        "excerpt": "I had three ideas. I chose one and called it the Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A lantern city where hidden doors appear at dusk.",
+          "nameHint": "The Architect; use the exact place name Blue Door."
+        }
+      },
+      "response": {
+        "title": "The Architect's Lament",
+        "scene": "The Architect stood at the edge of the lantern city, where shadows stretched like whispers. A single door, blue and glowing, shimmered in the dusk. He had chosen it, though the others had promised more. Now, the city hummed with secrets, and the Blue Door pulsed like a heartbeat.",
+        "cues": [
+          {
+            "sentence": 0,
+            "emotion": "sad",
+            "soundAfter": "SIGH"
+          },
+          {
+            "sentence": 1,
+            "emotion": "confused",
+            "soundAfter": null
+          },
+          {
+            "sentence": 2,
+            "emotion": "fear",
+            "soundAfter": null
+          }
+        ],
+        "proposal": {
+          "bookTitle": "The Architect's Lament",
+          "alias": "The Architect",
+          "detail": null,
+          "recap": ",",
+          "thread": null
+        }
+      }
+    }
+  ],
+  "finalMemory": null,
+  "finalOriginalCount": null,
+  "syntheticSensitiveMarkersAbsentFromLogs": true,
+  "temporaryApplicationStopped": true,
+  "scope": "Observed real local text generation and browser-owned acceptance only. JSON/schema success does not establish literary quality. No paid provider, physical microphone, audible narration or hosted-device verification."
+}

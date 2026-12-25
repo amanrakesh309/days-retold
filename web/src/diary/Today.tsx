@@ -5,6 +5,7 @@ import type { Entry } from '../storage';
 import { EntryEditor } from './EntryEditor';
 import { DiaryDate, localDate } from './DiaryDate';
 import { WorldSetup } from './WorldSetup';
+import { LastChapterNote } from '../book/LastChapterNote';
 
 export function Today() {
   const { diary, repository, unavailable, volatileText, setVolatileText, refresh, sessions } = useWorkspace();
@@ -31,5 +32,5 @@ export function Today() {
   }
   if (unavailable || error) return <div className="page-content today-page"><DiaryDate/><h1>What stayed with you today?</h1><p className="form-error" role="alert">Storage is unavailable. Your words are only on this page.</p><label className="sr-only" htmlFor="volatile-entry">What stayed with you today?</label><textarea id="volatile-entry" className="diary-writing" value={volatileText} onChange={event => setVolatileText(event.target.value)} rows={8}/><div className="editor-actions"><button className="quiet-button" onClick={() => { void refresh().then(() => { setError(false); setAttempt(value => value + 1); }).catch(() => undefined); }}>Retry storage</button><button className="button" onClick={() => setError(true)}>Save entry</button></div><Link className="text-link" to="/sample">Try a sample</Link></div>;
   if (!diary?.setupComplete) return <WorldSetup/>;
-  return <div className="page-content today-page"><details className="world-note"><summary>Your story world</summary><p>{diary.setting}</p></details>{entry ? <EntryEditor key={entry.entryId} entry={entry} onNew={() => void next()}/> : <p className="opening-note" role="status">Opening your page…</p>}</div>;
+  return <div className="page-content today-page"><LastChapterNote/><details className="world-note"><summary>Your story world</summary><p>{diary.setting}</p></details>{entry ? <EntryEditor key={entry.entryId} entry={entry} onNew={() => void next()}/> : <p className="opening-note" role="status">Opening your page…</p>}</div>;
 }

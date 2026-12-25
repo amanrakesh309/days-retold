@@ -29,7 +29,7 @@ describe('atomic story replacement', () => {
     await db.diaries.update(diary.diaryId, { bookRevision: 1 });
     await expect(repository.commitTake(beforeBook.guard, 'A light.', 'en-IN', result)).rejects.toMatchObject({ code: 'CONFLICT' });
     const beforeDelete = await repository.getStorySnapshot(diary.diaryId, entry.entryId, 'comedy');
-    await repository.deleteEntry(diary.diaryId, entry.entryId, entry.revision);
+    await repository.deleteEntry(diary.diaryId, entry.entryId, entry.revision, (await repository.getEntry(diary.diaryId, entry.entryId))!.draftRevision);
     await expect(repository.commitTake(beforeDelete.guard, 'A light.', 'en-IN', { ...result, story: { ...story, proposal: null } })).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await repository.resetWorkspace('mock', 'personal', diary.diaryId);
     await expect(repository.commitTake(beforeDelete.guard, 'A light.', 'en-IN', result)).rejects.toMatchObject({ code: 'WORKSPACE_CHANGED' });

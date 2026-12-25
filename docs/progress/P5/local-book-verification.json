@@ -1,0 +1,235 @@
+{
+  "pass": true,
+  "failure": null,
+  "artifactSha256": "a21a8b16fd3fcd36fed6a1666f7a597e1224827f7fbdb6b08524b9127c3e36da",
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "modelBytes": 5225388164,
+  "fixture": false,
+  "transport": "packaged local application at127.0.0.1:18088; exact Ollama qwen3:8b at127.0.0.1:11434",
+  "data": "fictional isolated browser context",
+  "automaticRetries": 0,
+  "explicitStoryCalls": 3,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "quality": {
+    "firstProposesBlueDoor": true,
+    "firstProposesUsableIdentity": true,
+    "firstProposesMeaningfulRecap": true,
+    "continuationMentionsApprovedDoor": true,
+    "continuationOmitsRejectedTower": true
+  },
+  "chapterCounts": [
+    {
+      "after": "first-accepted",
+      "chapters": 1
+    },
+    {
+      "after": "red-tower-unaccepted",
+      "chapters": 1
+    },
+    {
+      "after": "continuation-accepted-and-reloaded",
+      "chapters": 2
+    }
+  ],
+  "reviewedContinuation": {
+    "excerpt": "Aaj pehli baar kisi aur ne meri banayi hui kahani suni.",
+    "style": "fantasy",
+    "language": "en-IN",
+    "context": {
+      "setting": "A lantern city where hidden doors appear at dusk.",
+      "alias": "The Architect",
+      "facts": [
+        {
+          "kind": "place",
+          "name": "Blue Door",
+          "fact": "A portal guarded by the Architect, revealing the city's hidden past."
+        }
+      ],
+      "recap": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets.",
+      "thread": "What lies beyond the Blue Door?"
+    }
+  },
+  "requests": [
+    {
+      "input": "first",
+      "seconds": 11.73,
+      "status": 200,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "request": {
+        "excerpt": "I had three ideas. I chose one and called it the Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A lantern city where hidden doors appear at dusk.",
+          "nameHint": "The Architect; use the exact place name Blue Door."
+        }
+      },
+      "response": {
+        "title": "The Architect's Labyrinth",
+        "scene": "In the lantern city, where shadows whisper secrets, a lone figure stood before the Blue Door, its surface shimmering with ancient runes. The Architect, a name whispered in fear and reverence, had crafted this door to guard a forgotten truth. As the dusk deepened, the door groaned open, revealing a passage that led to the heart of the city's mystery.",
+        "cues": [
+          {
+            "sentence": 0,
+            "emotion": "whisper",
+            "soundAfter": "LAUGH"
+          }
+        ],
+        "proposal": {
+          "bookTitle": "The Architect's Labyrinth",
+          "alias": "The Architect",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "A portal guarded by the Architect, revealing the city's hidden past."
+          },
+          "recap": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets.",
+          "thread": "What lies beyond the Blue Door?"
+        }
+      }
+    },
+    {
+      "input": "rejected",
+      "seconds": 9.13,
+      "status": 200,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "request": {
+        "excerpt": "I drew a red tower on the back of an envelope.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A lantern city where hidden doors appear at dusk.",
+          "alias": "The Architect",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "A portal guarded by the Architect, revealing the city's hidden past."
+            }
+          ],
+          "recap": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets.",
+          "thread": "What lies beyond the Blue Door?"
+        }
+      },
+      "response": {
+        "title": "The Architect's Canvas",
+        "scene": "The Architect traced the red tower with a steady hand, its jagged silhouette against the fading light. A whisper of wind stirred the envelope, as if the city itself held its breath. The Blue Door groaned open, revealing a corridor of shifting shadows and echoes of forgotten voices. The Architect stepped forward, heart pounding, knowing the past was no longer a secret.",
+        "cues": [
+          {
+            "sentence": 0,
+            "emotion": "whisper",
+            "soundAfter": "COUGH"
+          }
+        ],
+        "proposal": {
+          "bookTitle": "The Architect's Canvas",
+          "alias": "The Architect",
+          "detail": {
+            "kind": "object",
+            "name": "Red Tower",
+            "fact": "A symbol of the city's lost history, etched by the Architect to reveal hidden truths."
+          },
+          "recap": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets.",
+          "thread": "What lies beyond the Blue Door?"
+        }
+      }
+    },
+    {
+      "input": "continuation",
+      "seconds": 15.32,
+      "status": 200,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "request": {
+        "excerpt": "Aaj pehli baar kisi aur ne meri banayi hui kahani suni.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A lantern city where hidden doors appear at dusk.",
+          "alias": "The Architect",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "A portal guarded by the Architect, revealing the city's hidden past."
+            }
+          ],
+          "recap": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets.",
+          "thread": "What lies beyond the Blue Door?"
+        }
+      },
+      "response": {
+        "title": "The Architect's Loom",
+        "scene": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets. Shadows stretched like ink across the cobblestone streets, and the air hummed with the whispers of forgotten stories. With a steady hand, they pressed their palm against the cold metal, feeling the pulse of the city beneath their skin. The door groaned open, revealing a stairway spiraling into darkness, its steps worn by time and the footsteps of those who sought answers. A single lantern flickered at the top, casting long, wavering shadows that danced like memories on the walls.",
+        "cues": [
+          {
+            "sentence": 0,
+            "emotion": "whisper",
+            "soundAfter": "COUGH"
+          },
+          {
+            "sentence": 1,
+            "emotion": "fear",
+            "soundAfter": "CRY"
+          },
+          {
+            "sentence": 2,
+            "emotion": "sad",
+            "soundAfter": "SIGH"
+          },
+          {
+            "sentence": 3,
+            "emotion": "confused",
+            "soundAfter": "LAUGH"
+          }
+        ],
+        "proposal": {
+          "bookTitle": "The Architect's Loom",
+          "alias": "The Architect",
+          "detail": {
+            "kind": "place",
+            "name": "Stairway of Echoes",
+            "fact": "A spiral staircase leading into the heart of the city's forgotten history, lit by a single lantern that flickers with the memories of those who passed."
+          },
+          "recap": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets.",
+          "thread": "What lies beyond the Blue Door?"
+        }
+      }
+    }
+  ],
+  "finalMemory": {
+    "bookTitle": "The Architect's Labyrinth",
+    "alias": "The Architect",
+    "facts": [
+      {
+        "id": "576f452f-9c70-4acc-a1a4-7e7da443ae9b",
+        "kind": "place",
+        "name": "Blue Door",
+        "fact": "A portal guarded by the Architect, revealing the city's hidden past."
+      },
+      {
+        "id": "932258b3-2db2-419a-9115-9c82030a7e74",
+        "kind": "place",
+        "name": "Stairway of Echoes",
+        "fact": "A spiral staircase leading into the heart of the city's forgotten history, lit by a single lantern that flickers with the memories of those who passed."
+      }
+    ],
+    "recap": "The Architect stood before the Blue Door, a portal to the city's hidden past, as dusk unveiled its secrets.",
+    "thread": "What lies beyond the Blue Door?"
+  },
+  "finalOriginalCount": 3,
+  "syntheticSensitiveMarkersAbsentFromLogs": true,
+  "temporaryApplicationStopped": true,
+  "scope": "Observed real local text generation and browser-owned acceptance only. JSON/schema success does not establish literary quality. No paid provider, physical microphone, audible narration or hosted-device verification.",
+  "backendFingerprintSha256": "2491dd6c1f3260c65a4510bed4ea0bd839651bf25b4e3dc5f28ccc42ecb26311",
+  "storageAndMemorySourceSha256": "630a33da29ce2034ea414522fa6df40cc0399b8e124c6a708d9dee53abf2098d",
+  "finalArtifactComparison": {
+    "artifactSha256": "1b9e0daff6e7f862380cf839d2e6783ac9674c17f2a5affa185e6903d6fc7a61",
+    "backendClassesAndResourcesIdentical": true,
+    "storageAndMemorySourceIdentical": true,
+    "difference": "Final frontend changes correct memory-dialog focus and normalize padded withheld names in the outgoing request guard. The actual local rehearsal used unpadded names, so its reviewed payload is unaffected. Regression/browser checks verify those fixes separately; no additional model calls were made."
+  }
+}

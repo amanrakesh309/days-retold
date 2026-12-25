@@ -205,7 +205,7 @@ describe('safe corrections and workspace reset', () => {
     const entry = await savedEntry(diary.diaryId);
     const other = await savedEntry(diary.diaryId, 'An unrelated original.');
     await seedDerivatives(diary.diaryId, entry.entryId);
-    await repository.deleteEntry(diary.diaryId, entry.entryId, 1);
+    await repository.deleteEntry(diary.diaryId, entry.entryId, 1, entry.draftRevision);
     expect(await repository.getEntry(diary.diaryId, entry.entryId)).toBeUndefined();
     expect((await repository.listEntries(diary.diaryId)).map(row => row.entryId)).toEqual([other.entryId]);
     expect(await db.takes.count()).toBe(0);
@@ -217,18 +217,18 @@ describe('safe corrections and workspace reset', () => {
     const diary = await readyDiary();
     const entry = await savedEntry(diary.diaryId);
     await repository.saveEntry(diary.diaryId, entry.entryId, 'An updated original.', 1, 1);
-    await expect(repository.deleteEntry(diary.diaryId, entry.entryId, 1)).rejects.toMatchObject({ code: 'CONFLICT' });
+    await expect(repository.deleteEntry(diary.diaryId, entry.entryId, 1, entry.draftRevision)).rejects.toMatchObject({ code: 'CONFLICT' });
     expect((await repository.getEntry(diary.diaryId, entry.entryId))?.originalText).toBe('An updated original.');
   });
 
-  it('blocks editing or deleting a chapter source until the later rollback phase exists', async () => {
+  it('allows staging while changed accepted originals require explicit rollback consent', async () => {
     const diary = await readyDiary();
     const entry = await savedEntry(diary.diaryId);
     await seedDerivatives(diary.diaryId, entry.entryId);
     await seedChapter(diary.diaryId, entry.entryId);
-    await expect(repository.writeDraft(diary.diaryId, entry.entryId, 'A staged change.', 1, 1)).rejects.toMatchObject({ code: 'CHAPTER_LOCKED' });
-    await expect(repository.saveEntry(diary.diaryId, entry.entryId, 'A changed original.', 1, 1)).rejects.toMatchObject({ code: 'CHAPTER_LOCKED' });
-    await expect(repository.deleteEntry(diary.diaryId, entry.entryId, 1)).rejects.toMatchObject({ code: 'CHAPTER_LOCKED' });
+    const staged = await repository.writeDraft(diary.diaryId, entry.entryId, 'A staged change.', 1, 1);
+    await expect(repository.saveEntry(diary.diaryId, entry.entryId, 'A changed original.', staged.revision, staged.draftRevision)).rejects.toMatchObject({ code: 'CHAPTER_LOCKED' });
+    await expect(repository.deleteEntry(diary.diaryId, entry.entryId, staged.revision, staged.draftRevision)).rejects.toMatchObject({ code: 'CHAPTER_LOCKED' });
     expect((await repository.getEntry(diary.diaryId, entry.entryId))?.originalText).toBe('A fictional saved original.');
   });
 

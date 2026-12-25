@@ -1,0 +1,34 @@
+{
+  "p4PublishedCommit": "aced706959928992afc6da6d7306289b10159f27",
+  "p4CommitMessage": "feat: add guarded provider adapters and durable spending controls",
+  "p5Branch": "feat/p5-book-memory",
+  "artifactSha256": "1b9e0daff6e7f862380cf839d2e6783ac9674c17f2a5affa185e6903d6fc7a61",
+  "artifactBytes": 32553407,
+  "junitPassed": 122,
+  "vitestPassed": 252,
+  "playwrightPassed": 47,
+  "inspectedScreenshots": 25,
+  "viewportWidths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "packagedProfileScenarios": 13,
+  "cleanSourceArtifactMatches": true,
+  "localOllamaCallsAcrossTwoRehearsals": 4,
+  "successfulLocalBookChapterCounts": [
+    1,
+    1,
+    2
+  ],
+  "actualLocalRehearsalArtifact": "a21a8b16fd3fcd36fed6a1666f7a597e1224827f7fbdb6b08524b9127c3e36da",
+  "localLiteraryFidelity": "limited; repetition and weak connection to third original documented in report",
+  "paidRequests": 0,
+  "sarvamCredits": 0,
+  "ownerDocumentsPreserved": true,
+  "readyForP6": true,
+  "p5PublishedAtHandoff": false,
+  "p5PublicationAuthorised": true
+}

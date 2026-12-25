@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "1b9e0daff6e7f862380cf839d2e6783ac9674c17f2a5affa185e6903d6fc7a61",
+  "artifactBytes": 32553407,
+  "command": "JAVA_HOME=<Java 21> GRADLE_USER_HOME=$PWD/.gradle-user-home NPM_CONFIG_CACHE=$PWD/.npm-cache ./gradlew check bootJar --console=plain",
+  "pass": true,
+  "junit": {
+    "tests": 122,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "tests": 252,
+    "files": 33,
+    "failed": 0
+  },
+  "typescript": "passed",
+  "viteProductionBuild": "passed; 76 modules",
+  "cleanSourceBuildHashMatches": true,
+  "packagedRuntimeProfileScenarios": 13,
+  "backendMatchesActualLocalRehearsal": true,
+  "storageAndMemoryMatchActualLocalRehearsal": true
+}

@@ -13,6 +13,8 @@ public final class FictionalProviders {
 
     public static final class Story implements StoryGenerator {
         @Override public StoryContracts.Response generate(StoryContracts.Request request) {
+            var prepared=FictionalBookExamples.match(request);
+            if (prepared!=null) return prepared;
             boolean hindi = request.language() == StoryContracts.Language.HI_IN;
             if (request.style() == StoryContracts.Style.COMEDY) {
                 return new StoryContracts.Response(hindi ? "एक छोटी जीत" : "A Small Victory",

@@ -1,0 +1,14 @@
+{
+  "artifactSha256": "1b9e0daff6e7f862380cf839d2e6783ac9674c17f2a5affa185e6903d6fc7a61",
+  "scope": "Changed P5 application, test and helper source; final mock application log and JUnit XML. Pattern scan is limited to recognisable secret shapes; no credential files or real provider keys were opened.",
+  "changedSourceFilesInspected": 42,
+  "recognisableSecretFindings": [],
+  "trailingWhitespaceFindings": [],
+  "fixtureMarkedFictional": true,
+  "fixtureInputOrSyntheticCredentialMarkersInApplicationAndJUnitLogs": [],
+  "junitLogFilesChecked": 23,
+  "ownerDocumentsExcludedAndPreserved": true,
+  "privateBrowserDataInspected": false,
+  "paidTraffic": 0,
+  "sarvamCredits": 0
+}

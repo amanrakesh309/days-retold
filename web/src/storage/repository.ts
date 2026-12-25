@@ -1,11 +1,14 @@
-import type { Language, ServerProfile, StoryStyle } from '../../../contracts/api';
+import type { FantasyContext, Language, ServerProfile, StoryStyle } from '../../../contracts/api';
 import Dexie, { type Transaction } from 'dexie';
 import { DiaryDatabase } from './database';
-import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose, SavedTranslation, AudioClip } from './models';
+import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose, SavedTranslation, AudioClip, Chapter } from './models';
 import { audioCacheKey } from './audio-identity';
 import { planNarration } from '../domain/narration/planner';
 import type { StoryResult } from '../api/stories';
 import sample from '../../../fixtures/blue-door-comparison.json';
+import { previewMemory, MemoryReviewError, type MemoryDecision } from '../domain/book/memory';
+export type { MemoryDecision } from '../domain/book/memory';
+export { proposeMemory, previewMemory, MemoryReviewError } from '../domain/book/memory';
 
 export const DEFAULT_WORLD_SETTING = 'A city where hidden doors appear at dusk.';
 export type StorageErrorCode = 'STORAGE_UNAVAILABLE' | 'CONFLICT' | 'WORKSPACE_CHANGED' | 'NOT_FOUND' | 'CHAPTER_LOCKED' | 'INVALID_SETTING' | 'EMPTY_ENTRY';
@@ -18,15 +21,89 @@ export interface StoryGuard {
 }
 export interface StorySnapshot {
   diary: Diary; entry: Entry; takes: Take[]; memory: MemorySnapshot | null;
-  accepted: boolean; guard: StoryGuard;
+  accepted: boolean; chapter: Chapter | null; guard: StoryGuard;
 }
 export interface TakeGuard {
   diaryId: string; entryId: string; takeId: string; sourceRevision: number; draftRevision: number; translationRevision: number;
 }
 export interface TakeSnapshot { diary: Diary; entry: Entry; take: Take; guard: TakeGuard }
 
+export interface AcceptanceGuard {
+  diaryId: string; entryId: string; takeId: string; sourceRevision: number; draftRevision: number; bookRevision: number;
+}
+export interface AcceptanceSnapshot {
+  diary: Diary; entry: Entry; take: Take; memory: MemorySnapshot | null; guard: AcceptanceGuard; chapter: Chapter | null;
+}
+export interface BookSnapshot { diary: Diary; chapters: { chapter: Chapter; take: Take }[]; memory: MemorySnapshot | null }
+export interface CorrectionGuard {
+  diaryId: string; entryId: string; sourceRevision: number; draftRevision: number; bookRevision: number;
+  firstRemovedNumber: number | null; count: number;
+}
+
 export class DiaryRepository {
   constructor(public readonly db = new DiaryDatabase()) {}
+  async getBookSnapshot(diaryId: string): Promise<BookSnapshot> {
+    return this.storage(() => this.db.transaction('r', this.db.tables, async () => {
+      const diary = await this.activeDiary(diaryId);
+      const chapters = await this.db.chapters.where('diaryId').equals(diaryId).sortBy('number');
+      const rows: BookSnapshot['chapters'] = [];
+      for (const chapter of chapters) {
+        const take = await this.db.takes.get([diaryId, chapter.takeId]);
+        if (!take || take.style !== 'fantasy' || take.entryId !== chapter.entryId) throw new StorageError('CONFLICT');
+        rows.push({ chapter, take });
+      }
+      if (rows.length !== diary.latestChapterNumber || rows.some((row, index) => row.chapter.number !== index + 1)) throw new StorageError('CONFLICT');
+      return { diary, chapters: rows, memory: chapters.at(-1)?.memory ?? null };
+    }));
+  }
+  async getAcceptanceSnapshot(diaryId: string, takeId: string): Promise<AcceptanceSnapshot> {
+    return this.storage(() => this.db.transaction('r', this.db.tables, async () => {
+      const diary = await this.activeDiary(diaryId);
+      const take = await this.db.takes.get([diaryId, takeId]);
+      if (!take) throw new StorageError('NOT_FOUND');
+      if (take.style !== 'fantasy') throw new StorageError('CONFLICT');
+      const entry = await this.db.entries.get([diaryId, take.entryId]);
+      if (!entry || entry.originalText === null || entry.revision !== take.sourceRevision) throw new StorageError('NOT_FOUND');
+      const chapter = await this.db.chapters.where('[diaryId+entryId]').equals([diaryId, entry.entryId]).first();
+      const head = diary.latestChapterNumber ? await this.db.chapters.get([diaryId, diary.latestChapterNumber]) : undefined;
+      return { diary, entry, take, memory: head?.memory ?? null, chapter: chapter ?? null,
+        guard: { diaryId, entryId: entry.entryId, takeId, sourceRevision: entry.revision, draftRevision: entry.draftRevision, bookRevision: diary.bookRevision } };
+    }));
+  }
+  async acceptChapter(guard: AcceptanceGuard, decision: MemoryDecision, signal?: AbortSignal): Promise<Chapter> {
+    return this.storage(() => this.cancellableWrite(signal, async () => {
+      const diary = await this.activeDiary(guard.diaryId);
+      const entry = await this.db.entries.get([guard.diaryId, guard.entryId]);
+      if (!entry || entry.originalText === null) throw new StorageError('NOT_FOUND');
+      const existing = await this.db.chapters.where('[diaryId+entryId]').equals([guard.diaryId, guard.entryId]).first();
+      if (existing) {
+        if (existing.takeId === guard.takeId) return existing;
+        throw new StorageError('CONFLICT');
+      }
+      const take = await this.db.takes.get([guard.diaryId, guard.takeId]);
+      const current = await this.db.takes.where('[diaryId+entryId+style]').equals([guard.diaryId, guard.entryId, 'fantasy']).first();
+      if (!take || current?.takeId !== guard.takeId || take.style !== 'fantasy' || take.entryId !== guard.entryId
+        || take.sourceRevision !== guard.sourceRevision || entry.revision !== guard.sourceRevision
+        || entry.draftRevision !== guard.draftRevision || entry.draftText !== null
+        || diary.bookRevision !== guard.bookRevision || take.baseBookRevision !== diary.bookRevision) throw new StorageError('CONFLICT');
+      const head = diary.latestChapterNumber ? await this.db.chapters.get([guard.diaryId, diary.latestChapterNumber]) : undefined;
+      if (diary.latestChapterNumber && !head) throw new StorageError('CONFLICT');
+      let memory: MemorySnapshot;
+      try { memory = previewMemory(take, head?.memory ?? null, decision, crypto.randomUUID()); }
+      catch (error) { if (error instanceof MemoryReviewError) throw new StorageError('CONFLICT'); throw error; }
+      const chapter: Chapter = { diaryId: guard.diaryId, number: diary.latestChapterNumber + 1, entryId: guard.entryId,
+        takeId: take.takeId, acceptedAt: new Date().toISOString(), memory };
+      await this.db.chapters.add(chapter);
+      await this.db.diaries.put({ ...diary, latestChapterNumber: chapter.number, bookRevision: diary.bookRevision + 1, updatedAt: chapter.acceptedAt });
+      return chapter;
+    }));
+  }
+  async previewCorrection(diaryId: string, entryId: string, sourceRevision: number, draftRevision: number): Promise<CorrectionGuard> {
+    return this.storage(() => this.db.transaction('r', this.db.tables, async () => {
+      const { diary, entry } = await this.checkedEntry(diaryId, entryId, sourceRevision, draftRevision);
+      return this.correctionFor(diary, entry);
+    }));
+  }
   private async storage<T>(operation: () => Promise<T>): Promise<T> {
     try { return await operation(); }
     catch (error) {
@@ -220,13 +297,13 @@ export class DiaryRepository {
       const takes = await this.db.takes.where('[diaryId+entryId]').equals([diaryId, entryId]).toArray();
       const chapter = await this.db.chapters.where('[diaryId+entryId]').equals([diaryId, entryId]).first();
       const head = diary.latestChapterNumber ? await this.db.chapters.get([diaryId, diary.latestChapterNumber]) : undefined;
-      return { diary, entry, takes, memory: head?.memory ?? null, accepted: Boolean(chapter),
+      return { diary, entry, takes, memory: head?.memory ?? null, accepted: Boolean(chapter), chapter: chapter ?? null,
         guard: { diaryId, entryId, sourceRevision: entry.revision, draftRevision: entry.draftRevision, style,
           bookRevision: style === 'fantasy' ? diary.bookRevision : null,
           expectedTakeId: takes.find(take => take.style === style)?.takeId ?? null } };
     }));
   }
-  async commitTake(guard: StoryGuard, reviewedExcerpt: string, language: Language, result: StoryResult, signal?: AbortSignal): Promise<Take> {
+  async commitTake(guard: StoryGuard, reviewedExcerpt: string, language: Language, result: StoryResult, signal?: AbortSignal, reviewedContext?: FantasyContext): Promise<Take> {
     return this.storage(async () => {
       let transaction: Transaction | undefined;
       const abort = () => transaction?.abort();
@@ -244,7 +321,7 @@ export class DiaryRepository {
       const chapter = await this.db.chapters.where('[diaryId+entryId]').equals([guard.diaryId, guard.entryId]).first();
       if (chapter?.takeId === current?.takeId && current) throw new StorageError('CHAPTER_LOCKED');
       const take: Take = { diaryId: guard.diaryId, takeId: crypto.randomUUID(), entryId: guard.entryId,
-        sourceRevision: guard.sourceRevision, reviewedExcerpt, style: guard.style, baseBookRevision: guard.bookRevision,
+        sourceRevision: guard.sourceRevision, reviewedExcerpt, ...(guard.style === 'fantasy' && reviewedContext ? { reviewedContext: structuredClone(reviewedContext) } : {}), style: guard.style, baseBookRevision: guard.bookRevision,
         language, ...result.story, provider: result.provider, model: result.model, translation: null };
       if (signal?.aborted) throw new StorageError('CONFLICT');
       if (current) {
@@ -298,10 +375,42 @@ export class DiaryRepository {
     if (entry.revision !== revision || (draftRevision !== undefined && entry.draftRevision !== draftRevision)) {
       throw new StorageError('CONFLICT');
     }
-    if (await this.db.chapters.where('[diaryId+entryId]').equals([diaryId, entryId]).count()) {
-      throw new StorageError('CHAPTER_LOCKED');
-    }
     return { diary, entry };
+  }
+  private async correctionFor(diary: Diary, entry: Entry): Promise<CorrectionGuard> {
+    const source = await this.db.chapters.where('[diaryId+entryId]').equals([diary.diaryId, entry.entryId]).first();
+    const firstRemovedNumber = source?.number ?? null;
+    const count = firstRemovedNumber === null ? 0 : await this.db.chapters.where('diaryId').equals(diary.diaryId).filter(chapter => chapter.number >= firstRemovedNumber).count();
+    return { diaryId: diary.diaryId, entryId: entry.entryId, sourceRevision: entry.revision, draftRevision: entry.draftRevision,
+      bookRevision: diary.bookRevision, firstRemovedNumber, count };
+  }
+  private async applyCorrection(diary: Diary, entry: Entry, confirmation?: CorrectionGuard): Promise<Diary> {
+    const current = await this.correctionFor(diary, entry);
+    if (confirmation && (confirmation.diaryId !== current.diaryId || confirmation.entryId !== current.entryId
+      || confirmation.sourceRevision !== current.sourceRevision || confirmation.draftRevision !== current.draftRevision
+      || confirmation.bookRevision !== current.bookRevision || confirmation.firstRemovedNumber !== current.firstRemovedNumber
+      || confirmation.count !== current.count)) throw new StorageError('CONFLICT');
+    if (!current.count) return diary;
+    if (!confirmation) throw new StorageError('CHAPTER_LOCKED');
+    const chapters = await this.db.chapters.where('diaryId').equals(diary.diaryId).toArray();
+    const removed = chapters.filter(chapter => chapter.number >= current.firstRemovedNumber!);
+    const first = removed.find(chapter => chapter.number === current.firstRemovedNumber);
+    const firstTake = first && await this.db.takes.get([diary.diaryId, first.takeId]);
+    if (!firstTake || firstTake.style !== 'fantasy') throw new StorageError('CONFLICT');
+    // Revisions are monotonic across rollbacks; chapter numbers alone do not identify dependencies.
+    const cutoff = firstTake.baseBookRevision === null ? 0 : firstTake.baseBookRevision + 1;
+    const removedIds = new Set(removed.map(chapter => chapter.takeId));
+    const acceptedIds = new Set(chapters.map(chapter => chapter.takeId));
+    const takes = await this.db.takes.where('diaryId').equals(diary.diaryId).toArray();
+    for (const take of takes) {
+      if (removedIds.has(take.takeId) || (take.style === 'fantasy' && !acceptedIds.has(take.takeId)
+        && (take.baseBookRevision === null || take.baseBookRevision >= cutoff))) {
+        await this.db.audio.where('[diaryId+takeId]').equals([diary.diaryId, take.takeId]).delete();
+        await this.db.takes.delete([diary.diaryId, take.takeId]);
+      }
+    }
+    for (const chapter of removed) await this.db.chapters.delete([diary.diaryId, chapter.number]);
+    return { ...diary, latestChapterNumber: current.firstRemovedNumber! - 1, bookRevision: diary.bookRevision + 1 };
   }
   private async purgeEntryDerivatives(diaryId: string, entryId: string): Promise<void> {
     const takes = await this.db.takes.where('[diaryId+entryId]').equals([diaryId, entryId]).toArray();
@@ -320,12 +429,14 @@ export class DiaryRepository {
       return updated;
     }));
   }
-  async saveEntry(diaryId: string, entryId: string, text: string, revision: number, draftRevision: number): Promise<Entry> {
+  async saveEntry(diaryId: string, entryId: string, text: string, revision: number, draftRevision: number, correction?: CorrectionGuard): Promise<Entry> {
     if (!text.trim()) throw new StorageError('EMPTY_ENTRY');
     return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
-      const { diary, entry } = await this.checkedEntry(diaryId, entryId, revision, draftRevision);
+      const checked = await this.checkedEntry(diaryId, entryId, revision, draftRevision);
+      const entry = checked.entry;
       const now = new Date().toISOString();
       const changed = entry.originalText !== text;
+      const diary = changed ? await this.applyCorrection(checked.diary, entry, correction) : checked.diary;
       if (changed && entry.originalText !== null) await this.purgeEntryDerivatives(diaryId, entryId);
       const updated = { ...entry, originalText: text, draftText: null, revision: entry.revision + (changed ? 1 : 0),
         draftRevision: entry.draftRevision + 1, savedAt: entry.savedAt ?? now, updatedAt: now };
@@ -345,9 +456,11 @@ export class DiaryRepository {
       return updated;
     }));
   }
-  async deleteEntry(diaryId: string, entryId: string, revision: number): Promise<void> {
+  async deleteEntry(diaryId: string, entryId: string, revision: number, draftRevision?: number, correction?: CorrectionGuard): Promise<void> {
+    if (draftRevision === undefined) throw new StorageError('CONFLICT');
     return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
-      const { diary } = await this.checkedEntry(diaryId, entryId, revision);
+      const checked = await this.checkedEntry(diaryId, entryId, revision, draftRevision);
+      const diary = await this.applyCorrection(checked.diary, checked.entry, correction);
       await this.purgeEntryDerivatives(diaryId, entryId);
       await this.db.entries.delete([diaryId, entryId]);
       await this.db.diaries.put({ ...diary, activeDraftId: diary.activeDraftId === entryId ? null : diary.activeDraftId,

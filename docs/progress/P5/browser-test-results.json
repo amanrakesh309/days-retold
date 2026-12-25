@@ -1,0 +1,24 @@
+{
+  "artifactSha256": "1b9e0daff6e7f862380cf839d2e6783ac9674c17f2a5affa185e6903d6fc7a61",
+  "command": "PLAYWRIGHT_BROWSERS_PATH=\"$PWD/.browsers\" npm run test:e2e -- --workers=2",
+  "tests": 47,
+  "passed": 47,
+  "failed": 0,
+  "seconds": 15.1,
+  "p5Tests": 8,
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "mode": "mock",
+  "data": "fictional isolated browser contexts",
+  "physicalMicrophone": false,
+  "paidProviderRequests": 0,
+  "screenshotsInspected": 25,
+  "initialMemoryHeadingFocusVisibleAtAllFiveWidths": true,
+  "dialogActionsReachableWithFocusAndScrollAtAllFiveWidths": true,
+  "scope": "Observed packaged mock browser journeys, including virtual recording from earlier phases and a deliberately cancelled silent audio response. No physical-device, audible-narration, live-provider or hosted verification. Local Ollama evidence retains its separately observed predecessor artifact hash.",
+  "captureInspection": {
+    "refreshedPngs": 25,
+    "byteIdenticalToPreviouslyInspectedPngs": 25,
+    "method": "Compared SHA-256 of every refreshed PNG with the previously viewed PNGs at all five widths; all image contents are identical."
+  }
+}

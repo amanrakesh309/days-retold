@@ -1,0 +1,359 @@
+{
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "application": "packaged Spring Boot JAR",
+  "artifactSha256": "1b9e0daff6e7f862380cf839d2e6783ac9674c17f2a5affa185e6903d6fc7a61",
+  "mode": "mock",
+  "data": "fictional isolated browser contexts",
+  "actualMicrophone": false,
+  "audiblePlayback": false,
+  "evidence": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "memory-review",
+      "screenshot": "screenshots/narrow-memory-review.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 1,
+        "initialHeadingFocused": true,
+        "initialHeadingVisible": true,
+        "headingFocusRestoredForCapture": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "approved-context",
+      "screenshot": "screenshots/narrow-approved-context.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "accepted-book",
+      "screenshot": "screenshots/narrow-accepted-book.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "correction-impact",
+      "screenshot": "screenshots/narrow-correction-impact.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 1
+      }
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "hindi-preview",
+      "screenshot": "screenshots/narrow-hindi-preview.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "memory-review",
+      "screenshot": "screenshots/mobile-memory-review.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 1,
+        "initialHeadingFocused": true,
+        "initialHeadingVisible": true,
+        "headingFocusRestoredForCapture": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "approved-context",
+      "screenshot": "screenshots/mobile-approved-context.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "accepted-book",
+      "screenshot": "screenshots/mobile-accepted-book.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "correction-impact",
+      "screenshot": "screenshots/mobile-correction-impact.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 0
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "hindi-preview",
+      "screenshot": "screenshots/mobile-hindi-preview.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "memory-review",
+      "screenshot": "screenshots/wide-mobile-memory-review.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 1,
+        "initialHeadingFocused": true,
+        "initialHeadingVisible": true,
+        "headingFocusRestoredForCapture": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "approved-context",
+      "screenshot": "screenshots/wide-mobile-approved-context.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "accepted-book",
+      "screenshot": "screenshots/wide-mobile-accepted-book.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "correction-impact",
+      "screenshot": "screenshots/wide-mobile-correction-impact.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 0
+      }
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "hindi-preview",
+      "screenshot": "screenshots/wide-mobile-hindi-preview.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "memory-review",
+      "screenshot": "screenshots/tablet-memory-review.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 1,
+        "initialHeadingFocused": true,
+        "initialHeadingVisible": true,
+        "headingFocusRestoredForCapture": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "approved-context",
+      "screenshot": "screenshots/tablet-approved-context.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "accepted-book",
+      "screenshot": "screenshots/tablet-accepted-book.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "correction-impact",
+      "screenshot": "screenshots/tablet-correction-impact.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 0
+      }
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "hindi-preview",
+      "screenshot": "screenshots/tablet-hindi-preview.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "memory-review",
+      "screenshot": "screenshots/desktop-memory-review.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 1,
+        "initialHeadingFocused": true,
+        "initialHeadingVisible": true,
+        "headingFocusRestoredForCapture": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "approved-context",
+      "screenshot": "screenshots/desktop-approved-context.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "accepted-book",
+      "screenshot": "screenshots/desktop-accepted-book.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "correction-impact",
+      "screenshot": "screenshots/desktop-correction-impact.png",
+      "horizontalOverflow": false,
+      "dialogControls": {
+        "buttons": 2,
+        "reachableWithFocusAndScroll": true,
+        "scrollablePanels": 0
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "hindi-preview",
+      "screenshot": "screenshots/desktop-hindi-preview.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "network": [
+    {
+      "viewport": "narrow",
+      "fixtureStoryPosts": 4,
+      "acceptancePosts": 0,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "chapters": 2,
+      "originals": 3,
+      "rejectedTowerInMemory": false
+    },
+    {
+      "viewport": "mobile",
+      "fixtureStoryPosts": 4,
+      "acceptancePosts": 0,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "chapters": 2,
+      "originals": 3,
+      "rejectedTowerInMemory": false
+    },
+    {
+      "viewport": "wide-mobile",
+      "fixtureStoryPosts": 4,
+      "acceptancePosts": 0,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "chapters": 2,
+      "originals": 3,
+      "rejectedTowerInMemory": false
+    },
+    {
+      "viewport": "tablet",
+      "fixtureStoryPosts": 4,
+      "acceptancePosts": 0,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "chapters": 2,
+      "originals": 3,
+      "rejectedTowerInMemory": false
+    },
+    {
+      "viewport": "desktop",
+      "fixtureStoryPosts": 4,
+      "acceptancePosts": 0,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0,
+      "chapters": 2,
+      "originals": 3,
+      "rejectedTowerInMemory": false
+    }
+  ]
+}

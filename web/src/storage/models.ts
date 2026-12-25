@@ -1,4 +1,4 @@
-import type { Language, NarrationCue, StoryResponse, StoryStyle, ServerProfile } from '../../../contracts/api';
+import type { Language, NarrationCue, StoryResponse, StoryStyle, ServerProfile, FantasyContext } from '../../../contracts/api';
 
 export type WorkspacePurpose = 'personal' | 'sample';
 export interface Diary {
@@ -33,6 +33,7 @@ export interface Take {
   entryId: string;
   sourceRevision: number;
   reviewedExcerpt: string;
+  reviewedContext?: FantasyContext;
   style: StoryStyle;
   baseBookRevision: number | null;
   language: Language;

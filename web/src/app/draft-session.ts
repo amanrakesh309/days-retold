@@ -1,4 +1,4 @@
-import { type DiaryRepository, type Entry, StorageError } from '../storage';
+import { type DiaryRepository, type Entry, type CorrectionGuard, StorageError } from '../storage';
 
 /** A page's unsaved buffer survives route changes; only repository commits imply persistence. */
 export class DraftSession {
@@ -11,6 +11,7 @@ export class DraftSession {
   error: string | null = null;
   private blocked = false;
   private queue: Promise<void> = Promise.resolve();
+  private correctionReview: { guard: CorrectionGuard; text: string } | null = null;
   private listeners = new Set<() => void>();
   constructor(private repository: DiaryRepository, entry: Entry) {
     this.entry = entry;
@@ -30,6 +31,7 @@ export class DraftSession {
     this.dirty = true;
   }
   change(text: string) {
+    this.correctionReview = null;
     this.text = text; this.dirty = true; this.committed = false;
     if (this.blocked) { this.notify(); return; }
     this.pending += 1; this.notify();
@@ -41,15 +43,39 @@ export class DraftSession {
       finally { this.pending -= 1; this.notify(); }
     });
   }
-  async save() {
+  async previewCorrection(): Promise<CorrectionGuard> {
+    if (this.saving || this.blocked) throw new StorageError('CONFLICT');
+    this.saving=true; this.notify();
+    try {
+      await this.queue;
+      if (this.blocked) throw new StorageError('CONFLICT');
+      const guard=await this.repository.previewCorrection(this.entry.diaryId,this.entry.entryId,this.entry.revision,this.entry.draftRevision);
+      this.correctionReview={guard,text:this.text};
+      return guard;
+    } catch(error) {this.failed(error);throw error;}
+    finally {this.saving=false;this.notify();}
+  }
+  async save(correction?: CorrectionGuard) {
     if (this.saving || this.blocked) return;
     this.saving = true; this.error = null; this.notify();
     await this.queue;
     try {
       if (this.blocked) return;
-      this.entry = await this.repository.saveEntry(this.entry.diaryId, this.entry.entryId, this.text, this.entry.revision, this.entry.draftRevision);
+      if (correction && (this.correctionReview?.guard !== correction || this.correctionReview.text !== this.text)) {
+        this.error='Your edit changed. Review the chapter impact again before saving.';return;
+      }
+      this.entry = await this.repository.saveEntry(this.entry.diaryId, this.entry.entryId, this.text, this.entry.revision, this.entry.draftRevision,correction);
       this.dirty = false; this.committed = true; this.error = null;
-    } catch (error) { this.failed(error); }
+      this.correctionReview=null;
+    } catch (error) {
+      if (correction && error instanceof StorageError && error.code==='CONFLICT') {
+        const current=await this.repository.getEntry(this.entry.diaryId,this.entry.entryId).catch(()=>undefined);
+        if (current?.revision===this.entry.revision && current.draftRevision===this.entry.draftRevision) {
+          this.error='Your book changed. Review the chapter impact again before saving.';this.dirty=true;return;
+        }
+      }
+      this.failed(error);
+    }
     finally { this.saving = false; this.notify(); }
   }
   async discard() {
@@ -59,6 +85,7 @@ export class DraftSession {
       await this.queue;
       this.entry = await this.repository.discardEdit(this.entry.diaryId, this.entry.entryId, this.entry.revision, this.entry.draftRevision);
       this.text = this.entry.originalText ?? ''; this.dirty = false; this.error = null;
+      this.correctionReview=null;
     } finally { this.saving = false; this.notify(); }
   }
 }

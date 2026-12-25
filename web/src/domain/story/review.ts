@@ -5,7 +5,9 @@ export function reviewedRequest(excerpt: string, style: StoryStyle, language: La
   const request: StoryRequest = style === 'comedy' ? { excerpt, style, language } : { excerpt, style, language, context };
   if (style === 'fantasy') {
     const fields = [excerpt, context.setting, context.alias ?? '', context.recap ?? '', context.thread ?? '', context.nameHint ?? '', ...(context.facts ?? []).flatMap(fact => [fact.name, fact.fact])];
-    if (withheldNames.some(name => name.trim() && fields.some(field => field.normalize('NFKC').toLocaleLowerCase().includes(name.normalize('NFKC').toLocaleLowerCase())))) throw new Error('A withheld name is still in the outgoing material. Remove it from the visible fields or include that detail again.');
+    const normalizedNames = withheldNames.map(name => name.normalize('NFKC').trim().toLocaleLowerCase()).filter(Boolean);
+    const normalizedFields = fields.map(field => field.normalize('NFKC').toLocaleLowerCase());
+    if (normalizedNames.some(name => normalizedFields.some(field => field.includes(name)))) throw new Error('A withheld name is still in the outgoing material. Remove it from the visible fields or include that detail again.');
   }
   validateStoryRequest(request);
   return request;
