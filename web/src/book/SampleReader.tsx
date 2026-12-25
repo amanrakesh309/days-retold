@@ -1,16 +1,27 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import blueDoor from '../assets/blue-door.svg';
 import sample from '../../../fixtures/blue-door-comparison.json';
+import { useWorkspace } from '../app/WorkspaceContext';
 
 export function SampleReader() {
-  const location = useLocation();
-  const requestedFrom: unknown = location.state?.from;
-  const from = typeof requestedFrom === 'string' && ['/today', '/diary', '/book'].includes(requestedFrom) ? requestedFrom : '/today';
+  const { diary, repository, path } = useWorkspace();
+  const [entryId, setEntryId] = useState<string>();
+  useEffect(() => {
+    if (!diary) return;
+    let active = true;
+    repository.listEntries(diary.diaryId).then(entries => {
+      const original = entries.find(entry => entry.originalText === sample.sourceEntry) ?? entries.at(-1);
+      if (active) setEntryId(original?.entryId);
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [diary?.diaryId, repository]);
+  const from = path('/diary', entryId);
   return <article className="sample-reader" aria-labelledby="chapter-title">
     <div className="reader-illustration">
       <img src={blueDoor} alt="An illuminated blue door above quiet rooftops in a moonlit city." width="760" height="370"/>
-      <header className="reader-topbar"><Link className="back-link" to={from} state={{ returnFocus: 'sample-opener' }}><Icon name="arrow"/>Back to diary</Link><span className="sample-badge">Fictional sample</span></header>
+      <header className="reader-topbar"><Link className="back-link" to={from} state={{ returnFocus: 'sample-opener' }}><Icon name="arrow"/>Back to diary</Link><span className="sample-badge">Prepared scene</span></header>
     </div>
     <div className="reader-content">
       <p className="eyebrow">THE CITY OF DOORS · EPIC FANTASY</p>

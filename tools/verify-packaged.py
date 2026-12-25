@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--java', default='java')
 parser.add_argument('--port', type=int, default=18087)
+parser.add_argument('--report', default='docs/progress/P0/runtime-verification.json')
 args = parser.parse_args()
 base = f'http://127.0.0.1:{args.port}'
 jar = ROOT / 'server/build/libs/twisted-diary.jar'
@@ -109,7 +110,7 @@ verify_profile('local', ['--twisted-diary.ollama.base-url=https://example.invali
 output = {'artifact': 'server/build/libs/twisted-diary.jar', 'transport': 'loopback only',
           'checks': results, 'paidProviderRequests': 0,
           'scope': 'P0 has no paid adapters. No physical-device, hosted or live-provider verification.'}
-destination = ROOT / 'docs/progress/P0/runtime-verification.json'
+destination = ROOT / args.report
 destination.parent.mkdir(parents=True, exist_ok=True)
 destination.write_text(json.dumps(output, indent=2) + '\n')
 print(json.dumps(output, indent=2))

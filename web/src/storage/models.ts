@@ -1,0 +1,78 @@
+import type { Language, NarrationCue, StoryResponse, StoryStyle, ServerProfile } from '../../../contracts/api';
+
+export type WorkspacePurpose = 'personal' | 'sample';
+export interface Diary {
+  diaryId: string;
+  workspaceKey: string;
+  profile: ServerProfile;
+  purpose: WorkspacePurpose;
+  setting: string | null;
+  setupComplete: boolean;
+  latestChapterNumber: number;
+  bookRevision: number;
+  activeDraftId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface Entry {
+  diaryId: string;
+  entryId: string;
+  localDate: string;
+  createdAt: string;
+  updatedAt: string;
+  originalText: string | null;
+  draftText: string | null;
+  revision: number;
+  draftRevision: number;
+  savedAt: string | null;
+}
+export interface Take {
+  diaryId: string;
+  takeId: string;
+  entryId: string;
+  sourceRevision: number;
+  reviewedExcerpt: string;
+  style: StoryStyle;
+  baseBookRevision: number | null;
+  language: Language;
+  title: string;
+  scene: string;
+  cues?: NarrationCue[];
+  proposal: StoryResponse['proposal'];
+  translation?: { text: string; language: Language } | null;
+  provider: string;
+  model: string;
+}
+export interface MemorySnapshot {
+  bookTitle: string;
+  alias: string;
+  facts: { id: string; kind: 'person' | 'place' | 'object'; name: string; fact: string }[];
+  recap: string;
+  thread: string | null;
+}
+export interface Chapter {
+  diaryId: string;
+  number: number;
+  entryId: string;
+  takeId: string;
+  acceptedAt: string;
+  memory: MemorySnapshot;
+}
+export interface AudioClip {
+  cacheKey: string;
+  diaryId: string;
+  takeId: string;
+  text: string;
+  language: Language;
+  voiceId: string;
+  model: string;
+  provider: string;
+  format: string;
+  delivery: 'plain' | 'directed';
+  rulesVersion: number;
+  partIndex: number;
+  finalScript: string;
+  blob: Blob;
+  size: number;
+  lastPlayedAt: string | null;
+}

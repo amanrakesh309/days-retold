@@ -6,7 +6,7 @@ Turn an everyday memory into a continuing fantasy or a voluntary dry comedy, whi
 
 ## Source of truth
 
-Read `docs/Twisted-Diary-Plan.md`, `docs/Twisted-Diary-Architecture.md`, `docs/Twisted-Diary-UI.md` and `docs/Twisted-Diary-Codex-Prompts.md` before implementation. The plan owns behaviour and acceptance criteria; architecture owns boundaries and contracts; UI owns presentation; prompts own phase order. Inspect `docs/design/Twisted-Diary-Concept.png` for visual direction. Report material conflicts. Implement only the authorised phase; P0 does not include P1 diary persistence.
+Read `docs/Twisted-Diary-Plan.md`, `docs/Twisted-Diary-Architecture.md`, `docs/Twisted-Diary-UI.md` and `docs/Twisted-Diary-Codex-Prompts.md` before implementation. The plan owns behaviour and acceptance criteria; architecture owns boundaries and contracts; UI owns presentation; prompts own phase order. Inspect `docs/design/Twisted-Diary-Concept.png` for visual direction. Report material conflicts. Implement only the authorised phase; local diary persistence belongs to P1, story generation to P2, and paid adapters/access controls to P4.
 
 ## Boundaries
 
@@ -14,6 +14,7 @@ Read `docs/Twisted-Diary-Plan.md`, `docs/Twisted-Diary-Architecture.md`, `docs/T
 - One repository and one packaged Spring MVC application. Bundle React in the JAR. Known frontend routes get the shell; API/authentication errors get safe JSON.
 - Browser-owned originals, drafts, takes, chapters and audio. No diary CRUD or content persistence on the server. H2 is reserved for the later live spending ledger.
 - Keep UI separate from domain and API code. Four server interfaces: StoryGenerator, Transcriber, Translator and Narrator. No automatic provider fallback.
+- Local writes go through the Dexie repository. Keep staged drafts separate from committed originals; compare both original and draft revisions before writing. Reset only the selected profile/purpose workspace, rotate its ID, and reject late writes to removed IDs. Preserve the other workspace even when storage fails.
 - `mock` is default; `local` prepares loopback-only Ollama (`qwen3:8b`); `sarvam` fails closed for paid work. Reject conflicting and unknown profiles. Expose only verified voices.
 
 ## Privacy and zero credits

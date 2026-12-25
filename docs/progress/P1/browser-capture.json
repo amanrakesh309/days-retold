@@ -1,0 +1,152 @@
+{
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "application": "packaged Spring Boot JAR",
+  "physicalDevice": false,
+  "data": "fictional, isolated browser contexts",
+  "evidence": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "setup",
+      "title": "Days Retold",
+      "screenshot": "screenshots/mobile-setup.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "today",
+      "title": "Days Retold",
+      "screenshot": "screenshots/mobile-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "diary",
+      "title": "Days Retold",
+      "screenshot": "screenshots/mobile-diary.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "sample",
+      "title": "Days Retold",
+      "screenshot": "screenshots/mobile-sample.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "setup",
+      "title": "Days Retold",
+      "screenshot": "screenshots/tablet-setup.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "today",
+      "title": "Days Retold",
+      "screenshot": "screenshots/tablet-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "diary",
+      "title": "Days Retold",
+      "screenshot": "screenshots/tablet-diary.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "sample",
+      "title": "Days Retold",
+      "screenshot": "screenshots/tablet-sample.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "setup",
+      "title": "Days Retold",
+      "screenshot": "screenshots/desktop-setup.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "today",
+      "title": "Days Retold",
+      "screenshot": "screenshots/desktop-today.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "diary",
+      "title": "Days Retold",
+      "screenshot": "screenshots/desktop-diary.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "sample",
+      "title": "Days Retold",
+      "screenshot": "screenshots/desktop-sample.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "network": [
+    {
+      "viewport": "mobile",
+      "metadataReads": 2,
+      "providerRequests": 0,
+      "writesToServer": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "tablet",
+      "metadataReads": 2,
+      "providerRequests": 0,
+      "writesToServer": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "desktop",
+      "metadataReads": 2,
+      "providerRequests": 0,
+      "writesToServer": 0,
+      "externalRequests": 0
+    }
+  ]
+}

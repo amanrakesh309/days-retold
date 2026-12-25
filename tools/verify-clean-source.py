@@ -11,6 +11,7 @@ import tempfile
 root = Path(__file__).resolve().parent.parent
 parser = argparse.ArgumentParser()
 parser.add_argument('--java-home', required=True)
+parser.add_argument('--report', default='docs/progress/P0/clean-source-build.json')
 args = parser.parse_args()
 files = ['AGENTS.md', 'README.md', '.gitignore', '.gitattributes', '.env.example', 'build.gradle',
          'settings.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat']
@@ -35,5 +36,7 @@ with tempfile.TemporaryDirectory(prefix='twisted-diary-p0-clean-', dir='/private
               'artifactBytes': jar.stat().st_size,
               'artifactSha256': hashlib.sha256(jar.read_bytes()).hexdigest(),
               'temporaryCopyRemovedAfterBuild': True}
-    (root / 'docs/progress/P0/clean-source-build.json').write_text(json.dumps(result, indent=2) + '\n')
+    report = root / args.report
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result, indent=2))

@@ -1,0 +1,51 @@
+import { useEffect, useReducer, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useWorkspace } from '../app/WorkspaceContext';
+import { DraftSession } from '../app/draft-session';
+import type { Entry } from '../storage';
+import { DiaryDate } from './DiaryDate';
+import { ConfirmDialog } from '../components/ConfirmDialog';
+
+export function EntryEditor({ entry, editing = false, onCancel, onNew, onDone }: {
+  entry: Entry; editing?: boolean; onCancel?(): void; onNew?(): void; onDone?(): void;
+}) {
+  const { repository, sessions, path, volatileText, setVolatileText, refresh } = useWorkspace();
+  const key = `${entry.diaryId}:${entry.entryId}`;
+  const [session] = useState(() => {
+    const stored = sessions.get(key);
+    if (stored) return stored;
+    const next = new DraftSession(repository, entry);
+    sessions.set(key, next);
+    return next;
+  });
+  const [, render] = useReducer(value => value + 1, 0);
+  const [copied, setCopied] = useState(false);
+  const [actionError, setActionError] = useState('');
+  const [reopen, setReopen] = useState(false);
+  useEffect(() => session.subscribe(render), [session]);
+  useEffect(() => {
+    if (volatileText) { session.change(volatileText); setVolatileText(''); }
+  }, [session, volatileText, setVolatileText]);
+  async function cancel() {
+    try { await session.discard(); sessions.delete(key); onCancel?.(); }
+    catch { setActionError('Your edit could not be discarded. Your words are still here; copy them before leaving.'); }
+  }
+  return <section className="entry-editor">
+    <DiaryDate date={entry.localDate}/>
+    <h1>{editing ? 'A little room to revise.' : 'What stayed with you today?'}</h1>
+    {session.committed ? <>
+      <p role="status" className="save-status saved">Entry saved</p>
+      <p className="original-prose">{session.text}</p>
+      <p className="local-explanation">Kept in this browser, in your own words. Storytelling comes later.</p>
+      <div className="editor-actions">{onNew && <button className="button" onClick={onNew}>New entry</button>}{onDone ? <button className="quiet-button" onClick={onDone}>Done</button> : <Link className="text-link" to={path('/diary', session.entry.entryId)}>Done</Link>}</div>
+    </> : <>
+      {editing && <p className="editing-note">Your saved original stays unchanged until you choose Save changes.</p>}
+      <label className="sr-only" htmlFor={`entry-${entry.entryId}`}>What stayed with you today?</label>
+      <textarea id={`entry-${entry.entryId}`} className="diary-writing" value={session.text} onChange={event => session.change(event.target.value)} disabled={session.saving} placeholder="A conversation. A small victory. A thought you don’t want to lose…" spellCheck rows={8}/>
+      <p role="status" className="save-status">{session.saving ? 'Saving entry…' : session.pending ? 'Saving draft…' : session.error ? 'Not saved' : session.text && !session.dirty ? 'Draft saved' : 'Your words stay in this browser.'}</p>
+      {(session.error || actionError) && <div className="save-error" role="alert"><p>{session.error || actionError}</p><div className="inline-actions"><button className="quiet-button" onClick={() => void session.save()}>Retry save</button><button className="quiet-button" onClick={() => { if (!navigator.clipboard) { setActionError('Copy is unavailable here. Select your words and copy them manually.'); return; } void navigator.clipboard.writeText(session.text).then(() => setCopied(true)).catch(() => setActionError('Copy was blocked. Select your words and copy them manually.')); }}>Copy your words</button><button className="quiet-button" onClick={() => setReopen(true)}>Reopen diary</button></div>{copied && <p>Copied.</p>}</div>}
+      <div className="editor-actions"><span className="local-caption">No AI request. Just your diary.</span><button className="button" disabled={session.saving || !session.text.trim()} onClick={() => void session.save()}>{editing ? 'Save changes' : 'Save entry'}</button>{editing && <button className="quiet-button" onClick={() => void cancel()} disabled={session.saving}>Cancel edit</button>}</div>
+    </>}
+    {reopen && <ConfirmDialog title="Reopen this diary?" confirmLabel="Discard and reopen" onCancel={() => setReopen(false)} onConfirm={() => { void refresh().then(() => { sessions.delete(key); window.location.reload(); }).catch(() => { setReopen(false); setActionError('Your diary could not be reopened. Your words are still here.'); }); }}><p>Unsaved words on this page will be discarded. Copy anything you want to keep before reopening. Your last saved original stays intact.</p></ConfirmDialog>}
+  </section>;
+}
