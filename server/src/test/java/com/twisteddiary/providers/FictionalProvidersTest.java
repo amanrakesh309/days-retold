@@ -11,7 +11,7 @@ class FictionalProvidersTest {
         var provider = new FictionalProviders.Story();
         var fantasy = new StoryContracts.Request("Fictional input", StoryContracts.Style.FANTASY, StoryContracts.Language.EN_IN, null);
         assertThat(provider.generate(fantasy)).isEqualTo(provider.generate(fantasy));
-        assertThat(provider.generate(fantasy).scene()).contains("The Architect", "Blue Door");
+        assertThat(provider.generate(fantasy).scene()).contains("The Traveller").doesNotContain("The Architect", "Blue Door");
         var comedy = new StoryContracts.Request("Fictional input", StoryContracts.Style.COMEDY, StoryContracts.Language.EN_IN, null);
         assertThat(provider.generate(comedy).proposal()).isNull();
         assertThat(provider.generate(comedy).scene()).doesNotContain("Blue Door", "Architect");

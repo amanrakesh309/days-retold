@@ -1,0 +1,31 @@
+{
+  "artifactSha256": "d6bdc49815d19ed913dcb45e86d3cd1d3e1ddf17a2e862116070d13f454dd369",
+  "artifactBytes": 22199736,
+  "backend": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0
+  },
+  "frontend": {
+    "observedTests": 103,
+    "observedFiles": 10,
+    "typecheck": "pass",
+    "productionBuild": "pass"
+  },
+  "packagedBrowser": {
+    "observedTests": 27,
+    "failures": 0,
+    "seconds": 8.9,
+    "browserVersion": "161.0.8219.4",
+    "physicalDevice": false
+  },
+  "runtimeScenarios": 13,
+  "screenshots": 15,
+  "screenshotInspection": "all 15 screenshots inspected; no blocking layout issue",
+  "cleanSourceArtifactMatches": true,
+  "realLocalRequestsFinal": 2,
+  "realLocalRequestsTotalIncludingInitial": 4,
+  "paidProviderRequests": 0,
+  "browserCaptureAudioRequests": 0,
+  "scope": "P2 local implementation only; model quality limits in P2-report.md; no P2 push or deployment"
+}

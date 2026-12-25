@@ -1,5 +1,6 @@
 package com.twisteddiary.api;
 
+import com.twisteddiary.story.StoryFailure;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -11,6 +12,22 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public final class ApiExceptionHandler {
+    @ExceptionHandler(StoryFailure.class)
+    public ResponseEntity<ApiError> story(StoryFailure failure, HttpServletRequest request) {
+        String message = switch (failure.code()) {
+            case "MODE_CHANGED" -> "The processing mode changed. Review this story again.";
+            case "DUPLICATE_OPERATION" -> "This action was already submitted. Check the previous result.";
+            case "REQUEST_TOO_LARGE" -> "This request is too large.";
+            case "LOCAL_MODEL_TIMEOUT" -> "The local story did not finish in time. Your saved entry is unchanged.";
+            case "LOCAL_MODEL_UNAVAILABLE" -> "The local story service is unavailable. Your saved entry is unchanged.";
+            case "INVALID_PROVIDER_RESPONSE" -> "The story response could not be used. Your saved entry is unchanged.";
+            default -> "This request could not be completed.";
+        };
+        return ResponseEntity.status(failure.status()).contentType(MediaType.APPLICATION_JSON)
+                .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .header("X-Operation-Id", RequestBoundaryFilter.operationId(request))
+                .body(new ApiError(failure.code(), message, failure.retryable(), RequestBoundaryFilter.operationId(request)));
+    }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handle(Exception exception, HttpServletRequest request) {
         int status = exception instanceof ErrorResponse error ? error.getStatusCode().value() : 500;

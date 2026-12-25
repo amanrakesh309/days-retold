@@ -1,12 +1,22 @@
-import type { ServerProfile } from '../../../contracts/api';
+import type { Language, ServerProfile, StoryStyle } from '../../../contracts/api';
+import Dexie, { type Transaction } from 'dexie';
 import { DiaryDatabase } from './database';
-import type { Diary, Entry, WorkspacePurpose } from './models';
+import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose } from './models';
+import type { StoryResult } from '../api/stories';
 import sample from '../../../fixtures/blue-door-comparison.json';
 
 export const DEFAULT_WORLD_SETTING = 'A city where hidden doors appear at dusk.';
 export type StorageErrorCode = 'STORAGE_UNAVAILABLE' | 'CONFLICT' | 'WORKSPACE_CHANGED' | 'NOT_FOUND' | 'CHAPTER_LOCKED' | 'INVALID_SETTING' | 'EMPTY_ENTRY';
 export class StorageError extends Error {
   constructor(public readonly code: StorageErrorCode) { super(code); this.name = 'StorageError'; }
+}
+export interface StoryGuard {
+  diaryId: string; entryId: string; sourceRevision: number; draftRevision: number;
+  style: StoryStyle; bookRevision: number | null; expectedTakeId: string | null;
+}
+export interface StorySnapshot {
+  diary: Diary; entry: Entry; takes: Take[]; memory: MemorySnapshot | null;
+  accepted: boolean; guard: StoryGuard;
 }
 
 export class DiaryRepository {
@@ -70,6 +80,57 @@ export class DiaryRepository {
   }
   async getEntry(diaryId: string, entryId: string): Promise<Entry | undefined> {
     return this.storage(() => this.db.entries.get([diaryId, entryId]));
+  }
+  async listTakes(diaryId: string, entryId: string): Promise<Take[]> {
+    return this.storage(() => this.db.takes.where('[diaryId+entryId]').equals([diaryId, entryId]).toArray());
+  }
+  async getStorySnapshot(diaryId: string, entryId: string, style: StoryStyle): Promise<StorySnapshot> {
+    return this.storage(() => this.db.transaction('r', this.db.tables, async () => {
+      const diary = await this.activeDiary(diaryId);
+      const entry = await this.db.entries.get([diaryId, entryId]);
+      if (!entry || entry.originalText === null) throw new StorageError('NOT_FOUND');
+      const takes = await this.db.takes.where('[diaryId+entryId]').equals([diaryId, entryId]).toArray();
+      const chapter = await this.db.chapters.where('[diaryId+entryId]').equals([diaryId, entryId]).first();
+      const head = diary.latestChapterNumber ? await this.db.chapters.get([diaryId, diary.latestChapterNumber]) : undefined;
+      return { diary, entry, takes, memory: head?.memory ?? null, accepted: Boolean(chapter),
+        guard: { diaryId, entryId, sourceRevision: entry.revision, draftRevision: entry.draftRevision, style,
+          bookRevision: style === 'fantasy' ? diary.bookRevision : null,
+          expectedTakeId: takes.find(take => take.style === style)?.takeId ?? null } };
+    }));
+  }
+  async commitTake(guard: StoryGuard, reviewedExcerpt: string, language: Language, result: StoryResult, signal?: AbortSignal): Promise<Take> {
+    return this.storage(async () => {
+      let transaction: Transaction | undefined;
+      const abort = () => transaction?.abort();
+      signal?.addEventListener('abort', abort, { once: true });
+      try { return await this.db.transaction('rw', this.db.tables, async () => {
+      transaction = Dexie.currentTransaction;
+      if (signal?.aborted) throw new StorageError('CONFLICT');
+      const diary = await this.activeDiary(guard.diaryId);
+      const entry = await this.db.entries.get([guard.diaryId, guard.entryId]);
+      if (!entry || entry.originalText === null) throw new StorageError('NOT_FOUND');
+      if (entry.revision !== guard.sourceRevision || entry.draftRevision !== guard.draftRevision
+        || (guard.style === 'fantasy' && diary.bookRevision !== guard.bookRevision)) throw new StorageError('CONFLICT');
+      const current = await this.db.takes.where('[diaryId+entryId+style]').equals([guard.diaryId, guard.entryId, guard.style]).first();
+      if ((current?.takeId ?? null) !== guard.expectedTakeId) throw new StorageError('CONFLICT');
+      const chapter = await this.db.chapters.where('[diaryId+entryId]').equals([guard.diaryId, guard.entryId]).first();
+      if (chapter?.takeId === current?.takeId && current) throw new StorageError('CHAPTER_LOCKED');
+      const take: Take = { diaryId: guard.diaryId, takeId: crypto.randomUUID(), entryId: guard.entryId,
+        sourceRevision: guard.sourceRevision, reviewedExcerpt, style: guard.style, baseBookRevision: guard.bookRevision,
+        language, ...result.story, provider: result.provider, model: result.model, translation: null };
+      if (signal?.aborted) throw new StorageError('CONFLICT');
+      if (current) {
+        await this.db.audio.where('[diaryId+takeId]').equals([guard.diaryId, current.takeId]).delete();
+        await this.db.takes.delete([guard.diaryId, current.takeId]);
+      }
+      await this.db.takes.add(take);
+      if (signal?.aborted) throw new StorageError('CONFLICT');
+      return take;
+      }); } catch (error) {
+        if (signal?.aborted) throw new StorageError('CONFLICT');
+        throw error;
+      } finally { signal?.removeEventListener('abort', abort); }
+    });
   }
   private async insertDraft(diary: Diary, localDate: string): Promise<Entry> {
     if (!diary.setupComplete) throw new StorageError('CONFLICT');

@@ -18,23 +18,25 @@ export function App({ repository, initialProfile }: { repository?: DiaryReposito
 }
 
 function DiaryShell() {
-  const { pathname, state } = useLocation();
+  const { pathname, search, state } = useLocation();
   const { diary, loading, connectionNotice, volatileText } = useWorkspace();
   const content = useRef<HTMLElement>(null);
-  const previousPath = useRef(pathname);
+  const currentPath = pathname + search;
+  const previousPath = useRef(currentPath);
   useEffect(() => {
-    if (previousPath.current !== pathname) {
-      const returnTarget = state?.returnFocus === 'sample-opener' ? document.getElementById('sample-opener') : null;
+    if (previousPath.current !== currentPath) {
+      const returnTarget = state?.returnFocus ? document.getElementById(state.returnFocus) : null;
       (returnTarget ?? content.current)?.focus();
       window.scrollTo(0, 0);
-      previousPath.current = pathname;
+      previousPath.current = currentPath;
     }
-  }, [pathname, state]);
+  }, [currentPath, state]);
   const sample = pathname === '/sample';
+  const storyReader = pathname === '/diary' && new URLSearchParams(search).get('view') === 'story' && new URLSearchParams(search).get('style') !== 'comedy';
   return <>
     <a className="skip-link" href="#main">Skip to page</a>
-    <div className={`journal ${sample ? 'journal--reader' : ''}`}>
-      {!sample && <header className="masthead">
+    <div className={`journal ${sample || storyReader ? 'journal--reader' : ''}`}>
+      {!sample && !storyReader && <header className="masthead">
         <Link className="brand" to="/" aria-label="Days Retold home"><Icon name="book"/><span>Days Retold</span></Link>
         <span className="edition">A LITTLE WONDER, EVERY DAY</span>
       </header>}

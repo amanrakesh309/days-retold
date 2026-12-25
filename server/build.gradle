@@ -14,10 +14,14 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 dependencyLocking { lockAllConfigurations() }
-tasks.named('test') { useJUnitPlatform() }
+tasks.named('test') {
+    useJUnitPlatform()
+    inputs.file(rootProject.layout.projectDirectory.file('fixtures/narration-planner-v1.json'))
+}
 tasks.named('processResources') {
     dependsOn rootProject.tasks.named('webBuild')
     from(rootProject.layout.projectDirectory.dir('web/dist')) { into 'static' }
+    from(rootProject.layout.projectDirectory.file('contracts/story-response.schema.json')) { into 'contracts' }
 }
 tasks.named('bootJar') { archiveFileName = 'twisted-diary.jar' }
 tasks.named('jar') { enabled = false }

@@ -7,6 +7,7 @@ import com.twisteddiary.TwistedDiaryApplication;
 import com.twisteddiary.providers.DisabledProviders;
 import com.twisteddiary.providers.FictionalProviders;
 import com.twisteddiary.providers.ProviderConfiguration;
+import com.twisteddiary.providers.OllamaStoryGenerator;
 import com.twisteddiary.providers.ProviderUnavailableException;
 import com.twisteddiary.speech.Narrator;
 import com.twisteddiary.speech.Transcriber;
@@ -53,7 +54,7 @@ class ProfileIsolationTest {
         });
     }
 
-    @Test void localProfileIsPreparedButMakesNoRequestsToALoopbackCounter() throws Exception {
+    @Test void localCreatesOnlyTheLoopbackAdapterAndMakesNoStartupRequest() throws Exception {
         AtomicInteger requests = new AtomicInteger();
         HttpServer stub = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         stub.createContext("/", exchange -> { requests.incrementAndGet(); exchange.sendResponseHeaders(503, -1); exchange.close(); });
@@ -64,7 +65,7 @@ class ProfileIsolationTest {
                         assertThat(context).hasNotFailed().doesNotHaveBean(RestClient.class);
                         assertThat(context.getBean(RuntimeMode.class).effectiveMode()).isEqualTo("local");
                         assertThat(context.getBean(LocalOllamaSettings.class).model()).isEqualTo("qwen3:8b");
-                        assertThatThrownBy(() -> context.getBean(StoryGenerator.class).generate(null)).isInstanceOf(ProviderUnavailableException.class);
+                        assertThat(context.getBean(StoryGenerator.class)).isInstanceOf(OllamaStoryGenerator.class);
                     });
             assertThat(requests).hasValue(0);
         } finally { stub.stop(0); }

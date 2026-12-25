@@ -5,6 +5,7 @@ import { DraftSession } from '../app/draft-session';
 import type { Entry } from '../storage';
 import { DiaryDate } from './DiaryDate';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { EntryRetellings } from './EntryRetellings';
 
 export function EntryEditor({ entry, editing = false, onCancel, onNew, onDone }: {
   entry: Entry; editing?: boolean; onCancel?(): void; onNew?(): void; onDone?(): void;
@@ -36,7 +37,8 @@ export function EntryEditor({ entry, editing = false, onCancel, onNew, onDone }:
     {session.committed ? <>
       <p role="status" className="save-status saved">Entry saved</p>
       <p className="original-prose">{session.text}</p>
-      <p className="local-explanation">Kept in this browser, in your own words. Storytelling comes later.</p>
+      <p className="local-explanation">Kept in this browser, in your own words. You choose whether to turn it into a story.</p>
+      <EntryRetellings entryId={session.entry.entryId}/>
       <div className="editor-actions">{onNew && <button className="button" onClick={onNew}>New entry</button>}{onDone ? <button className="quiet-button" onClick={onDone}>Done</button> : <Link className="text-link" to={path('/diary', session.entry.entryId)}>Done</Link>}</div>
     </> : <>
       {editing && <p className="editing-note">Your saved original stays unchanged until you choose Save changes.</p>}

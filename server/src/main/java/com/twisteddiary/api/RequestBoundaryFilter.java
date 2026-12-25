@@ -1,5 +1,6 @@
 package com.twisteddiary.api;
 
+import com.twisteddiary.config.RuntimeMode;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,13 +12,14 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import tools.jackson.databind.json.JsonMapper;
 
-/** P0 is read-only. Stop writes before parsing payloads or creating provider clients. */
+/** Only explicitly implemented operations may cross the processing boundary. */
 @Component
 public final class RequestBoundaryFilter extends OncePerRequestFilter {
     public static final String OPERATION_ID = "twistedDiary.operationId";
     private final JsonMapper mapper;
+    private final RuntimeMode runtime;
 
-    public RequestBoundaryFilter(JsonMapper mapper) { this.mapper = mapper; }
+    public RequestBoundaryFilter(JsonMapper mapper, RuntimeMode runtime) { this.mapper = mapper; this.runtime = runtime; }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
@@ -28,7 +30,9 @@ public final class RequestBoundaryFilter extends OncePerRequestFilter {
         if (request.getRequestURI().startsWith("/api") || request.getRequestURI().equals("/error")) {
             response.setHeader("Cache-Control", "no-store");
         }
-        if (!request.getMethod().equals("GET") && !request.getMethod().equals("HEAD") && !request.getMethod().equals("OPTIONS")) {
+        boolean story = request.getMethod().equals("POST") && request.getRequestURI().equals("/api/v1/stories")
+                && !runtime.profile().equals("sarvam");
+        if (!story && !request.getMethod().equals("GET") && !request.getMethod().equals("HEAD") && !request.getMethod().equals("OPTIONS")) {
             response.setStatus(503);
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);
             response.setHeader("Cache-Control", "no-store");

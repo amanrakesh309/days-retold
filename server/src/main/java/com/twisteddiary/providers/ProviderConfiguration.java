@@ -1,6 +1,8 @@
 package com.twisteddiary.providers;
 
 import com.twisteddiary.config.RuntimeMode;
+import com.twisteddiary.config.LocalOllamaSettings;
+import java.time.Duration;
 import com.twisteddiary.speech.Narrator;
 import com.twisteddiary.speech.Transcriber;
 import com.twisteddiary.story.StoryGenerator;
@@ -10,8 +12,12 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration(proxyBeanMethods=false)
 public class ProviderConfiguration {
-    @Bean StoryGenerator storyGenerator(RuntimeMode runtime) {
-        return runtime.profile().equals("mock") ? new FictionalProviders.Story() : new DisabledProviders.Story();
+    @Bean StoryGenerator storyGenerator(RuntimeMode runtime, LocalOllamaSettings settings) {
+        return switch (runtime.profile()) {
+            case "mock" -> new FictionalProviders.Story();
+            case "local" -> new OllamaStoryGenerator(settings, Duration.ofSeconds(60));
+            default -> new DisabledProviders.Story();
+        };
     }
     @Bean Transcriber transcriber(RuntimeMode runtime) {
         return runtime.profile().equals("sarvam") ? new DisabledProviders.Transcription() : new FictionalProviders.Transcription();

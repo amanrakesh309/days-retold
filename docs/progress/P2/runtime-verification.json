@@ -1,0 +1,137 @@
+{
+  "artifact": "server/build/libs/twisted-diary.jar",
+  "artifactSha256": "d6bdc49815d19ed913dcb45e86d3cd1d3e1ddf17a2e862116070d13f454dd369",
+  "transport": "loopback only",
+  "checks": [
+    {
+      "case": "default",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "mock",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 3,
+      "storyRoute": "fixture",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "mock",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "mock",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 3,
+      "storyRoute": "fixture",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "local",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "local",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 3,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "sarvam",
+      "pass": true,
+      "dummyKeyPresent": true,
+      "mode": "restricted",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 3,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": false,
+      "comedyContextRejected": false,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "mock",
+      "pass": true,
+      "dummyKeyPresent": false,
+      "mode": "mock",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 3,
+      "storyRoute": "fixture",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "local",
+      "pass": true,
+      "dummyKeyPresent": false,
+      "mode": "local",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 3,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": true,
+      "comedyContextRejected": true,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "sarvam",
+      "pass": true,
+      "dummyKeyPresent": false,
+      "mode": "restricted",
+      "knownUiRoutes": 5,
+      "safeErrorRoutes": 5,
+      "blockedProcessingRoutes": 3,
+      "storyRoute": "unavailable or restricted",
+      "modeMismatchRejected": false,
+      "comedyContextRejected": false,
+      "environmentFlagsIgnored": true,
+      "syntheticMarkersAbsentFromLogs": true
+    },
+    {
+      "case": "mock,local",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "mock,sarvam",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "local,sarvam",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "mock,local,sarvam",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "production",
+      "rejectedStartup": true,
+      "pass": true
+    },
+    {
+      "case": "local",
+      "rejectedStartup": true,
+      "pass": true
+    }
+  ],
+  "paidProviderRequests": 0,
+  "scope": "P2 story dispatch only. Local startup checks use an absent loopback service. No physical-device, hosted or paid-provider verification."
+}

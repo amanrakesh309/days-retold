@@ -7,22 +7,24 @@ import com.twisteddiary.story.StoryGenerator;
 import com.twisteddiary.translation.Translator;
 import java.util.List;
 
-/** Deterministic fictional examples only; they are not exposed as processing of personal text. */
+/** Deterministic fictional examples only; response metadata always identifies them as fixtures. */
 public final class FictionalProviders {
     private FictionalProviders() {}
 
     public static final class Story implements StoryGenerator {
         @Override public StoryContracts.Response generate(StoryContracts.Request request) {
+            boolean hindi = request.language() == StoryContracts.Language.HI_IN;
             if (request.style() == StoryContracts.Style.COMEDY) {
-                return new StoryContracts.Response("A Capacity Crowd",
-                        "The writer's first reading drew a capacity crowd. The kitchen had one spare chair.", List.of(), null);
+                return new StoryContracts.Response(hindi ? "एक छोटी जीत" : "A Small Victory",
+                        hindi ? "लेखक ने दिन का काम पूरा किया। सूची ने तुरंत एक और काम पेश कर दिया।" :
+                        "The writer completed the day's task. The list promptly offered another one.", List.of(), null);
             }
-            return new StoryContracts.Response("A Knock in Reply",
-                    "The Architect slipped a story under the Blue Door. Halfway down the stairs, a knock came from the other side. Then another.",
+            return new StoryContracts.Response(hindi ? "सफ़र की शुरुआत" : "A Beginning",
+                    hindi ? "यात्री ने शाम की रोशनी में पहला कदम रखा। एक छोटा विचार रास्ते का दीप बन गया। आगे की कहानी अभी लिखी जानी थी।" :
+                    "The Traveller took a first step into the evening light. A small idea became a lantern for the road. The next page was still unwritten.",
                     List.of(new StoryContracts.Cue(2, StoryContracts.Emotion.WHISPER, null)),
-                    new StoryContracts.Proposal(null, null,
-                            new StoryContracts.Fact(StoryContracts.FactKind.OBJECT, "Letter", "A story was sent under the door."),
-                            "The Architect sent a story and heard two knocks.", "Who answered?"));
+                    new StoryContracts.Proposal(hindi ? "अनलिखे रास्ते" : "Unwritten Roads", hindi ? "यात्री" : "The Traveller", null,
+                            hindi ? "यात्री ने सफ़र शुरू किया।" : "The Traveller began a journey.", null));
         }
     }
 

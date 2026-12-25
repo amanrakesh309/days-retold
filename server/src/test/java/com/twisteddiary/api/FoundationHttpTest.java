@@ -31,9 +31,9 @@ class FoundationHttpTest {
                 .andExpect(jsonPath("$.schemaVersion").value(1))
                 .andExpect(jsonPath("$.serverProfile").value("mock"))
                 .andExpect(jsonPath("$.mode").value("mock"))
-                .andExpect(jsonPath("$.allowedOperations").isEmpty())
+                .andExpect(jsonPath("$.allowedOperations[0]").value("stories"))
                 .andExpect(jsonPath("$.story.provider").value("fixture"))
-                .andExpect(jsonPath("$.story.available").value(false))
+                .andExpect(jsonPath("$.story.available").value(true))
                 .andExpect(jsonPath("$.narration.model").value("bulbul:v4-pro"))
                 .andExpect(jsonPath("$.narration.paidAvailable").value(false))
                 .andExpect(jsonPath("$.narration.directionEnabled").value(false))
@@ -62,7 +62,7 @@ class FoundationHttpTest {
     }
 
     @Test void writesAreDisabledBeforeReadingOrEchoingContent() throws Exception {
-        for (String operation : new String[]{"stories", "transcriptions", "translations", "narrations"}) {
+        for (String operation : new String[]{"transcriptions", "translations", "narrations", "not-implemented"}) {
             mvc.perform(post("/api/v1/" + operation).contentType(MediaType.APPLICATION_JSON)
                             .content("{\"excerpt\":\"SYNTHETIC_PRIVATE_MARKER\"}").accept(MediaType.TEXT_HTML))
                     .andExpect(status().isServiceUnavailable())

@@ -1,0 +1,65 @@
+{
+  "transport": "127.0.0.1 only",
+  "artifactSha256": "d6bdc49815d19ed913dcb45e86d3cd1d3e1ddf17a2e862116070d13f454dd369",
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "modelBytes": 5225388164,
+  "fixture": false,
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "requests": [
+    {
+      "style": "fantasy",
+      "language": "en-IN",
+      "httpStatus": 200,
+      "seconds": 10.09,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "applicationResponse": {
+        "title": "The Kitebound Letters",
+        "scene": "A young scribe named Kael found a paper boat by the window, its sail frayed and inked with a name he did not know. He whispered the name, and the boat lifted, carried by unseen winds. The city hummed with voices, each letter a whisper of fate.",
+        "cues": [
+          {
+            "sentence": 0,
+            "emotion": "whisper",
+            "soundAfter": null
+          },
+          {
+            "sentence": 1,
+            "emotion": null,
+            "soundAfter": null
+          },
+          {
+            "sentence": 2,
+            "emotion": "confused",
+            "soundAfter": null
+          }
+        ],
+        "proposal": {
+          "bookTitle": "The Kitebound Letters",
+          "alias": "Kael",
+          "detail": null,
+          "recap": "A paper boat with a name unknown to Kael lifted from the window, carried by unseen winds, as the floating city hummed with voices.",
+          "thread": null
+        }
+      },
+      "pass": true
+    },
+    {
+      "style": "comedy",
+      "language": "hi-IN",
+      "httpStatus": 200,
+      "seconds": 11.488,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "applicationResponse": {
+        "title": "चाय की चुनौती",
+        "scene": "एक यात्री ने चाय बनाई, फिर कप कहां रख दिया। वह घर के चारों ओर घूमता रहा, चाय के बारे में बात करते हुए खुद को बर्बाद करता रहा। अचानक वह एक बर्तन में चाय देख लिया और जोर से चिल्लाया, 'मेरी चाय बर्बाद हो गई!' फिर वह अपने आप को खुश देख लिया और चुप रह गया।",
+        "cues": [],
+        "proposal": null
+      },
+      "pass": true
+    }
+  ],
+  "scope": "Real local text generation through the packaged application. Fictional inputs only; no speech, paid API, physical-device or hosted verification."
+}

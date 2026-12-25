@@ -27,8 +27,8 @@ public final class FoundationController {
     public Capabilities capabilities() {
         String provider = switch (runtime.profile()) { case "mock" -> "fixture"; case "local" -> "ollama"; default -> "disabled"; };
         String model = switch (runtime.profile()) { case "mock" -> "fixture-v1"; case "local" -> "qwen3:8b"; default -> "sarvam-105b"; };
-        return new Capabilities(1, runtime.profile(), runtime.effectiveMode(), List.of(), List.of("en-IN", "hi-IN"),
-                null, new Capabilities.Story(provider, model, false),
+        return new Capabilities(1, runtime.profile(), runtime.effectiveMode(), runtime.profile().equals("sarvam") ? List.of() : List.of("stories"), List.of("en-IN", "hi-IN"),
+                null, new Capabilities.Story(provider, model, !runtime.profile().equals("sarvam")),
                 new Capabilities.Narration(bulbul.capabilitiesVersion(), bulbul.model(), false, false,
                         false, bulbul.rulesVersion(), null, bulbul.maxPartCharacters(), bulbul.maxParts(),
                         List.of(), new Capabilities.Defaults(null, null)));

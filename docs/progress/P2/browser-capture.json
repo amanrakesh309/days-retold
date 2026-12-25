@@ -1,0 +1,183 @@
+{
+  "browser": "Playwright Chromium",
+  "browserVersion": "161.0.8219.4",
+  "application": "packaged Spring Boot JAR",
+  "artifactSha256": "d6bdc49815d19ed913dcb45e86d3cd1d3e1ddf17a2e862116070d13f454dd369",
+  "mode": "mock",
+  "physicalDevice": false,
+  "data": "fictional, isolated browser contexts",
+  "evidence": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "review",
+      "screenshot": "screenshots/narrow-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "fantasy-hindi",
+      "screenshot": "screenshots/narrow-fantasy-hindi.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "surface": "comedy-english",
+      "screenshot": "screenshots/narrow-comedy-english.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "review",
+      "screenshot": "screenshots/mobile-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "fantasy-hindi",
+      "screenshot": "screenshots/mobile-fantasy-hindi.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "surface": "comedy-english",
+      "screenshot": "screenshots/mobile-comedy-english.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "review",
+      "screenshot": "screenshots/wide-mobile-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "fantasy-hindi",
+      "screenshot": "screenshots/wide-mobile-fantasy-hindi.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "surface": "comedy-english",
+      "screenshot": "screenshots/wide-mobile-comedy-english.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "review",
+      "screenshot": "screenshots/tablet-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "fantasy-hindi",
+      "screenshot": "screenshots/tablet-fantasy-hindi.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "surface": "comedy-english",
+      "screenshot": "screenshots/tablet-comedy-english.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "review",
+      "screenshot": "screenshots/desktop-review.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "fantasy-hindi",
+      "screenshot": "screenshots/desktop-fantasy-hindi.png",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": "comedy-english",
+      "screenshot": "screenshots/desktop-comedy-english.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "network": [
+    {
+      "viewport": "narrow",
+      "mockStoryRequests": 2,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "mobile",
+      "mockStoryRequests": 2,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "wide-mobile",
+      "mockStoryRequests": 2,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "tablet",
+      "mockStoryRequests": 2,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    },
+    {
+      "viewport": "desktop",
+      "mockStoryRequests": 2,
+      "audioRequests": 0,
+      "paidRequests": 0,
+      "externalRequests": 0
+    }
+  ]
+}
