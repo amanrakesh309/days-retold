@@ -1,0 +1,39 @@
+{
+  "observedAtUTC": "2026-12-25T21:31:26.801042+00:00",
+  "artifactSha256": "48f2f48fc28b60cabd00913ed81035a0b0a0e8530c388ff7e5daf8c1d93a6568",
+  "artifactBytes": 36272627,
+  "command": "JAVA_HOME=<Java 21> GRADLE_USER_HOME=$PWD/.gradle-user-home NPM_CONFIG_CACHE=$PWD/.npm-cache ./gradlew check bootJar --rerun-tasks --console=plain",
+  "pass": true,
+  "junit": {
+    "tests": 141,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitestPassed": 269,
+  "vitestFiles": 35,
+  "typescript": "passed",
+  "viteProductionBuild": "passed",
+  "combinedJar": "passed",
+  "browserPassed": 59,
+  "browserReportedSeconds": 12.3,
+  "packagedBaselinePassed": 13,
+  "packagedAdmissionPassed": 6,
+  "pythonToolChecks": {
+    "sharedLauncher": 6,
+    "translationLauncher": 3,
+    "numericForecast": 5
+  },
+  "readerRedGreen": {
+    "previousReaderNewCases": {
+      "failed": 2,
+      "passed": 1
+    },
+    "updatedReaderFullSuite": "passed"
+  },
+  "scopedPrivacyTest": "HTTP 422 loopback failure logs only service enum/status/retained flag; no body, input, fictional credential or throwable.",
+  "paidProviderRequestsForTheseChecks": 0,
+  "sarvamCreditsForTheseChecks": 0,
+  "newCleanSourceRebuild": false,
+  "limits": "Offline/stub verification of diagnostics and UI behavior. Does not establish the failed real translation cause, live Hindi correctness or exact provider debit. Earlier clean-source evidence applies to the previous artifact."
+}

@@ -1,0 +1,36 @@
+{
+  "observedAtUTC": "2026-12-25T22:14:48.547538+00:00",
+  "artifactSha256": "934e193fee3b18ce8800e6b6739486667df7550c1dd2c1ed45bdd899434a9f01",
+  "artifactBytes": 36285464,
+  "command": "JAVA_HOME=<Java 21> GRADLE_USER_HOME=$PWD/.gradle-user-home NPM_CONFIG_CACHE=$PWD/.npm-cache ./gradlew check bootJar --rerun-tasks --console=plain",
+  "pass": true,
+  "junit": {
+    "tests": 156,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitestPassed": 269,
+  "vitestFiles": 35,
+  "typescript": "passed",
+  "productionFrontend": "passed",
+  "combinedJar": "passed",
+  "cleanSourceArtifactMatches": true,
+  "browserPassed": 59,
+  "browserSeconds": 13.8,
+  "packagedBaselinePassed": 13,
+  "packagedAdmissionPassed": 6,
+  "packagedStandaloneReviewPassed": 6,
+  "pythonToolChecks": {
+    "sharedLauncher": 6,
+    "initialTranslationLauncher": 3,
+    "numericForecast": 5,
+    "retryLauncher": 6
+  },
+  "regression": "Prior status-only handling fails the new documented 403 authentication/503 rate-limit test; restored classifier passes full suite.",
+  "realBudgetResumed": false,
+  "liveRetryApproved": false,
+  "additionalPaidProviderRequests": 0,
+  "sarvamCreditsUsedForInvestigation": 0,
+  "scope": "Fictional loopback adapters, disposable spending ledgers, packaged metadata CLI and disposable browser profiles. No real key, original text, successful live Hindi result or original-failure cause established."
+}

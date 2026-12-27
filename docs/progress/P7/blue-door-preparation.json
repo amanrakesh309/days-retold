@@ -1,0 +1,62 @@
+{
+  "status": "FICTIONAL_BLUE_DOOR_PROPOSAL_READY_NOT_SPENDING_APPROVAL",
+  "observedAtUTC": "2026-12-26T13:44:11.850128+00:00",
+  "approved": false,
+  "proposedAdditionalCapCredits": "1",
+  "retainedIntegrationCredits": "9.12258",
+  "absoluteApprovalCeilingIfApprovedCredits": "10.12258",
+  "maximumReservationForPreparedFourCallsCredits": "0.93954",
+  "maximumCumulativeReservationForPreparedCallsCredits": "10.06212",
+  "plannedPaidCalls": 4,
+  "services": [
+    "STORY"
+  ],
+  "model": "sarvam-105b",
+  "outputLanguage": "en-IN",
+  "fantasyCalls": 3,
+  "comedyCalls": 1,
+  "paidRetries": 0,
+  "otherServices": [],
+  "baselineOperations": 6,
+  "baselineAnchorSequence": 14,
+  "ledgerStopped": false,
+  "realAnchorUnchanged": true,
+  "newPaidRequests": 0,
+  "realKeysRead": false,
+  "newLiveGrantOrPaidClientCreated": false,
+  "ownerBrowserDataOpenedOrChanged": false,
+  "localChapterActionsRequireNoProviderCall": true,
+  "preferredLiveOrigin": "http://127.0.0.1:8088",
+  "requireEmptyIsolatedStorageBeforeWriting": true,
+  "existingOwnerOrigin": "http://127.0.0.1:8087",
+  "listenStateAfterRehearsal": {
+    "8087": false,
+    "8088": false,
+    "18092": false
+  },
+  "offlineRehearsal": {
+    "passed": 2,
+    "seconds": 3.0,
+    "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:18092 PLAYWRIGHT_BROWSERS_PATH=$PWD/web/.browsers npm --prefix web run test:e2e -- p5.spec.ts --grep 'T09|T11 two tabs'",
+    "profile": "isolated mock, no key/live grant, disposable browser profiles",
+    "coverage": [
+      "Accepted Blue Door/rejected tower/continuation context",
+      "Two accepted chapters and duplicate/repeated acceptance",
+      "First-source correction cancel/confirm rollback",
+      "Three originals/world/third-entry comedy preservation",
+      "Date gap under a simulated browser clock"
+    ],
+    "realDateGapObserved": false,
+    "liveSarvamContinuityObserved": false,
+    "mockServerStopped": true
+  },
+  "inputs": "docs/progress/P7/blue-door-inputs.json",
+  "costs": "docs/progress/P7/blue-door-costs.json",
+  "artifactSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "scopeLimits": [
+    "No approved live spending yet; current one-shot launchers must not be reused.",
+    "A future four-operation launcher needs a stage-aware watcher; the existing watcher closes after its first new reservation.",
+    "Actual live Blue Door fact and outgoing context must be checked; pause if absent or contaminated, with no automatic paid repair.",
+    "No real multi-day gap, Hindi translation, voice, full T13 provider omission or full P7 completion established."
+  ]
+}

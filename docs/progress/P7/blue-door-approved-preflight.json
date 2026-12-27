@@ -1,0 +1,136 @@
+{
+  "status": "APPROVED_REBASELINED_PREFLIGHT_PASSED_OWNER_LAUNCH_PENDING",
+  "observedAtUTC": "2026-12-26T17:25:23.688686+00:00",
+  "approvedAtUTC": "2026-12-26T17:23:07.212141+00:00",
+  "approved": true,
+  "pricesConfirmed": true,
+  "baseline": {
+    "sequence": 16,
+    "reservedSubunits": 9237280,
+    "operations": 7,
+    "stopped": false,
+    "reason": "NONE"
+  },
+  "additionalIntegrationCapSubunits": 1000000,
+  "absoluteCeilingSubunits": 10237280,
+  "stageReservationBoundsSubunits": [
+    139520,
+    343020,
+    343200,
+    113800
+  ],
+  "preparedReservationTotalSubunits": 939540,
+  "preparedMaximumCumulativeSubunits": 10176820,
+  "operationLimit": 4,
+  "expectedFinalOperationCount": 11,
+  "expectedFinalAnchorSequence": 24,
+  "services": [
+    "STORY"
+  ],
+  "otherServicesApproved": false,
+  "paidRetriesApproved": 0,
+  "newProviderRequests": 0,
+  "newCreditsUsed": "0",
+  "realKeyRead": false,
+  "realServerStarted": false,
+  "realGrantCreated": false,
+  "realLedgerOpenedForMetadataCheck": true,
+  "anchorBytesUnchanged": true,
+  "reservationsAndOperationCountUnchanged": true,
+  "privateDirectoryFiles": [
+    "operator.properties",
+    "setup.json"
+  ],
+  "pythonSuites": [
+    {
+      "file": "tools/estimate-usage.test.py",
+      "passed": 5,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-story.test.py",
+      "passed": 6,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-translation.test.py",
+      "passed": 3,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-translation-retry.test.py",
+      "passed": 6,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-hindi-key-retry.test.py",
+      "passed": 7,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-transcription.test.py",
+      "passed": 9,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-comedy.test.py",
+      "passed": 10,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-blue-door.test.py",
+      "passed": 32,
+      "exitCode": 0
+    }
+  ],
+  "totalPythonTestsPassed": 78,
+  "packagedContract": {
+    "exitCode": 0,
+    "fictionalStageCount": 4,
+    "output": "BLUE_DOOR_PACKAGED_CONTRACT_PASSED: 4 fictional stage grants parsed and revoked; no Spring, key, ledger open or provider client."
+  },
+  "realKeylessChecks": [
+    {
+      "arguments": [
+        "--check-plan"
+      ],
+      "exitCode": 0,
+      "output": "BLUE_DOOR_PLAN_VALID_OFFLINE_ONLY"
+    },
+    {
+      "arguments": [
+        "--check"
+      ],
+      "exitCode": 0,
+      "output": "BLUE_DOOR_CHECK_PASSED: metadata/ledger only; approval=True; no key, grant, server or provider request."
+    },
+    {
+      "arguments": [
+        "--status"
+      ],
+      "exitCode": 0,
+      "output": "{\"state\": \"not_started\", \"stage\": 1, \"completedStages\": 0, \"currentAnchor\": {\"sequence\": 16, \"reserved\": 9237280, \"operations\": 7, \"stopped\": false, \"reason\": \"NONE\"}, \"preparedBaselineMatches\": true, \"liveApproved\": true}"
+    }
+  ],
+  "sourceHashes": {
+    "tools/run-blue-door.py": "3d7a03f4cb2722e4f6259f1d1fdc7038b4fee5692e3ff9bb8ad32edd015c3c8d",
+    "tools/run-blue-door.test.py": "bd8d828db27f174ed202b898a27523b182bfe3ae0acfe8a4555eb3a4b36293f2",
+    "tools/verify-blue-door-contract.py": "e347aaff3e0657ad65f229d057fcd4a536c2ddde77d8bb1fe5cf6b432e6c01f2",
+    "docs/progress/P7/blue-door-inputs.json": "ca4b310c3ec68701734f5c2e7d77612a785a5c7bb69a887a161c7a37a168bae4"
+  },
+  "jarSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "userLaunchCommand": "python3 tools/run-blue-door.py",
+  "origin": "http://127.0.0.1:8088",
+  "operatorSignInPerStage": true,
+  "manualReviewPerStage": true,
+  "sharedExpiryHours": 1,
+  "unverified": [
+    "Actual browser restart continuity",
+    "Live provider quality, latency and debit",
+    "P7 completion"
+  ],
+  "earlierOfflineEvidence": "docs/progress/P7/blue-door-launcher-offline.json",
+  "fullApplicationBuildRepeated": false,
+  "committed": false,
+  "pushed": false
+}

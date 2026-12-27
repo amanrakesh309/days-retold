@@ -1,0 +1,74 @@
+{
+  "maxVariableMemoryCodePoints": 720,
+  "templateMemoryCodePoints": 5,
+  "maxNestedJsonBytesPerCodePoint": 14,
+  "providerRequests": 1,
+  "totalReservationSubunits": 939540,
+  "calls": [
+    {
+      "step": "first-fantasy",
+      "call": 1,
+      "boundType": "exact-prepared-request",
+      "inputBound": 5056,
+      "reservationSubunits": 139520,
+      "outputBoundIncludingReasoning": 768
+    },
+    {
+      "step": "rejected-fantasy",
+      "call": 2,
+      "boundType": "maximum-one-fact-memory-shape",
+      "inputBound": 15231,
+      "reservationSubunits": 343020,
+      "outputBoundIncludingReasoning": 768
+    },
+    {
+      "step": "continuation-fantasy",
+      "call": 3,
+      "boundType": "maximum-one-fact-memory-shape",
+      "inputBound": 15240,
+      "reservationSubunits": 343200,
+      "outputBoundIncludingReasoning": 768
+    },
+    {
+      "step": "continuation-comedy",
+      "call": 4,
+      "boundType": "exact-prepared-request",
+      "inputBound": 3770,
+      "reservationSubunits": 113800,
+      "outputBoundIncludingReasoning": 768
+    }
+  ],
+  "status": "APPROVED_SCOPE_CLOSED_AFTER_STAGE_1_QUALITY_FAILURE_NO_RETRY",
+  "proposedAdditionalCapCredits": "1",
+  "retainedIntegrationCredits": "9.23728",
+  "absoluteProposedCeilingCredits": "10.23728",
+  "priceSource": "https://docs.sarvam.ai/api/getting-started/pricing",
+  "basis": "Twice public PAYG INR 10/25 per million input/output tokens; 768 billed output tokens per call, including reasoning. Continuation context limited to one accepted fact, fixed world and no name hint. Up to 14 serialized UTF-8 bytes per valid scalar covers two nested JSON string levels even if a scalar is represented by an escaped UTF-16 surrogate pair. Template contains five single-byte memory characters; replace them with all 720 allowed memory code points at 14 bytes each.",
+  "actualLiveMemoryKnown": false,
+  "actualProviderDebitObserved": false,
+  "newLiveGrantOrPaidClientCreated": false,
+  "fictionalInputFile": "docs/progress/P7/blue-door-inputs.json",
+  "temporaryPureJavaHelperRemoved": true,
+  "maximumAdditionalReservationCredits": "0.93954",
+  "maximumCumulativeReservationCredits": "10.17682",
+  "conservativePublicCostUpperINRExGST": "0.46977",
+  "baselineOperationCount": 7,
+  "baselineAnchorSequence": 16,
+  "approved": true,
+  "approvedAdditionalCapCredits": "1",
+  "absoluteApprovedCeilingCredits": "10.23728",
+  "expectedFinalOperationCount": 11,
+  "expectedFinalAnchorSequence": 24,
+  "approvalReport": "docs/progress/P7/blue-door-approved-scope.md",
+  "actualNewReservationCredits": "0.13952",
+  "actualCumulativeReservationCredits": "9.37680",
+  "actualOperationCount": 8,
+  "actualAnchorSequence": 18,
+  "exactIsolatedProviderDebitObserved": false,
+  "stagesNotRun": [
+    2,
+    3,
+    4
+  ],
+  "liveResult": "docs/progress/P7/blue-door-live-result.json"
+}

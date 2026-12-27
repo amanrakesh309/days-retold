@@ -1,0 +1,143 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+
+> Task :providerStubTest
+✔ fixture server binds only loopback, never supplies fake audio, and counts fixture requests (11.674917ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.550625
+
+> Task :webInstall UP-TO-DATE
+
+> Task :webCheck
+
+> twisted-diary-web@0.1.0 typecheck
+> tsc --noEmit
+
+
+> Task :webTest
+
+> twisted-diary-web@0.1.0 test
+> vitest --run
+
+
+ RUN  v5.1.2 /private/tmp/days-retold-composer-01a2b834/source/web
+
+ ✓ src/storage/repository.test.ts (23 tests) 132ms
+ ✓ src/book/Book.test.tsx (4 tests) 152ms
+ ✓ src/storage/book.test.ts (19 tests) 296ms
+ ✓ src/player/recording/editor-recording.test.tsx (3 tests) 200ms
+ ✓ src/player/recording/RecordingPanel.test.tsx (12 tests) 299ms
+ ✓ src/access/OperatorAccess.test.tsx (3 tests) 294ms
+ ✓ src/book/MemoryReview.test.tsx (11 tests) 414ms
+ ✓ src/diary/book-integration.test.tsx (4 tests) 332ms
+ ✓ src/storage/reading.test.ts (12 tests) 196ms
+ ✓ src/storage/sample.test.ts (4 tests) 52ms
+ ✓ src/app/draft-corrections.test.ts (4 tests) 62ms
+ ✓ src/App.test.tsx (13 tests) 689ms
+ ✓ src/storage/takes.test.ts (6 tests) 81ms
+ ✓ src/player/recording/capture-session.test.ts (6 tests) 20ms
+ ✓ src/app/WorkspaceContext.test.tsx (1 test) 182ms
+ ✓ src/domain/narration/planner.test.ts (42 tests) 28ms
+ ✓ src/player/recording/draft-guard.test.ts (3 tests) 35ms
+ ✓ src/player/reading/ReaderExperience.test.tsx (14 tests) 838ms
+ ✓ src/diary/StoryFlow.test.tsx (13 tests) 1072ms
+ ✓ src/storage/database.test.ts (1 test) 23ms
+ ✓ src/api/stories.test.ts (15 tests) 10ms
+ ✓ src/api/transcriptions.test.ts (11 tests) 12ms
+ ✓ src/api/live-contract.test.ts (5 tests) 12ms
+ ✓ src/api/access.test.ts (5 tests) 8ms
+ ✓ src/player/recording/wav.test.ts (7 tests) 11ms
+ ✓ src/api/client.test.ts (6 tests) 9ms
+ ✓ src/player/reading/controller.test.ts (6 tests) 7ms
+ ✓ src/api/translations.test.ts (5 tests) 8ms
+ ✓ src/domain/book/memory.test.ts (4 tests) 3ms
+ ✓ src/api/narrations.test.ts (3 tests) 5ms
+ ✓ src/player/reading/browser-media.test.ts (3 tests) 2ms
+ ✓ src/domain/story/review.test.ts (15 tests) 4ms
+ ✓ src/player/recording/prepare-wav.test.ts (1 test) 2ms
+ ✓ src/player/reading/sample-audio.test.ts (10 tests) 3ms
+ ✓ src/player/reading/audio.test.ts (3 tests) 2ms
+
+ Test Files  35 passed (35)
+      Tests  297 passed (297)
+   Start at  22:13:05
+   Duration  2.09s (environment 48%, tests 33%, setup 10%, import 5%, transform 4%)
+
+Environment  jsdom was created 35 times · 8.11s total, 48% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+> Task :server:compileJava UP-TO-DATE
+
+> Task :webBuild
+
+> twisted-diary-web@0.1.0 build
+> npm run typecheck && vite build
+
+
+> twisted-diary-web@0.1.0 typecheck
+> tsc --noEmit
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 109 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                 0.56 kB │ gzip:   0.33 kB
+dist/assets/blue-door-CGAhBG1x.svg                                              6.02 kB │ gzip:   2.29 kB
+dist/assets/knock-in-reply-fantasy-local-samantha-en-directed-1-D4AYnVPd.wav   39.82 kB
+dist/assets/knock-in-reply-fantasy-local-daniel-en-directed-1-CYF_Ubm7.wav     41.46 kB
+dist/assets/comparison-local-samantha-en-plain-0-lsFM4roy.wav                  82.49 kB
+dist/assets/comparison-local-samantha-en-directed-0-Bzxg5D1b.wav               90.53 kB
+dist/assets/comparison-local-daniel-en-directed-0-Cut-XAjU.wav                100.86 kB
+dist/assets/door-chosen-fantasy-local-samantha-en-directed-0-D3iygVFz.wav     102.89 kB
+dist/assets/door-chosen-fantasy-local-daniel-en-directed-1-1MaDmHZy.wav       106.12 kB
+[plugin builtin:vite-reporter]
+dist/assets/door-chosen-fantasy-local-samantha-en-directed-1-DouaDQkw.wav     106.82 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+dist/assets/door-chosen-fantasy-local-daniel-en-directed-0-vqB5FAf9.wav       111.56 kB
+- Using dynamic import() to code-split the application
+dist/assets/door-chosen-fantasy-local-samantha-en-plain-0-C_Yxh79_.wav        200.68 kB
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+dist/assets/knock-in-reply-comedy-local-samantha-en-plain-0-bgbGXK4J.wav      204.86 kB
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+dist/assets/door-chosen-fantasy-local-daniel-en-plain-0-DJINAd9p.wav          208.84 kB
+dist/assets/knock-in-reply-comedy-local-daniel-en-plain-0-Cmm6MsYm.wav        223.68 kB
+dist/assets/knock-in-reply-comedy-hi-local-lekha-hi-plain-0-G-PgUe39.wav      230.69 kB
+dist/assets/door-chosen-comedy-local-samantha-en-plain-0-BdMm4ChK.wav         234.56 kB
+dist/assets/door-chosen-comedy-local-daniel-en-plain-0-DFc9gIDI.wav           238.63 kB
+dist/assets/door-chosen-comedy-hi-local-lekha-hi-plain-0-DlYGKvbv.wav         241.95 kB
+dist/assets/door-chosen-fantasy-hi-local-lekha-hi-plain-0-ByW-4WMn.wav        261.95 kB
+dist/assets/knock-in-reply-fantasy-local-samantha-en-directed-0-4g-pEUrb.wav  262.63 kB
+dist/assets/knock-in-reply-fantasy-local-daniel-en-directed-0-D-rBA9Ti.wav    284.62 kB
+dist/assets/knock-in-reply-fantasy-local-samantha-en-plain-0-4VP00bHR.wav     300.52 kB
+dist/assets/knock-in-reply-fantasy-local-daniel-en-plain-0-D3zMLMxX.wav       323.02 kB
+dist/assets/knock-in-reply-fantasy-hi-local-lekha-hi-plain-0-BkMcZ_7I.wav     381.25 kB
+dist/assets/index-kchwRpgh.css                                                 32.09 kB │ gzip:   7.17 kB
+dist/assets/index-Dwbdrgkq.js                                                 533.51 kB │ gzip: 160.55 kB
+
+✓ built in 71ms
+
+> Task :server:processResources
+> Task :server:classes
+> Task :server:resolveMainClassName
+> Task :server:bootJar
+> Task :server:compileTestJava UP-TO-DATE
+> Task :server:processTestResources UP-TO-DATE
+> Task :server:testClasses UP-TO-DATE
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :server:test
+> Task :server:check
+> Task :check
+> Task :bootJar
+
+BUILD SUCCESSFUL in 19s
+12 actionable tasks: 8 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

@@ -1,0 +1,68 @@
+{
+  "pass": true,
+  "observedAtUTC": "2026-12-27T15:09:33.927518+00:00",
+  "sourceFilesCompared": 259,
+  "sourceFingerprintSha256": "63a4b7a87f5e2bfcdd87d233d92389ea4cd692169818eb7c4819160f77d70de3",
+  "sourceMatchesIsolatedCopy": true,
+  "versions": {
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "dexie": "4.4.7",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.1",
+    "java": "21.0.13.0.3",
+    "gradle": "9.8.2",
+    "springBoot": "4.2.1",
+    "ollama": "0.40.26",
+    "node": "v26.12.1",
+    "npm": "11.20.0",
+    "python": "Python 3.15.2"
+  },
+  "knownFictionalExcerptAndSettingAbsentFromInspectedRuntimeLogs": true,
+  "privacyScope": "Known-marker checks in mock/local app and owned local-model server logs; no real keys or raw provider payloads read. Fictional browser screenshots retained. Not an exhaustive secret audit.",
+  "anchorUnchangedByteForByte": true,
+  "retainedIntegrationCredits": "9.69484",
+  "sequence": 22,
+  "operations": 10,
+  "ledgerStopped": false,
+  "stopReason": "NONE",
+  "betaCredits": "0",
+  "demoCredits": "0",
+  "realLedgerDatabaseOpened": false,
+  "realKeyReadByAgent": false,
+  "newSarvamRequests": 0,
+  "newSarvamCredits": "0",
+  "previousArtifactsUnchanged": true,
+  "oldScopes": [
+    {
+      "scope": "p7-blue-door",
+      "closed": true,
+      "usedMarkerPreserved": true,
+      "liveGrantAbsent": true
+    },
+    {
+      "scope": "p7-blue-door-retry",
+      "closed": true,
+      "usedMarkerPreserved": true,
+      "liveGrantAbsent": true
+    },
+    {
+      "scope": "p7-blue-door-contract-retry",
+      "closed": true,
+      "usedMarkerPreserved": true,
+      "liveGrantAbsent": true
+    }
+  ],
+  "newLiveScopeCreated": false,
+  "newPaidRetryApproved": false,
+  "ownedOllamaServerStopped": true,
+  "temporaryPortsFree": [
+    11434,
+    18087,
+    18090,
+    18092,
+    18093
+  ],
+  "owner8087And8088ReadersOrBrowserDataModified": false
+}

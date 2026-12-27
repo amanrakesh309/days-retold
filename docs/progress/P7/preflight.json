@@ -1,0 +1,32 @@
+{
+  "status": "OFFLINE_FORECAST_NOT_SPENDING_AUTHORISATION",
+  "priceSource": "https://docs.sarvam.ai/api/getting-started/pricing",
+  "publicPriceBasis": "PAYG INR excluding GST; checked 2026-12-25; account conversion/taxes still need confirmation",
+  "plannedCalls": {
+    "translations": 1,
+    "stories": 5,
+    "narrations": 0,
+    "transcriptions": 1
+  },
+  "storyInputTokenUpperBoundPerCall": 15743,
+  "billedOutputTokenCapPerCall": 768,
+  "transcriptionSecondsUpperBound": 30,
+  "translationBillingUnitsUpperBound": 1600,
+  "maximumINRExGST": {
+    "transcription": "0.245000",
+    "stories": "0.883150",
+    "total": "4.328150",
+    "translation": "3.200000"
+  },
+  "twicePublicRateReservationINR": "8.656300",
+  "proAccessAndRate": "UNCONFIRMED; narration remains disabled; no automatic Flash substitution",
+  "neededBeforeSpending": [
+    "Owner-approved session cap",
+    "Private key set by owner in launching terminal",
+    "Account credit-to-INR conversion and billing terms confirmed",
+    "Private operator login and existing ledger with independent anchor",
+    "Approved fictional inputs"
+  ],
+  "sarvamRequestsMade": 0,
+  "sarvamCreditsUsed": 0
+}

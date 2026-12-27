@@ -1,0 +1,23 @@
+{
+  "observedAtUTC": "2026-12-25T22:16:14.267149+00:00",
+  "artifactSha256": "934e193fee3b18ce8800e6b6739486667df7550c1dd2c1ed45bdd899434a9f01",
+  "scope": "Changed P7 application/test/tool text, public config, P7 reports and phase report; current keyless-reader/mock app logs and JUnit XML. Owner-authored plan/rules/checklist/social files, personal browser data and private runtime credentials excluded.",
+  "textFilesScanned": 87,
+  "applicationAndJUnitLogsScanned": 30,
+  "recognisableSecretFindings": [],
+  "fictionalBodyInputOrCredentialMarkersInLogs": [],
+  "safeDiagnosticFields": [
+    "service enum",
+    "failure-category enum",
+    "numeric upstream status",
+    "known provider-code enum",
+    "reservation-retained flag"
+  ],
+  "agentReadRealApiKeyOrPassword": false,
+  "personalScreenshotCaptured": false,
+  "realBudgetContinued": false,
+  "additionalPaidRequests": 0,
+  "additionalSarvamCredits": 0,
+  "ownerFilesPreserved": true,
+  "limits": "Scoped recognisable-pattern checks plus reviewed code/evidence, not proof against every possible secret. Real key values, balances, personal content and private owner-run provider logs were not inspected."
+}

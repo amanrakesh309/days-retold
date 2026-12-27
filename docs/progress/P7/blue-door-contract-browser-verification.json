@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "artifactSha256": "57a725acb2e9831d7cf1a4144bc533bd5220c1aee697ca6bc7d7f0fecd091994",
+  "stats": {
+    "startTime": "2026-12-26T22:28:25.741Z",
+    "duration": 12954.616,
+    "expected": 66,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "serverProfile": "mock",
+  "disposableBrowserProfiles": true,
+  "realPaidRequests": 0,
+  "newSarvamCredits": "0",
+  "realApiKeyAndLiveSessionUnset": true,
+  "mockServerStopped": true,
+  "screenshots": [
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-1440.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-320.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-390.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-430.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-unmet-1440.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-unmet-390.png"
+  ],
+  "audioFixture": "One silent synthetic WAV used solely to assert byte-preserving cache behavior; no narration or audio quality verification."
+}

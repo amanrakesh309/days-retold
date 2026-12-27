@@ -1,0 +1,139 @@
+{
+  "status": "APPROVED_SINGLE_RETRY_PREFLIGHT_PASSED_OWNER_START_PENDING",
+  "observedAtUTC": "2026-12-26T19:55:26.863010+00:00",
+  "approved": true,
+  "pricesConfirmed": true,
+  "baseline": {
+    "sequence": 18,
+    "reserved": 9376800,
+    "operations": 8,
+    "stopped": false,
+    "reason": "NONE"
+  },
+  "additionalCapSubunits": 200000,
+  "overallCeilingSubunits": 9576800,
+  "operationLimit": 1,
+  "stageReservationBoundSubunits": 154180,
+  "actualGrantCeilingSubunits": 9530980,
+  "expectedInputBound": 5789,
+  "billedOutputCapIncludingReasoning": 768,
+  "services": [
+    "STORY"
+  ],
+  "newProviderRequests": 0,
+  "newCreditsUsed": "0",
+  "realKeyRead": false,
+  "realLedgerOpenedForMetadataCheck": true,
+  "anchorBytesUnchanged": true,
+  "oldScopeRetained": true,
+  "privateFiles": [
+    "operator.properties",
+    "setup.json"
+  ],
+  "newLiveGrantCreated": false,
+  "serverStarted": false,
+  "keyPromptRun": false,
+  "plaintextOperatorCredentialSaved": false,
+  "tests": {
+    "totalPythonPassed": 91,
+    "newSingleRetryPassed": 13,
+    "priorRegressionPassed": 78,
+    "suites": [
+      {
+        "file": "tools/estimate-usage.test.py",
+        "passed": 5,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-story.test.py",
+        "passed": 6,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-translation.test.py",
+        "passed": 3,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-translation-retry.test.py",
+        "passed": 6,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-hindi-key-retry.test.py",
+        "passed": 7,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-transcription.test.py",
+        "passed": 9,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-comedy.test.py",
+        "passed": 10,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-blue-door.test.py",
+        "passed": 32,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-blue-door-retry.test.py",
+        "passed": 13,
+        "exitCode": 0
+      }
+    ]
+  },
+  "packagedParserContracts": [
+    {
+      "arguments": [],
+      "exitCode": 0,
+      "output": "BLUE_DOOR_PACKAGED_CONTRACT_PASSED: 4 fictional stage grants parsed and revoked; no Spring, key, ledger open or provider client."
+    },
+    {
+      "arguments": [
+        "--retry"
+      ],
+      "exitCode": 0,
+      "output": "BLUE_DOOR_PACKAGED_CONTRACT_PASSED: 1 fictional stage grants parsed and revoked; no Spring, key, ledger open or provider client."
+    }
+  ],
+  "realKeylessChecks": [
+    {
+      "arguments": [
+        "--check-plan"
+      ],
+      "exitCode": 0,
+      "output": "BLUE_DOOR_PLAN_VALID_OFFLINE_ONLY"
+    },
+    {
+      "arguments": [
+        "--check"
+      ],
+      "exitCode": 0,
+      "output": "BLUE_DOOR_CHECK_PASSED: metadata/ledger only; approval=True; no key, grant, server or provider request."
+    },
+    {
+      "arguments": [
+        "--status"
+      ],
+      "exitCode": 0,
+      "output": "{\"state\": \"not_started\", \"stage\": 1, \"completedStages\": 0, \"currentAnchor\": {\"sequence\": 18, \"reserved\": 9376800, \"operations\": 8, \"stopped\": false, \"reason\": \"NONE\"}, \"preparedBaselineMatches\": true, \"liveApproved\": true}"
+    }
+  ],
+  "candidateSha256": "9a657e3bc341c9c9839be517a93545b529922890a601b4360ad10cdbd8e8bf64",
+  "sourceHashes": {
+    "tools/run-blue-door.py": "cbae745b40b8c892a1b65bc94084720b2d4d974f80c5046dd0949cf91098048f",
+    "tools/run-blue-door-retry.py": "c6db954e2e10623363394b62384b774511e956073d42b4b90f7eb0ba947d48f6",
+    "tools/run-blue-door-retry.test.py": "73217e1dcc566f50f2ed8970e1c776b20ab900afbe96b04da61edb89d0da3cf1",
+    "tools/verify-blue-door-contract.py": "7f052408acaf18c1f3c5b3e0e2b52ce2d63b72e1494101276a93649a767e77c3",
+    "docs/progress/P7/blue-door-retry-inputs.json": "b3a2d55b13a8f19c201c16b09c4061b890eb8219657b6b5f49df5699a2e4eb8e"
+  },
+  "scope": "One owner-triggered English fantasy regeneration on 8088; manual exact-field and named-detail review; no other four-step stage or paid retry.",
+  "applicationBuildRepeated": false,
+  "candidateUnchangedFromOfflineFix": true,
+  "committed": false,
+  "pushed": false
+}

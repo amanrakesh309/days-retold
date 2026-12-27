@@ -1,0 +1,63 @@
+{
+  "observedAtUTC": "2026-12-25T23:35:00.678850+00:00",
+  "pass": true,
+  "artifactBytes": 36286451,
+  "artifactSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "junit": {
+    "tests": 156,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitestPassed": 273,
+  "vitestFiles": 35,
+  "typescript": "passed",
+  "productionFrontend": "passed",
+  "combinedBuild": "passed",
+  "browserPassed": 62,
+  "browserSeconds": 13.2,
+  "layoutRerunPassed": 3,
+  "layoutWidthsCSSPx": [
+    320,
+    390,
+    1440
+  ],
+  "fictionalScreenshots": 6,
+  "visuallyInspected": [
+    "local-review-320.png",
+    "local-review-390.png",
+    "local-saved-1440.png"
+  ],
+  "packagedBaselinePassed": 13,
+  "packagedAdmissionPassed": 6,
+  "cleanSourceArtifactMatches": true,
+  "ownerChrome": {
+    "completeSourcePairedReview": true,
+    "localSaveObserved": true,
+    "reloadedHindiVerified": true,
+    "fullCorrectionReopened": true,
+    "providerOriginalRetainedAndVisible": true,
+    "englishSceneUnchangedObserved": true,
+    "personalScreenshotsTaken": false
+  },
+  "newPaidRequests": 0,
+  "newReservedCredits": "0",
+  "retainedIntegrationCredits": "8.51894",
+  "operations": 4,
+  "anchorSequence": 10,
+  "ledgerResetRefundOrReconciled": false,
+  "realKeysRead": false,
+  "serverLogPaidDispatchMarkers": false,
+  "currentReader": {
+    "serverProfile": "sarvam",
+    "mode": "restricted",
+    "allowedOperations": [],
+    "keyOrLiveGrantSupplied": false
+  },
+  "limits": [
+    "Browser automation uses disposable Chromium profiles, fictional intercepted processing and virtual recording.",
+    "Physical device, hosted HTTPS, Mac-off execution, fresh live speech, Pro/narration and invoice precision remain unverified.",
+    "Earlier unchanged launcher and standalone review CLI checks remain historical."
+  ],
+  "report": "docs/progress/P7/local-hindi-review.md"
+}

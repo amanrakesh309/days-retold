@@ -1,0 +1,33 @@
+{
+  "observedAtUTC": "2026-12-25T23:15:15.386100+00:00",
+  "method": "Read-only native Chrome inspection of Sarvam API Usage and its expanded Translate model row. No playground/model call, key reveal/copy/create, billing change or CSV export.",
+  "page": "https://indus.sarvam.ai/usage",
+  "displayedPeriod": "2026-11-27 through 2026-12-26",
+  "translation": {
+    "reportedService": "Translate",
+    "reportedModel": "Mayura v1 formal",
+    "reportedDescription": "Translate Real-time formal",
+    "reportedCharacters": 698,
+    "displayedServiceSpendINR": "1.40",
+    "displayedModelSpendINR": "1.40",
+    "displayPrecision": "Two decimal places, rounded; exact invoice/debit/GST treatment not established.",
+    "exactDebitINR": null
+  },
+  "displayedCombinedOrganisationSpendINR": "1.41",
+  "combinedSpendScope": "Period total displayed by the provider, not an account balance or exclusive attribution of every account operation to this app.",
+  "priorStoryDisplayedSpendINR": "0.01",
+  "priorStorySpendScope": "From the earlier Token Factory usage review; that separate view was not revisited for this success.",
+  "applicationReservation": {
+    "newCredits": "2.792",
+    "retainedEarlierCredits": "5.72694",
+    "totalHeldCredits": "8.51894",
+    "allowance": "INTEGRATION",
+    "betaAndDemoHeldCredits": "0",
+    "holdsNotConfirmedProviderCharges": true,
+    "automaticRefundOrReconciliation": false
+  },
+  "usageAfterFailedCalls": "Only 698 translation characters were reported in the inspected period. This does not independently settle every earlier failed/uncertain request or its final billing.",
+  "providerTabPrivacy": "The existing provider tab was already on key management; navigated directly to Usage without revealing/copying a key. No key label, prefix, account identity, balance or prose is recorded in this evidence.",
+  "additionalPaidProbes": 0,
+  "personalScreenshotCaptured": false
+}

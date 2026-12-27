@@ -1,0 +1,15 @@
+{
+  "artifactSha256": "2be1dba87a0f68ab5cad1a128718e3016a3b4c0a588257b5a22b89c6ee55d135",
+  "scope": "Changed P7 source, public template, scripts and evidence including phase report; final mock application log and JUnit XML. Recognisable-pattern review only. Owner-authored documents and private browser/key material excluded.",
+  "textFilesScanned": 37,
+  "applicationAndJUnitLogsScanned": 27,
+  "recognisableSecretFindings": [],
+  "syntheticContentOrCredentialMarkersInApplicationOrJUnitLogs": [],
+  "ownerDocumentsExcludedAndPreserved": true,
+  "privateBrowserDataInspected": false,
+  "realProviderKeysRead": false,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "finalPhaseReportIncluded": true,
+  "limits": "Does not prove absence of every possible credential or inspect provider/account state. No real provider calls, keys, balances, physical microphone or private diaries were used."
+}

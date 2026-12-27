@@ -1,0 +1,18 @@
+{
+  "observedAtUTC": "2026-12-25T21:32:19.264924+00:00",
+  "artifactSha256": "48f2f48fc28b60cabd00913ed81035a0b0a0e8530c388ff7e5daf8c1d93a6568",
+  "scope": "Changed P7 application/tests/tool text, P7 public config and phase evidence; diagnostic read-only/mock app logs and JUnit XML. Runtime private configuration, personal browser content and owner-authored documents excluded.",
+  "textFilesScanned": 70,
+  "logsAndJUnitXMLScanned": 28,
+  "recognisableSecretFindings": [],
+  "fictionalInputBodyOrCredentialMarkersInLogs": [],
+  "safeFailureLogTest": "Loopback 422 failure captures only TRANSLATION/upstreamStatus=422/reservationRetained=true, no body/input/credential or throwable.",
+  "ownerDocumentsExcludedAndPreserved": true,
+  "credentialsInspectedByAgent": false,
+  "personalScreenshotsCaptured": false,
+  "numericProviderUsageOnly": true,
+  "accountBalancesOrIdentifiersRecorded": false,
+  "additionalPaidProviderRequests": 0,
+  "additionalSarvamCredits": 0,
+  "limits": "Recognisable-pattern scan and scoped code/evidence review only. Does not prove absence of every possible secret or inspect real keys, private owner runtime logs, personal browser database or account balances."
+}

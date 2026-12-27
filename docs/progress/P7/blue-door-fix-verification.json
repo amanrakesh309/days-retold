@@ -1,0 +1,66 @@
+{
+  "status": "OFFLINE_NAMED_DETAIL_FIX_VERIFIED_NEW_RETRY_UNAPPROVED",
+  "observedAtUTC": "2026-12-26T19:45:35.643251+00:00",
+  "retainedIntegrationCredits": "9.37680",
+  "sequence": 18,
+  "operations": 8,
+  "ledgerStopped": false,
+  "stopReason": "NONE",
+  "realAnchorBytesUnchanged": true,
+  "newSarvamRequests": 0,
+  "newSarvamCredits": "0",
+  "realKeysRead": false,
+  "realLedgerOpened": false,
+  "previousScopeAndAttemptMarkersRetained": true,
+  "priorJarSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "priorJarPreserved": true,
+  "owner8087BrowserOrServiceModified": false,
+  "candidateJar": "runtime/p7-blue-door-fix/candidate.jar",
+  "candidateSha256": "9a657e3bc341c9c9839be517a93545b529922890a601b4360ad10cdbd8e8bf64",
+  "sourceHashes": {
+    "server/src/main/java/com/twisteddiary/story/MemoryProposalInstructions.java": "4ac490c752fd6eb9aa033c5edcd18cd2a56ed7be720870eee4780b704be1b6f6",
+    "server/src/test/java/com/twisteddiary/providers/LocalStoryTest.java": "82263ed1bbeec7ce19a8149c5178b5b53855cae04adba62071cccd8e332ab9de",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/SarvamRehearsalTest.java": "b3af57169b249ff858954774d7e7e37df5466ecc78e7ccd54d430d9655249aa2",
+    "web/src/book/MemoryReview.test.tsx": "3a6cd8dea30f408c02ce3ef1804d362f92236257dc99dbb965f02b28214e860d",
+    "web/e2e/p5.spec.ts": "be79632b9525b427d2379edf764d454db1dbc3292151c2fea29ce8c534f51ccb"
+  },
+  "testTotals": {
+    "junit": 157,
+    "vitest": 275,
+    "playwright": 64,
+    "packagedRuntime": 13,
+    "packagedAdmission": 6,
+    "pythonLauncherAndBudget": 78,
+    "providerStub": 1
+  },
+  "screenshotsInspected": [
+    "blue-door-detail-1440.png",
+    "blue-door-detail-320.png",
+    "blue-door-detail-390.png",
+    "blue-door-no-detail-1440.png",
+    "blue-door-no-detail-320.png",
+    "blue-door-no-detail-390.png"
+  ],
+  "widthsInspected": [
+    320,
+    390,
+    1440
+  ],
+  "screenshotScope": "Fictional, scrolled memory previews; not the entire dialog at once",
+  "temporaryBuildRemoved": true,
+  "isolatedServersStopped": true,
+  "versions": {
+    "java": "openjdk 21.0.13.0.3 2026-10-24",
+    "node": "v26.12.1",
+    "npm": "11.20.0",
+    "python": "Python 3.15.2"
+  },
+  "liveModelComplianceVerified": false,
+  "newLiveGrantCreated": false,
+  "newPaidRetryApproved": false,
+  "newScopeStillRequired": true,
+  "retryProposal": "docs/progress/P7/blue-door-retry-proposal.json",
+  "p7Complete": false,
+  "committed": false,
+  "pushed": false
+}

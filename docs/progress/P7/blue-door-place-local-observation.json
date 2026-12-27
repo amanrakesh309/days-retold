@@ -1,0 +1,50 @@
+{
+  "pass": true,
+  "artifactSha256": "a1eb242a7a2b943f5ab7e563c49a4fbd820ad96d714185826db864df01ee8417",
+  "scope": "One actual installed local Ollama qwen3:8b story, through packaged app and fresh disposable browser; semantic review of fictional screenshots is separate.",
+  "metadata": {
+    "provider": "ollama",
+    "model": "qwen3:8b",
+    "storyPosts": 1,
+    "httpStatus": 200,
+    "browserToSavedResultMs": 8721,
+    "sceneCharacters": 459,
+    "factCharacters": 87,
+    "requiredNameKindPassed": true,
+    "identityReturned": true,
+    "savedReload": true,
+    "chapterAccepted": false,
+    "originalUnchanged": true,
+    "externalRequests": 0,
+    "sarvamRequests": 0
+  },
+  "stats": {
+    "startTime": "2026-12-27T15:05:36.848Z",
+    "duration": 10370.921,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "screenshots": [
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-memory-1440.png",
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-memory-390.png",
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-scene-1440.png",
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-scene-390.png"
+  ],
+  "localAppStopped": true,
+  "rawProviderResponseOrGeneratedProseLogged": false,
+  "sarvamRequests": 0,
+  "newSarvamCredits": "0",
+  "actualLocalStoryGenerationsThisTask": 2,
+  "firstObservationModelSucceededButFinalOriginalLocatorWasWrong": true,
+  "firstObservationApplicationCodeChanged": false,
+  "completeLocalModelContinuityVerified": false,
+  "semanticReview": {
+    "fictionalScreenshotsVisuallyInspected": true,
+    "physicalDoorAndSpatialActionObserved": true,
+    "proposedFactGroundedInSceneObserved": true,
+    "humanReviewOnly": true,
+    "sarvamComplianceNotEstablished": true
+  }
+}

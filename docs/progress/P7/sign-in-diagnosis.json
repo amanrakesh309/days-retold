@@ -1,0 +1,53 @@
+{
+  "observedAtUTC": "2026-12-25T20:18:30.091291+00:00",
+  "artifactSha256": "2be1dba87a0f68ab5cad1a128718e3016a3b4c0a588257b5a22b89c6ee55d135",
+  "ownerServerLiveAdmissionObserved": "LIVE_SESSION_READY",
+  "operatorConfigured": true,
+  "agentInspectedApiKeyOrPasswordValue": false,
+  "paidClientsConstructedByApprovedServer": 1,
+  "providerRequests": 0,
+  "integrationReservedSubunits": 0,
+  "operationCount": 0,
+  "inAppBrowserCookieProbe": [
+    {
+      "urlHost": "127.0.0.1",
+      "transport": "HTTP loopback",
+      "cookieFlags": [
+        "Secure",
+        "HttpOnly",
+        "SameSite=Strict"
+      ],
+      "nextNavigationCookie": "missing",
+      "data": "fictional cookie only"
+    },
+    {
+      "urlHost": "localhost",
+      "transport": "HTTP loopback",
+      "cookieFlags": [
+        "Secure",
+        "HttpOnly",
+        "SameSite=Strict"
+      ],
+      "nextNavigationCookie": "missing",
+      "data": "fictional cookie only"
+    }
+  ],
+  "cookieSecurityWeakened": false,
+  "browserAutomation": "Native Chrome for Testing app selection stalled; no success claimed. The temporary fictional probe server was stopped.",
+  "grantStatus": "one-hour session expired without any reservation",
+  "correctedRunInstructions": "Restart the expired launcher and sign in using Google Chrome outside the in-app browser. Reuse the intact existing zero-spend budget; do not reprovision.",
+  "newLauncherTestsPassed": 5,
+  "pending": [
+    "Owner signs in in compatible browser",
+    "Single approved story preview",
+    "Actual provider response, latency, debit and local persistence"
+  ],
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+    "docs/progress/P4/operator-browser-verification.json"
+  ],
+  "expiredServerStopped": true,
+  "existingOnlyLedgerReopenedAfterStop": "passed, zero reserved and zero operations",
+  "budgetReprovisionedOrReset": false,
+  "privateKeyReentryRequired": true
+}

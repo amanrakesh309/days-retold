@@ -1,0 +1,25 @@
+{
+  "visuallyInspected": true,
+  "screenshots": [
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-1440.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-320.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-390.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-review-430.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-unmet-1440.png",
+    "docs/progress/P7/blue-door-contract-screenshots/required-named-detail-unmet-390.png"
+  ],
+  "reviewWidthsCssPx": [
+    320,
+    390,
+    430,
+    1440
+  ],
+  "failureWidthsCssPx": [
+    390,
+    1440
+  ],
+  "horizontalOverflow": false,
+  "observation": "Optional controls stack on mobile, remain in the reading column on desktop, and the unmet-detail message retains the earlier-preview link. A keyboard skip-link appears in full-page captures. Fictional content only.",
+  "physicalDeviceVerified": false,
+  "audioQualityVerified": false
+}

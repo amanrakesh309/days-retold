@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "48f2f48fc28b60cabd00913ed81035a0b0a0e8530c388ff7e5daf8c1d93a6568",
+  "method": "Direct visual inspection with view_image of all four actual packaged-browser PNG files from disposable fictional profiles.",
+  "reviewedFiles": [
+    "diagnostic-screenshots/paused-390.png",
+    "diagnostic-screenshots/restricted-390.png",
+    "diagnostic-screenshots/paused-1440.png",
+    "diagnostic-screenshots/restricted-1440.png"
+  ],
+  "widthsCSS": [
+    390,
+    1440
+  ],
+  "observations": [
+    "Fictional title and preserved source remain visible.",
+    "Paused/restricted copy and failed-request alert are readable.",
+    "Disabled Hindi and narration controls remain legible.",
+    "Navigation and local chapter controls remain visible without overlap or clipping."
+  ],
+  "horizontalOverflow": false,
+  "pageErrors": 0,
+  "scope": "Simulated Sarvam capabilities and responses only; no real provider request, personal screenshot, device or subjective audio observation."
+}

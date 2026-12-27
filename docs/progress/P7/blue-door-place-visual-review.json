@@ -1,0 +1,45 @@
+{
+  "pass": true,
+  "mockScreenshots": [
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-memory-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-memory-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preserved-comedy-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preserved-comedy-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preview-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preview-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-rollback-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-rollback-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-320.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-430.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-unmet-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-unmet-390.png"
+  ],
+  "verifiedLocalScreenshots": [
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-memory-1440.png",
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-memory-390.png",
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-scene-1440.png",
+    "docs/progress/P7/blue-door-local-place-verified-screenshots/local-qwen3-scene-390.png"
+  ],
+  "canonicalScreenshotsVisuallyInspected": 18,
+  "mockReviewWidthsCssPx": [
+    320,
+    390,
+    430,
+    1440
+  ],
+  "mockPlaceMemoryRollbackComedyWidthsCssPx": [
+    390,
+    1440
+  ],
+  "actualLocalSceneAndMemoryWidthsCssPx": [
+    390,
+    1440
+  ],
+  "horizontalOverflow": false,
+  "observed": "Physical mock passage/threshold and actual local door opening onto a path; matching proposed facts visible before confirmation. Mobile review guidance remains readable; memory dialogs scroll to their preview and actions. Fictional content only. Keyboard skip-link appears in full-page captures.",
+  "firstLocalDiagnosticCapturesRetainedSeparately": 4,
+  "physicalDeviceVerified": false,
+  "audioQualityVerified": false
+}

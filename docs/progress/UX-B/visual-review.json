@@ -1,0 +1,48 @@
+{
+  "basis": "Actual packaged-app screenshots opened for visual inspection. All capture layouts also passed automated document-width checks.",
+  "inspected": [
+    "screenshots/320-writing.png",
+    "screenshots/390-writing.png",
+    "screenshots/430-writing.png",
+    "screenshots/768-writing.png",
+    "screenshots/1440-writing.png",
+    "screenshots/320-review.png",
+    "screenshots/390-review.png",
+    "screenshots/430-review.png",
+    "screenshots/768-review.png",
+    "screenshots/1440-review.png",
+    "screenshots/320-advanced-summary.png",
+    "screenshots/320-transcribe-ready.png",
+    "screenshots/390-transcript.png",
+    "screenshots/320-long-writing.png",
+    "screenshots/320-review-expanded.png",
+    "screenshots/zoom-200-writing.png",
+    "screenshots/zoom-200-review.png",
+    "screenshots/zoom-200-sharing.png",
+    "screenshots/zoom-200-actions.png"
+  ],
+  "observations": [
+    "The mic control, draft status and Save are inside the writing border; short writing and Save fit together at every captured width.",
+    "The composer starts at 150px; actual pointer resizing increased it to 222px and subsequent typing preserved that height.",
+    "The speech dropdown shows the existing mixed Hindi/English/Hinglish mode selected; Transcribe remains explicit.",
+    "Demo text is visible before Record and the returned transcript is labelled fictional and independent.",
+    "Story style and language share one labelled native-select row; the copy is labelled Words to retell with original-preservation guidance.",
+    "Collapsed story/advanced controls reduce vertical chrome, and selected named requirements stay visible near Create story.",
+    "Create story and Sharing details sit together without clipping at 320px; exact fields are available on expansion.",
+    "Hindi, long writing and the expanded excerpt remain readable; original text is not truncated.",
+    "Native 200% page zoom preserves readable controls and normal document scrolling."
+  ],
+  "viewportWidths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "nativeZoomPercent": 200,
+  "physicalDeviceVerified": false,
+  "screenReaderVerified": false,
+  "newTesterVerified": false,
+  "realSpeechAccuracyVerified": false,
+  "paidRequests": 0
+}

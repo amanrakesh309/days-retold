@@ -1,0 +1,30 @@
+{
+  "observedAtUTC": "2026-12-25T22:57:50.568144+00:00",
+  "method": "Read-only native Chrome inspection of official Sarvam usage views after the single retry. No playground, key/billing page, model call, SDK or export used.",
+  "translation": {
+    "page": "https://indus.sarvam.ai/usage",
+    "displayedPeriod": "2026-11-27 through 2026-12-26",
+    "displayedResult": "No usage in this period",
+    "refreshedOnce": true,
+    "matchingTranslationUsageObserved": false,
+    "actualDebitCredits": null,
+    "limit": "Only reported usage is displayed; no entry is not proof of zero or final charge. The provider error confirms a rejected credential, not successful translation."
+  },
+  "story": {
+    "page": "https://indus.sarvam.ai/token-factory/usage",
+    "inputTokens": 473,
+    "cachedInputTokens": 0,
+    "outputTokens": 235,
+    "displayedSpendINR": "0.01",
+    "displayPrecision": "Rounded dashboard display; unchanged from the previous review, not an exact invoice."
+  },
+  "applicationBudget": {
+    "newRetryHoldCredits": "2.792",
+    "priorHoldCredits": "2.93494",
+    "cumulativeHeldCredits": "5.72694",
+    "heldAmountsAreNotConfirmedProviderCharges": true,
+    "stopped": true
+  },
+  "accountBalancesKeysIdentityRequestIdsOrContentRecorded": false,
+  "furtherProviderRequests": 0
+}

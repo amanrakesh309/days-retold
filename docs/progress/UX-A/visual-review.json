@@ -1,0 +1,45 @@
+{
+  "basis": "Actual packaged-app screenshots opened for visual inspection; fictional data only. Automated overflow checks cover all captures.",
+  "inspected": [
+    "screenshots/320-saved.png",
+    "screenshots/390-saved.png",
+    "screenshots/430-saved.png",
+    "screenshots/768-saved.png",
+    "screenshots/1440-saved.png",
+    "screenshots/320-diary.png",
+    "screenshots/1440-diary.png",
+    "screenshots/390-editing.png",
+    "screenshots/320-clear-confirmation.png",
+    "screenshots/zoom-200-saved-heading.png",
+    "screenshots/zoom-200-saved-actions.png",
+    "screenshots/zoom-200-editing.png",
+    "screenshots/zoom-200-clear-confirmation.png"
+  ],
+  "observed": [
+    "Saved entry uses a compact heading and a visible Edit control.",
+    "Twist this is the only filled task action; New entry is outlined and Done is tertiary.",
+    "Saved prose and the focused editing textarea are visually distinct.",
+    "Actions wrap at 320px and 390px without horizontal clipping.",
+    "Diary options keeps global clear away from the task actions while retaining the shared-profile notice.",
+    "Confirmation controls remain visible at 320px and native 200% zoom.",
+    "Hindi appears without clipped vowel marks in the inspected saved/edit states."
+  ],
+  "automatedChecks": {
+    "layoutWidths": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "minimumSavedActionTargetCSSPixels": 44,
+    "nativeZoomPercent": 200,
+    "processingRequestsInCapture": 0,
+    "externalRequestsInCapture": 0
+  },
+  "limitations": [
+    "Chromium viewport checks are not physical-device tests.",
+    "No screen-reader or new-tester evaluation.",
+    "No live model, real transcription or audio-quality verification."
+  ]
+}

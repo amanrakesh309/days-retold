@@ -1,0 +1,67 @@
+{
+  "baselineSourceCount": 331,
+  "unchangedOtherBaselineSources": 326,
+  "updatedExistingSourceCount": 5,
+  "guard": "SHA-256 matched original working-tree snapshot immediately before each existing-file transfer; new paths required absence.",
+  "otherThreadServersRestarted": false,
+  "serverSourcesEdited": false,
+  "globalStylesheetEdited": false,
+  "oldLiveScopesEdited": false,
+  "records": [
+    {
+      "path": "web/src/book/FantasyReader.tsx",
+      "beforeSha256": "702aac52ec2582b5c6ae6b3ae74d1a68b1cabbce25d4ba9486f8bcc8314697d4",
+      "afterSha256": "8d19a6aa165c07623368fe1fb25d6837c33ebdb31cbe9e50beba9f559144edd1"
+    },
+    {
+      "path": "web/src/diary/StoryFlow.tsx",
+      "beforeSha256": "484f8d58f99f57edc08da956e977ef3b6654a6d5fd2b84c9f489e490be8307d4",
+      "afterSha256": "bce5a631e7c267e9cee94e86ab0fc3d5d4784e4acac3dd78170166ff206e5db6"
+    },
+    {
+      "path": "web/src/player/reading/ReaderExperience.test.tsx",
+      "beforeSha256": "7446bd8d81b47499d89058a551350383d58ca9e5b5aaf5d1c9ca70715b9065db",
+      "afterSha256": "500b291cf4fe6ff5f5acd128a479de17941678f18c023cfec73299324a72d491"
+    },
+    {
+      "path": "web/src/player/reading/ReaderExperience.tsx",
+      "beforeSha256": "0746b7c69450afffebb862935293382ea998989e54e1e1409c5c9c74e2fea7c7",
+      "afterSha256": "de22591c1330f5bd5c987c7c714e711d1c4c800d482f6dceba1ba4dc1b5d9875"
+    },
+    {
+      "path": "web/e2e/p7-local-translation.spec.ts",
+      "beforeSha256": "b97cb4a42be1651f56474cf9d7f2467965c0b4ee142d1379a3f5f4bec17cb48f",
+      "afterSha256": "686d470048c7a7199e89c6234866311566ded91fabb5c1646a031c5a3336667b"
+    },
+    {
+      "path": "web/src/player/reading/reader-polish.css",
+      "beforeSha256": null,
+      "afterSha256": "6474dd01e2ed1bcd2cc0c4b663db4edd6d53164bbf18c04beab5ff72e5a731eb"
+    },
+    {
+      "path": "web/e2e/reader-polish.spec.ts",
+      "beforeSha256": null,
+      "afterSha256": "bf923e85fe3118db5d1d608e23d8ff7ed5c5f9ca7d73f9d3095b80f603b2964e"
+    },
+    {
+      "path": "tools/capture-reader-polish.mjs",
+      "beforeSha256": null,
+      "afterSha256": "0174f5a5474b219f73ac7790ad9d00c48cb701e532b1f8c9dea1e85a7c4ca242"
+    },
+    {
+      "path": "tools/run-reader-polish-live.py",
+      "beforeSha256": null,
+      "afterSha256": "f87a722c871fd85fd4775ca1fd58c110d9c52e9393a4c8f0fe021b43a1350869"
+    },
+    {
+      "path": "tools/run-reader-polish-live.test.py",
+      "beforeSha256": null,
+      "afterSha256": "aa966cc657620b04ea85947096a3c1a12d336c37eee41d4a51d721a38d8ab463"
+    },
+    {
+      "path": "docs/progress/UX-C/live-test-inputs.json",
+      "beforeSha256": null,
+      "afterSha256": "99ca1f43e9bd15bd7bcb786d96586beaceaed5b92e4539bdfb1401627bcae764"
+    }
+  ]
+}

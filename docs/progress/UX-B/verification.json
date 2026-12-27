@@ -1,0 +1,64 @@
+{
+  "phase": "UX-B plus recording clarity from UX-03",
+  "findings": [
+    "UX-03",
+    "UX-04",
+    "UX-05",
+    "UX-06"
+  ],
+  "artifactSha256": "dc9d64ab36f360b35678f1f79525fd2be6477f238dd89e8c43d36a3148b1f135",
+  "mode": "mock / loopback fixtures and intercepted fictional responses",
+  "junit": {
+    "files": 32,
+    "tests": 178,
+    "failures": 0,
+    "errors": 0
+  },
+  "vitest": {
+    "files": 35,
+    "passed": 297
+  },
+  "playwright": {
+    "startTime": "2026-12-27T16:44:27.459Z",
+    "duration": 57144.76,
+    "expected": 80,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedScenariosPassed": 13,
+  "captures": 46,
+  "newPaidRequests": 0,
+  "sarvamCredits": 0,
+  "physicalMicrophoneVerified": false,
+  "liveTranscriptionVerified": false,
+  "physicalDeviceVerified": false,
+  "newTesterVerified": false,
+  "manualResize": {
+    "before": 150,
+    "resized": 222,
+    "afterTyping": 222,
+    "actualPointerDrag": true
+  },
+  "changes": {
+    "web/e2e/p2-story.spec.ts": "1aa6f01ad0ed94a998ad6e378010e45288be09395708a1a287efa25a3a3f9b43",
+    "web/e2e/p5.spec.ts": "788348b443a9ab34edaabb65ac125f00b54ae72c012183f28e6e179d52cfbd52",
+    "web/src/diary/EntryEditor.tsx": "9f3878c60a322fbdb097882861927d0704380517662d0ed41a8d5edb81156fe4",
+    "web/src/diary/StoryFlow.test.tsx": "ab5a399ca56e28b0db31d372032ae3379a6017c31d67ed782826b5aa07f085dc",
+    "web/src/diary/StoryFlow.tsx": "484f8d58f99f57edc08da956e977ef3b6654a6d5fd2b84c9f489e490be8307d4",
+    "web/src/diary/Today.tsx": "9bd48e363e8c7caea04b514fd55a824b2014d3cbdfb9ea8a7c021632fb83ab7c",
+    "web/src/player/reading/ReaderExperience.test.tsx": "7446bd8d81b47499d89058a551350383d58ca9e5b5aaf5d1c9ca70715b9065db",
+    "web/src/player/recording/RecordingPanel.test.tsx": "b13b49151502c5f33f1f5cf948249b71f13a5480087aa0c351d1e84602b2dd8b",
+    "web/src/player/recording/RecordingPanel.tsx": "5e79cbfd62b76bc243c3dc26103f36bb9d9a37c56d875c1d7e8c1194469c3b7c",
+    "web/src/player/recording/recording.css": "d470151d3310d62af388ce406923416da79c66fe2719f91dc3702e504c49b56b",
+    "web/e2e/p7-offline-book.spec.ts": "e6694a08e4bf724557282fb34db74677e584d833ba111e6f22bf1b7b57554db7",
+    "web/e2e/saved-entry.spec.ts": "2276e94328bc50e77d3521032275e0e11dadb03a76f8c1ddb081f6d1b3557e73",
+    "web/src/components/GrowingTextarea.tsx": "f2793edbbb8155edb26937b47c68e872933a9ff78610b13a16befd4581db06bc",
+    "web/src/diary/composer.css": "65c6ac4f31df8a93a62da054702597023050b2a8104308bc3785d14efbb8bddd",
+    "web/src/diary/story-review.css": "170b876636e5804508129b9fa3abbae419368c389007c9dc3499b24573871cf2",
+    "web/e2e/composer-review.spec.ts": "2005c4e438083a7a5dcfd180377d8a07a3699e44f3f5353d7c204a8f5293d7b4",
+    "tools/capture-composer-polish.mjs": "c9905b3b85051630dcc1762f815d90603123fba8f99ee56f6483358bff2efe37"
+  },
+  "sharedRuntimeOrBuildArtifactsChanged": false,
+  "otherSnapshotFilesUnchanged": 313
+}

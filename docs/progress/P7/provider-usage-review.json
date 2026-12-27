@@ -1,0 +1,55 @@
+{
+  "observationDateUTC": "2026-12-25",
+  "method": "Read-only inspection of official Sarvam API Usage, Token Factory Usage and Monitor Logs in owner-authenticated Google Chrome. No playground, SDK, key-page access, account change or new processing request.",
+  "story": {
+    "provider": "sarvam",
+    "model": "sarvam-105b",
+    "matchingLogRows": 1,
+    "providerHttpStatus": 200,
+    "providerLogTimeIST": "2026-12-26 01:54:15",
+    "inputTokens": 473,
+    "outputTokens": 235,
+    "cachedInputTokens": 0,
+    "providerReportedTotalDurationMs": 980,
+    "displayedSpendINR": "0.01",
+    "displayPrecision": "Two decimal places; dashboard rounded display, not an invoice or exact ledger debit.",
+    "publicInputINRPerMillion": "10",
+    "publicOutputINRPerMillion": "25",
+    "computedCostINRExGST": "0.010605",
+    "exactProviderDebitINR": null,
+    "applicationReservationCredits": "0.14294",
+    "correlation": "The sole successful model row and its time correspond to the earlier approved story; no private key label, request ID or content retained."
+  },
+  "translation": {
+    "apiUsageURL": "https://indus.sarvam.ai/usage",
+    "displayedPeriod": "2026-11-27 through 2026-12-26",
+    "displayedResult": "No usage in this period",
+    "refreshedOnce": true,
+    "matchingUsageEntryObserved": false,
+    "exactProviderDebitINR": null,
+    "conclusion": "No matching charge was displayed at inspection. This does not establish zero charge, receipt, failure cause or final billing.",
+    "appHttpStatus": 503,
+    "applicationReservationCredits": "2.792",
+    "attempts": 1,
+    "retries": 0
+  },
+  "budget": {
+    "cumulativeApplicationReservedIntegrationCredits": "2.93494",
+    "operationCount": 2,
+    "stopped": true,
+    "stopReason": "UNCERTAIN_DEBIT",
+    "resetOrReconciled": false
+  },
+  "publicRateSource": "https://docs.sarvam.ai/api/getting-started/pricing",
+  "usagePages": [
+    "https://indus.sarvam.ai/token-factory/usage",
+    "https://indus.sarvam.ai/token-factory/monitor/logs"
+  ],
+  "privacy": {
+    "contentExported": false,
+    "personalScreenshotCaptured": false,
+    "credentialsInspected": false,
+    "accountBalanceRecorded": false,
+    "personalOrOrganisationIdentifiersRecorded": false
+  }
+}

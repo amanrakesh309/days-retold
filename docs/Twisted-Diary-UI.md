@@ -51,6 +51,10 @@ flowchart TD
 
 In the public sample, show **Sample · saved scenes and audio** throughout. A preview of a sample feature must never imply that a visitor’s own words were transcribed or narrated. Public visitors can write locally. When live services are unavailable, replace the paid action with a clear explanation and a route to the sample.
 
+Fantasy review also offers **Keep a named detail in this story**, initially off. Selecting it reveals **Name to keep** (80 characters) and **Detail kind** (Person, Place or Object). Explain that the exact name must be in the reviewed excerpt or an included approved detail; the returned fact still needs review. Show the name/kind in the exact outgoing fields, never fill a name automatically or restore an old requirement without review, and omit this choice from comedy. A result that misses the requirement shows an actionable error and leaves the previous preview available. These controls never start generation or accept memory by themselves.
+
+Associate kind-specific help with both the name and kind controls: Place asks for a physical location in the fantasy scene and a fact grounded there; Person asks for a character; Object asks for a tangible item. State that the model can miss the intended meaning, so the writer reviews the scene and proposed fact before adding the chapter. This help changes no outgoing field and creates no memory.
+
 ### Reader detail · Listen to this scene
 
 Keep playback inside the paper reader, immediately below the last sentence and above translation and memory review. The chapter title, prose and **Add to my book** remain available while audio loads. On mobile, keep controls in the document flow so they never cover the story. On desktop keep them aligned with the text column.

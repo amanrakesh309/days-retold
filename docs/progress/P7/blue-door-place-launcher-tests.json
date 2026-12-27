@@ -1,0 +1,57 @@
+{
+  "pass": true,
+  "totalPythonPassed": 108,
+  "suites": [
+    {
+      "file": "tools/estimate-usage.test.py",
+      "passed": 5,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-story.test.py",
+      "passed": 6,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-translation.test.py",
+      "passed": 3,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-translation-retry.test.py",
+      "passed": 6,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-hindi-key-retry.test.py",
+      "passed": 7,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-transcription.test.py",
+      "passed": 9,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-one-comedy.test.py",
+      "passed": 10,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-blue-door.test.py",
+      "passed": 32,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-blue-door-retry.test.py",
+      "passed": 13,
+      "exitCode": 0
+    },
+    {
+      "file": "tools/run-blue-door-contract-retry.test.py",
+      "passed": 17,
+      "exitCode": 0
+    }
+  ],
+  "scope": "Fictional credentials, ledgers and mocked child/network processes only; no real paid calls."
+}

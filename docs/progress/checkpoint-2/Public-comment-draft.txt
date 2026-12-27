@@ -1,0 +1,5 @@
+Days Retold — Checkpoint 2 demo (local P7 progress)
+
+A fictional English dry-comedy retelling generated with Sarvam 105B. This 15-second clip shows the original entry and genuine saved result reopening after reload. Narration is disabled. The demo was recorded from local P7 work; this P6 commit remains unchanged.
+
+https://github.com/user-attachments/assets/66da8fd2-c538-472b-b657-b9c3be53dedc

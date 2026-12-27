@@ -1,0 +1,62 @@
+{
+  "artifactSha256": "934e193fee3b18ce8800e6b6739486667df7550c1dd2c1ed45bdd899434a9f01",
+  "checks": [
+    {
+      "case": "private unapproved check",
+      "pass": true,
+      "exitCode": 0,
+      "safeCode": "BUDGET_REVIEW_APPROVAL_REQUIRED_NO_MUTATION",
+      "springStarted": false,
+      "ledgerProvisioned": false,
+      "providerRequests": 0
+    },
+    {
+      "case": "unapproved apply",
+      "pass": true,
+      "exitCode": 1,
+      "safeCode": "BUDGET_REVIEW_APPROVAL_REQUIRED",
+      "springStarted": false,
+      "ledgerProvisioned": false,
+      "providerRequests": 0
+    },
+    {
+      "case": "public permissions",
+      "pass": true,
+      "exitCode": 1,
+      "safeCode": "BUDGET_REVIEW_INVALID",
+      "springStarted": false,
+      "ledgerProvisioned": false,
+      "providerRequests": 0
+    },
+    {
+      "case": "unknown secret field",
+      "pass": true,
+      "exitCode": 1,
+      "safeCode": "BUDGET_REVIEW_INVALID",
+      "springStarted": false,
+      "ledgerProvisioned": false,
+      "providerRequests": 0
+    },
+    {
+      "case": "approved metadata check does not open ledger",
+      "pass": true,
+      "exitCode": 0,
+      "safeCode": "BUDGET_REVIEW_METADATA_READY_NO_MUTATION",
+      "springStarted": false,
+      "ledgerProvisioned": false,
+      "providerRequests": 0
+    },
+    {
+      "case": "approved apply does not provision missing ledger",
+      "pass": true,
+      "exitCode": 1,
+      "safeCode": "SPENDING_UNAVAILABLE",
+      "springStarted": false,
+      "ledgerProvisioned": false,
+      "providerRequests": 0
+    }
+  ],
+  "scope": "Actual packaged PropertiesLauncher invokes only the standalone review main, with disposable metadata and missing fictional ledger paths. No real key or live budget opened/changed. Successful review mutation is covered by JUnit on disposable ledgers.",
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0
+}

@@ -1,0 +1,235 @@
+{
+  "pass": true,
+  "source": "Fresh isolated source copy; no prior build outputs or installed node_modules",
+  "command": [
+    "./gradlew",
+    "--offline",
+    "clean",
+    "check",
+    "bootJar",
+    "--console=plain"
+  ],
+  "dependencyCacheReused": true,
+  "npmCacheSharedByTemporarySymlink": true,
+  "npmOffline": true,
+  "sarvamKeyUnset": true,
+  "liveSessionUnset": true,
+  "junitPassed": 157,
+  "junitFailures": 0,
+  "junitErrors": 0,
+  "junitSkipped": 0,
+  "junitSuites": [
+    {
+      "suite": "com.twisteddiary.access.LiveAdmissionHttpTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.access.LiveStartupTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.access.PaidDispatchTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.ContractSerializationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.FoundationHttpTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.LocalFixtureServicesHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.LoginRateLimitHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.NarrationRequestValidatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.OperatorSessionHttpTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.ProcessingSecurityHttpTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.RehearsalSecurityHttpTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.RestrictedFixtureServicesHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.RestrictedStoryHttpTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.api.StoryHttpTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.budget.BudgetReviewTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.budget.PriceBoundsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.budget.SpendingLedgerTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.config.ProfileIsolationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.live.LiveSessionTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.providers.FictionalBookSequenceTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.providers.FictionalProvidersTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.providers.FixtureServicesTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.providers.LocalStoryTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.providers.sarvam.SarvamFailureClassifierTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.speech.NarrationPlannerTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "candidateBytes": 36287358,
+  "candidateSha256": "9a657e3bc341c9c9839be517a93545b529922890a601b4360ad10cdbd8e8bf64",
+  "originalJarUnchanged": true,
+  "realPaidRequests": 0,
+  "creditsUsed": "0",
+  "initialBuildIssue": "Offline npm cache initially resolved inside temporary copy; corrected to shared local dependency cache, then clean build repeated.",
+  "vitestPassed": 275,
+  "vitestFilesPassed": 35,
+  "typecheckPassed": true,
+  "productionFrontendBuildPassed": true,
+  "providerStubTestsPassed": 1,
+  "redGreenPromptChecks": {
+    "beforeFix": "Two focused prompt-contract tests failed on the old instructions",
+    "afterFix": "Both adapter suites pass with the clarified instructions"
+  },
+  "temporarySourceCopyRemoved": true
+}

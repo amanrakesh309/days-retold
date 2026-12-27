@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "command": [
+    "./gradlew",
+    "clean",
+    "check",
+    "bootJar",
+    "--console=plain"
+  ],
+  "source": "fresh temporary source copy",
+  "priorBuildOutputs": false,
+  "priorNodeModules": false,
+  "dependencyDownloadCacheReused": true,
+  "artifactBytes": 36271736,
+  "artifactSha256": "2be1dba87a0f68ab5cad1a128718e3016a3b4c0a588257b5a22b89c6ee55d135",
+  "temporaryCopyRemovedAfterBuild": true
+}

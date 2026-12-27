@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "stats": {
+    "startTime": "2026-12-26T19:42:25.602Z",
+    "duration": 12784.271999999999,
+    "expected": 64,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "candidateSha256": "9a657e3bc341c9c9839be517a93545b529922890a601b4360ad10cdbd8e8bf64",
+  "baseURL": "http://127.0.0.1:18092",
+  "serverProfile": "mock",
+  "realKeySupplied": false,
+  "realPaidRequests": 0,
+  "screenshotFiles": [
+    "blue-door-detail-1440.png",
+    "blue-door-detail-320.png",
+    "blue-door-detail-390.png",
+    "blue-door-no-detail-1440.png",
+    "blue-door-no-detail-320.png",
+    "blue-door-no-detail-390.png"
+  ],
+  "mockServerStopped": true,
+  "initialBrowserFailure": "Restricted Chromium launch aborted; rerun with required local process permissions.",
+  "scope": "Packaged mock and intercepted fictional responses; no live model-quality claim."
+}

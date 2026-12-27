@@ -1,0 +1,39 @@
+{
+  "status": "OWNER_APPROVED_SETUP_VERIFIED_AWAITING_PRIVATE_KEY_ENTRY",
+  "approvedIntegrationCredits": 1,
+  "approvedProviderCalls": 1,
+  "approvedServices": [
+    "STORY"
+  ],
+  "billingConfirmedByOwner": "standard public pricing; no special minimums",
+  "artifactSha256": "2be1dba87a0f68ab5cad1a128718e3016a3b4c0a588257b5a22b89c6ee55d135",
+  "artifactRebuilt": false,
+  "applicationSourceChangedSincePreviousArtifact": false,
+  "freshCommand": "JAVA_HOME=<Java 21> GRADLE_USER_HOME=$PWD/.gradle-user-home NPM_CONFIG_CACHE=$PWD/.npm-cache ./gradlew check --rerun-tasks --console=plain",
+  "junit": {
+    "tests": 140,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitestPassed": 266,
+  "typecheck": "passed",
+  "productionFrontend": "passed",
+  "launcherUnitTestsPassed": 5,
+  "launcherUnitScope": "Fictional temporary anchor identity/format/permissions/symlinks, grant revocation/no retry, and --check avoiding key prompt/server launch. No real paid client constructed.",
+  "privateExistingLedgerCheck": "passed with zero reserved in all allowances; opened/closed without provider setup",
+  "privateKeyPromptObserved": false,
+  "privateKeyRead": false,
+  "liveProviderClientsConstructed": 0,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "operatorHashPreparation": "observed with fictional password only; no real password configured",
+  "privateFilesIgnoredByGit": true,
+  "personalEntryIncludedInReportFixturesScreenshots": false,
+  "loopbackSecurity": "Existing Secure cookie preserved; hosted HTTPS/persistent-volume recovery remains untested",
+  "initialManualSteps": [
+    "Owner runs python3 tools/run-one-story.py in their own terminal",
+    "Owner enters hidden key and chooses separate hidden temporary operator password",
+    "Owner signs in at /operator; agent runs single approved reviewed story action"
+  ]
+}

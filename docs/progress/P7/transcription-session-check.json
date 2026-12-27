@@ -1,0 +1,22 @@
+{
+  "status": "OPERATOR_VERIFIED_WAITING_FOR_OWNER_PHYSICAL_RECORDING",
+  "observedAtUTC": "2026-12-26T07:40:07.740574+00:00",
+  "ownerChromeOperatorSignInObserved": true,
+  "freshBlankEntryObserved": true,
+  "recordButtonEnabled": true,
+  "newPaidRequests": 0,
+  "sequence": 10,
+  "operationCount": 4,
+  "retainedIntegrationCredits": "8.51894",
+  "additionalCapCredits": "0.5",
+  "services": [
+    "TRANSCRIPTION"
+  ],
+  "operationLimit": 1,
+  "grantUnexpired": true,
+  "scopeUnused": true,
+  "agentReadApiKey": false,
+  "physicalRecordingObserved": false,
+  "anonymousHttpCapabilities": "restricted as expected without the operator cookie",
+  "pending": "Owner must record the fictional Hinglish line and stop without leaving the page; no synthetic recording substituted."
+}

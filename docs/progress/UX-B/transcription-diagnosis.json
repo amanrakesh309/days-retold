@@ -1,0 +1,29 @@
+{
+  "source": "Read-only capabilities GET during diagnosis and fixed-fixture source trace; no secrets or recording content retained.",
+  "userReported": "The same unrelated example is returned each time.",
+  "observedRuntimes": [
+    {
+      "port": 8093,
+      "serverProfile": "mock",
+      "mode": "mock",
+      "transcriptionAllowed": true,
+      "behavior": "The mock transcriber always returns the fixed fictional fixture."
+    },
+    {
+      "port": 8087,
+      "serverProfile": "sarvam",
+      "mode": "restricted",
+      "transcriptionAllowed": false,
+      "operatorLoginAvailable": false,
+      "authenticated": false
+    }
+  ],
+  "sourceTrace": [
+    "server/src/main/java/com/twisteddiary/providers/FictionalProviders.java",
+    "web/src/player/recording/RecordingPanel.tsx",
+    "web/src/api/transcriptions.ts"
+  ],
+  "outcome": "Made the fixed-demo behavior explicit before Record; added the preselected existing mode dropdown and retained explicit Transcribe consent. Real speech requires an enabled authorised Sarvam session. Existing runtimes were not modified.",
+  "newLiveRequests": 0,
+  "liveServiceFailureReproduced": false
+}

@@ -1,0 +1,15 @@
+{
+  "observedAtUTC": "2026-12-25T23:20:05.404326+00:00",
+  "artifactSha256": "934e193fee3b18ce8800e6b6739486667df7550c1dd2c1ed45bdd899434a9f01",
+  "scope": "New success/usage metadata and updated phase summary/guide/report/README; credential-pattern check plus manual content-scope review. No private runtime credential files, personal browser database or raw provider body exported.",
+  "recognisedCredentialFindings": [],
+  "sourceOrTranslationTextInEvidence": false,
+  "accountBalancesIdentityKeyLabelsOrPrefixesRecorded": false,
+  "personalScreenshots": 0,
+  "fullCredentialValueReadByAgent": false,
+  "successProcessingRequests": 1,
+  "additionalProcessingRequestsAfterSuccess": 0,
+  "localSavedReuseObserved": true,
+  "applicationCodeChanged": false,
+  "limits": "Scoped pattern/metadata review only; does not prove every secret absent or certify full translation quality/invoice precision."
+}

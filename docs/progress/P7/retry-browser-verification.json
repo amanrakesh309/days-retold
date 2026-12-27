@@ -1,0 +1,25 @@
+{
+  "artifactSha256": "934e193fee3b18ce8800e6b6739486667df7550c1dd2c1ed45bdd899434a9f01",
+  "pass": true,
+  "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:18092 PLAYWRIGHT_BROWSERS_PATH=$PWD/.browsers npm run test:e2e",
+  "testsPassed": 59,
+  "captures": [
+    "retry-screenshots/paused-390.png",
+    "retry-screenshots/restricted-390.png",
+    "retry-screenshots/paused-1440.png",
+    "retry-screenshots/restricted-1440.png"
+  ],
+  "widthsCSS": [
+    390,
+    1440
+  ],
+  "scope": "Actual packaged mock app, disposable Chromium; Sarvam error states are fictional browser interceptions. New backend machine-code/one-operation/review behavior is tested independently with JUnit and packaged CLI.",
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "browserSeconds": 13.8,
+  "allCapturesVisuallyInspected": true,
+  "visualObservations": [
+    "Preserved fictional source, disabled Hindi control and pause/restricted explanation remain readable.",
+    "No visible clipping or overlapping navigation at 390 and 1440 CSS pixels."
+  ]
+}

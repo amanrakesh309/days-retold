@@ -1,0 +1,22 @@
+{
+  "artifactSha256": "2be1dba87a0f68ab5cad1a128718e3016a3b4c0a588257b5a22b89c6ee55d135",
+  "method": "Direct visual inspection of the actual final PNG files with view_image; browser screenshots from disposable fictional profiles.",
+  "reviewedFiles": [
+    "screenshots/sarvam-restricted-mobile-sample-hindi.png",
+    "screenshots/sarvam-restricted-desktop-operator.png",
+    "screenshots/mock-mobile-operator.png",
+    "screenshots/mock-desktop-sample-hindi.png"
+  ],
+  "widthsCSS": [
+    390,
+    1440
+  ],
+  "observed": [
+    "Unavailable operator explanation and writing/sample links remain legible and reachable.",
+    "Hindi sample has readable text, original-story and diary links, matching local-voice label and Listen control.",
+    "Fictional sample label and local system speech provenance are visible.",
+    "No visible clipping or overlapping controls in these four images."
+  ],
+  "allCaptureOverflowAssertionsPassed": true,
+  "limits": "Four representative images inspected; no physical-device, screen-reader, fresh Sarvam output or subjective audio-quality claim."
+}

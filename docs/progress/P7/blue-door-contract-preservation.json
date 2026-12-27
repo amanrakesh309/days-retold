@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "anchorUnchangedByteForByte": true,
+  "anchorSha256": "cc02995958c389bf757239088c8c9e382977de287cc88b695309aeda45725ff5",
+  "retainedIntegrationCredits": "9.53098",
+  "sequence": 20,
+  "operations": 9,
+  "stopped": false,
+  "stopReason": "NONE",
+  "betaCredits": "0",
+  "demoCredits": "0",
+  "originalJarUnchanged": true,
+  "priorCandidateUnchanged": true,
+  "scopes": [
+    {
+      "scope": "single retry",
+      "state": "stopped",
+      "completedStages": 0,
+      "activeGrant": false,
+      "closedMarker": true,
+      "usedAttemptMarkers": 1,
+      "archivedGrants": 1
+    },
+    {
+      "scope": "four step",
+      "state": "stopped",
+      "completedStages": 0,
+      "activeGrant": false,
+      "closedMarker": true,
+      "usedAttemptMarkers": 1,
+      "archivedGrants": 1
+    }
+  ],
+  "newPaidRequests": 0,
+  "newSarvamCredits": "0",
+  "noLedgerDatabaseOpened": true
+}

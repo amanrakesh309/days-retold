@@ -1,0 +1,171 @@
+{
+  "status": "APPROVED_NAMED_DETAIL_SINGLE_RETRY_PREFLIGHT_PASSED_OWNER_START_PENDING",
+  "observedAtUTC": "2026-12-27T11:38:45.162087+00:00",
+  "approved": true,
+  "pricesConfirmed": true,
+  "baseline": {
+    "sequence": 20,
+    "reserved": 9530980,
+    "operations": 9,
+    "stopped": false,
+    "reason": "NONE"
+  },
+  "additionalCapSubunits": 200000,
+  "overallCeilingSubunits": 9730980,
+  "operationLimit": 1,
+  "stageReservationBoundSubunits": 163860,
+  "actualGrantCeilingSubunits": 9694840,
+  "expectedInputBound": 6273,
+  "billedOutputCapIncludingReasoning": 768,
+  "services": [
+    "STORY"
+  ],
+  "requiredDetail": {
+    "kind": "place",
+    "name": "Blue Door"
+  },
+  "candidateSha256": "57a725acb2e9831d7cf1a4144bc533bd5220c1aee697ca6bc7d7f0fecd091994",
+  "newProviderRequests": 0,
+  "newCreditsUsed": "0",
+  "realKeyRead": false,
+  "realLedgerOpenedForMetadataCheck": true,
+  "anchorBytesUnchanged": true,
+  "oldScopes": [
+    {
+      "scope": "p7-blue-door",
+      "closed": true,
+      "attemptMarkerPreserved": true,
+      "activeGrant": false
+    },
+    {
+      "scope": "p7-blue-door-retry",
+      "closed": true,
+      "attemptMarkerPreserved": true,
+      "activeGrant": false
+    }
+  ],
+  "privateFiles": [
+    "operator.properties",
+    "setup.json"
+  ],
+  "newLiveGrantCreated": false,
+  "serverStarted": false,
+  "keyPromptRun": false,
+  "plaintextOperatorCredentialSaved": false,
+  "tests": {
+    "pass": true,
+    "totalPythonPassed": 108,
+    "newContractRetryPassed": 17,
+    "priorRegressionPassed": 91,
+    "suites": [
+      {
+        "file": "tools/estimate-usage.test.py",
+        "passed": 5,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-story.test.py",
+        "passed": 6,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-translation.test.py",
+        "passed": 3,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-translation-retry.test.py",
+        "passed": 6,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-hindi-key-retry.test.py",
+        "passed": 7,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-transcription.test.py",
+        "passed": 9,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-one-comedy.test.py",
+        "passed": 10,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-blue-door.test.py",
+        "passed": 32,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-blue-door-retry.test.py",
+        "passed": 13,
+        "exitCode": 0
+      },
+      {
+        "file": "tools/run-blue-door-contract-retry.test.py",
+        "passed": 17,
+        "exitCode": 0
+      }
+    ],
+    "scope": "Fictional keys, ledgers and mocked child/network processes only. No real paid traffic."
+  },
+  "packagedParserContracts": [
+    {
+      "mode": "default historical",
+      "fictionalGrantsParsedAndRevoked": 4,
+      "pass": true
+    },
+    {
+      "mode": "--retry historical",
+      "fictionalGrantsParsedAndRevoked": 1,
+      "pass": true
+    },
+    {
+      "mode": "--contract-retry new candidate",
+      "fictionalGrantsParsedAndRevoked": 1,
+      "pass": true
+    }
+  ],
+  "realKeylessChecks": {
+    "checkPlanPassed": true,
+    "existingLedgerCheckPassed": true,
+    "status": {
+      "state": "not_started",
+      "stage": 1,
+      "completedStages": 0,
+      "currentAnchor": {
+        "sequence": 20,
+        "reserved": 9530980,
+        "operations": 9,
+        "stopped": false,
+        "reason": "NONE"
+      },
+      "preparedBaselineMatches": true,
+      "liveApproved": true
+    }
+  },
+  "sourceHashes": {
+    "tools/run-blue-door.py": "cbae745b40b8c892a1b65bc94084720b2d4d974f80c5046dd0949cf91098048f",
+    "tools/run-blue-door-retry.py": "c6db954e2e10623363394b62384b774511e956073d42b4b90f7eb0ba947d48f6",
+    "tools/run-blue-door-contract-retry.py": "4321456e07a9635be4b93b5dbf7545b3e0a57c8ff05ecce8894915c820b133d7",
+    "tools/run-blue-door-contract-retry.test.py": "a3f5a482d41c3552a5b38a5837b4bb690efb7b9357dc8b8929ccd30baf92abb1",
+    "tools/verify-blue-door-contract.py": "794945213cc9442b812be39f487cdc3801cd54339c80aecac8dfeb84eaabeeab",
+    "docs/progress/P7/blue-door-contract-retry-inputs.json": "e64780fa7ef292aa140007f1d6b1c7e49c39586cac0022e705c3cf199af79702"
+  },
+  "applicationBuildRepeated": false,
+  "candidateUnchangedFromOfflineFix": true,
+  "newCandidateReplacedReader": false,
+  "staticAudit": "No material blockers found; static review only, no independent model or paid traffic verification.",
+  "committed": false,
+  "pushed": false,
+  "scope": "Exactly one manually reviewed English fantasy generation for the first fictional Blue Door entry with explicit requiredDetail; no automatic dispatch/retry or other service.",
+  "timingEstimateMinutesAfterSignIn": [
+    5,
+    10
+  ],
+  "storyTransportTimeoutSeconds": 30,
+  "liveQualityVerified": false,
+  "exactProviderDebitKnown": false
+}

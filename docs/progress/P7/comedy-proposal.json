@@ -1,0 +1,71 @@
+{
+  "status": "OFFLINE_PROPOSAL_NOT_SPENDING_APPROVAL",
+  "observedAtUTC": "2026-12-26T07:56:08.091070+00:00",
+  "approved": false,
+  "purpose": "One English dry-comedy retelling of the existing pasta original.",
+  "service": "STORY",
+  "model": "sarvam-105b",
+  "style": "comedy",
+  "language": "en-IN",
+  "operationLimit": 1,
+  "retries": 0,
+  "proposedAdditionalIntegrationCapCredits": "0.5",
+  "retainedIntegrationCredits": "9.00894",
+  "absoluteProposedCeilingCredits": "9.50894",
+  "baselineOperations": 5,
+  "baselineSequence": 12,
+  "billedOutputTokenCapIncludingReasoning": 768,
+  "outgoingUserFields": [
+    "excerpt",
+    "style",
+    "language"
+  ],
+  "bookContextSent": false,
+  "fictionalOfflineCases": [
+    {
+      "case": "ascii2000",
+      "completeSerializedInputBound": 5715,
+      "reservationSubunits": 152700
+    },
+    {
+      "case": "devanagari2000",
+      "completeSerializedInputBound": 9715,
+      "reservationSubunits": 232700
+    },
+    {
+      "case": "astral2000",
+      "completeSerializedInputBound": 11715,
+      "reservationSubunits": 272700
+    },
+    {
+      "case": "quotes2000",
+      "completeSerializedInputBound": 11715,
+      "reservationSubunits": 272700
+    },
+    {
+      "case": "backslashes2000",
+      "completeSerializedInputBound": 11715,
+      "reservationSubunits": 272700
+    },
+    {
+      "case": "newline1999plusA",
+      "completeSerializedInputBound": 9713,
+      "reservationSubunits": 232660
+    }
+  ],
+  "largestObservedFictionalReservationCredits": "0.2727",
+  "largestObservedFictionalPublicCostINRExGST": "0.13635",
+  "boundBasis": "Current SarvamRehearsal.storyBound: complete serialized request bytes plus 1024; max 768 output tokens; twice public PAYG rate. Six maximum-length fictional inputs, no personal excerpt. This is measured fixture evidence, not a proof over every legal Unicode input.",
+  "actualReviewedPastaRequestBoundComputed": false,
+  "exactRequestBoundRequiredBeforeDispatch": true,
+  "priceSource": "https://docs.sarvam.ai/api/getting-started/pricing",
+  "priceInputINRPerMillion": "10",
+  "priceOutputINRPerMillion": "25",
+  "priceExcludesGST": true,
+  "artifactSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "newPaidProviderRequests": 0,
+  "realKeyRead": false,
+  "newLiveGrantOrPaidClientCreated": false,
+  "ledgerChanged": false,
+  "scope": "Proposal only. One future reviewed request requires explicit approval. Fictional Java count helper used no Spring context or provider transport and was removed with its temporary directory."
+}

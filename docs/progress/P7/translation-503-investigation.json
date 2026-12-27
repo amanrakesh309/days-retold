@@ -1,0 +1,63 @@
+{
+  "status": "OFFLINE_INVESTIGATION_COMPLETE_ORIGINAL_CAUSE_UNCONFIRMED_RETRY_AWAITING_APPROVAL",
+  "artifactSha256": "934e193fee3b18ce8800e6b6739486667df7550c1dd2c1ed45bdd899434a9f01",
+  "originalAppHttpStatus": 503,
+  "originalUpstreamCauseRecovered": false,
+  "extraProcessingRequests": 0,
+  "apiKeysReadByAgent": false,
+  "contracts": {
+    "mayuraEndpointModelAndFieldsMatch": true,
+    "sourceUTF16Units": 698,
+    "documentedMayuraMaximumCharacters": 1000,
+    "sameKeyDocumentedForChatAndTranslation": true,
+    "403MayMeanInvalidApiKey": true,
+    "503MayMeanRateLimit": true
+  },
+  "networkProbe": {
+    "dnsResolved": true,
+    "certificateAndHostnameVerified": true,
+    "tlsProtocol": "TLSv1.3",
+    "elapsedMs": 654,
+    "httpRequests": 0,
+    "credentialOrTextSent": false,
+    "scope": "Current Java 21 handshake only; does not establish the earlier network conditions or model access."
+  },
+  "fictionalCases": [
+    "698-unit English scene produces a valid native Hindi adapter response",
+    "Grant closure after reservation permits the one in-flight response",
+    "Documented 403 key and 503 rate errors have distinct safe categories",
+    "Unknown/duplicate/oversized/non-JSON errors never escape as diagnostic text",
+    "Concurrent small requests cannot exceed the one-operation ceiling",
+    "Reviewed continuation keeps all reserved totals and old UNCERTAIN operation",
+    "Stale/expired/public/unapproved reviews cannot continue spending",
+    "Receipt write failure re-pauses and retains totals"
+  ],
+  "realState": {
+    "anchorSequence": 4,
+    "operationCount": 2,
+    "integrationHeldCredits": "2.93494",
+    "stopped": true,
+    "stopReason": "UNCERTAIN_DEBIT",
+    "changed": false
+  },
+  "preparedProposal": {
+    "approved": false,
+    "service": "TRANSLATION",
+    "model": "mayura:v1",
+    "operationLimit": 1,
+    "maximumNewIntegrationCredits": 3,
+    "forecastNewReservationCredits": "2.792",
+    "forecastCumulativeCredits": "5.72694",
+    "maximumCumulativeCredits": "5.93494",
+    "retainAllPriorReservationsRequired": true,
+    "ownerHiddenKeyEntryAndChromeLoginRequired": true
+  },
+  "providerSources": [
+    "https://docs.sarvam.ai/api-reference/text/translate-text",
+    "https://docs.sarvam.ai/api-reference/authentication",
+    "https://docs.sarvam.ai/api/getting-started/errors-troubleshooting",
+    "https://docs.sarvam.ai/api/getting-started/pricing"
+  ],
+  "approvalPlan": "translation-retry-plan.md",
+  "limits": "No root-cause assertion, no provider receipt or charge confirmation for the earlier translation, no real continuation or retry, no Pro/narration or account changes."
+}

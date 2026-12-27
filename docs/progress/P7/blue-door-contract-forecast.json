@@ -1,0 +1,18 @@
+{
+  "status": "OFFLINE_FORECAST_NOT_APPROVAL",
+  "artifactSha256": "57a725acb2e9831d7cf1a4144bc533bd5220c1aee697ca6bc7d7f0fecd091994",
+  "requestFixture": "book-sequence.json first English fantasy; fixed world; explicit requiredDetail place / Blue Door; no other continuity",
+  "inputTokenBound": 6273,
+  "maximumBilledOutputTokens": 768,
+  "reservedSubunits": 163860,
+  "additionalReservationCredits": "0.16386",
+  "retainedExistingCredits": "9.53098",
+  "forecastCumulativeReservedCredits": "9.69484",
+  "rates": "Existing reviewed 20 subunits/input-bound token and 50/output token; conservative reservation, not measured provider debit.",
+  "springStarted": false,
+  "providerClientConstructed": false,
+  "ledgerOpened": false,
+  "newPaidRequests": 0,
+  "newPaidRetryApproved": false,
+  "note": "Old used launchers remain pinned to old artifacts and must not be reused. A separate reviewed one-use scope and fresh bounded approval are required before live work."
+}

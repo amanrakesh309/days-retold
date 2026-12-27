@@ -1,0 +1,22 @@
+{
+  "observedAtUTC": "2026-12-25T22:36:49.350702+00:00",
+  "status": "REVIEW_APPLIED_NO_RETRY_SENT_OPERATOR_SIGN_IN_REQUIRED_IN_CHROME",
+  "artifactSha256": "934e193fee3b18ce8800e6b6739486667df7550c1dd2c1ed45bdd899434a9f01",
+  "ownerApprovedAdditionalIntegrationCredits": 3,
+  "service": "TRANSLATION",
+  "operationLimit": 1,
+  "reviewApplied": true,
+  "retainedCredits": "2.93494",
+  "anchorSequence": 5,
+  "operations": 2,
+  "stopped": false,
+  "reason": "NONE",
+  "liveGrantActive": true,
+  "retryAttemptMarkerExists": false,
+  "paidRetryRequests": 0,
+  "chromeObserved": "Saved English reader has Hindi disabled; operator route shows sign-in form. Username entered, password left for owner.",
+  "keyOrPasswordValueInspected": false,
+  "browserSecurityWarningsBypassed": false,
+  "personalScreenshotCaptured": false,
+  "pending": "Owner enters existing temporary operator password on the exact 127.0.0.1 operator page. No new spending approval is required."
+}

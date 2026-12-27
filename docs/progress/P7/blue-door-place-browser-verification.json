@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "artifactSha256": "a1eb242a7a2b943f5ab7e563c49a4fbd820ad96d714185826db864df01ee8417",
+  "stats": {
+    "startTime": "2026-12-27T15:02:05.481Z",
+    "duration": 14221.768,
+    "expected": 67,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "serverProfile": "mock",
+  "disposableBrowserProfiles": true,
+  "realPaidRequests": 0,
+  "newSarvamCredits": "0",
+  "realApiKeyAndLiveSessionUnset": true,
+  "mockServerStopped": true,
+  "screenshots": [
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-memory-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-memory-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preserved-comedy-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preserved-comedy-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preview-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-preview-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-rollback-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/physical-blue-door-rollback-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-320.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-390.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-review-430.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-unmet-1440.png",
+    "docs/progress/P7/blue-door-place-screenshots/required-named-detail-unmet-390.png"
+  ],
+  "audioFixture": "One silent synthetic WAV used solely to assert byte-preserving cache behavior; no narration or audio quality verification."
+}

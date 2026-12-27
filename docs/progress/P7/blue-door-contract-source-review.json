@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "sourceFilesCompared": 256,
+  "sourceFingerprintSha256": "1eb845838ff5ece4f67de09fe982e114eafdd60d87737ccd380238f9761dff51",
+  "sourceMatchesIsolatedBuildCopy": true,
+  "fictionalExcerptAndSettingAbsentFromMockServerLog": true,
+  "privacyScope": "Exact known marker check in this run\u2019s mock server log; not an exhaustive secret/content audit. No real credential values were read.",
+  "versions": {
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "dexie": "4.4.7",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.1",
+    "java": "openjdk 21.0.13.0.3 2026-10-24",
+    "node": "v26.12.1",
+    "npm": "11.20.0",
+    "python": "Python 3.15.2",
+    "gradle": "9.8.2",
+    "springBoot": "4.2.1"
+  },
+  "staticAudit": "Independent read-only audit found no material issue; no model or paid traffic verification."
+}

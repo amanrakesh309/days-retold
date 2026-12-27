@@ -1,0 +1,47 @@
+{
+  "artifactSha256": "e8e37232dba2d44e51cb6e76af965e740dd0ed35df0dd047cba73ad4223fafef",
+  "checks": {
+    "junit": {
+      "passed": 178,
+      "failed": 0,
+      "skipped": 0
+    },
+    "vitest": {
+      "passed": 297,
+      "failed": 0,
+      "files": 35
+    },
+    "typecheck": "passed",
+    "productionFrontend": "passed",
+    "combinedJar": "passed",
+    "browser": {
+      "startTime": "2026-12-27T17:16:38.637Z",
+      "duration": 55628.516,
+      "expected": 82,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "packagedProfileScenarios": 13,
+    "packagedAllPassed": true,
+    "liveLauncherTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "keylessLivePreflight": "passed; no grant or reservation change",
+    "screenshots": 43
+  },
+  "paidRequestsThisPass": 0,
+  "sarvamCreditsThisPass": 0,
+  "physicalDevices": false,
+  "liveQualityVerified": false,
+  "liveSessionStatus": "prepared; waiting for owner-terminal key entry and login",
+  "liveAdditionalIntegrationCreditCap": 10,
+  "liveOperationLimit": 7,
+  "otherThreadApps": {
+    "8087": "restricted sarvam, unchanged",
+    "8093": "mock, unchanged"
+  },
+  "newMockPreviewPort": 18147,
+  "newLiveSessionPort": 18157
+}

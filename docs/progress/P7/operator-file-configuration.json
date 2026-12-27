@@ -1,0 +1,14 @@
+{
+  "artifactSha256": "2be1dba87a0f68ab5cad1a128718e3016a3b4c0a588257b5a22b89c6ee55d135",
+  "configuration": "Actual packaged sarvam profile loads operator.properties via encoded file URI whose path contains spaces.",
+  "operatorLoginAvailable": true,
+  "allowedProcessingOperations": [],
+  "mode": "restricted",
+  "liveSession": "absent",
+  "providerKey": "fictional value never admitted/read by LiveStartup",
+  "privateKeyRead": false,
+  "paidRequests": 0,
+  "temporaryProcessStopped": true,
+  "temporaryFilesRemoved": true,
+  "limits": "This is configuration admission only, not a live login/provider or owner-key check."
+}

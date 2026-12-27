@@ -1,0 +1,65 @@
+{
+  "pass": true,
+  "verifiedAtUtc": "2026-12-27T18:53:38.211883+00:00",
+  "sourceCommit": "7adceb35c97fe84e31a70b7deefe13c02c74701b",
+  "sourceCommitPublishedToBranch": "feat/p7-live-readiness",
+  "sourceCommitVerifiedOnOrigin": true,
+  "candidateSha256": "e8e37232dba2d44e51cb6e76af965e740dd0ed35df0dd047cba73ad4223fafef",
+  "candidateBytes": 36300609,
+  "sourceFilesCompared": 123,
+  "sourceMatchesVerifiedCopy": true,
+  "sourceFingerprintSha256": "9884745a0e5bcdf642ad9002f64abc174e23da7fd2d9d001530114d12244d529",
+  "junitPassed": 178,
+  "vitestPassed": 297,
+  "browserPassed": 82,
+  "packagedRuntimePassed": 13,
+  "packagedAdmissionPassed": 6,
+  "pythonTestsPassed": 132,
+  "typecheckPassed": true,
+  "frontendProductionBuildPassed": true,
+  "combinedBuildPassed": true,
+  "versions": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "npm": "11.20.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "react": "19.3.1",
+    "dexie": "4.4.7",
+    "vitest": "5.1.2",
+    "playwright": "1.66.1"
+  },
+  "isolatedBuildCopyRemoved": true,
+  "testServersStopped": true,
+  "realApiKeySuppliedToVerification": false,
+  "operationalLiveLauncherStartedByVerification": false,
+  "paidRequestsIssuedByVerification": 0,
+  "existingPrivateRuntimeOrBudgetChanged": false,
+  "browserScope": "Fresh disposable Chromium contexts against a keyless loopback mock application; translation/provider responses and virtual microphone tests are fictional simulations.",
+  "publicationScope": "Implementation, example configuration, required fictional manifests, P7/UX reports, and linked completed fictional checkpoint evidence.",
+  "excludedFromPublication": [
+    "runtime and real environment/key/ledger files",
+    "unrelated social and checkpoint drafts",
+    "design exploration assets",
+    "separate leaderboard/checklist edits"
+  ],
+  "p7Complete": false,
+  "remaining": [
+    "Controlled Sarvam quality/continuity/language observations",
+    "Pro access, pricing, verified voices and narration/B06",
+    "Authorised hosted HTTPS, physical-device and Mac-off checks",
+    "Fresh-tester UX walkthrough and release freeze decision"
+  ],
+  "limits": "Recorded scope states and spending figures in phase reports are dated observations, not current authorisation or live server probes.",
+  "archivedTextLogTrailingWhitespaceNormalized": {
+    "file": "docs/progress/UX-B/combined-build.txt",
+    "lines": [
+      2,
+      102
+    ],
+    "originalRetainedPrivately": true,
+    "substantiveOutputChanged": false
+  }
+}

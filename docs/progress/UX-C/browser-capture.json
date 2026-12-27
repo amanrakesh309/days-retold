@@ -1,0 +1,541 @@
+{
+  "artifactSha256": "e8e37232dba2d44e51cb6e76af965e740dd0ed35df0dd047cba73ad4223fafef",
+  "application": "packaged Spring Boot JAR",
+  "browser": "161.0.8219.4",
+  "mode": "mock",
+  "data": "fictional isolated profiles only",
+  "evidence": [
+    {
+      "file": "screenshots/320-fantasy-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWA BeginningThe Tra"
+    },
+    {
+      "file": "screenshots/320-details-expanded.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "Audio unavailable ⌄"
+    },
+    {
+      "file": "screenshots/320-memory-review.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/320-memory-review-actions.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/320-accepted-chapter.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "Back to my bookChapter 1EPIC FANTASY · CHAPTER 1A BeginningT"
+    },
+    {
+      "file": "screenshots/320-saved-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryChapter 1EPIC FANTASY · CHAPTER 1A BeginningThe"
+    },
+    {
+      "file": "screenshots/320-sample-playback.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageFictional sampleSaved scenes and local sample sp"
+    },
+    {
+      "file": "screenshots/320-comedy.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryA STANDALONE RETELLINGDRY COMEDYA Small Victory"
+    },
+    {
+      "file": "screenshots/390-fantasy-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWA BeginningThe Tra"
+    },
+    {
+      "file": "screenshots/390-details-expanded.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Audio unavailable ⌄"
+    },
+    {
+      "file": "screenshots/390-memory-review.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/390-memory-review-actions.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/390-accepted-chapter.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Back to my bookChapter 1EPIC FANTASY · CHAPTER 1A BeginningT"
+    },
+    {
+      "file": "screenshots/390-saved-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryChapter 1EPIC FANTASY · CHAPTER 1A BeginningThe"
+    },
+    {
+      "file": "screenshots/390-comedy.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryA STANDALONE RETELLINGDRY COMEDYA Small Victory"
+    },
+    {
+      "file": "screenshots/430-fantasy-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWA BeginningThe Tra"
+    },
+    {
+      "file": "screenshots/430-details-expanded.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "focus": "Audio unavailable ⌄"
+    },
+    {
+      "file": "screenshots/430-memory-review.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/430-memory-review-actions.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/430-accepted-chapter.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "focus": "Back to my bookChapter 1EPIC FANTASY · CHAPTER 1A BeginningT"
+    },
+    {
+      "file": "screenshots/430-saved-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryChapter 1EPIC FANTASY · CHAPTER 1A BeginningThe"
+    },
+    {
+      "file": "screenshots/430-comedy.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryA STANDALONE RETELLINGDRY COMEDYA Small Victory"
+    },
+    {
+      "file": "screenshots/768-fantasy-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWA BeginningThe Tra"
+    },
+    {
+      "file": "screenshots/768-details-expanded.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1,
+      "focus": "Audio unavailable ⌄"
+    },
+    {
+      "file": "screenshots/768-memory-review.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/768-memory-review-actions.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/768-accepted-chapter.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1,
+      "focus": "Back to my bookChapter 1EPIC FANTASY · CHAPTER 1A BeginningT"
+    },
+    {
+      "file": "screenshots/768-saved-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryChapter 1EPIC FANTASY · CHAPTER 1A BeginningThe"
+    },
+    {
+      "file": "screenshots/768-comedy.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryA STANDALONE RETELLINGDRY COMEDYA Small Victory"
+    },
+    {
+      "file": "screenshots/1440-fantasy-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWA BeginningThe Tra"
+    },
+    {
+      "file": "screenshots/1440-details-expanded.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "Audio unavailable ⌄"
+    },
+    {
+      "file": "screenshots/1440-memory-review.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/1440-memory-review-actions.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/1440-accepted-chapter.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "Back to my bookChapter 1EPIC FANTASY · CHAPTER 1A BeginningT"
+    },
+    {
+      "file": "screenshots/1440-saved-preview.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryChapter 1EPIC FANTASY · CHAPTER 1A BeginningThe"
+    },
+    {
+      "file": "screenshots/1440-sample-playback.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "Skip to pageFictional sampleSaved scenes and local sample sp"
+    },
+    {
+      "file": "screenshots/1440-comedy.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryA STANDALONE RETELLINGDRY COMEDYA Small Victory"
+    },
+    {
+      "file": "screenshots/390-hindi.png",
+      "scope": "full page",
+      "simulatedText": false,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWसफ़र की शुरुआतयात्"
+    },
+    {
+      "file": "screenshots/390-long-fictional-text.png",
+      "scope": "full page",
+      "simulatedText": true,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWसफ़र की शुरुआतयात्"
+    },
+    {
+      "file": "screenshots/390-long-text-action.png",
+      "scope": "actual dialog viewport",
+      "simulatedText": true,
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWसफ़र की शुरुआतयात्"
+    },
+    {
+      "file": "screenshots/zoom-200-primary-action.png",
+      "scope": "actual viewport at native 200% zoom",
+      "simulatedText": false,
+      "width": 640,
+      "height": 450,
+      "scrollWidth": 640,
+      "devicePixelRatio": 2,
+      "focus": "Back to diaryPreviewEPIC FANTASY · PREVIEWA BeginningThe Tra"
+    },
+    {
+      "file": "screenshots/zoom-200-memory-review.png",
+      "scope": "actual viewport at native 200% zoom",
+      "simulatedText": false,
+      "width": 640,
+      "height": 450,
+      "scrollWidth": 640,
+      "devicePixelRatio": 2,
+      "focus": "What the book will remember"
+    },
+    {
+      "file": "screenshots/zoom-200-memory-review-actions.png",
+      "scope": "actual viewport at native 200% zoom",
+      "simulatedText": false,
+      "width": 640,
+      "height": 450,
+      "scrollWidth": 640,
+      "devicePixelRatio": 2,
+      "focus": "What the book will remember"
+    }
+  ],
+  "traffic": [
+    {
+      "name": "320px",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "320px-comedy",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "390px",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "390px-comedy",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "430px",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "430px-comedy",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "768px",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "768px-comedy",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "1440px",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "1440px-comedy",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "Hindi-long-text",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "native-zoom-200",
+      "fixtureStoryPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    }
+  ],
+  "zoom": {
+    "nativeBrowserZoom": 200,
+    "before": {
+      "width": 1280,
+      "ratio": 1
+    },
+    "after": {
+      "width": 640,
+      "ratio": 2
+    },
+    "disposableProfileRemoved": true
+  },
+  "physicalDevices": false,
+  "audiblePlayback": false,
+  "paidRequests": 0,
+  "sarvamCredits": 0
+}

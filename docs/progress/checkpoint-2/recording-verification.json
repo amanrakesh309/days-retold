@@ -1,0 +1,96 @@
+{
+  "status": "COMMENT_PUBLISHED_SIGNED_OUT_PLAYBACK_VERIFIED_CHECKPOINT_2_SUBMITTED",
+  "durationSeconds": 15,
+  "width": 1200,
+  "height": 796,
+  "audioTracks": 0,
+  "bytes": 957717,
+  "sha256": "96e730b5181b4f6578f75e722d1b4d62658827bb4493eb98dd4fbc5726bccc84",
+  "content": "Continuous saved-live-result journey from a clearly labelled fictional tea original to its genuine Sarvam 105B comedy. Original and saved result persist after reload.",
+  "videoLabel": "Fictional demo \u00b7 saved live Sarvam 105B result",
+  "edits": "Continuous source seconds 5\u201320; browser chrome/shadow cropped; saved-result label added. No fake generation transition or substituted prose.",
+  "firstCapture": "Rejected privately: foreground chat obscured the display capture. Not uploaded.",
+  "freshGenerationCaptured": false,
+  "freshGenerationObservedOutsideFinalClip": true,
+  "paidRequests": 1,
+  "retries": 0,
+  "model": "sarvam-105b",
+  "newRetainedIntegrationCredits": "0.1147",
+  "totalRetainedIntegrationCredits": "9.23728",
+  "operationCount": 7,
+  "grantClosed": true,
+  "keylessRestrictedReaderRestored": true,
+  "providerDebitObserved": false,
+  "outputQualityLimit": "Visible awkward wording and literal performance words; output left unchanged. No polished-quality claim.",
+  "privacy": "Final sampled frames contain only the approved fictional demo and model provenance; no private diary, contact, key, microphone recording or unrelated window.",
+  "hostingDestinationExplicitlyApproved": true,
+  "githubHostingApproval": "Owner explicitly authorised GitHub public attachment storage and Tally submission, with no issue or commit.",
+  "uploads": [
+    {
+      "context": "issue-draft",
+      "url": "https://github.com/user-attachments/assets/b3aa3349-5a75-4363-82f2-7bf020070c65",
+      "publishedContainer": false,
+      "anonymousResultBeforePublication": "GitHub 404"
+    },
+    {
+      "context": "readme-editor-draft",
+      "url": "https://github.com/user-attachments/assets/a78509f3-df2a-4011-9543-14c448d1493a",
+      "publishedContainer": false,
+      "anonymousResultBeforePublication": "GitHub 404"
+    },
+    {
+      "context": "existing-commit-comment-draft",
+      "url": "https://github.com/user-attachments/assets/66da8fd2-c538-472b-b657-b9c3be53dedc",
+      "publishedContainer": true,
+      "anonymousResultBeforePublication": "GitHub 404",
+      "publishedContainerUrl": "https://github.com/amanrakesh309/days-retold/commit/4dad1664995f88de87719c284ce0e9b6a5d852a4#commitcomment-217317141",
+      "anonymousResultAfterPublication": "Played in fresh private window to 0:15 / 0:15"
+    }
+  ],
+  "signedInPlayback": {
+    "url": "https://github.com/user-attachments/assets/b3aa3349-5a75-4363-82f2-7bf020070c65",
+    "observed": true,
+    "durationSeconds": 15,
+    "contentMatchesReviewedClip": true
+  },
+  "anonymousCheckRepeated": true,
+  "readmeDraftDiscarded": true,
+  "issueCreated": false,
+  "commitCreated": false,
+  "commentPublished": true,
+  "tallySubmitted": true,
+  "observedAt": "2026-12-26T21:59:07.181315+05:30",
+  "pending": "Organiser review and any checkpoint bonus points remain unconfirmed.",
+  "commentPublicationExplicitlyApproved": true,
+  "commentUrl": "https://github.com/amanrakesh309/days-retold/commit/4dad1664995f88de87719c284ce0e9b6a5d852a4#commitcomment-217317141",
+  "commentId": 217317141,
+  "publicVideoUrl": "https://github.com/user-attachments/assets/66da8fd2-c538-472b-b657-b9c3be53dedc",
+  "anonymousPlayback": {
+    "observed": true,
+    "context": "Fresh Zen private-browsing window without GitHub sign-in",
+    "checkedPositions": [
+      "0:09 / 0:15",
+      "0:15 / 0:15"
+    ],
+    "contentMatchesReviewedClip": true,
+    "temporarySignedRedirectStored": false
+  },
+  "tallyForm": "https://tally.so/r/q5Pq27",
+  "tallyTrack": "Open Initiative",
+  "tallyModel": "Sarvam 105B (sarvam-105b)",
+  "submittedRecordingUrl": "https://github.com/user-attachments/assets/66da8fd2-c538-472b-b657-b9c3be53dedc",
+  "receipt": {
+    "texts": [
+      "Form submitted",
+      "Thanks for completing this form!"
+    ],
+    "observedBy": "2026-12-26T22:54:36+05:30",
+    "exactServerTimestamp": null,
+    "receiptId": null,
+    "organiserReviewConfirmed": false,
+    "pointsConfirmed": false
+  },
+  "newPaidRequestsDuringPublicationAndSubmission": 0,
+  "concurrentWorkPreserved": true,
+  "gitHeadBeforeAndAfter": "4dad1664995f88de87719c284ce0e9b6a5d852a4"
+}

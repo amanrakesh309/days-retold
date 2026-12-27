@@ -1,0 +1,25 @@
+{
+  "artifactSha256": "48f2f48fc28b60cabd00913ed81035a0b0a0e8530c388ff7e5daf8c1d93a6568",
+  "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:18092 PLAYWRIGHT_BROWSERS_PATH=$PWD/.browsers npm run test:e2e",
+  "pass": true,
+  "seconds": 12.7,
+  "expectedTests": 59,
+  "widthsCSS": [
+    390,
+    1440
+  ],
+  "captures": [
+    "diagnostic-screenshots/paused-390.png",
+    "diagnostic-screenshots/paused-1440.png",
+    "diagnostic-screenshots/restricted-390.png",
+    "diagnostic-screenshots/restricted-1440.png"
+  ],
+  "newCases": "Fictional Sarvam-capability and response interception only: failed translation paused, reload restricted, saved source intact; no processing POST reaches app or provider in these cases.",
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "limits": "Disposable Chromium profiles; no physical device, real provider retry, live Hindi output or new audio generation.",
+  "testsPassed": 59,
+  "browserReportedSeconds": 12.3,
+  "allCapturesVisuallyInspected": true,
+  "visualReview": "diagnostic-visual-review.json"
+}

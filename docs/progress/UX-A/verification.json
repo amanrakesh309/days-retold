@@ -1,0 +1,53 @@
+{
+  "phase": "UX-A",
+  "findings": [
+    "UX-01",
+    "UX-02"
+  ],
+  "mode": "mock and intercepted fictional responses only",
+  "artifactSha256": "88b6b2e53910e2ffe2eae471af89fddfa1a6c498b3ed19ab3c308b9d11affe23",
+  "junit": {
+    "suites": 32,
+    "tests": 178,
+    "failures": 0,
+    "errors": 0
+  },
+  "vitest": {
+    "files": 35,
+    "passed": 295
+  },
+  "playwright": {
+    "passed": 77,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "newSavedEntryChecks": 10,
+    "existingP7TranslationChecks": 5
+  },
+  "packagedScenarios": 13,
+  "screenshots": {
+    "shortEntryAndZoom": 24,
+    "longText": 15
+  },
+  "newPaidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "changes": {
+    "web/src/diary/EntryEditor.tsx": "07e4e3259450249c2fd4748e58d127f69b3d2f1c0ba4f96bfd88ee1cbb61e0da",
+    "web/src/diary/EntryRetellings.tsx": "1fe1fea2d2a5d494e4f4f763cbfe4dcb922a50d7d29174a275ad20e82f700a84",
+    "web/src/diary/Diary.tsx": "496482b60010ce16fab04cd53ae32910b10d1501aea76224ab47225230bd4dc3",
+    "web/src/app/WorkspaceControls.tsx": "614da56117c488af951d0fb72e339b63691046f5e1254faa35b0f9f555d1fe96",
+    "web/src/diary/saved-entry.css": "5693fdf227ae68c3becc12668d3f416ea3593b3e78633c6eb62d85ecaa454a70",
+    "web/src/app/WorkspaceControls.css": "acb41004b515221257918ee0367de3a49412876db87a3e153cd1461b4e6df4e2",
+    "web/e2e/p1.spec.ts": "4ce471fb75b1e0ab02978778b9b8f3185f1bb56d0c09c348f72fa1890b765a3b",
+    "web/e2e/p5.spec.ts": "4ac7089c80e3797867618bbd926929a713508149361e97b7afefc3eb5148e3f4",
+    "web/e2e/saved-entry.spec.ts": "9011ab3e5f104069eee5e3786b49dd2db752746802e56df664e98158789c1ad1",
+    "tools/capture-saved-entry-polish.mjs": "4a8e366a8ef98bea5178258c845323a74dd3c15e7136b074a87e5e039cc07527"
+  },
+  "physicalDeviceVerified": false,
+  "newTesterVerified": false,
+  "liveModelVerified": false,
+  "audioQualityVerified": false,
+  "isolatedBuild": true,
+  "sharedBuildArtifactsReplaced": false,
+  "gitBranchOrIndexModified": false
+}

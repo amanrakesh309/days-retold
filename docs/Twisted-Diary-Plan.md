@@ -142,6 +142,10 @@ Keep one Spring Boot interface for each task. Choose the implementation once at 
 
 **Generation contract.** Request a title, clean scene and optional delivery cues. Ask for recurring details and an optional thread only for fantasy. Validate types, text length and allowed fields. Generate only the selected style. Reuse successful audio for the same take, text, language, narrator, model, direction and output settings. Cancel stale responses when a draft is changed, deleted or superseded. Save the entry before making any story request.
 
+For fantasy, the writer may explicitly choose one named person, place or object to keep in this scene. Review its exact name before sending; it must come from the excerpt or an included approved detail. Require it in both the scene and proposed memory detail, preserving the prior preview if the response omits it or changes its kind/name. This choice creates no approved fact: confirmation remains local and explicit. Ordinary stories can still introduce no new detail. Never infer the required name, create a missing fact locally or make a second extraction/repair request.
+
+An everyday event may become new fictional staging inside the fantasy scene while its meaning, choices and negation stay intact. Choosing Place asks for a physical story-world location with a spatial action or relation, and a proposed fact grounded in that depiction. Merely giving an idea the same name does not establish a fantasy place. Person means an acting/interacting character; Object means a tangible item. Do not invent real-life events, missing-day activity or prior history, restore omitted context or change approved names/facts. These semantic choices still need the writer's review before acceptance.
+
 **Track decision.** Plan for Beta Testers. Keep a verified Flash option separate and label it explicitly. If Pro remains unavailable, ask the organisers about eligibility. Consider Post More Online only with a qualifying build-journey post. A Flash recording cannot establish beta use.
 
 ### Sarvam budget and demo access
