@@ -24,19 +24,45 @@ export function validateStoryResponse(value: unknown, style: StoryStyle): StoryR
     || !(proposal.thread === null || cleanText(proposal.thread, 160))) throw invalidResponse();
   return { title: value.title as string, scene: value.scene as string, proposal: proposal as StoryResponse['proposal'], cues: validateCues(value.scene as string, value.cues) };
 }
+/** A requested detail is checked before any saved take can be replaced. Never repair a model omission. */
+export function validateStoryForRequest(value: unknown, request: StoryRequest): StoryResponse {
+  validateStoryRequest(request);
+  const response = validateStoryResponse(value, request.style);
+  const required = request.style === 'fantasy' ? request.context.requiredDetail : undefined;
+  if (required) {
+    const detail = response.proposal?.detail;
+    if (!detail || detail.kind !== required.kind || detail.name !== required.name || !response.scene.includes(required.name) || !/[\p{L}\p{N}]/u.test(detail.fact)) {
+      throw new ApiRequestError(502, { code: 'STORY_REQUIREMENT_UNMET', message: 'The story did not include the named detail you asked to keep. Your saved entry and earlier retelling are still here.', retryable: false, operationId: '' });
+    }
+  }
+  return response;
+}
 export function validateStoryRequest(request: StoryRequest): void {
   const value = request as unknown as Record<string, unknown>;
+  let message = 'Review the excerpt and visible story details before creating the story.';
   let valid = object(value) && keys(value, ['excerpt', 'style', 'language', 'context']) && text(value.excerpt, 2000, true)
     && ['fantasy', 'comedy'].includes(value.style as string) && ['en-IN', 'hi-IN'].includes(value.language as string);
   if (value.style === 'comedy') valid = valid && !Object.hasOwn(value, 'context');
   else {
     const context = value.context;
-    valid = valid && object(context) && keys(context, ['setting', 'alias', 'facts', 'recap', 'thread', 'nameHint']) && text(context.setting, 240, true)
+    valid = valid && object(context) && keys(context, ['setting', 'alias', 'facts', 'recap', 'thread', 'nameHint', 'requiredDetail']) && text(context.setting, 240, true)
       && ['alias', 'nameHint'].every(key => !Object.hasOwn(context, key) || text(context[key], 80, true))
       && (!Object.hasOwn(context, 'recap') || text(context.recap, 240)) && (!Object.hasOwn(context, 'thread') || text(context.thread, 160))
       && (!Object.hasOwn(context, 'facts') || (Array.isArray(context.facts) && context.facts.length <= 3 && context.facts.every(item => object(item) && keys(item, ['kind', 'name', 'fact']) && ['person', 'place', 'object'].includes(item.kind as string) && text(item.name, 80, true) && text(item.fact, 160, true))));
+    if (valid && object(context) && Object.hasOwn(context, 'requiredDetail')) {
+      const required = context.requiredDetail;
+      valid = object(required) && keys(required, ['kind', 'name']) && ['person', 'place', 'object'].includes(required.kind as string) && cleanText(required.name, 80, true);
+      if (valid && object(required)) {
+        const selected = Array.isArray(context.facts) && context.facts.some(item => object(item) && item.name === required.name && item.kind === required.kind);
+        const conflicting = Array.isArray(context.facts) && context.facts.some(item => object(item) && item.name === required.name && item.kind !== required.kind);
+        valid = ((value.excerpt as string).includes(required.name as string) || selected) && !conflicting && (!Object.hasOwn(context, 'nameHint') || context.nameHint === required.name);
+        if (Object.hasOwn(context, 'nameHint') && context.nameHint !== required.name) message = 'The name correction and the name to keep must match before creating this story.';
+        else if (conflicting) message = 'Use the same kind as the included approved detail.';
+        else message = 'Use an exact name from your excerpt or an included approved detail.';
+      }
+    }
   }
-  if (!valid) throw new ApiRequestError(422, { code: 'INVALID_STORY_REQUEST', message: 'Review the excerpt and visible story details before creating the story.', retryable: false, operationId: '' });
+  if (!valid) throw new ApiRequestError(422, { code: 'INVALID_STORY_REQUEST', message, retryable: false, operationId: '' });
 }
 /** The caller supplies only an action ID and reviewed effective mode, never a provider destination. */
 export async function createStory(request: StoryRequest, mode: RuntimeMode, operationId: string, signal?: AbortSignal): Promise<StoryResult> {
@@ -56,7 +82,7 @@ export async function createStory(request: StoryRequest, mode: RuntimeMode, oper
   const provider = response.headers.get('X-Provider'); const model = response.headers.get('X-Model'); const returnedId = response.headers.get('X-Operation-Id');
   const expected = mode === 'mock' ? ['fixture', 'fixture-v1'] : mode === 'local' ? ['ollama', 'qwen3:8b'] : mode === 'sarvam' ? ['sarvam', 'sarvam-105b'] : null;
   if (returnedId !== operationId || !expected || provider !== expected[0] || model !== expected[1]) throw invalidResponse();
-  return { story: validateStoryResponse(value, request.style), provider: provider!, model: model!, operationId: returnedId };
+  return { story: validateStoryForRequest(value, request), provider: provider!, model: model!, operationId: returnedId };
   } catch (error) {
     if (timedOut) throw new ApiRequestError(504, { code: 'STORY_TIMEOUT', message: 'The story took too long. Your entry and earlier retelling are still here. You can try again.', retryable: true, operationId });
     throw error;

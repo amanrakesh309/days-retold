@@ -16,6 +16,6 @@ public final class StoryService {
     }
     public StoryContracts.Response generate(UUID operation, StoryContracts.Request request) {
         operations.claim(operation);
-        return validator.response(generator.generate(request), request.style());
+        return validator.response(generator.generate(request), request);
     }
 }

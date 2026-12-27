@@ -50,6 +50,9 @@ export interface Fact {
   fact: string;
 }
 
+/** An explicitly reviewed name/kind to require in this response, never approved memory. */
+export type RequiredDetail = Pick<Fact, 'kind' | 'name'>;
+
 export interface FantasyContext {
   setting: string;
   alias?: string;
@@ -57,6 +60,7 @@ export interface FantasyContext {
   recap?: string;
   thread?: string;
   nameHint?: string;
+  requiredDetail?: RequiredDetail;
 }
 
 export type StoryRequest =

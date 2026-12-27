@@ -66,7 +66,7 @@ public final class SarvamRehearsal {
         Duration normal = Duration.ofSeconds(seconds);
         return override != null && override.compareTo(normal) < 0 ? override : normal;
     }
-    private static StoryContracts.Response story(SarvamTransport transport, StoryContracts.Request request) {
+    static StoryContracts.Response story(SarvamTransport transport, StoryContracts.Request request) {
         byte[] payload = SarvamPrompt.body(request);
         var result = transport.post("/v2/chat/completions", payload, "application/json", 65536);
         if (!"sarvam-105b".equals(result.path("model").asString(""))) throw SarvamTransport.invalid();
@@ -78,10 +78,13 @@ public final class SarvamRehearsal {
                 || !"assistant".equals(message.path("role").asString("")) || !message.path("content").isString()
                 || message.hasNonNull("tool_calls") || message.hasNonNull("function_call") || message.hasNonNull("refusal"))
             throw SarvamTransport.invalid();
-        try { return new StoryPayloadValidator().response(message.get("content").stringValue().getBytes(StandardCharsets.UTF_8), request.style()); }
-        catch (StoryFailure ignored) { throw SarvamTransport.invalid(); }
+        try { return new StoryPayloadValidator().response(message.get("content").stringValue().getBytes(StandardCharsets.UTF_8), request); }
+        catch (StoryFailure failure) {
+            if (failure.code().equals("STORY_REQUIREMENT_UNMET")) throw failure;
+            throw SarvamTransport.invalid();
+        }
     }
-    private static Transcriber.Response transcribe(SarvamTransport transport, Transcriber.Request request) {
+    static Transcriber.Response transcribe(SarvamTransport transport, Transcriber.Request request) {
         if (request == null || request.wav() == null || request.mode() == null) throw invalidInput("INVALID_TRANSCRIPTION_REQUEST");
         WavValidator.validate(request.wav());
         String boundary = "daysretold" + UUID.randomUUID().toString().replace("-", "");
@@ -101,7 +104,7 @@ public final class SarvamRehearsal {
         if (detected != null && !detected.matches("[a-z]{2,3}-[A-Z]{2}")) throw SarvamTransport.invalid();
         return new Transcriber.Response(transcript.stringValue(), detected);
     }
-    private static Translator.Response translate(SarvamTransport transport, Translator.Request request) {
+    static Translator.Response translate(SarvamTransport transport, Translator.Request request) {
         if (request == null || request.sourceLanguage() == null || request.targetLanguage() == null || request.sourceLanguage() == request.targetLanguage())
             throw invalidInput("INVALID_TRANSLATION_REQUEST");
         TranslationValidator.clean(request.text(), 1000, false);

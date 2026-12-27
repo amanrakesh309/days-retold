@@ -8,6 +8,9 @@ import com.twisteddiary.budget.SpendingLedger;
 import com.twisteddiary.budget.StopReason;
 import com.twisteddiary.providers.sarvam.ProviderFailure;
 import com.twisteddiary.providers.sarvam.SarvamRehearsal;
+import com.twisteddiary.providers.sarvam.SarvamLive;
+import com.twisteddiary.live.LiveSession;
+import com.twisteddiary.live.LiveSessionFailure;
 import com.twisteddiary.speech.NarrationRequestValidator;
 import com.twisteddiary.speech.Narrator;
 import com.twisteddiary.speech.Transcriber;
@@ -28,25 +31,39 @@ import java.util.UUID;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import tools.jackson.databind.json.JsonMapper;
+import org.slf4j.LoggerFactory;
 
 /** Explicit loopback-only spending rehearsal; the production bean remains disabled throughout P4. */
-public final class PaidProcessing {
+public final class PaidProcessing implements AutoCloseable {
     private final SarvamRehearsal.Adapters adapters;
     private final SpendingLedger ledger;
     private final PriceBounds prices;
     private final Allowance allowance;
     private final String narrationModel;
     private final Set<SarvamRehearsal.VoicePair> voices;
+    private final LiveSession session;
     private final StoryPayloadValidator stories = new StoryPayloadValidator();
     private final JsonMapper mapper = JsonMapper.builder().build();
 
     private PaidProcessing(SarvamRehearsal.Adapters adapters, SpendingLedger ledger, PriceBounds prices,
             Allowance allowance, String narrationModel, Set<SarvamRehearsal.VoicePair> voices) {
-        this.adapters = adapters; this.ledger = ledger; this.prices = prices;
+        this(adapters,ledger,prices,allowance,narrationModel,voices,null);
+    }
+    private PaidProcessing(SarvamRehearsal.Adapters adapters, SpendingLedger ledger, PriceBounds prices,
+            Allowance allowance, String narrationModel, Set<SarvamRehearsal.VoicePair> voices, LiveSession session) {
+        this.adapters = adapters; this.ledger = ledger; this.prices = prices; this.session=session;
         this.allowance = allowance; this.narrationModel = narrationModel; this.voices = voices;
     }
     public static PaidProcessing disabled() {
         return new PaidProcessing(null, null, null, null, "bulbul:v4-pro", Set.of());
+    }
+    public static PaidProcessing authorised(LiveSession session, SpendingLedger ledger, String credential) {
+        session.checkLedger(ledger);
+        return new PaidProcessing(SarvamLive.create(session,credential),ledger,session.prices(),session.allowance(),"bulbul:v4-pro",Set.of(),session);
+    }
+    /** Package-only fixture seam: exercises the same session gate without constructing any paid client. */
+    static PaidProcessing authorisedFixture(LiveSession session, SpendingLedger ledger, SarvamRehearsal.Adapters adapters) {
+        session.checkLedger(ledger);return new PaidProcessing(adapters,ledger,session.prices(),session.allowance(),"bulbul:v4-pro",Set.of(),session);
     }
     /** This factory accepts no real host, external credential source or environment-based enablement. */
     public static PaidProcessing rehearse(URI endpoint, String fictionalKey, Set<SarvamRehearsal.VoicePair> voices,
@@ -62,31 +79,35 @@ public final class PaidProcessing {
     }
     public boolean configured() { return adapters != null; }
     public boolean available() {
-        if (!configured()) return false;
+        if (!configured() || (session != null && !session.active())) return false;
         var status = ledger.status();
-        return status.available() && !status.stopped();
+        return status.available() && !status.stopped() && (session==null || (status.allowances().get(allowance).reserved()<session.absoluteCeiling() && status.operationCount()<session.operationCeiling()));
     }
+    public boolean supports(Service service) { return available() && (session==null || session.services().contains(service)); }
     public Set<SarvamRehearsal.VoicePair> voices() { return voices; }
     public String narrationModel() { return narrationModel; }
-    public boolean directionEnabled() { return configured() && narrationModel.equals("bulbul:v4-pro"); }
+    public boolean directionEnabled() { return supports(Service.NARRATION) && !voices.isEmpty() && narrationModel.equals("bulbul:v4-pro"); }
     public String codec() { return narrationModel.equals("bulbul:v4-pro") ? "audio/wav" : "audio/mpeg"; }
 
     public StoryContracts.Response story(UUID operation, StoryContracts.Request request) {
-        requireConfigured();
+        requireConfigured(Service.STORY);
         StoryContracts.Request validated = validatedStory(request);
         long bound = bound(() -> prices.story(SarvamRehearsal.storyBound(validated), 768));
         return dispatch(operation, Service.STORY, bound,
-            () -> stories.response(adapters.story().generate(validated), validated.style()));
+            () -> stories.response(adapters.story().generate(validated), validated));
     }
     public Transcriber.Response transcribe(UUID operation, Transcriber.Request request) {
-        requireConfigured();
+        requireConfigured(Service.TRANSCRIPTION);
         if (request == null || request.wav() == null || request.mode() == null) throw new StoryFailure(422, "INVALID_AUDIO", false);
         // Own this bounded in-memory copy so validation, billing duration and forwarded bytes cannot diverge.
         Transcriber.Request validated = new Transcriber.Request(request.wav().clone(), request.mode());
         WavValidator.validate(validated.wav());
         long samples = (validated.wav().length - 44L) / 2;
         long milliseconds = (samples * 1000 + 15_999) / 16_000;
-        long bound = bound(() -> prices.charge(Service.TRANSCRIPTION, milliseconds));
+        // Public REST pricing bills whole seconds; partial seconds must round up before reservation.
+        milliseconds = ((milliseconds + 999) / 1000) * 1000;
+        final long billedMilliseconds = milliseconds;
+        long bound = bound(() -> prices.charge(Service.TRANSCRIPTION, billedMilliseconds));
         return dispatch(operation, Service.TRANSCRIPTION, bound, () -> {
             var result = adapters.transcription().transcribe(validated);
             if (result == null || !PlainText.valid(result.transcript(), 8000)
@@ -95,9 +116,9 @@ public final class PaidProcessing {
         });
     }
     public Translator.Response translate(UUID operation, Translator.Request request) {
-        requireConfigured();
+        requireConfigured(Service.TRANSLATION);
         Translator.Request validated = TranslationValidator.request(mapper.writeValueAsBytes(request));
-        long units = validated.text().codePointCount(0, validated.text().length());
+        long units = Math.max(validated.text().length(), validated.text().codePointCount(0, validated.text().length()));
         long bound = bound(() -> prices.charge(Service.TRANSLATION, units));
         return dispatch(operation, Service.TRANSLATION, bound, () -> {
             var result = adapters.translation().translate(validated);
@@ -106,7 +127,7 @@ public final class PaidProcessing {
         });
     }
     public Narrator.Clip narrate(UUID operation, Narrator.Request request) {
-        requireConfigured();
+        requireConfigured(Service.NARRATION);
         String script = NarrationRequestValidator.validate(request, voices, narrationModel);
         long units = Math.max(script.length(), script.codePointCount(0, script.length()));
         long bound = bound(() -> prices.charge(Service.NARRATION, units));
@@ -132,6 +153,7 @@ public final class PaidProcessing {
             if (context.recap() != null) fields.put("recap", context.recap());
             if (context.thread() != null) fields.put("thread", context.thread());
             if (context.nameHint() != null) fields.put("nameHint", context.nameHint());
+            if (context.requiredDetail() != null) fields.put("requiredDetail", context.requiredDetail());
             // Keep an illegal comedy context visible to strict validation rather than silently dropping it.
             input.put("context", fields);
         }
@@ -139,7 +161,11 @@ public final class PaidProcessing {
     }
 
     private <T> T dispatch(UUID operation, Service service, long bound, Supplier<T> call) {
-        try { ledger.reserve(operation, allowance, service, bound); }
+        try {
+            if(session!=null) session.require(service);
+            ledger.reserveWithin(operation, allowance, service, bound,session==null?allowance.ceiling():session.absoluteCeiling(),session==null?Long.MAX_VALUE:session.operationCeiling());
+        }
+        catch (LiveSessionFailure failure) { throw new StoryFailure(503,failure.code(),false); }
         catch (BudgetFailure failure) { throw mapped(failure); }
         try {
             T result = call.get();
@@ -148,6 +174,10 @@ public final class PaidProcessing {
         } catch (ProviderFailure failure) {
             halt(operation, failure.status() == 402 || failure.code().equals("PROVIDER_QUOTA_EXHAUSTED")
                 ? StopReason.PAYMENT_REQUIRED : StopReason.UNCERTAIN_DEBIT);
+            // Fixed metadata only. Never attach the exception, request, credential or provider body.
+            LoggerFactory.getLogger(PaidProcessing.class).warn(
+                "Paid processing paused: service={}, category={}, upstreamStatus={}, providerCode={}, reservationRetained=true",
+                service, failure.category(), failure.upstreamStatus(), failure.providerCode());
             throw new StoryFailure(failure.status(), failure.code(), false);
         } catch (BudgetFailure failure) {
             halt(operation, StopReason.UNCERTAIN_DEBIT);
@@ -171,9 +201,11 @@ public final class PaidProcessing {
         try { return estimate.get(); }
         catch (BudgetFailure failure) { throw mapped(failure); }
     }
-    private void requireConfigured() {
+    private void requireConfigured(Service service) {
         if (!configured()) throw new StoryFailure(503, "LIVE_PROCESSING_DISABLED", false);
+        if(session!=null) try {session.require(service);}catch(LiveSessionFailure failure){throw new StoryFailure(503,failure.code(),false);}
     }
+    @Override public void close() { if(ledger!=null) ledger.close(); }
     private static StoryFailure mapped(BudgetFailure failure) { return new StoryFailure(failure.status(), failure.code(), false); }
     private static StoryFailure invalid() { return new StoryFailure(502, "INVALID_PROVIDER_RESPONSE", false); }
 }

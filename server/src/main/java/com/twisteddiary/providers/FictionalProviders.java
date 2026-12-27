@@ -14,12 +14,47 @@ public final class FictionalProviders {
     public static final class Story implements StoryGenerator {
         @Override public StoryContracts.Response generate(StoryContracts.Request request) {
             var prepared=FictionalBookExamples.match(request);
-            if (prepared!=null) return prepared;
+            var required = request.context() == null ? null : request.context().requiredDetail();
+            if (prepared!=null && (required == null || prepared.proposal().detail() != null
+                    && prepared.proposal().detail().kind() == required.kind()
+                    && prepared.proposal().detail().name().equals(required.name())
+                    && prepared.scene().contains(required.name()))) return prepared;
             boolean hindi = request.language() == StoryContracts.Language.HI_IN;
             if (request.style() == StoryContracts.Style.COMEDY) {
                 return new StoryContracts.Response(hindi ? "एक छोटी जीत" : "A Small Victory",
                         hindi ? "लेखक ने दिन का काम पूरा किया। सूची ने तुरंत एक और काम पेश कर दिया।" :
                         "The writer completed the day's task. The list promptly offered another one.", List.of(), null);
+            }
+            if (required != null) {
+                String approvedAlias = request.context().alias();
+                String actor = approvedAlias != null ? approvedAlias : hindi ? "यात्री" : "The Traveller";
+                String scene;
+                String fact;
+                String recap;
+                switch (required.kind()) {
+                    case PLACE -> {
+                        scene = hindi ? "काल्पनिक उदाहरण: " + actor + " " + required.name() + " पर खड़ा था। यह शहर का एक मार्ग था, जिसके प्रवेश पर पत्थर की चौखट थी।"
+                                : "Fictional example: " + actor + " stood at " + required.name() + ", a passage in the city. A stone threshold marked its entrance.";
+                        fact = hindi ? "इसके प्रवेश पर पत्थर की चौखट थी।" : "A stone threshold marked its entrance.";
+                        recap = hindi ? actor + " " + required.name() + " के प्रवेश तक पहुँचा।" : actor + " reached " + required.name() + " in the city.";
+                    }
+                    case PERSON -> {
+                        scene = hindi ? "काल्पनिक उदाहरण: " + actor + " की मुलाकात " + required.name() + " नाम के एक यात्री से हुई। दोनों ने रास्ते के किनारे एक-दूसरे का अभिवादन किया।"
+                                : "Fictional example: " + actor + " met " + required.name() + ", a fellow traveller. They exchanged a greeting beside the road.";
+                        fact = hindi ? "रास्ते के किनारे दूसरे यात्री का अभिवादन किया।" : "A fellow traveller exchanged a greeting beside the road.";
+                        recap = hindi ? actor + " ने " + required.name() + " का अभिवादन किया।" : actor + " greeted " + required.name() + " beside the road.";
+                    }
+                    case OBJECT -> {
+                        scene = hindi ? "काल्पनिक उदाहरण: " + actor + " ने " + required.name() + " को हाथ में लिया। यह एक छोटी निशानी थी, जिसकी चिकनी सतह शाम की रोशनी में चमकी।"
+                                : "Fictional example: " + actor + " held " + required.name() + ", a small token. Its smooth surface caught the evening light.";
+                        fact = hindi ? "इसकी चिकनी सतह शाम की रोशनी में चमकी।" : "Its smooth surface caught the evening light.";
+                        recap = hindi ? actor + " ने " + required.name() + " को हाथ में लिया।" : actor + " held " + required.name() + " in the evening light.";
+                    }
+                    default -> throw new IllegalStateException("The fictional detail kind is unavailable.");
+                }
+                return new StoryContracts.Response(hindi ? "काल्पनिक विवरण" : "A Fictional Detail",
+                        scene, List.of(), new StoryContracts.Proposal(approvedAlias == null ? hindi ? "अनलिखे रास्ते" : "Unwritten Roads" : null,
+                                approvedAlias == null ? actor : null, new StoryContracts.Fact(required.kind(), required.name(), fact), recap, null));
             }
             return new StoryContracts.Response(hindi ? "सफ़र की शुरुआत" : "A Beginning",
                     hindi ? "यात्री ने शाम की रोशनी में पहला कदम रखा। एक छोटा विचार रास्ते का दीप बन गया। आगे की कहानी अभी लिखी जानी थी।" :

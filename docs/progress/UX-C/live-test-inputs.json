@@ -1,0 +1,26 @@
+{
+  "fictional": true,
+  "scope": "Reader polish and controlled P7 integration checks authorised by owner on 2026-12-27",
+  "additionalIntegrationCreditCap": 10,
+  "operationLimit": 7,
+  "automaticRetries": 0,
+  "narrationCalls": 0,
+  "world": "A city of lanterns at dusk, with doors that open onto unexpected streets.",
+  "entries": {
+    "first": "I had three ideas. I chose one and called it the Blue Door.",
+    "rejected": "I drew a red tower on the back of an envelope.",
+    "continuation": "Aaj pehli baar kisi aur ne meri banayi hui kahani suni.",
+    "negation": "मैंने प्रस्ताव नहीं भेजा।"
+  },
+  "paidCalls": [
+    { "step": 1, "service": "STORY", "entry": "first", "style": "fantasy", "language": "en-IN", "requiredDetail": { "kind": "place", "name": "Blue Door" }, "context": "World and required place only; no previous memory. Review a physical door and grounded fact before accepting once." },
+    { "step": 2, "service": "STORY", "entry": "rejected", "style": "fantasy", "language": "en-IN", "context": "Accepted chapter-one memory only. Leave this preview unaccepted." },
+    { "step": 3, "service": "STORY", "entry": "continuation", "style": "fantasy", "language": "en-IN", "context": "Approved chapter-one identity, Blue Door and recap only; no rejected tower. Review before accepting once. Verify repeated confirmation and reload add no duplicate." },
+    { "step": 4, "service": "STORY", "entry": "continuation", "style": "comedy", "language": "en-IN", "context": "No world, alias, facts, recap, thread or required detail." },
+    { "step": 5, "service": "STORY", "entry": "negation", "style": "fantasy", "language": "hi-IN", "context": "World only; exclude earlier memory. Review preservation of the negation; leave unaccepted." },
+    { "step": 6, "service": "TRANSCRIPTION", "maximumSeconds": 30, "mode": "codemix", "languageCode": "hi-IN", "input": "Fresh owner-recorded fictional line: Aaj Meera ne Blue Door ke paas kahani suni. Maine prastaav nahi bheja.", "review": "Confirm name, Hindi/English mixing and negation manually before insertion. If no physical recording is provided, leave this check pending; never claim a simulated clip is a microphone observation." },
+    { "step": 7, "service": "TRANSLATION", "input": "The accepted first English fantasy scene, at most 800 characters", "sourceLanguage": "en-IN", "targetLanguage": "hi-IN", "review": "Review meaning and Hindi marks; reload the saved result without a second request." }
+  ],
+  "stopConditions": "Any provider failure, uncertain debit, invalid response or failed semantic review stops this run. No automatic repair, retry, replacement key or replenishment. Preserve all earlier reservations and used scopes.",
+  "localChecks": "Source labels, audio disclosure, memory review/cancel/focus, acceptance, replay/reload, correction cancel then confirmed rollback, originals and unrelated comedy preservation use browser storage only. No new narration."
+}

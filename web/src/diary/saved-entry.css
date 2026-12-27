@@ -1,0 +1,37 @@
+.saved-entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 22px 0 12px;
+}
+
+.entry-editor.entry-editor--saved h1,
+.saved-entry .saved-entry-heading h2 {
+  margin: 0;
+  font: 400 clamp(28px, 3vw, 34px)/1.25 var(--serif);
+  letter-spacing: -.6px;
+}
+
+.saved-entry-heading .quiet-button { padding-inline: 12px; }
+.entry-editor--saved .original-prose { margin-top: 12px; }
+.saved-entry .saved-entry-heading { margin-top: 0; }
+
+.entry-retellings .saved-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+
+.saved-entry-actions .button--secondary {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.saved-entry-actions .button--secondary:hover { background: #293d2c0a; }
+.saved-entry-actions > .text-link { min-width: 44px; }
+.entry-retellings .retelling-links { margin-top: 12px; }

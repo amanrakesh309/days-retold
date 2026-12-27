@@ -18,6 +18,43 @@ async function source() {
 const translation = { text: 'यात्री ने प्रस्ताव नहीं भेजा।', language: 'hi-IN' as const, provider: 'fixture', model: 'fixture-v1' };
 
 describe('take-owned translations and preferences', () => {
+  it('corrects Hindi locally, retains provider words across edits and invalidates only Hindi audio', async () => {
+    const { diary, entry, take } = await source();
+    const start = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(start.guard, translation);
+    const before = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    const originalAudio = await clipFor(before.guard); await repository.saveAudio(before.guard, originalAudio);
+    const hindiAudio = await clipFor(before.guard, { language: 'hi-IN', text: translation.text, finalScript: translation.text });
+    await repository.saveAudio(before.guard, hindiAudio);
+    const corrected = await repository.correctTranslation(before.guard, 'यात्री ने वह प्रस्ताव नहीं भेजा।');
+    expect(corrected.translation).toEqual({ ...translation, text: 'यात्री ने वह प्रस्ताव नहीं भेजा।', providerText: translation.text, editedLocally: true });
+    const next = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    const again = await repository.correctTranslation(next.guard, 'यात्री ने वह प्रस्ताव अब भी नहीं भेजा।');
+    expect(again.translation?.providerText).toBe(translation.text);
+    expect(again.scene).toBe(take.scene); expect(again.title).toBe(take.title);
+    expect((await repository.getEntry(diary.diaryId, entry.entryId))?.originalText).toBe('The fictional lamp stayed lit.');
+    expect(await db.chapters.count()).toBe(0);
+    expect((await repository.listAudio(diary.diaryId, take.takeId)).map(clip => clip.cacheKey)).toEqual([originalAudio.cacheKey]);
+    await expect(repository.saveAudio(before.guard, hindiAudio)).rejects.toMatchObject({ code: 'CONFLICT' });
+  });
+
+  it('never rebases a local correction over a changed translation, draft or removed workspace', async () => {
+    const { diary, entry, take } = await source();
+    const start = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(start.guard, translation);
+    const before = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.correctTranslation(before.guard, 'यात्री ने वह प्रस्ताव नहीं भेजा।');
+    await expect(repository.correctTranslation(before.guard, 'A stale correction.')).rejects.toMatchObject({ code: 'CONFLICT' });
+    const latest = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    const controller = new AbortController(); controller.abort();
+    await expect(repository.correctTranslation(latest.guard, 'A cancelled correction.', controller.signal)).rejects.toMatchObject({ code: 'CONFLICT' });
+    await repository.writeDraft(diary.diaryId, entry.entryId, 'An unfinished edit.', entry.revision, entry.draftRevision);
+    await expect(repository.correctTranslation(latest.guard, 'A stale correction.')).rejects.toMatchObject({ code: 'CONFLICT' });
+    await repository.resetWorkspace('mock', 'personal', diary.diaryId);
+    await expect(repository.correctTranslation(latest.guard, 'A removed correction.')).rejects.toMatchObject({ code: 'WORKSPACE_CHANGED' });
+    expect(await db.takes.count()).toBe(0);
+  });
+
   it('saves translation provenance without changing accepted prose, original or chapter count', async () => {
     const { diary, entry, take } = await source();
     await db.chapters.add({ diaryId: diary.diaryId, entryId: entry.entryId, takeId: take.takeId, number: 1, acceptedAt: '2026-12-25T00:00:00Z', memory: { bookTitle: 'Fictional book', alias: 'Traveller', facts: [], recap: 'A lamp stayed lit.', thread: null } });

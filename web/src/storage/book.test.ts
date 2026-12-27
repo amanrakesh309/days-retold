@@ -23,6 +23,33 @@ async function accept(take: Take) {
 function clip(take: Take, suffix: string): AudioClip {
   return { cacheKey: `${take.takeId}-${suffix}`, diaryId: take.diaryId, takeId: take.takeId, text: take.scene, language: 'en-IN', voiceId: suffix, model: 'fixture-v1', provider: 'fixture', format: 'wav', delivery: 'plain', rulesVersion: 1, partIndex: 0, finalScript: take.scene, blob: new Blob(['fictional'], { type: 'audio/wav' }), size: 9, lastPlayedAt: null };
 }
+describe('reviewed named-detail replacement guard', () => {
+  it('preserves the prior take and all derivatives when a required fact is missing', async () => {
+    const { diary, entry } = await source('I chose the Blue Door.');
+    const previous = await preview(entry); await db.audio.add(clip(previous, 'fictional-voice'));
+    const before = { entries: await db.entries.toArray(), takes: await db.takes.toArray(), audio: await db.audio.toArray() };
+    const current = await repository.getStorySnapshot(diary.diaryId, entry.entryId, 'fantasy');
+    const context = { setting: current.diary.setting!, requiredDetail: { kind: 'place' as const, name: 'Blue Door' } };
+    await expect(repository.commitTake(current.guard, entry.originalText!, 'en-IN', {
+      story: { ...fantasy, proposal: { ...fantasy.proposal!, detail: null } }, provider: 'fixture', model: 'fixture-v1', operationId: 'fictional-missing-detail',
+    }, undefined, context)).rejects.toMatchObject({ response: { code: 'STORY_REQUIREMENT_UNMET' } });
+    expect(await db.entries.toArray()).toEqual(before.entries); expect(await db.takes.toArray()).toEqual(before.takes); expect(await db.audio.toArray()).toEqual(before.audio);
+    expect(await db.chapters.count()).toBe(0);
+  });
+  it('saves a matching proposal separately from its explicit local chapter confirmation', async () => {
+    const { diary, entry } = await source('I chose the Blue Door.');
+    const current = await repository.getStorySnapshot(diary.diaryId, entry.entryId, 'fantasy');
+    const context = { setting: current.diary.setting!, requiredDetail: { kind: 'place' as const, name: 'Blue Door' } };
+    const take = await repository.commitTake(current.guard, entry.originalText!, 'en-IN', { story: fantasy, provider: 'fixture', model: 'fixture-v1', operationId: 'fictional-required-detail' }, undefined, context);
+    expect(take.reviewedContext).toEqual(context); expect(await db.chapters.count()).toBe(0);
+    db.close(); await db.open();
+    const reopened = (await repository.getStorySnapshot(diary.diaryId, entry.entryId, 'fantasy')).takes[0];
+    expect(reopened.proposal?.detail).toEqual(fantasy.proposal!.detail);
+    await accept(reopened);
+    expect((await repository.getBookSnapshot(diary.diaryId)).memory?.facts[0]).toMatchObject(fantasy.proposal!.detail!);
+    expect(await db.chapters.count()).toBe(1);
+  });
+});
 describe('atomic fantasy acceptance', () => {
   it('accepts once across real competing Dexie connections and survives reload', async () => {
     const { diary, entry } = await source(); const take = await preview(entry);

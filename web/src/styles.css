@@ -251,8 +251,8 @@ textarea:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 .continuity-review { padding: 23px 0 26px; border-top: 1px solid var(--rule); }
 .story-review h2 { font-size: 25px; font-weight: 400; margin: 0 0 20px; letter-spacing: -.5px; }
 .memory-text { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
-.memory-text input, .memory-text textarea { width: 100%; border: 1px solid var(--rule); border-radius: 3px; padding: 12px; font: 18px/1.65 var(--serif); background: #fffaf1; color: var(--ink); }
-.memory-text input:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.memory-text input, .memory-text textarea, .memory-text select { width: 100%; min-width: 0; border: 1px solid var(--rule); border-radius: 3px; padding: 12px; font: 18px/1.65 var(--serif); background: #fffaf1; color: var(--ink); }
+.memory-text input:focus-visible, .memory-text select:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 .memory-option { margin-top: 12px; }
 .review-fact { font: 16px/1.7 var(--serif); padding-left: 28px; color: var(--muted); overflow-wrap: anywhere; }
 .outgoing-review { border-top: 1px solid var(--rule); padding: 24px 0 16px; }

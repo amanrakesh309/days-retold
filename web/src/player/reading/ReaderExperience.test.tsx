@@ -19,6 +19,51 @@ async function setup(profile: 'mock' | 'sarvam' = 'mock') {
 }
 async function readHindi() { const button=await screen.findByRole('button',{name:'Read in Hindi'}); await waitFor(()=>expect(button).toBeEnabled()); await userEvent.click(button); }
 describe('reader control and translation', () => {
+  it('edits saved Hindi in a restricted session without any processing request and preserves provider words', async () => {
+    const { repository, diary, entry, take } = await setup('sarvam'); let posts = 0;
+    const before = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(before.guard, { text: 'यात्री ने प्रस्ताव नहीं भेजा।', language: 'hi-IN', provider: 'sarvam', model: 'mayura:v1' });
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') posts++;
+      return new Response(JSON.stringify({ ...caps, serverProfile: 'sarvam', mode: 'restricted', allowedOperations: [] }));
+    });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit saved translation' }));
+    const field = screen.getByRole('textbox', { name: 'Hindi translation' }); expect(field).toHaveFocus();
+    expect(screen.getByRole('region', { name: 'Source story' })).toHaveTextContent(take.scene);
+    fireEvent.change(field, { target: { value: 'यात्री ने वह प्रस्ताव नहीं भेजा।' } });
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('button', { name: 'Edit saved translation' })).toHaveFocus();
+    expect((await repository.getTakeSnapshot(diary.diaryId, take.takeId)).take.translation?.text).toBe('यात्री ने प्रस्ताव नहीं भेजा।');
+    await userEvent.click(screen.getByRole('button', { name: 'Edit saved translation' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Hindi translation' }), { target: { value: 'यात्री ने वह प्रस्ताव नहीं भेजा।' } });
+    await userEvent.click(screen.getByRole('button', { name: 'Save local changes' }));
+    expect(await screen.findByText('Translation changes saved in this browser. No credits used.')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Edit saved translation' })).toHaveFocus();
+    await userEvent.click(screen.getByText('Sarvam · translation · edited locally'));
+    expect(screen.getByText(/Translated with Sarvam.*Edited locally/)).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Show original story' }));
+    expect(screen.getByText(take.scene)).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Edit saved translation' }));
+    await userEvent.click(screen.getByText('Original provider translation'));
+    expect(screen.getByText('यात्री ने प्रस्ताव नहीं भेजा।')).toBeVisible(); expect(posts).toBe(0);
+  });
+
+  it('keeps an unsaved local draft when a competing translation makes its guard stale', async () => {
+    const { repository, diary, entry, take } = await setup();
+    const before = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(before.guard, { text: 'यात्री ने प्रस्ताव नहीं भेजा।', language: 'hi-IN', provider: 'fixture', model: 'fixture-v1' });
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify(caps)));
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="mock"/></MemoryRouter>);
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit saved translation' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Hindi translation' }), { target: { value: 'मेरी स्थानीय समीक्षा।' } });
+    await act(async () => { const latest = await repository.getTakeSnapshot(diary.diaryId, take.takeId); await repository.correctTranslation(latest.guard, 'दूसरी स्थानीय समीक्षा।'); });
+    await userEvent.click(screen.getByRole('button', { name: 'Save local changes' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('These changes were not saved');
+    expect(screen.getByRole('textbox', { name: 'Hindi translation' })).toHaveValue('मेरी स्थानीय समीक्षा।');
+    expect((await repository.getTakeSnapshot(diary.diaryId, take.takeId)).take.translation?.text).toBe('दूसरी स्थानीय समीक्षा।');
+  });
+
   it('surfaces a changed live session and blocks fresh narration until the story is reopened', async () => {
     const { repository, entry } = await setup('sarvam'); let posts = 0;
     const live = { ...caps, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, allowedOperations: ['narrations'], story: { provider: 'sarvam', model: 'sarvam-105b', available: true }, narration: { ...caps.narration, provider: 'sarvam', paidAvailable: true, codec: 'mp3', voices: [{ id: 'fictional-verified', label: 'Fictional verified', language: 'en-IN' }], defaults: { fantasy: 'fictional-verified', comedy: null } } };
@@ -41,7 +86,8 @@ describe('reader control and translation', () => {
     vi.stubGlobal('Audio', class { src = ''; currentTime = 0; preload = ''; onended = null; onerror = null; async play() {} pause() {} load() {} removeAttribute() { this.src = ''; } });
     const OriginalURL = URL; vi.stubGlobal('URL', class extends OriginalURL { static createObjectURL() { return 'blob:synthetic-live-test'; } static revokeObjectURL() {} });
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
-    expect(await screen.findByText(/Generated with Sarvam/)).toBeVisible();
+    await userEvent.click(await screen.findByText('Sarvam · story'));
+    expect(screen.getByText(/Generated with Sarvam/)).toBeVisible();
     expect(await screen.findByText(/Listen sends.*Sarvam/)).toBeVisible();
     const listen = await screen.findByRole('button', { name: 'Listen' });
     await waitFor(() => expect(listen).toBeEnabled()); expect(posts).toBe(0);
@@ -52,7 +98,7 @@ describe('reader control and translation', () => {
     const { repository, entry } = await setup('sarvam'); let posts = 0;
     vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => { if (init?.method === 'POST') posts++; return new Response(JSON.stringify({ ...caps, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, story: { provider: 'sarvam', model: 'sarvam-105b', available: true } })); });
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=review&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
-    expect(await screen.findByText(/app server to Sarvam.*sarvam-105b/i)).toBeVisible(); expect(posts).toBe(0);
+    expect(await screen.findByText(/Sarvam.*sarvam-105b.*app server/i)).toBeVisible(); expect(screen.getByRole('region', { name: 'Sharing review' })).toHaveTextContent('may use paid credits'); expect(posts).toBe(0);
   });
   it('translates the scene only, preserves the title/original, returns to source and reuses the saved translation', async () => {
     const {db,repository,entry,take} = await setup(); const sent: unknown[] = [];
@@ -67,7 +113,10 @@ describe('reader control and translation', () => {
     expect(await screen.findByText('यात्री ने प्रस्ताव नहीं भेजा।')).toBeVisible();
     expect(sent).toEqual([{text:'The traveller did not send the proposal.',sourceLanguage:'en-IN',targetLanguage:'hi-IN'}]);
     expect(screen.getByRole('heading',{name:'A Quiet Road'})).toBeVisible();
-    expect(screen.getByRole('button',{name:'Listen unavailable'})).toBeDisabled();
+    expect(screen.queryByRole('button',{name:'Listen unavailable'})).not.toBeInTheDocument();
+    expect(screen.getByText(/No approved recording matches/)).not.toBeVisible();
+    await userEvent.click(screen.getByText('Audio unavailable'));
+    expect(screen.getByText(/No approved recording matches/)).toBeVisible();
     await userEvent.click(screen.getByRole('button',{name:'Show original story'}));
     expect(screen.getByText('The traveller did not send the proposal.')).toBeVisible();
     await readHindi();
@@ -81,6 +130,48 @@ describe('reader control and translation', () => {
     await readHindi();
     expect(await screen.findByRole('alert')).toHaveTextContent('No matching translation example');
     await waitFor(() => expect(screen.getByText('The traveller did not send the proposal.')).toBeVisible());
+  });
+  it('pauses a failed paid translation without saving it or sending another request', async () => {
+    const { repository, diary, entry, take } = await setup('sarvam'); let posts = 0;
+    const live = { ...caps, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, allowedOperations: ['translations'] };
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      if (url.endsWith('capabilities')) return new Response(JSON.stringify(live));
+      posts++;
+      return new Response(JSON.stringify({ code: 'PROVIDER_REQUEST_REJECTED', message: 'The provider rejected this request. Processing is paused for operator review; your saved writing remains available.', retryable: false, operationId: (init?.headers as Record<string, string>)['Idempotency-Key'] }), { status: 503 });
+    });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
+    await readHindi();
+    expect(await screen.findByRole('alert')).toHaveTextContent('paused for operator review');
+    expect(screen.getByText('The traveller did not send the proposal.')).toBeVisible();
+    expect(screen.getByText('Translation is paused for review. Your saved story remains readable.')).toBeVisible();
+    const button = screen.getByRole('button', { name: 'Read in Hindi' }); expect(button).toBeDisabled();
+    await userEvent.click(button); expect(posts).toBe(1);
+    expect((await repository.getTakeSnapshot(diary.diaryId, take.takeId)).take.translation).toBeNull();
+  });
+  it('explains unavailable live translation accurately in a restricted session', async () => {
+    const { repository, entry } = await setup('sarvam'); let posts = 0;
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') posts++;
+      return new Response(JSON.stringify({ ...caps, serverProfile: 'sarvam', mode: 'restricted', allowedOperations: [] }));
+    });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
+    expect(await screen.findByText('Translation is unavailable in this session. Your saved story remains readable.')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Read in Hindi' })).toBeDisabled();
+    expect(screen.queryByText(/Mock and local mode use/)).not.toBeInTheDocument(); expect(posts).toBe(0);
+  });
+  it('opens an exact saved Hindi translation while paid processing is restricted', async () => {
+    const { repository, diary, entry, take } = await setup('sarvam'); let posts = 0;
+    const before = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(before.guard, { text: 'यात्री ने प्रस्ताव नहीं भेजा।', language: 'hi-IN', provider: 'sarvam', model: 'mayura:v1' });
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') posts++;
+      return new Response(JSON.stringify({ ...caps, serverProfile: 'sarvam', mode: 'restricted', allowedOperations: [] }));
+    });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
+    await readHindi(); expect(await screen.findByText('यात्री ने प्रस्ताव नहीं भेजा।')).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Show original story' }));
+    expect(screen.getByText('The traveller did not send the proposal.')).toBeVisible();
+    await readHindi(); expect(await screen.findByText('यात्री ने प्रस्ताव नहीं भेजा।')).toBeVisible(); expect(posts).toBe(0);
   });
   it('replays exact saved fixture audio with fresh services disabled and remembers narrator selection', async () => {
     const {repository,diary,entry,take} = await setup(); let posts=0; let revoked=0;

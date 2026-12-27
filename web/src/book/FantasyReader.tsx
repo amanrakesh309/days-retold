@@ -8,8 +8,8 @@ import type { Take } from '../storage';
 import blueDoor from '../assets/blue-door.svg';
 import './book.css';
 
-export function FantasyReader({ take, chapterNumber, backTo, backState, backLabel, children, capabilities }: {
-  take: Take; chapterNumber?: number; backTo: string; backState?: unknown; backLabel?: string; children?: ReactNode; capabilities?: Capabilities | null;
+export function FantasyReader({ take, chapterNumber, backTo, backState, backLabel, children, afterStory, capabilities }: {
+  take: Take; chapterNumber?: number; backTo: string; backState?: unknown; backLabel?: string; children?: ReactNode; afterStory?: ReactNode; capabilities?: Capabilities | null;
 }) {
   const titleId = useId();
   const [artwork, setArtwork] = useState(true);
@@ -30,7 +30,7 @@ export function FantasyReader({ take, chapterNumber, backTo, backState, backLabe
       <p className="eyebrow">EPIC FANTASY · {badge.toUpperCase()}</p>
       <div className="chapter-ornament" aria-hidden="true"><span/><Icon name="leaf"/><span/></div>
       <h1 id={titleId} lang={take.language === 'hi-IN' ? 'hi' : 'en'}>{take.title}</h1>
-      <ReaderExperience key={take.takeId} take={take} capabilities={capabilities === undefined ? loadedCapabilities : capabilities}/>
+      <ReaderExperience key={take.takeId} take={take} afterStory={afterStory} capabilities={capabilities === undefined ? loadedCapabilities : capabilities}/>
       {children}
     </div>
   </article>;

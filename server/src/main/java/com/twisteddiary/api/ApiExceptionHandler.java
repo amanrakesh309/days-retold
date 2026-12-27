@@ -22,12 +22,20 @@ public final class ApiExceptionHandler {
             case "INVALID_TRANSLATION_REQUEST" -> "Review the displayed passage and language pair before translating.";
             case "INVALID_NARRATION_REQUEST", "UNSUPPORTED_VOICE" -> "This narration setting is unavailable. Review the voice, language and passage.";
             case "PROVIDER_TIMEOUT" -> "The service did not finish. Processing is paused for operator review; your saved writing remains available.";
-            case "PROVIDER_QUOTA_EXHAUSTED", "BUDGET_EXHAUSTED", "SPENDING_STOPPED", "SPENDING_UNAVAILABLE", "PRICE_UNAVAILABLE" -> "New processing is paused. Saved text and cached playback remain available.";
-            case "PROVIDER_ACCESS_UNAVAILABLE", "PROVIDER_AUDIO_UNAVAILABLE", "PROVIDER_UNAVAILABLE" -> "This service is unavailable. Your saved writing remains available; review before trying again.";
+            case "PROVIDER_QUOTA_EXHAUSTED", "BUDGET_EXHAUSTED", "SESSION_OPERATION_LIMIT", "SPENDING_STOPPED", "SPENDING_UNAVAILABLE", "PRICE_UNAVAILABLE" -> "New processing is paused. Saved text and cached playback remain available.";
+            case "PROVIDER_AUTHENTICATION_FAILED" -> "The provider did not accept the server credential. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_ACCESS_DENIED" -> "The provider denied access to this service. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_REQUEST_REJECTED" -> "The provider rejected this request. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_RATE_LIMITED" -> "The provider limited this request. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_DNS_FAILED" -> "The server could not resolve the provider address. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_TLS_FAILED" -> "The server could not verify a secure provider connection. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_CONNECT_FAILED", "PROVIDER_CONNECTION_FAILED" -> "The server could not complete the provider connection. Processing is paused for operator review; your saved writing remains available.";
+            case "PROVIDER_ACCESS_UNAVAILABLE", "PROVIDER_AUDIO_UNAVAILABLE", "PROVIDER_UNAVAILABLE" -> "This service is unavailable. Processing is paused for operator review; your saved writing remains available.";
             case "FIXTURE_UNAVAILABLE" -> "No matching fictional example is available. Your current text is unchanged.";
             case "LOCAL_MODEL_TIMEOUT" -> "The local story did not finish in time. Your saved entry is unchanged.";
             case "LOCAL_MODEL_UNAVAILABLE" -> "The local story service is unavailable. Your saved entry is unchanged.";
-            case "INVALID_PROVIDER_RESPONSE" -> "The story response could not be used. Your saved entry is unchanged.";
+            case "INVALID_PROVIDER_RESPONSE" -> "The provider response could not be used. Your saved entry is unchanged.";
+            case "STORY_REQUIREMENT_UNMET" -> "The story did not include the detail you required. Your saved entry and previous take are unchanged. Review before another attempt.";
             default -> "This request could not be completed.";
         };
         return ResponseEntity.status(failure.status()).contentType(MediaType.APPLICATION_JSON)

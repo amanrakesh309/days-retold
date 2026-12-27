@@ -369,6 +369,7 @@ test('T18 clear rotates the personal workspace and purges all its stores while p
   await expect(page.getByRole('heading', { name: 'A Knock in Reply', exact: true })).toBeVisible();
   const sample = (await storedRows(page)).diaries.find((row) => row.workspaceKey === 'mock:sample')!;
   await page.goto('/diary');
+  await page.getByText('Diary options', { exact: true }).click();
   await page.getByRole('button', { name: 'Clear my diary', exact: true }).click();
   let dialog = page.getByRole('dialog', { name: 'Clear this diary?', exact: true });
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();

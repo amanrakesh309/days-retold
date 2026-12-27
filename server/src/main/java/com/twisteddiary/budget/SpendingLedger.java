@@ -27,6 +27,8 @@ public final class SpendingLedger implements AutoCloseable {
     public record AllowanceStatus(long ceiling, long reserved) {}
     public record Status(boolean available, boolean stopped, String reason,
                          Map<Allowance, AllowanceStatus> allowances, long operationCount) {}
+    /** Internal admission predicate; never exposes the pinned identity through the public API. */
+    public synchronized boolean identifies(UUID expected) { return expectedId.equals(expected) && status().available(); }
     private record Snapshot(long sequence, boolean stopped, String reason,
                             Map<Allowance, AllowanceStatus> allowances, long operationCount, long pending) {}
     @FunctionalInterface private interface Change { void apply() throws SQLException; }
@@ -77,20 +79,33 @@ public final class SpendingLedger implements AutoCloseable {
 
     /** The returned reservation has been durably committed and anchored before provider dispatch is permitted. */
     public synchronized Reservation reserve(UUID operation, Allowance allowance, Service service, long amount) {
+        return reserveWithin(operation, allowance, service, amount, allowance == null ? 0 : allowance.ceiling());
+    }
+
+    /** Session approval pins an absolute total; restarting never replenishes this ceiling. */
+    public synchronized Reservation reserveWithin(UUID operation, Allowance allowance, Service service, long amount, long absoluteCeiling) {
+        return reserveWithin(operation,allowance,service,amount,absoluteCeiling,Long.MAX_VALUE);
+    }
+
+    /** Both the money and explicit one-session operation limits are checked under the same ledger lock. */
+    public synchronized Reservation reserveWithin(UUID operation, Allowance allowance, Service service, long amount, long absoluteCeiling, long operationCeiling) {
         if (operation == null || allowance == null || service == null || amount <= 0) throw new BudgetFailure("INVALID_COST", 400);
+        if (absoluteCeiling <= 0 || absoluteCeiling > allowance.ceiling() || operationCeiling <= 0) throw new BudgetFailure("INVALID_COST", 400);
         Snapshot before = checkedSnapshot();
         try (var query = connection.prepareStatement("SELECT 1 FROM operations WHERE operation_id=?")) {
             query.setObject(1, operation);
             try (var rows = query.executeQuery()) { if (rows.next()) throw new BudgetFailure("DUPLICATE_OPERATION", 409); }
         } catch (SQLException failure) { throw failed(); }
         if (before.stopped()) throw new BudgetFailure("SPENDING_STOPPED", 503);
+        if (before.operationCount() >= operationCeiling) throw new BudgetFailure("SESSION_OPERATION_LIMIT",503);
         mutate(() -> {
             try (var insert = connection.prepareStatement("INSERT INTO operations(operation_id,allowance,service,amount,created_at,state) VALUES (?,?,?,?,CURRENT_TIMESTAMP,'RESERVED')")) {
                 insert.setObject(1, operation); insert.setString(2, allowance.name());
                 insert.setString(3, service.name()); insert.setLong(4, amount); insert.executeUpdate();
             }
-            try (var update = connection.prepareStatement("UPDATE allowances SET reserved=reserved+? WHERE name=? AND reserved<=ceiling-?")) {
-                update.setLong(1, amount); update.setString(2, allowance.name()); update.setLong(3, amount);
+            try (var update = connection.prepareStatement("UPDATE allowances SET reserved=reserved+? WHERE name=? AND reserved<=LEAST(ceiling,?)-?")) {
+                update.setLong(1, amount); update.setString(2, allowance.name());
+                update.setLong(3, absoluteCeiling); update.setLong(4, amount);
                 if (update.executeUpdate() != 1) throw new BudgetFailure("BUDGET_EXHAUSTED", 503);
             }
         });
@@ -130,6 +145,24 @@ public final class SpendingLedger implements AutoCloseable {
         } catch (BudgetFailure failure) {
             return new Status(false, true, "SPENDING_UNAVAILABLE", Map.of(), 0);
         }
+    }
+
+    /** Explicit offline operator review only. Retains every amount and UNCERTAIN operation; never a refund or reset. */
+    synchronized void continueAfterReview(long expectedSequence,long expectedOperations,Map<Allowance,Long> expectedReserved) {
+        Snapshot before=checkedSnapshot();
+        if (!before.stopped() || !StopReason.UNCERTAIN_DEBIT.name().equals(before.reason()) || before.pending()!=0
+                || before.sequence()!=expectedSequence || before.operationCount()!=expectedOperations
+                || expectedReserved==null || expectedReserved.size()!=Allowance.values().length)
+            throw new BudgetFailure("BUDGET_REVIEW_STALE",503);
+        for (Allowance allowance:Allowance.values())
+            if (!Objects.equals(expectedReserved.get(allowance),before.allowances().get(allowance).reserved()))
+                throw new BudgetFailure("BUDGET_REVIEW_STALE",503);
+        mutate(()->{
+            try(var update=connection.createStatement()) {
+                if(update.executeUpdate("UPDATE budget_control SET stopped=FALSE,stop_reason=NULL WHERE slot=1 AND stopped=TRUE AND stop_reason='UNCERTAIN_DEBIT'")!=1)
+                    throw unavailable();
+            }
+        });
     }
 
     private void mutate(Change change) {

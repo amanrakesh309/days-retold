@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "fictional": true,
+  "proposalOnly": true,
+  "sourceFixture": "fixtures/book-sequence.json",
+  "world": "A lantern city where hidden doors appear at dusk.",
+  "entries": {
+    "first": "I had three ideas. I chose one and called it the Blue Door.",
+    "rejected": "I drew a red tower on the back of an envelope.",
+    "continuation": "Aaj pehli baar kisi aur ne meri banayi hui kahani suni."
+  },
+  "firstEntryCorrection": "A corrected fictional first memory.",
+  "outputLanguage": "en-IN",
+  "paidCalls": [
+    {
+      "step": 1,
+      "entry": "first",
+      "style": "fantasy",
+      "localAfter": "Review and accept one Blue Door recurring detail; book has one chapter."
+    },
+    {
+      "step": 2,
+      "entry": "rejected",
+      "style": "fantasy",
+      "localAfter": "Leave the red-tower preview unaccepted; book still has one chapter."
+    },
+    {
+      "step": 3,
+      "entry": "continuation",
+      "style": "fantasy",
+      "localBefore": "Verify accepted alias and Blue Door only, no rejected tower in context.",
+      "localAfter": "Review and accept; repeat local confirmation/reload, book has exactly two chapters."
+    },
+    {
+      "step": 4,
+      "entry": "continuation",
+      "style": "comedy",
+      "localAfter": "Save/reopen the unrelated comedy; book stays at two chapters."
+    }
+  ],
+  "freeRollback": "Edit first source to the correction above; inspect two-chapter removal, cancel once, verify unchanged, then confirm within the disposable fictional test. Expect zero chapters, all three originals, first revised, world and third-entry comedy retained.",
+  "isolation": "A dedicated loopback origin on port 8088 will be prepared and verified empty before any fictional write. Browser storage is separate from the owner origin on 8087. Do not reset owner data; a normal new tab on 8087 is not isolated.",
+  "continuationShape": {
+    "worldFixed": true,
+    "maximumApprovedFacts": 1,
+    "nameHintIncluded": false,
+    "aliasMaxCodePoints": 80,
+    "factNameMaxCodePoints": 80,
+    "factTextMaxCodePoints": 160,
+    "recapMaxCodePoints": 240,
+    "threadMaxCodePoints": 160
+  },
+  "dates": "Live entries use actual Today dates; same-day execution cannot prove a real several-day gap. Existing offline virtual-clock evidence is separate.",
+  "stopConditions": [
+    "Any provider error, timeout, invalid response or budget mismatch.",
+    "First live result does not propose a usable Blue Door recurring fact, or approved memory contains the rejected tower.",
+    "Third outgoing request includes rejected material, unrelated personal content, more than one fact, changed world or an unreviewed name hint.",
+    "Any next exact request reservation would exceed the approved remaining cap."
+  ],
+  "automaticRetries": 0,
+  "otherServicesIncluded": [],
+  "ownerEntriesOrResponsesIncluded": false,
+  "preferredLiveOrigin": "http://127.0.0.1:8088"
+}

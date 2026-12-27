@@ -19,6 +19,36 @@ class SpendingLedgerTest {
     private Path database() throws Exception { return Files.createDirectories(temporary.resolve("volume")).resolve("spending"); }
     private Path anchor() throws Exception { return Files.createDirectories(temporary.resolve("independent")).resolve("anchor"); }
 
+    @Test void oneOperationLimitIsAtomicEvenWhenMultipleCheapCallsFitTheMoneyCap() throws Exception {
+        Path database=database(),anchor=anchor();UUID id=BudgetProvisioner.provision(database,anchor);
+        try(var ledger=SpendingLedger.open(database,anchor,id);var workers=Executors.newFixedThreadPool(2)) {
+            var start=new CountDownLatch(1);var accepted=new AtomicInteger();var rejected=new AtomicInteger();
+            Runnable run=()->{try {start.await();UUID action=UUID.randomUUID();ledger.reserveWithin(action,Allowance.INTEGRATION,Service.TRANSLATION,1,1000,1);accepted.incrementAndGet();ledger.complete(action);}
+                catch(BudgetFailure failure){assertEquals("SESSION_OPERATION_LIMIT",failure.code());rejected.incrementAndGet();}catch(InterruptedException failure){throw new AssertionError(failure);}};
+            var first=workers.submit(run);var second=workers.submit(run);start.countDown();first.get();second.get();assertEquals(1,accepted.get());assertEquals(1,rejected.get());
+        }
+        try(var ledger=SpendingLedger.open(database,anchor,id)) {
+            assertEquals(1,ledger.status().operationCount());assertEquals(1,ledger.status().allowances().get(Allowance.INTEGRATION).reserved());
+            assertEquals("SESSION_OPERATION_LIMIT",assertThrows(BudgetFailure.class,()->ledger.reserveWithin(UUID.randomUUID(),Allowance.INTEGRATION,Service.TRANSLATION,1,1000,1)).code());
+        }
+    }
+
+    @Test void smallerApprovedSessionCeilingIsAtomicAndSurvivesRestart() throws Exception {
+        Path database=database(), anchor=anchor();UUID id=BudgetProvisioner.provision(database,anchor);
+        try(var ledger=SpendingLedger.open(database,anchor,id);var executor=Executors.newFixedThreadPool(2)) {
+            var start=new CountDownLatch(1);var accepted=new AtomicInteger();var rejected=new AtomicInteger();
+            Runnable run=()->{try {start.await();UUID action=UUID.randomUUID();ledger.reserveWithin(action,Allowance.INTEGRATION,Service.STORY,600,1000);accepted.incrementAndGet();ledger.complete(action);}
+                catch(BudgetFailure failure){assertEquals("BUDGET_EXHAUSTED",failure.code());rejected.incrementAndGet();}catch(InterruptedException failure){throw new AssertionError(failure);}};
+            var one=executor.submit(run);var two=executor.submit(run);start.countDown();one.get();two.get();
+            assertEquals(1,accepted.get());assertEquals(1,rejected.get());assertEquals(600,ledger.status().allowances().get(Allowance.INTEGRATION).reserved());
+        }
+        try(var ledger=SpendingLedger.open(database,anchor,id)) {
+            assertEquals("BUDGET_EXHAUSTED",assertThrows(BudgetFailure.class,()->ledger.reserveWithin(UUID.randomUUID(),Allowance.INTEGRATION,Service.TRANSLATION,401,1000)).code());
+            UUID action=UUID.randomUUID();ledger.reserveWithin(action,Allowance.INTEGRATION,Service.TRANSLATION,400,1000);ledger.complete(action);
+            assertEquals(1000,ledger.status().allowances().get(Allowance.INTEGRATION).reserved());assertEquals(0,ledger.status().allowances().get(Allowance.DEMONSTRATION).reserved());
+        }
+    }
+
     @Test void completedReservationsSurviveRestartAndDoNotBorrowAnotherAllowance() throws Exception {
         Path database = database(), anchor = anchor();
         UUID id = BudgetProvisioner.provision(database, anchor), operation = UUID.randomUUID();

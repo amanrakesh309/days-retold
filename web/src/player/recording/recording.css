@@ -1,10 +1,16 @@
-.recording-panel { margin: 1.25rem 0; padding: 1rem 0; border-block: 1px solid #d9c7ad; }
+.recording-panel { margin: 1.25rem 0; padding: 1rem 0; border-block: 1px solid #d9c7ad; min-width: 0; }
+.recording-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.recording-toolbar > .recording-actions { min-width: 0; }
+.recording-toolbar [role="status"] { font: .875rem/1.6 system-ui, sans-serif; }
+.recording-panel .recording-start { gap: 7px; padding-inline: 0; }
+.recording-panel .recording-notice { font-size: .75rem; margin: 8px 0 0; }
+.recording-panel .recording-notice strong { font-weight: 600; }
+.recording-review { padding-top: 12px; }
 .recording-panel .recording-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .recording-panel .recording-caption, .recording-panel .recording-consent { font: .875rem/1.6 system-ui, sans-serif; color: #65594e; }
 .recording-panel .recording-caption { margin: .5rem 0; }
 .recording-panel .recording-consent { max-width: 65ch; }
 .recording-panel textarea { display: block; width: 100%; box-sizing: border-box; resize: vertical; padding: .875rem; border: 1px solid #d9c7ad; border-radius: 3px; background: #fffaf1; color: inherit; font: 1.125rem/1.65 Georgia, serif; }
-.recording-panel .recording-modes { border: 0; margin: 1rem 0; padding: 0; }
-.recording-panel .recording-modes legend { font: .875rem/1.5 system-ui, sans-serif; color: #65594e; margin-bottom: .5rem; }
-.recording-panel .recording-modes label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin-right: 1.25rem; font-size: 1rem; }
+.recording-panel .recording-language { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-block: 12px; font: .875rem/1.5 system-ui, sans-serif; color: #65594e; }
+.recording-panel .recording-language select { width: min(100%, 290px); min-height: 44px; border: 1px solid #d9c7ad; border-radius: 3px; background: #fffaf1; color: #2a221d; padding: 8px; font: 16px/1.5 system-ui, sans-serif; }
 .recording-panel button { min-height: 44px; }

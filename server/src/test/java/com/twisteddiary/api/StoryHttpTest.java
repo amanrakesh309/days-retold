@@ -103,4 +103,15 @@ class StoryHttpTest {
         mvc.perform(command).andExpect(status().isConflict()).andExpect(jsonPath("$.operationId").value(id))
                 .andExpect(jsonPath("$.code").value("DUPLICATE_OPERATION"));
     }
+    @Test void explicitReviewedDetailIsHonouredByTheLabelledMockFixture() throws Exception {
+        String body = "{\"excerpt\":\"I chose Silver Door.\",\"style\":\"fantasy\",\"language\":\"en-IN\",\"context\":{\"setting\":\"A fictional city.\",\"requiredDetail\":{\"kind\":\"place\",\"name\":\"Silver Door\"}}}";
+        mvc.perform(reviewed(body)).andExpect(status().isOk()).andExpect(header().string("X-Provider", "fixture"))
+                .andExpect(jsonPath("$.title").value("A Fictional Detail"))
+                .andExpect(jsonPath("$.scene").value(org.hamcrest.Matchers.containsString("Silver Door")))
+                .andExpect(jsonPath("$.proposal.detail.kind").value("place"))
+                .andExpect(jsonPath("$.proposal.detail.name").value("Silver Door"))
+                .andExpect(jsonPath("$.proposal.detail.fact").isNotEmpty());
+        mvc.perform(reviewed(body.replace("I chose Silver Door.", "I chose a door.")))
+                .andExpect(status().isUnprocessableContent()).andExpect(jsonPath("$.code").value("INVALID_STORY_REQUEST"));
+    }
 }

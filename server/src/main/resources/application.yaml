@@ -29,6 +29,8 @@ logging:
   level:
     org.springframework.web: WARN
     org.apache.coyote: WARN
+    org.apache.hc.client5.http.wire: "OFF"
+    org.apache.hc.client5.http.headers: "OFF"
 twisted-diary:
   ollama:
     base-url: http://127.0.0.1:11434

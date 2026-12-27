@@ -36,6 +36,12 @@ tasks.named('processResources') {
 tasks.named('bootJar') { archiveFileName = 'twisted-diary.jar' }
 tasks.named('jar') { enabled = false }
 
+// Pure offline report: never creates an application context, client or spending ledger.
+tasks.register('livePreflight', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.twisteddiary.live.LivePreflight'
+}
+
 // Explicit operator command, never part of build or application startup.
 tasks.register('provisionBudget', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath

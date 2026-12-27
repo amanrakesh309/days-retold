@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createStory, validateStoryResponse } from './stories';
+import { createStory, validateStoryResponse, validateStoryRequest } from './stories';
+import type { StoryRequest } from '../../../contracts/api';
 const fantasy = { title: 'A Small Light', scene: 'The traveller carried a little light into the rain.', proposal: { bookTitle: 'The Lantern Road', alias: 'The Traveller', detail: null, recap: 'A light was carried.', thread: null } };
 afterEach(() => vi.unstubAllGlobals());
 describe('reviewed story API boundary', () => {
@@ -25,6 +26,56 @@ describe('reviewed story API boundary', () => {
     vi.stubGlobal('fetch', async () => { requests++; return new Response(JSON.stringify(fantasy)); });
     await expect(createStory({ excerpt: 'A light.', style: 'fantasy', language: 'en-IN', context: { setting: 'A quiet road.' } }, 'local', crypto.randomUUID())).rejects.toMatchObject({ response: { code: 'INVALID_RESPONSE' } });
     expect(requests).toBe(1);
+  });
+});
+
+describe('explicit named-detail requirements', () => {
+  const request: StoryRequest = { excerpt: 'I chose one idea and called it the Blue Door.', style: 'fantasy', language: 'en-IN', context: { setting: 'A fictional lantern city.', requiredDetail: { kind: 'place', name: 'Blue Door' } } };
+  const matching = { title: 'A Fictional Choice', scene: 'The traveller chose the Blue Door at dusk.', proposal: { bookTitle: null, alias: null, detail: { kind: 'place', name: 'Blue Door', fact: 'It was chosen at dusk.' }, recap: 'The traveller chose a door.', thread: null } };
+  async function resultFor(body: unknown, input = request) {
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => new Response(JSON.stringify(body), { headers: { 'X-Provider': 'fixture', 'X-Model': 'fixture-v1', 'X-Operation-Id': (init.headers as Record<string,string>)['Idempotency-Key'] } }));
+    vi.stubGlobal('fetch', fetchMock);
+    const result = createStory(input, 'mock', crypto.randomUUID());
+    return { result, fetchMock };
+  }
+  it('sends only the explicit requirement and accepts a matching detail without promoting memory', async () => {
+    expect(() => validateStoryRequest(request)).not.toThrow();
+    const { result, fetchMock } = await resultFor(matching);
+    expect((await result).story.proposal?.detail).toEqual(matching.proposal.detail);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toEqual(request);
+  });
+  it.each([
+    ['null detail', { ...matching, proposal: { ...matching.proposal, detail: null, recap: 'The traveller chose the Blue Door.' } }],
+    ['wrong name', { ...matching, proposal: { ...matching.proposal, detail: { ...matching.proposal.detail, name: 'Red Tower' } } }],
+    ['wrong kind', { ...matching, proposal: { ...matching.proposal, detail: { ...matching.proposal.detail, kind: 'object' } } }],
+    ['recap only', { ...matching, scene: 'The traveller chose a doorway.', proposal: { ...matching.proposal, recap: 'The traveller chose the Blue Door.' } }],
+    ['empty semantic fact', { ...matching, proposal: { ...matching.proposal, detail: { ...matching.proposal.detail, fact: '...' } } }],
+  ])('rejects %s after one response without repair or another request', async (_label, response) => {
+    const { result, fetchMock } = await resultFor(response);
+    await expect(result).rejects.toMatchObject({ response: { code: 'STORY_REQUIREMENT_UNMET', retryable: false } });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+  it('keeps ordinary null-detail and manual identity recovery valid without a requirement', async () => {
+    const legacy: StoryRequest = { ...request, context: { setting: request.context.setting } };
+    const { result } = await resultFor({ ...matching, proposal: { ...matching.proposal, detail: null } }, legacy);
+    expect((await result).story.proposal).toMatchObject({ bookTitle: null, alias: null, detail: null });
+  });
+  it('allows a selected approved detail and rejects absent, malformed or conflicting requirements before fetch', () => {
+    expect(() => validateStoryRequest({ ...request, excerpt: 'A quiet fictional day.', context: { ...request.context, facts: [matching.proposal.detail] } } as StoryRequest)).not.toThrow();
+    for (const context of [
+      { ...request.context, requiredDetail: { kind: 'place', name: 'Missing Gate' } },
+      { ...request.context, requiredDetail: { kind: 'place', name: 'Blue Door', fact: 'Not a client-authored fact.' } },
+      { ...request.context, requiredDetail: null },
+      { ...request.context, nameHint: 'Red Tower' },
+      { ...request.context, facts: [{ kind: 'object', name: 'Blue Door', fact: 'An approved object.' }] },
+    ]) expect(() => validateStoryRequest({ ...request, context } as unknown as StoryRequest)).toThrow();
+    expect(() => validateStoryRequest({ excerpt: request.excerpt, style: 'comedy', language: 'en-IN', context: request.context } as unknown as StoryRequest)).toThrow();
+  });
+  it('preserves exact Devanagari names without case-folding or ASCII-only fact checks', async () => {
+    const input: StoryRequest = { excerpt: 'मैंने इसका नाम नीला दरवाज़ा रखा।', style: 'fantasy', language: 'hi-IN', context: { setting: 'एक काल्पनिक शहर।', requiredDetail: { kind: 'place', name: 'नीला दरवाज़ा' } } };
+    const { result } = await resultFor({ title: 'एक काल्पनिक चुनाव', scene: 'यात्री नीला दरवाज़ा तक पहुँचा।', proposal: { ...matching.proposal, detail: { kind: 'place', name: 'नीला दरवाज़ा', fact: 'यह शाम को खुलता है।' } } }, input);
+    expect((await result).story.proposal?.detail?.name).toBe('नीला दरवाज़ा');
   });
 });
 

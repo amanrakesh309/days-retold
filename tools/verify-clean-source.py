@@ -15,7 +15,7 @@ parser.add_argument('--report', default='docs/progress/P5/clean-source-build.jso
 args = parser.parse_args()
 files = ['AGENTS.md', 'README.md', '.gitignore', '.gitattributes', '.env.example', 'build.gradle',
          'settings.gradle', 'gradle.properties', 'gradlew', 'gradlew.bat']
-directories = ['gradle', 'server', 'web', 'contracts', 'fixtures', 'tools', 'docs']
+directories = ['gradle', 'server', 'web', 'contracts', 'fixtures', 'tools', 'docs', 'config']
 ignored = shutil.ignore_patterns('build', 'dist', 'node_modules', '.browsers', '.playwright',
                                 'test-results', 'playwright-report', 'coverage', '*.log',
                                 '.env', '.env.local', '.env.production')

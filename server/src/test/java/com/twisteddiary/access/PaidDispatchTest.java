@@ -121,12 +121,31 @@ class PaidDispatchTest {
         assertEquals(1, calls.get());
         assertFalse(ledger.status().stopped());
     }
-    @Test void transcriptionUsesVerifiedDurationInMilliseconds() {
+    @Test void unmetStoryRequirementRetainsReservationAndStopsWithoutRetry() {
+        response = "{\"model\":\"sarvam-105b\",\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"title\\\":\\\"Fictional\\\",\\\"scene\\\":\\\"The fictional Blue Door waited.\\\",\\\"proposal\\\":{\\\"bookTitle\\\":null,\\\"alias\\\":null,\\\"detail\\\":null,\\\"recap\\\":\\\"The Blue Door waited.\\\",\\\"thread\\\":null}}\"}}]}";
+        var request = new Request("The fictional Blue Door waited.", Style.FANTASY, Language.EN_IN,
+                new Context("A fictional city.", null, null, null, null, null, new RequiredDetail(FactKind.PLACE, "Blue Door")));
+        var processing = processing(prices(), Duration.ofSeconds(1), Allowance.INTEGRATION);
+        StoryFailure failure = assertThrows(StoryFailure.class, () -> processing.story(UUID.randomUUID(), request));
+        assertEquals("STORY_REQUIREMENT_UNMET", failure.code()); assertEquals(502, failure.status()); assertFalse(failure.retryable());
+        assertEquals(SarvamRehearsal.storyBound(request) + 768, ledger.status().allowances().get(Allowance.INTEGRATION).reserved());
+        assertEquals("UNCERTAIN_DEBIT", ledger.status().reason());
+        assertTrue(ledger.status().stopped());
+        assertThrows(StoryFailure.class, () -> processing.story(UUID.randomUUID(), request));
+        assertEquals(1, calls.get()); assertEquals(1, ledger.status().operationCount());
+    }
+    @Test void transcriptionRoundsVerifiedDurationUpToWholeBilledSeconds() {
         response = "{\"transcript\":\"Fictional words.\",\"language_code\":\"en-IN\"}";
         var processing = processing(prices(), Duration.ofSeconds(1), Allowance.INTEGRATION);
         assertEquals("Fictional words.", processing.transcribe(UUID.randomUUID(), new Transcriber.Request(wav(), Transcriber.Mode.CODEMIX)).transcript());
-        assertEquals(10, ledger.status().allowances().get(Allowance.INTEGRATION).reserved());
+        assertEquals(1000, ledger.status().allowances().get(Allowance.INTEGRATION).reserved());
         assertEquals(1, calls.get());
+    }
+    @Test void translationReservesTheConservativeUtf16Length() {
+        var processing=processing(prices(),Duration.ofSeconds(1),Allowance.INTEGRATION);
+        processing.translate(UUID.randomUUID(),new Translator.Request("A fictional 🌙.",Language.EN_IN,Language.HI_IN));
+        assertEquals("A fictional 🌙.".length(),ledger.status().allowances().get(Allowance.INTEGRATION).reserved());
+        assertEquals(1,calls.get());
     }
     @Test void eachNarrationPartNeedsItsOwnReservationAndPartTwoCannotBorrowDemoFunds() {
         response = "{\"audios\":[\"" + Base64.getEncoder().encodeToString(wav()) + "\"]}";
@@ -161,6 +180,28 @@ class PaidDispatchTest {
         assertEquals("INVALID_PROVIDER_RESPONSE", assertThrows(StoryFailure.class,
             () -> processing.translate(UUID.randomUUID(), translation())).code());
         assertStoppedAndRetained(processing);
+    }
+    @Test void rejectionLogsOnlyProtocolMetadataAndKeepsItsReservation() {
+        var logger = (ch.qos.logback.classic.Logger) org.slf4j.LoggerFactory.getLogger(PaidProcessing.class);
+        var captured = new ch.qos.logback.core.read.ListAppender<ch.qos.logback.classic.spi.ILoggingEvent>();
+        captured.setContext(logger.getLoggerContext()); captured.start(); logger.addAppender(captured);
+        try {
+            responseStatus = 422;
+            response = "PRIVATE_PROVIDER_BODY fictional-test-credential";
+            var processing = processing(prices(), Duration.ofSeconds(1), Allowance.INTEGRATION);
+            assertEquals("PROVIDER_REQUEST_REJECTED", assertThrows(StoryFailure.class,
+                () -> processing.translate(UUID.randomUUID(), translation())).code());
+            String messages = captured.list.stream().map(event -> event.getFormattedMessage()).collect(java.util.stream.Collectors.joining("\n"));
+            assertTrue(messages.contains("service=TRANSLATION"));
+            assertTrue(messages.contains("category=HTTP"));
+            assertTrue(messages.contains("upstreamStatus=422"));
+            assertTrue(messages.contains("reservationRetained=true"));
+            assertFalse(messages.contains("PRIVATE_PROVIDER_BODY"));
+            assertFalse(messages.contains("fictional-test-credential"));
+            assertFalse(messages.contains(translation().text()));
+            assertTrue(captured.list.stream().allMatch(event -> event.getThrowableProxy() == null));
+            assertStoppedAndRetained(processing);
+        } finally { logger.detachAppender(captured); captured.stop(); }
     }
     @Test void cancellationAfterDispatchKeepsTheReservationAndStopsNewWork() throws Exception {
         delay = 1000;

@@ -73,6 +73,10 @@ class LocalStoryTest {
             assertThat(payload.at("/response_format/json_schema/strict").booleanValue()).isTrue();
             assertThat(payload.at("/response_format/json_schema/schema/type").stringValue()).isEqualTo("object");
             assertThat(payload.at("/messages/0/content").stringValue()).contains("third person", "data", "fantasy");
+            assertThat(payload.at("/messages/0/content").stringValue()).contains(
+                    "Mentioning the name only in scene or recap does not fill proposal.detail.",
+                    "Do not use detail:null in that case.", "Before returning JSON, check",
+                    "Use detail:null when there is no useful new or updated detail");
             JsonNode data = mapper.readTree(payload.at("/messages/1/content").stringValue());
             assertThat(data.get("excerpt").stringValue()).isEqualTo("Only the reviewed fictional excerpt.");
             assertThat(data.at("/context/setting").stringValue()).isEqualTo("Floating letters.");
@@ -180,5 +184,40 @@ class LocalStoryTest {
             runner().run(context -> assertThatThrownBy(() -> context.getBean(StoryGenerator.class).generate(fantasy())).isInstanceOf(StoryFailure.class));
             assertThat(requests.get() - before).isEqualTo(1);
         }
+    }
+    @Test void explicitRequiredDetailSpecializesLocalSchemaAndRejectsUnmetOutputWithoutRetry() {
+        var request = new StoryContracts.Request("I chose the Blue Door.", StoryContracts.Style.FANTASY, StoryContracts.Language.EN_IN,
+                new StoryContracts.Context("A fictional city.", null, java.util.List.of(), null, null, null,
+                        new StoryContracts.RequiredDetail(StoryContracts.FactKind.PLACE, "Blue Door")));
+        String valid = "{\"title\":\"A fictional choice\",\"scene\":\"The traveller chose the Blue Door.\",\"proposal\":{\"bookTitle\":null,\"alias\":null,\"detail\":{\"kind\":\"place\",\"name\":\"Blue Door\",\"fact\":\"It was chosen.\"},\"recap\":\"The Blue Door was chosen.\",\"thread\":null}}";
+        for (String content : new String[]{valid.replace("{\"kind\":\"place\",\"name\":\"Blue Door\",\"fact\":\"It was chosen.\"}", "null"),
+                valid.replace("\"kind\":\"place\"", "\"kind\":\"object\""),
+                valid.replace("\"name\":\"Blue Door\"", "\"name\":\"Another Door\""),
+                valid.replace("The traveller chose the Blue Door.", "The traveller waited."),
+                valid.replace("It was chosen.", "...—?!")}) {
+            body.set(envelope(content, "stop"));
+            int before = requests.get();
+            runner().run(context -> assertThatThrownBy(() -> context.getBean(StoryGenerator.class).generate(request))
+                    .isInstanceOfSatisfying(StoryFailure.class, failure -> {
+                        assertThat(failure.code()).isEqualTo("STORY_REQUIREMENT_UNMET");
+                        assertThat(failure.status()).isEqualTo(502); assertThat(failure.retryable()).isFalse();
+                    }));
+            assertThat(requests.get() - before).isEqualTo(1);
+        }
+        body.set(envelope(valid, "stop"));
+        runner().run(context -> assertThat(context.getBean(StoryGenerator.class).generate(request).proposal().detail().name()).isEqualTo("Blue Door"));
+        JsonNode payload = mapper.readTree(sent.get());
+        JsonNode detail = payload.at("/response_format/json_schema/schema/properties/proposal/properties/detail");
+        assertThat(detail.path("type").asString()).isEqualTo("object");
+        assertThat(detail.at("/properties/name/enum/0").asString()).isEqualTo("Blue Door");
+        assertThat(detail.at("/properties/kind/enum/0").asString()).isEqualTo("place");
+        assertThat(payload.at("/messages/0/content").asString()).contains("context.requiredDetail is mandatory");
+        // Wire evidence only: the loopback reply above does not prove a model follows these instructions.
+        assertThat(payload.at("/messages/0/content").asString())
+                .contains("Transpose the reviewed everyday event", "not approved history", "physical location", "spatial action", "scene-grounded fact")
+                .doesNotContain("using only the supplied setting and reviewed continuity");
+        JsonNode data = mapper.readTree(payload.at("/messages/1/content").asString());
+        assertThat(data.at("/context/requiredDetail/name").asString()).isEqualTo("Blue Door");
+        assertThat(data.at("/context/requiredDetail").size()).isEqualTo(2);
     }
 }

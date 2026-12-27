@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "approved": false,
+  "sessionId": "REPLACE_WITH_NEW_SESSION_UUID",
+  "issuedAt": "SET_AT_OWNER_APPROVAL",
+  "expiresAt": "SET_AT_OWNER_APPROVAL_MAX_TWO_HOURS",
+  "allowance": "INTEGRATION",
+  "databaseBase": "/ABSOLUTE_PRIVATE_LEDGER_DIRECTORY/spending",
+  "anchor": "/SEPARATE_PRIVATE_ANCHOR_DIRECTORY/state",
+  "ledgerId": "REPLACE_WITH_PROVISIONED_LEDGER_UUID",
+  "baselineReservedSubunits": 0,
+  "baselineOperationCount": 0,
+  "operationLimit": 1,
+  "sessionLimitSubunits": 10000000,
+  "services": ["STORY", "TRANSCRIPTION", "TRANSLATION"],
+  "pricesConfirmed": false,
+  "priceReview": "UNCONFIRMED: examples assume 1 credit = INR 1 and reserve twice public PAYG ex-GST rates. Verify account terms before approval.",
+  "rates": {
+    "storyInput": { "numeratorSubunits": 20, "denominatorUnits": 1, "minimumSubunits": 0 },
+    "storyOutput": { "numeratorSubunits": 50, "denominatorUnits": 1, "minimumSubunits": 0 },
+    "transcription": { "numeratorSubunits": 980000, "denominatorUnits": 60000, "minimumSubunits": 0 },
+    "translation": { "numeratorSubunits": 4000000, "denominatorUnits": 1000, "minimumSubunits": 0 }
+  }
+}

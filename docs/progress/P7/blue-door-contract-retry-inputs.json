@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "fictional": true,
+  "sourceFixture": "fixtures/book-sequence.json",
+  "outputLanguage": "en-IN",
+  "world": "A lantern city where hidden doors appear at dusk.",
+  "entries": {
+    "first": "I had three ideas. I chose one and called it the Blue Door."
+  },
+  "reviewedRequest": {
+    "excerpt": "I had three ideas. I chose one and called it the Blue Door.",
+    "style": "fantasy",
+    "language": "en-IN",
+    "context": {
+      "setting": "A lantern city where hidden doors appear at dusk.",
+      "requiredDetail": { "kind": "place", "name": "Blue Door" }
+    }
+  },
+  "paidCalls": [
+    {
+      "step": 1,
+      "entry": "first",
+      "style": "fantasy",
+      "action": "Explicitly regenerate the existing unaccepted first fictional preview once using the reviewed named-detail requirement.",
+      "localBefore": "Verify original, fixed world, English and an empty book. Check Keep a named detail in this story; enter Blue Door and select Place. The exact outgoing fields must equal reviewedRequest. Send no alias, old scene, name hint, facts, recap or thread.",
+      "localAfter": "Review the exact named Blue Door place and scene-grounded fact. Stop if missing, incorrect or ungrounded; never generate again. If valid, confirm once locally and verify exactly one chapter with that approved fact after reload, with the original unchanged."
+    }
+  ],
+  "automaticRetries": 0,
+  "otherServicesIncluded": [],
+  "origin": "http://127.0.0.1:8088",
+  "preserveOwnerOrigin": "http://127.0.0.1:8087",
+  "resetOrReplaceOriginal": false,
+  "oldScopeReusable": false
+}

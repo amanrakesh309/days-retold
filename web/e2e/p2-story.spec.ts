@@ -44,19 +44,19 @@ async function create(page: Page) {
 }
 async function review(page: Page, entryId: string, style = 'fantasy') {
   await page.goto(`/diary?entry=${entryId}&view=review&style=${style}`);
-  await expect(page.getByRole('textbox', { name: 'Story excerpt', exact: true })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Words to retell', exact: true })).toBeVisible();
 }
 
-test('T06/T07 creates separate styles using only the reviewed excerpt and preserves the original', async ({ page }) => {
+test('T06/T07 creates separate styles using only the reviewed excerpt and preserves the original', async ({ page, baseURL }) => {
   const bodies: Record<string, unknown>[] = [];
   const external: string[] = [];
   page.on('request', request => {
     if (request.url().endsWith('/api/v1/stories')) bodies.push(request.postDataJSON());
-    if (new URL(request.url()).origin !== 'http://127.0.0.1:8087') external.push(request.url());
+    if (new URL(request.url()).origin !== new URL(baseURL!).origin) external.push(request.url());
   });
   const entry = await savedEntry(page);
   await page.getByRole('link', { name: 'Twist this', exact: true }).click();
-  await page.getByRole('textbox', { name: 'Story excerpt', exact: true }).fill(EXCERPT);
+  await page.getByRole('textbox', { name: 'Words to retell', exact: true }).fill(EXCERPT);
   await create(page);
   await expect.poll(async () => (await rows(page)).takes.length).toBe(1);
   const fantasy = (await rows(page)).takes[0];
@@ -67,8 +67,8 @@ test('T06/T07 creates separate styles using only the reviewed excerpt and preser
   expect(JSON.stringify(bodies)).not.toContain('OMITTED_FICTIONAL_ZEPLIN_731');
   expect(fantasy).toMatchObject({ reviewedExcerpt: EXCERPT, provider: 'fixture', model: 'fixture-v1' });
   await review(page, entry.entryId, 'comedy');
-  await page.getByRole('textbox', { name: 'Story excerpt', exact: true }).fill(EXCERPT);
-  await page.getByRole('radio', { name: 'Hindi', exact: true }).check();
+  await page.getByRole('textbox', { name: 'Words to retell', exact: true }).fill(EXCERPT);
+  await page.getByRole('combobox', { name: 'Story language', exact: true }).selectOption('hi-IN');
   await create(page);
   await expect.poll(async () => (await rows(page)).takes.length).toBe(2);
   expect(bodies[1]).toEqual({ excerpt: EXCERPT, style: 'comedy', language: 'hi-IN' });
@@ -189,8 +189,8 @@ test('T24 returns from a Hindi fantasy preview to the original, focus and scroll
   const originalScroll = await page.evaluate(() => window.scrollY);
   expect(originalScroll).toBeGreaterThan(300);
   await opener.click();
-  await page.getByRole('textbox', { name: 'Story excerpt', exact: true }).fill(EXCERPT);
-  await page.getByRole('radio', { name: 'Hindi', exact: true }).check();
+  await page.getByRole('textbox', { name: 'Words to retell', exact: true }).fill(EXCERPT);
+  await page.getByRole('combobox', { name: 'Story language', exact: true }).selectOption('hi-IN');
   await create(page);
   await expect.poll(async () => (await rows(page)).takes.length).toBe(1);
   const take = (await rows(page)).takes[0];

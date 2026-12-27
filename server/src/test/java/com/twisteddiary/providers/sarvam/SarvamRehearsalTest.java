@@ -118,6 +118,72 @@ class SarvamRehearsalTest {
         assertEquals("A fictional city.", data.path("context").path("setting").asString());
         assertEquals(body.length + 1024L, SarvamRehearsal.storyBound(request));
     }
+    @Test void namedDetailIsSeparateFromRecapAndTheFictionalResponseStaysExact() {
+        String scene = "The traveller chose the Blue Door. ".repeat(18);
+        String detailFact = "The traveller chose it from three ideas.";
+        String content = mapper.writeValueAsString(Map.of("title", "A fictional choice", "scene", scene,
+                "proposal", Map.of("bookTitle", "Fictional doors", "alias", "The Traveller",
+                        "detail", Map.of("kind", "place", "name", "Blue Door", "fact", detailFact),
+                        "recap", "The traveller chose the Blue Door.", "thread", "Where will it lead?")));
+        response = mapper.writeValueAsString(Map.of("model", "sarvam-105b", "choices", List.of(Map.of(
+                "finish_reason", "stop", "message", Map.of("role", "assistant", "content", content)))));
+        var request = new Request("I had three ideas. I chose one and called it the Blue Door.", Style.FANTASY,
+                Language.EN_IN, new Context("A lantern city where hidden doors appear at dusk.", null, List.of(), null, null, null));
+        var result = adapters().story().generate(request);
+        assertEquals(scene, result.scene());
+        assertEquals(FactKind.PLACE, result.proposal().detail().kind());
+        assertEquals("Blue Door", result.proposal().detail().name());
+        assertEquals(detailFact, result.proposal().detail().fact());
+        JsonNode sent = mapper.readTree(body);
+        String instructions = sent.path("messages").get(0).path("content").asString();
+        assertTrue(instructions.contains("Mentioning the name only in scene or recap does not fill proposal.detail."));
+        assertTrue(instructions.contains("Do not use detail:null in that case."));
+        assertTrue(instructions.contains("Before returning JSON, check"));
+        assertTrue(instructions.contains("Use detail:null when there is no useful new or updated detail"));
+        JsonNode data = mapper.readTree(sent.path("messages").get(1).path("content").asString());
+        assertEquals(request.excerpt(), data.path("excerpt").asString());
+        assertEquals(1, data.path("context").size());
+        assertEquals(body.length + 1024L, SarvamRehearsal.storyBound(request));
+        assertEquals(1, calls.get());
+    }
+    @Test void explicitRequiredDetailUsesExactSchemaAndValidationWithoutRetryOrProseRepair() {
+        var request = new Request("I chose the Blue Door.", Style.FANTASY, Language.EN_IN,
+                new Context("A fictional city.", null, List.of(), null, null, null, new RequiredDetail(FactKind.PLACE, "Blue Door")));
+        String valid = "{\"title\":\"A fictional choice\",\"scene\":\"The traveller chose the Blue Door.\",\"proposal\":{\"bookTitle\":null,\"alias\":null,\"detail\":{\"kind\":\"place\",\"name\":\"Blue Door\",\"fact\":\"It was chosen.\"},\"recap\":\"The Blue Door was chosen.\",\"thread\":null}}";
+        for (String content : List.of(valid.replace("{\"kind\":\"place\",\"name\":\"Blue Door\",\"fact\":\"It was chosen.\"}", "null"),
+                valid.replace("\"kind\":\"place\"", "\"kind\":\"object\""),
+                valid.replace("\"name\":\"Blue Door\"", "\"name\":\"Another Door\""),
+                valid.replace("The traveller chose the Blue Door.", "The traveller waited."),
+                valid.replace("It was chosen.", "...—?!"))) {
+            response = mapper.writeValueAsString(Map.of("model", "sarvam-105b", "choices", List.of(Map.of(
+                    "finish_reason", "stop", "message", Map.of("role", "assistant", "content", content)))));
+            int before = calls.get();
+            StoryFailure failure = assertThrows(StoryFailure.class, () -> adapters().story().generate(request));
+            assertEquals(502, failure.status()); assertEquals("STORY_REQUIREMENT_UNMET", failure.code());
+            assertFalse(failure.retryable()); assertNull(failure.getCause());
+            assertFalse(failure.toString().contains("Blue Door"));
+            assertEquals(1, calls.get() - before);
+        }
+        response = mapper.writeValueAsString(Map.of("model", "sarvam-105b", "choices", List.of(Map.of(
+                "finish_reason", "stop", "message", Map.of("role", "assistant", "content", valid)))));
+        assertEquals("It was chosen.", adapters().story().generate(request).proposal().detail().fact());
+        JsonNode sent = mapper.readTree(body);
+        JsonNode detail = sent.at("/response_format/json_schema/schema/properties/proposal/properties/detail");
+        assertEquals("object", detail.path("type").asString());
+        assertEquals("place", detail.at("/properties/kind/enum/0").asString());
+        assertEquals("Blue Door", detail.at("/properties/name/enum/0").asString());
+        assertTrue(sent.at("/messages/0/content").asString().contains("context.requiredDetail is mandatory"));
+        // Wire evidence only: the loopback reply above does not prove a model follows these instructions.
+        String instructions = sent.at("/messages/0/content").asString();
+        for (String guidance : List.of("Transpose the reviewed everyday event", "not approved history", "physical location", "spatial action", "scene-grounded fact")) {
+            assertTrue(instructions.contains(guidance), guidance);
+        }
+        assertFalse(instructions.contains("Use only the reviewed setting and continuity"));
+        JsonNode data = mapper.readTree(sent.at("/messages/1/content").asString());
+        assertEquals(2, data.at("/context/requiredDetail").size());
+        assertEquals("Blue Door", data.at("/context/requiredDetail/name").asString());
+        assertEquals(body.length + 1024L, SarvamRehearsal.storyBound(request));
+    }
     @Test void transcriptionForwardsCanonicalWavAsMultipartAndPreservesLiteralTranscript() {
         response = "{\"request_id\":\"fictional-request\",\"transcript\":\"Fictional <happy> was written.\",\"language_code\":null}";
         var result = adapters().transcription().transcribe(new Transcriber.Request(wav(), Transcriber.Mode.CODEMIX));
@@ -143,6 +209,46 @@ class SarvamRehearsalTest {
         assertEquals("en-IN", sent.path("source_language_code").asString());
         assertEquals("hi-IN", sent.path("target_language_code").asString());
         assertEquals("The fictional door was closed.", sent.path("input").asString());
+    }
+    @Test void a698UnitFictionalSceneUsesTheDocumentedFourFieldsAndReturnsNativeHindi() {
+        String source=("Fictional fixture. "+"The lantern waited by the window. ".repeat(30)).substring(0,698);
+        response="{\"translated_text\":\"काल्पनिक यात्री ने प्रस्ताव नहीं भेजा।\",\"source_language_code\":\"en-IN\"}";
+        var result=adapters().translation().translate(new Translator.Request(source,Language.EN_IN,Language.HI_IN));
+        assertEquals("काल्पनिक यात्री ने प्रस्ताव नहीं भेजा।",result.text());
+        assertWire("/translate","application/json");var sent=mapper.readTree(body);
+        assertEquals(4,sent.size());assertEquals(698,sent.path("input").asString().length());assertEquals(source,sent.path("input").asString());
+        assertEquals("mayura:v1",sent.path("model").asString());assertEquals("en-IN",sent.path("source_language_code").asString());assertEquals("hi-IN",sent.path("target_language_code").asString());
+        assertEquals(1,calls.get());
+    }
+    @Test void documented403AuthenticationAnd503RateLimitRemainDistinctWithoutRetainingBodies() {
+        int[] statuses={403,503,429};
+        String[] providerCodes={"invalid_api_key_error","rate_limit_exceeded_error","seat_budget_exhausted_error"};
+        String[] appCodes={"PROVIDER_AUTHENTICATION_FAILED","PROVIDER_RATE_LIMITED","PROVIDER_QUOTA_EXHAUSTED"};
+        var categories=List.of(ProviderFailure.ProviderCode.INVALID_API_KEY,ProviderFailure.ProviderCode.RATE_LIMIT_EXCEEDED,ProviderFailure.ProviderCode.SEAT_BUDGET_EXHAUSTED);
+        for (int index=0;index<statuses.length;index++) {
+            status=statuses[index];
+            response=mapper.writeValueAsString(Map.of("error",Map.of("code",providerCodes[index],"message","PRIVATE_MARKER "+CREDENTIAL,"request_id","PRIVATE_MARKER")));
+            var failure=assertThrows(ProviderFailure.class,()->adapters().translation().translate(new Translator.Request("Fictional fixture.",Language.EN_IN,Language.HI_IN)));
+            assertEquals(appCodes[index],failure.code());assertEquals(categories.get(index),failure.providerCode());assertEquals(status,failure.upstreamStatus());
+            assertNull(failure.getCause());assertFalse(failure.toString().contains("PRIVATE_MARKER"));assertFalse(failure.toString().contains(CREDENTIAL));
+        }
+        assertEquals(3,calls.get());
+    }
+    @Test void unknownDuplicateOversizedAndNonJsonErrorBodiesNeverEscapeAsDiagnosticText() {
+        status=403;
+        for (String unsafe:List.of("{\"error\":{\"code\":\"PRIVATE_MARKER\"}}",
+                "{\"error\":{\"code\":\"invalid_api_key_error\",\"code\":\"PRIVATE_MARKER\"}}",
+                "{\"error\":{\"code\":\"invalid_api_key_error\"}} {}",
+                "{\"error\":{\"code\":\"invalid_api_key_error\",\"message\":\""+"x".repeat(5000)+"\"}}",
+                "PRIVATE_MARKER "+CREDENTIAL)) {
+            response=unsafe;
+            var failure=assertThrows(ProviderFailure.class,()->adapters().translation().translate(new Translator.Request("Fictional fixture.",Language.EN_IN,Language.HI_IN)));
+            assertEquals("PROVIDER_ACCESS_DENIED",failure.code());assertEquals(ProviderFailure.ProviderCode.UNKNOWN,failure.providerCode());
+            assertEquals(403,failure.upstreamStatus());assertNull(failure.getCause());assertFalse(failure.toString().contains("PRIVATE_MARKER"));
+        }
+        responseContentType="text/plain";response="{\"error\":{\"code\":\"invalid_api_key_error\"}}";
+        var failure=assertThrows(ProviderFailure.class,()->adapters().translation().translate(new Translator.Request("Fictional fixture.",Language.EN_IN,Language.HI_IN)));
+        assertEquals(ProviderFailure.ProviderCode.UNKNOWN,failure.providerCode());assertEquals(6,calls.get());
     }
     @Test void proBuildsDirectionsAndDecodesWavWhileSanitizingWarnings() {
         response = audioResponse("[\"unsupported tag changed: PRIVATE_MARKER\"]");
@@ -178,15 +284,24 @@ class SarvamRehearsalTest {
         assertEquals(0, calls.get());
     }
     @Test void missingAccessQuotaOrBusyAreSafeAndNeverRetriedOrChangedToFlash() {
-        for (int upstream : List.of(402, 403, 422, 429, 503)) {
+        for (int upstream : List.of(401, 402, 403, 422, 429, 503)) {
             status = upstream;
             response = "PRIVATE_MARKER fictional-test-credential";
             ProviderFailure failure = assertThrows(ProviderFailure.class, () -> adapters().proNarrator().narrate(narration("Fictional.", Narrator.Delivery.PLAIN, null, null)));
             assertFalse(failure.toString().contains("PRIVATE_MARKER"));
             assertFalse(failure.toString().contains(CREDENTIAL));
-            assertEquals(upstream == 402 ? "PROVIDER_QUOTA_EXHAUSTED" : upstream == 403 || upstream == 422 ? "PROVIDER_ACCESS_UNAVAILABLE" : "PROVIDER_UNAVAILABLE", failure.code());
+            assertEquals(switch (upstream) {
+                case 401 -> "PROVIDER_AUTHENTICATION_FAILED";
+                case 402 -> "PROVIDER_QUOTA_EXHAUSTED";
+                case 403 -> "PROVIDER_ACCESS_DENIED";
+                case 422 -> "PROVIDER_REQUEST_REJECTED";
+                case 429 -> "PROVIDER_RATE_LIMITED";
+                default -> "PROVIDER_UNAVAILABLE";
+            }, failure.code());
+            assertEquals(upstream, failure.upstreamStatus());
+            assertNull(failure.getCause());
         }
-        assertEquals(5, calls.get());
+        assertEquals(6, calls.get());
     }
     @Test void timeoutRetainsUncertainDebitWithoutRetry() {
         delay = 900;

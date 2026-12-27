@@ -52,6 +52,8 @@ export interface SavedTranslation {
   language: Language;
   provider?: string;
   model?: string;
+  editedLocally?: boolean;
+  providerText?: string;
 }
 export interface MemorySnapshot {
   bookTitle: string;

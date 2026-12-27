@@ -19,9 +19,14 @@ public final class StoryContracts {
     }
     public enum Sound { LAUGH, CRY, SIGH, COUGH }
     public record Fact(@NotNull FactKind kind, @NotBlank @Size(max=80) String name, @NotBlank @Size(max=160) String fact) {}
+    public record RequiredDetail(@NotNull FactKind kind, @NotBlank @Size(max=80) String name) {}
     public record Context(@NotBlank @Size(max=240) String setting, @Size(max=80) String alias,
             @Size(max=3) List<Fact> facts, @Size(max=240) String recap, @Size(max=160) String thread,
-            @Size(max=80) String nameHint) {}
+            @Size(max=80) String nameHint, RequiredDetail requiredDetail) {
+        public Context(String setting, String alias, List<Fact> facts, String recap, String thread, String nameHint) {
+            this(setting, alias, facts, recap, thread, nameHint, null);
+        }
+    }
     public record Request(@NotBlank @Size(max=2000) String excerpt, @NotNull Style style,
             @NotNull Language language, Context context) {}
     public record Cue(int sentence, Emotion emotion, Sound soundAfter) {}

@@ -1,0 +1,25 @@
+{
+  "fixtureVersion": 1,
+  "fictional": true,
+  "purpose": "Offline application-flow rehearsal. The mock service supplies the first and continuing physical-place scenes; only the unaccepted tower response is supplied by this fixture.",
+  "world": "A lantern city where hidden doors appear at dusk.",
+  "inputs": {
+    "first": "I had three ideas for a fictional story. I chose one and called it the Blue Door.",
+    "rejected": "I drew a red tower on the back of an envelope.",
+    "continuation": "Aaj pehli baar kisi aur ne meri banayi hui kahani suni.",
+    "correctedFirst": "I had two ideas for a fictional story. I chose one and called it the Blue Door."
+  },
+  "requiredDetail": { "kind": "place", "name": "Blue Door" },
+  "rejectedResponse": {
+    "title": "The Unkept Tower",
+    "scene": "The Traveller considered a red tower across the square. It remained a passing idea.",
+    "cues": [],
+    "proposal": {
+      "bookTitle": null,
+      "alias": null,
+      "detail": { "kind": "place", "name": "Red Tower", "fact": "It stood across the square." },
+      "recap": "The Traveller considered the Red Tower.",
+      "thread": null
+    }
+  }
+}

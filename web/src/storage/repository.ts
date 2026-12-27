@@ -5,6 +5,7 @@ import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose, SavedTransla
 import { audioCacheKey } from './audio-identity';
 import { planNarration } from '../domain/narration/planner';
 import type { StoryResult } from '../api/stories';
+import { validateStoryForRequest } from '../api/stories';
 import { preparedSample } from './prepared-sample';
 import { previewMemory, MemoryReviewError, type MemoryDecision } from '../domain/book/memory';
 export type { MemoryDecision } from '../domain/book/memory';
@@ -214,6 +215,13 @@ export class DiaryRepository {
       return updated;
     }));
   }
+  async correctTranslation(guard: TakeGuard, text: string, signal?: AbortSignal): Promise<Take> {
+    const { take } = await this.getTakeSnapshot(guard.diaryId, guard.takeId);
+    const previous = take.translation;
+    if (!previous || !previous.provider || !previous.model) throw new StorageError('CONFLICT');
+    return this.saveTranslation(guard, { ...previous, text, provider: previous.provider, model: previous.model,
+      providerText: previous.providerText ?? previous.text, editedLocally: true }, signal);
+  }
   async getNarratorPreference(diaryId: string, style: StoryStyle, language: Language): Promise<string | null> {
     return this.storage(async () => (await this.activeDiary(diaryId)).narratorPreferences?.[style]?.[language] ?? null);
   }
@@ -305,6 +313,10 @@ export class DiaryRepository {
     }));
   }
   async commitTake(guard: StoryGuard, reviewedExcerpt: string, language: Language, result: StoryResult, signal?: AbortSignal, reviewedContext?: FantasyContext): Promise<Take> {
+    const contextToCommit = reviewedContext?.requiredDetail ? structuredClone(reviewedContext) : reviewedContext;
+    const story = guard.style === 'fantasy' && contextToCommit?.requiredDetail
+      ? structuredClone(validateStoryForRequest(result.story, { excerpt: reviewedExcerpt, style: 'fantasy', language, context: contextToCommit }))
+      : result.story;
     return this.storage(async () => {
       let transaction: Transaction | undefined;
       const abort = () => transaction?.abort();
@@ -322,8 +334,8 @@ export class DiaryRepository {
       const chapter = await this.db.chapters.where('[diaryId+entryId]').equals([guard.diaryId, guard.entryId]).first();
       if (chapter?.takeId === current?.takeId && current) throw new StorageError('CHAPTER_LOCKED');
       const take: Take = { diaryId: guard.diaryId, takeId: crypto.randomUUID(), entryId: guard.entryId,
-        sourceRevision: guard.sourceRevision, reviewedExcerpt, ...(guard.style === 'fantasy' && reviewedContext ? { reviewedContext: structuredClone(reviewedContext) } : {}), style: guard.style, baseBookRevision: guard.bookRevision,
-        language, ...result.story, provider: result.provider, model: result.model, translation: null };
+        sourceRevision: guard.sourceRevision, reviewedExcerpt, ...(guard.style === 'fantasy' && contextToCommit ? { reviewedContext: structuredClone(contextToCommit) } : {}), style: guard.style, baseBookRevision: guard.bookRevision,
+        language, ...story, provider: result.provider, model: result.model, translation: null };
       if (signal?.aborted) throw new StorageError('CONFLICT');
       if (current) {
         await this.db.audio.where('[diaryId+takeId]').equals([guard.diaryId, current.takeId]).delete();

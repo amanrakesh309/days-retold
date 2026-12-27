@@ -1,5 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import type { StoryRequest, StoryResponse } from '../../contracts/api';
+import { validateStoryForRequest } from '../src/api/stories';
 
 const fixture = JSON.parse(readFileSync(new URL('../../fixtures/book-sequence.json', import.meta.url), 'utf8'));
 const world = 'A lantern city where hidden doors appear at dusk.';
@@ -36,6 +39,169 @@ async function accept(page: Page, double = false) {
   await dialog.getByRole('button', { name: 'Confirm chapter', exact: true }).click({ clickCount: double ? 2 : 1 });
   await expect(dialog).not.toBeVisible();
 }
+async function fictionalStoryResponse(page: Page, response: StoryResponse) {
+  let posts = 0;
+  await page.route(url => url.hostname === '127.0.0.1' && url.pathname === '/api/v1/stories', async route => {
+    expect(route.request().method()).toBe('POST'); posts++;
+    await route.fulfill({ status: 200, contentType: 'application/json', headers: {
+      'X-Provider': 'fixture', 'X-Model': 'fixture-v1', 'X-Operation-Id': route.request().headers()['idempotency-key'],
+    }, body: JSON.stringify(response) });
+  });
+  return () => posts;
+}
+async function captureBlueDoorReview(page: Page, result: 'detail' | 'no-detail') {
+  const directory = process.env.BLUE_DOOR_EVIDENCE_DIR;
+  if (!directory) return;
+  mkdirSync(directory, { recursive: true });
+  const dialog = page.getByRole('dialog', { name: 'What the book will remember', exact: true });
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await dialog.getByRole('region', { name: 'Approved memory preview', exact: true }).scrollIntoViewIfNeeded();
+    await expect(dialog).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.screenshot({ path: join(directory, `blue-door-${result}-${width}.png`), fullPage: true });
+  }
+}
+async function captureRequiredNamedDetail(page: Page, state: 'review' | 'unmet') {
+  const directory = process.env.BLUE_DOOR_CONTRACT_EVIDENCE_DIR;
+  if (directory) mkdirSync(directory, { recursive: true });
+  for (const width of state === 'review' ? [320, 390, 430, 1440] : [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const control = state === 'review' ? page.getByRole('checkbox', { name: 'Keep a named detail in this story', exact: true }) : page.getByRole('alert');
+    await control.scrollIntoViewIfNeeded(); await expect(control).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    if (directory) await page.screenshot({ path: join(directory, `required-named-detail-${state}-${width}.png`), fullPage: true });
+  }
+}
+
+test('required named detail: keyless mock generation keeps Blue Door pending until the writer confirms one chapter', async ({ page }) => {
+  const sent: StoryRequest[] = [];
+  page.on('request', request => { const url = new URL(request.url()); if (url.hostname === '127.0.0.1' && url.pathname === '/api/v1/stories' && request.method() === 'POST') sent.push(request.postDataJSON()); });
+  const entry = await save(page);
+  const capabilities = await page.request.get('/api/v1/capabilities'); expect(capabilities.ok()).toBe(true);
+  expect(await capabilities.json()).toMatchObject({ serverProfile: 'mock', mode: 'mock', story: { provider: 'fixture', model: 'fixture-v1', available: true } });
+  await page.goto(`/diary?entry=${entry.entryId}&view=review&style=fantasy`);
+  const optIn = page.getByRole('checkbox', { name: 'Keep a named detail in this story', exact: true });
+  await page.getByText('Advanced story options', { exact: true }).click();
+  await expect(optIn).not.toBeChecked(); await optIn.check();
+  await page.getByRole('textbox', { name: 'Name to keep', exact: true }).fill('Blue Door');
+  await expect(page.getByRole('combobox', { name: 'Detail kind', exact: true })).toHaveValue('place');
+  const reviewed: StoryRequest = { excerpt: fixture.inputs.first, style: 'fantasy', language: 'en-IN', context: { setting: world, requiredDetail: { kind: 'place', name: 'Blue Door' } } };
+  expect(JSON.parse(await page.getByLabel('Outgoing story fields', { exact: true }).textContent() ?? '{}')).toEqual(reviewed);
+  expect(sent).toEqual([]); expect((await rows(page)).chapters).toEqual([]);
+  await captureRequiredNamedDetail(page, 'review'); expect(sent).toEqual([]);
+  const responseReady = page.waitForResponse(response => new URL(response.url()).pathname === '/api/v1/stories' && response.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Create story', exact: true }).click();
+  const response = await responseReady; expect(response.status()).toBe(200);
+  expect(response.headers()['x-provider']).toBe('fixture'); expect(response.headers()['x-model']).toBe('fixture-v1');
+  const body = await response.json(); expect(() => validateStoryForRequest(body, reviewed)).not.toThrow();
+  expect(body.proposal.detail).toMatchObject({ kind: 'place', name: 'Blue Door', fact: expect.any(String) });
+  await page.waitForURL(url => url.searchParams.get('view') === 'story'); await expect(page.locator('.story-prose')).toHaveText(body.scene);
+  let data = await rows(page); expect(data.chapters).toEqual([]); expect(data.takes).toHaveLength(1); expect(data.takes[0].reviewedContext).toEqual(reviewed.context); expect(sent).toEqual([reviewed]);
+  const dialog = await memoryReview(page);
+  await expect(dialog.getByRole('checkbox', { name: 'Remember this detail', exact: true })).toBeChecked();
+  expect((await rows(page)).chapters).toEqual([]); expect(sent).toHaveLength(1);
+  await dialog.getByRole('button', { name: 'Confirm chapter', exact: true }).click(); await expect(dialog).not.toBeVisible();
+  await expect.poll(async () => (await rows(page)).chapters.length).toBe(1);
+  await page.goto(`/diary?entry=${entry.entryId}&view=story&style=fantasy`); await page.reload(); await expect(page.locator('.story-prose')).toHaveText(body.scene);
+  data = await rows(page); expect(data.chapters).toHaveLength(1); expect(data.chapters[0].memory.facts).toEqual([{ id: expect.any(String), ...body.proposal.detail }]);
+  expect(data.entries.find(row => row.entryId === entry.entryId).originalText).toBe(fixture.inputs.first); expect(sent).toEqual([reviewed]);
+});
+
+test('required named detail: an HTTP 200 recap without the requested detail preserves the prior preview and saved audio', async ({ page }) => {
+  const sent: StoryRequest[] = [];
+  page.on('request', request => { const url = new URL(request.url()); if (url.hostname === '127.0.0.1' && url.pathname === '/api/v1/stories' && request.method() === 'POST') sent.push(request.postDataJSON()); });
+  const entry = await save(page); await generate(page, entry.entryId); const oldTake = (await rows(page)).takes[0];
+  expect(sent).toHaveLength(1); expect(sent[0]).toEqual({ excerpt: fixture.inputs.first, style: 'fantasy', language: 'en-IN', context: { setting: world } });
+  const audioFixture = await page.evaluate(({ diaryId, takeId, scene }) => new Promise<{ cacheKey: string; bytes: number[] }>((resolve, reject) => {
+    const opening = indexedDB.open('twisted-diary'); opening.onerror = () => reject(opening.error);
+    opening.onsuccess = () => {
+      const db = opening.result; const tx = db.transaction('audio', 'readwrite');
+      const wav = new ArrayBuffer(46); const view = new DataView(wav);
+      const signature = (offset: number, value: string) => Array.from(value).forEach((character, index) => view.setUint8(offset + index, character.charCodeAt(0)));
+      signature(0, 'RIFF'); view.setUint32(4, 38, true); signature(8, 'WAVE'); signature(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); signature(36, 'data'); view.setUint32(40, 2, true);
+      const cacheKey = 'required-detail-fictional-silence';
+      tx.objectStore('audio').add({ cacheKey, diaryId, takeId, text: scene, language: 'en-IN', voiceId: 'fictional-silence', model: 'required-detail-silent-fixture', provider: 'fixture', format: 'wav', delivery: 'plain', rulesVersion: 1, partIndex: 0, finalScript: scene, blob: new Blob([wav], { type: 'audio/wav' }), size: wav.byteLength, lastPlayedAt: null });
+      tx.oncomplete = () => { db.close(); resolve({ cacheKey, bytes: Array.from(new Uint8Array(wav)) }); }; tx.onerror = () => { db.close(); reject(tx.error); };
+    };
+  }), { diaryId: oldTake.diaryId, takeId: oldTake.takeId, scene: oldTake.scene });
+  const before = await rows(page); expect(before.audio).toHaveLength(1); expect(before.chapters).toEqual([]);
+  await page.goto(`/diary?entry=${entry.entryId}&view=review&style=fantasy`);
+  await page.getByText('Advanced story options', { exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Keep a named detail in this story', exact: true }).check();
+  await page.getByRole('textbox', { name: 'Name to keep', exact: true }).fill('Blue Door');
+  const reviewed: StoryRequest = { excerpt: fixture.inputs.first, style: 'fantasy', language: 'en-IN', context: { setting: world, requiredDetail: { kind: 'place', name: 'Blue Door' } } };
+  expect(JSON.parse(await page.getByLabel('Outgoing story fields', { exact: true }).textContent() ?? '{}')).toEqual(reviewed); expect(sent).toHaveLength(1);
+  let intercepted = 0;
+  await page.route(url => url.hostname === '127.0.0.1' && url.pathname === '/api/v1/stories', async route => {
+    expect(route.request().method()).toBe('POST'); intercepted++;
+    const response: StoryResponse = { ...fixture.responses.first, title: 'Incomplete named detail fixture', proposal: { ...fixture.responses.first.proposal, detail: null, recap: 'The Architect chose the Blue Door.' } };
+    await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'X-Provider': 'fixture', 'X-Model': 'fixture-v1', 'X-Operation-Id': route.request().headers()['idempotency-key'] }, body: JSON.stringify(response) });
+  }, { times: 1 });
+  await page.getByRole('button', { name: 'Create story', exact: true }).click(); expect(sent).toHaveLength(1);
+  await page.getByRole('dialog', { name: 'Replace this retelling?', exact: true }).getByRole('button', { name: 'Replace retelling', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('The story did not include the named detail you asked to keep. Your saved entry and earlier retelling are still here.');
+  await expect(page.getByRole('link', { name: oldTake.title, exact: true })).toBeVisible(); await expect(page.getByRole('textbox', { name: 'Name to keep', exact: true })).toHaveValue('Blue Door');
+  await captureRequiredNamedDetail(page, 'unmet');
+  let after = await rows(page); expect(after.takes).toEqual(before.takes); expect(after.entries).toEqual(before.entries); expect(after.audio).toEqual(before.audio); expect(after.chapters).toEqual(before.chapters); expect(sent).toEqual([sent[0], reviewed]); expect(intercepted).toBe(1);
+  await page.getByRole('link', { name: oldTake.title, exact: true }).click(); await expect(page.locator('.story-prose')).toHaveText(oldTake.scene); await page.reload(); await expect(page.locator('.story-prose')).toHaveText(oldTake.scene);
+  after = await rows(page); expect(after.takes).toEqual(before.takes); expect(after.entries).toEqual(before.entries); expect(after.audio).toEqual(before.audio); expect(after.chapters).toEqual(before.chapters);
+  const audioBytes = await page.evaluate(cacheKey => new Promise<number[]>((resolve, reject) => {
+    const opening = indexedDB.open('twisted-diary'); opening.onerror = () => reject(opening.error);
+    opening.onsuccess = () => {
+      const db = opening.result; const request = db.transaction('audio', 'readonly').objectStore('audio').get(cacheKey);
+      request.onsuccess = () => { db.close(); if (!request.result) { reject(new Error('The saved silence fixture was removed.')); return; } request.result.blob.arrayBuffer().then((bytes: ArrayBuffer) => resolve(Array.from(new Uint8Array(bytes))), reject); }; request.onerror = () => { db.close(); reject(request.error); };
+    };
+  }), audioFixture.cacheKey);
+  expect(audioBytes).toEqual(audioFixture.bytes); expect(sent).toHaveLength(2); expect(intercepted).toBe(1);
+});
+
+test('Blue Door proposal: explicit detail is accepted once and a complete scene beyond 500 characters survives reload', async ({ page }) => {
+  const detail = { kind: 'place' as const, name: 'Blue Door', fact: 'It was chosen at dusk.' };
+  const scene = 'The Architect chose the Blue Door at dusk. '
+    + 'He carried his paper plans along the quiet lantern-lit street. '.repeat(8)
+    + 'At the final step, he spoke the Blue Door’s name and kept the way clear.';
+  expect(scene.length).toBeGreaterThan(500); expect(scene.length).toBeLessThanOrEqual(800);
+  const posts = await fictionalStoryResponse(page, { ...fixture.responses.first, scene, proposal: { ...fixture.responses.first.proposal, detail } });
+  const entry = await save(page); await generate(page, entry.entryId);
+  await expect(page.locator('.story-prose')).toHaveText(scene);
+  const dialog = await memoryReview(page);
+  await expect(dialog.getByRole('region', { name: 'Approved memory preview', exact: true })).toContainText('Recurring details · 1 of 3');
+  await expect(dialog.getByRole('region', { name: 'Approved memory preview', exact: true })).toContainText(detail.fact);
+  await expect(dialog.getByRole('checkbox', { name: 'Remember this detail', exact: true })).toBeChecked();
+  expect((await rows(page)).chapters).toEqual([]); expect(posts()).toBe(1);
+  await captureBlueDoorReview(page, 'detail');
+  await dialog.getByRole('button', { name: 'Confirm chapter', exact: true }).click(); await expect(dialog).not.toBeVisible();
+  await expect.poll(async () => (await rows(page)).chapters.length).toBe(1);
+  await page.goto(`/diary?entry=${entry.entryId}&view=story&style=fantasy`); await page.reload();
+  await expect(page.locator('.story-prose')).toHaveText(scene);
+  const data = await rows(page);
+  expect(data.takes).toHaveLength(1); expect(data.takes[0].scene).toBe(scene);
+  expect(data.chapters).toHaveLength(1); expect(data.chapters[0].memory.facts).toEqual([{ id: expect.any(String), ...detail }]);
+  expect(data.entries.find(row => row.entryId === entry.entryId).originalText).toBe(fixture.inputs.first);
+  const next = await save(page, 'continuation'); await page.goto(`/diary?entry=${next.entryId}&view=review&style=fantasy`);
+  const outgoing = JSON.parse(await page.getByLabel('Outgoing story fields', { exact: true }).textContent() ?? '{}');
+  expect(outgoing.context.facts).toEqual([detail]); expect(outgoing.context.alias).toBe('The Architect');
+  expect(posts()).toBe(1);
+});
+
+test('Blue Door proposal: a recap with no detail stays empty and cancel preserves the original and saved take', async ({ page }) => {
+  const response: StoryResponse = { ...fixture.responses.first, proposal: { ...fixture.responses.first.proposal, detail: null } };
+  const posts = await fictionalStoryResponse(page, response);
+  const entry = await save(page); await generate(page, entry.entryId); const before = await rows(page);
+  const dialog = await memoryReview(page); const preview = dialog.getByRole('region', { name: 'Approved memory preview', exact: true });
+  await expect(preview).toContainText('Recurring details · 0 of 3'); await expect(preview).toContainText('No recurring details.');
+  await expect(preview).toContainText('The Architect chose the Blue Door.');
+  await expect(dialog.getByRole('checkbox', { name: 'Remember this detail', exact: true })).toHaveCount(0);
+  expect(before.chapters).toEqual([]); expect(before.takes).toHaveLength(1); expect(before.takes[0].proposal.detail).toBeNull();
+  await captureBlueDoorReview(page, 'no-detail');
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click(); await expect(dialog).not.toBeVisible(); await page.reload();
+  await expect(page.locator('.story-prose')).toHaveText(response.scene);
+  const after = await rows(page); expect(after.entries).toEqual(before.entries); expect(after.takes).toEqual(before.takes);
+  expect(after.chapters).toEqual([]); expect(posts()).toBe(1);
+  await page.goto('/book'); await expect(page.getByRole('heading', { name: 'Your first chapter can begin with any entry.', exact: true })).toBeVisible();
+  expect((await rows(page)).chapters).toEqual([]); expect(posts()).toBe(1);
+});
 
 test('T09–T13 Blue Door survives reload and a date gap; rejected tower never enters memory; correction preserves originals and comedy', async ({ page }) => {
   const sent: any[] = []; page.on('request', request => { if (new URL(request.url()).pathname === '/api/v1/stories' && request.method() === 'POST') sent.push(request.postDataJSON()); });
@@ -85,7 +251,7 @@ test('T20 acceptance quota failure aborts every book change and allows only an e
 
 test('T13 omitting Blue Door clears summary context and blocks its manual reintroduction without changing approved memory', async ({ page }) => {
   const entry = await save(page); await generate(page, entry.entryId); await accept(page); const next = await save(page, 'rejected');
-  await page.goto(`/diary?entry=${next.entryId}&view=review&style=fantasy`); await page.getByRole('checkbox', { name: 'Include Blue Door', exact: true }).uncheck();
+  await page.goto(`/diary?entry=${next.entryId}&view=review&style=fantasy`); await page.locator('summary').filter({ hasText: /^Story settings/ }).click(); await page.getByRole('checkbox', { name: 'Include Blue Door', exact: true }).uncheck();
   const outgoing = JSON.parse(await page.getByLabel('Outgoing story fields', { exact: true }).textContent() ?? '{}');
   expect(outgoing.context.facts ?? []).toEqual([]); expect(outgoing.context).not.toHaveProperty('recap'); expect(outgoing.context).not.toHaveProperty('thread');
   const recap = page.getByRole('textbox', { name: 'Recap', exact: true }); await recap.fill('The Blue Door returned.'); await expect(page.getByRole('button', { name: 'Create story', exact: true })).toBeDisabled();
@@ -105,7 +271,7 @@ test('T18 clearing an accepted personal book rotates only that workspace and pre
   let posts = 0; page.on('request', request => { if (request.method() === 'POST') posts++; });
   const entry = await save(page); await generate(page, entry.entryId); await accept(page); const personal = (await rows(page)).diaries.find(diary => diary.purpose === 'personal');
   await page.goto('/sample'); await page.getByRole('heading', { name: 'A Knock in Reply', exact: true }).waitFor(); const sampleBefore = (await rows(page)).diaries.find(diary => diary.purpose === 'sample');
-  await page.goto('/book'); await page.getByRole('button', { name: 'Clear my diary', exact: true }).click(); await page.getByRole('dialog', { name: 'Clear this diary?', exact: true }).getByRole('button', { name: 'Clear diary', exact: true }).click();
+  await page.goto('/book'); await page.getByText('Diary options', { exact: true }).click(); await page.getByRole('button', { name: 'Clear my diary', exact: true }).click(); await page.getByRole('dialog', { name: 'Clear this diary?', exact: true }).getByRole('button', { name: 'Clear diary', exact: true }).click();
   await page.getByRole('link', { name: 'Start my diary', exact: true }).click(); await expect(page.getByRole('textbox', { name: 'World setting', exact: true })).toBeVisible(); const data = await rows(page); const replacement = data.diaries.find(diary => diary.purpose === 'personal');
   expect(replacement.diaryId).not.toBe(personal.diaryId); expect(replacement.setting).toBeNull(); expect(replacement.setupComplete).toBe(false); expect(data.diaries.find(diary => diary.purpose === 'sample')).toEqual(sampleBefore);
   for (const records of [data.entries, data.takes, data.chapters, data.audio]) expect(records.filter(item => item.diaryId === personal.diaryId)).toEqual([]); expect(posts).toBe(1);

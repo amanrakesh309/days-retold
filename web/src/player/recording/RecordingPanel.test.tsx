@@ -37,6 +37,32 @@ async function record() {
   await screen.findByRole('button', { name: 'Transcribe' });
 }
 describe('explicit recording and transcript review', () => {
+  it('explains the demo before Record and defaults the speech dropdown without uploading on selection', async () => {
+    render(<Harness/>);
+    expect(screen.getByRole('button', { name: 'Record' })).toHaveAccessibleDescription(/Demo: fixed transcript.*speech is not transcribed/i);
+    await record();
+    const language = screen.getByRole('combobox', { name: 'Speech language' });
+    expect(language).toHaveValue('codemix');
+    expect(screen.getByRole('button', { name: 'Transcribe' })).toHaveFocus();
+    fireEvent.change(language, { target: { value: 'transcribe' } });
+    expect(sent).toEqual([]);
+    fireEvent.click(screen.getByRole('button', { name: 'Transcribe' }));
+    expect(await screen.findByRole('textbox', { name: 'Transcript' })).toHaveValue(FIXTURE);
+    expect(sent.filter(request => request.init?.method === 'POST').map(request => request.url)).toEqual(['/api/v1/transcriptions?mode=transcribe']);
+    expect(screen.getByRole('textbox', { name: 'Typed entry' })).toHaveValue('Typed before recording.');
+  });
+  it('shows a non-retryable transcription failure without offering another upload of the failed clip', async () => {
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      sent.push({ url, init });
+      return url.endsWith('capabilities') ? new Response(JSON.stringify(capabilities)) : new Response(JSON.stringify({ code: 'PROVIDER_REQUEST_REJECTED', message: 'Transcription is paused for operator review.', retryable: false, operationId: 'fictional-stop' }), { status: 503 });
+    });
+    render(<Harness/>); await record(); fireEvent.click(screen.getByRole('button', { name: 'Transcribe' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('paused for operator review');
+    expect(screen.queryByRole('button', { name: 'Retry transcription' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Transcribe' })).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Typed entry' })).toHaveValue('Typed before recording.');
+    expect(sent.filter(request => request.init?.method === 'POST')).toHaveLength(1);
+  });
   it('discloses Sarvam only for explicit live capabilities and never sends a clip on session discovery', async () => {
     const live = { ...capabilities, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, story: { provider: 'sarvam', model: 'sarvam-105b', available: true } };
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {

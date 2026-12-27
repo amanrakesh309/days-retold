@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "approved": false,
+  "decision": "RETAIN_ALL_RESERVATIONS",
+  "reviewId": "REPLACE_WITH_A_NEW_REVIEW_UUID",
+  "issuedAt": "REPLACE_WITH_CURRENT_UTC_TIME_AFTER_EXPLICIT_APPROVAL",
+  "expiresAt": "REPLACE_WITH_UTC_TIME_NO_MORE_THAN_30_MINUTES_LATER",
+  "databaseBase": "/ABSOLUTE_EXISTING_PRIVATE_VOLUME/spending",
+  "anchor": "/ABSOLUTE_INDEPENDENT_PRIVATE_DIRECTORY/state",
+  "ledgerId": "REPLACE_WITH_EXISTING_LEDGER_UUID",
+  "expectedSequence": 4,
+  "expectedOperations": 2,
+  "integrationReservedSubunits": 2934940,
+  "betaReservedSubunits": 0,
+  "demoReservedSubunits": 0,
+  "expectedStopReason": "UNCERTAIN_DEBIT"
+}

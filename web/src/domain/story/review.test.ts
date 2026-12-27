@@ -10,6 +10,12 @@ describe('reviewed fantasy privacy', () => {
     expect(() => reviewedRequest('A day.', 'fantasy', 'en-IN', { setting: 'A city.', nameHint: 'Blue Door' }, ['Blue Door'])).toThrow();
     expect(reviewedRequest('A fictional day.', 'fantasy', 'en-IN', { setting: 'A moonlit city.' }, ['Blue Door'])).toEqual({ excerpt: 'A fictional day.', style: 'fantasy', language: 'en-IN', context: { setting: 'A moonlit city.' } });
   });
+  it('requires explicit reviewed intent and blocks a withheld name inside the requirement', () => {
+    const selected = { setting: 'A city.', requiredDetail: { kind: 'place' as const, name: 'Blue Door' } };
+    expect(() => reviewedRequest('The Blue Door opened.', 'fantasy', 'en-IN', selected, ['Blue Door'])).toThrow('A withheld name is still in the outgoing material.');
+    expect(reviewedRequest('The Blue Door opened.', 'fantasy', 'en-IN', selected, [])).toMatchObject({ context: selected });
+    expect(reviewedRequest('A quiet fictional day.', 'comedy', 'en-IN', selected, ['Blue Door'])).toEqual({ excerpt: 'A quiet fictional day.', style: 'comedy', language: 'en-IN' });
+  });
   it.each([
     ['padded fact', ' Blue Door ', 'Blue Door opened.'],
     ['NFKC padded fact', '\u00a0ＢＬＵＥ\u00a0ＤＯＯＲ\u3000', 'He chose the blue door.'],
