@@ -16,9 +16,9 @@ export function preparedSample(diary: Diary): { diary: Diary; entries: Entry[]; 
         facts: memory.facts.map(({ kind, name, fact }) => ({ kind, name, fact })), recap: memory.recap, thread: memory.thread ?? undefined } : {}) },
       style: 'fantasy', baseBookRevision: index, language: 'en-IN', title: row.title, scene: row.scene,
       cues: row.cues as NarrationCue[], proposal: null, provider: 'fixture', model: 'prepared-sample-v1',
-      translation: { text: row.hindi, language: 'hi-IN', provider: 'fixture', model: 'prepared-sample-v1' }, translationRevision: 1 };
+      translation: { title: row.hindiTitle, text: row.hindi, language: 'hi-IN', provider: 'fixture', model: 'prepared-sample-v1' }, translationRevision: 1 };
     takes.push(take, { ...take, takeId: crypto.randomUUID(), style: 'comedy', baseBookRevision: null, reviewedContext: undefined,
-      title: row.comedyTitle, scene: row.comedy, cues: [], translation: { text: row.comedyHindi, language: 'hi-IN', provider: 'fixture', model: 'prepared-sample-v1' } });
+      title: row.comedyTitle, scene: row.comedy, cues: [], translation: { title: row.comedyHindiTitle, text: row.comedyHindi, language: 'hi-IN', provider: 'fixture', model: 'prepared-sample-v1' } });
     memory = { bookTitle: sample.bookTitle, alias: sample.alias,
       facts: [{ id: 'sample-blue-door', kind: 'place', name: 'Blue Door', fact: 'The Architect chose it at dusk.' }],
       recap: row.recap, thread: row.thread };

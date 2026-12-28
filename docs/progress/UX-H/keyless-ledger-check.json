@@ -1,0 +1,17 @@
+{
+  "status": "LEDGER_READY_EXPECTED_BASELINE",
+  "sequence": 45,
+  "integrationReservedSubunits": 12917987,
+  "operationCount": 20,
+  "stopped": false,
+  "reason": "NONE",
+  "anchorBeforeSha256": "29d09af190b3c812d211ccbe10d51ce334169d6cd9a57c85693209a3a1607276",
+  "anchorAfterSha256": "29d09af190b3c812d211ccbe10d51ce334169d6cd9a57c85693209a3a1607276",
+  "existingOnly": true,
+  "retainedReviewReapplied": false,
+  "grantIssued": false,
+  "keyRead": false,
+  "providerClients": 0,
+  "paidRequests": 0,
+  "scopeApproved": false
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-27T21:16:09Z",
+  "artifactSha256": "1c42b0f432c9610523cc40eee7cdf25de83384e0a4edbaa97d15ac711608a066",
+  "pinnedArtifactMatches": true,
+  "browser": "Codex in-app browser",
+  "fictionalInputsOnly": true,
+  "generation": {
+    "applicationOperations": 1,
+    "status": "REJECTED",
+    "safeCode": "STORY_LANGUAGE_MISMATCH",
+    "requiredLanguage": "hi-IN",
+    "worldOnly": true,
+    "factsCount": 0,
+    "aliasIncluded": false,
+    "recapIncluded": false,
+    "threadIncluded": false,
+    "requiredDetailIncluded": false,
+    "failedTitleFieldKnown": false,
+    "rawProviderResponseRetained": false,
+    "replacementSaved": false,
+    "priorPreviewStillReadable": true,
+    "acceptedIntoBook": false
+  },
+  "translation": {
+    "status": "NOT_SENT_AFTER_STOP",
+    "applicationOperations": 0,
+    "providerRequests": 0,
+    "titleAndSceneLiveVerified": false,
+    "exactNamesLiveVerified": false
+  },
+  "preservation": {
+    "acceptedChaptersBefore": 2,
+    "acceptedChaptersAfter": 2,
+    "oldPreviewPreserved": true,
+    "browserStorageCleared": false,
+    "bookDataDeleted": false,
+    "otherThreadFilesWritten": false,
+    "otherThreadProcessesStopped": false
+  },
+  "budget": {
+    "baselineSequence": 36,
+    "baselineReservedSubunits": 12325927,
+    "baselineOperations": 17,
+    "finalSequence": 38,
+    "finalReservedSubunits": 12515447,
+    "finalOperations": 18,
+    "stopped": true,
+    "reason": "UNCERTAIN_DEBIT",
+    "newReservedSubunits": 189520,
+    "newLedgerCreditsReserved": "0.189520",
+    "grantActive": false,
+    "grantClosed": true,
+    "allReservationsRetained": true,
+    "providerDebitVerified": false,
+    "budgetReviewApplied": false,
+    "ledgerResumed": false,
+    "automaticRetries": 0,
+    "repairCalls": 0
+  }
+}

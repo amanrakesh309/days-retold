@@ -48,12 +48,16 @@ export interface Take {
   model: string;
 }
 export interface SavedTranslation {
+  title?: string;
   text: string;
   language: Language;
   provider?: string;
   model?: string;
   editedLocally?: boolean;
   providerText?: string;
+  providerTitle?: string;
+  previousText?: string;
+  previousTitle?: string;
 }
 export interface MemorySnapshot {
   bookTitle: string;

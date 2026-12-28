@@ -1,0 +1,18 @@
+{
+  "storyInputBound" : 8968,
+  "billedOutputCap" : 768,
+  "storyReservationSubunits" : 217760,
+  "translationTitleCharacters" : 20,
+  "translationSceneCharacters" : 362,
+  "maskedTranslationBillingUnits" : 387,
+  "translationReservationSubunits" : 1548000,
+  "combinedReservationSubunits" : 1765760,
+  "retainedRemainderSubunits" : 1597460,
+  "shortfallAgainstUnchangedRemainderSubunits" : 168300,
+  "proposedFreshCapSubunits" : 1847460,
+  "proposedCapHeadroomSubunits" : 81700,
+  "budgetTopUpApproved" : false,
+  "providerClientsCreated" : 0,
+  "providerRequestsMade" : 0,
+  "ledgerOpened" : false
+}

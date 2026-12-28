@@ -1,0 +1,146 @@
+{
+  "recordedAtUtc": "2026-12-27T20:53:51.897963+00:00",
+  "artifactSha256": "1c42b0f432c9610523cc40eee7cdf25de83384e0a4edbaa97d15ac711608a066",
+  "isolatedSource": "/private/tmp/days-retold-language-fix-01a2b834/source",
+  "junitMockMvc": {
+    "tests": 208,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 322,
+    "files": 36
+  },
+  "browser": {
+    "startTime": "2026-12-27T20:49:52.889Z",
+    "duration": 58955.208,
+    "expected": 84,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packaged": {
+    "passed": 13,
+    "paidProviderRequests": 0
+  },
+  "layout": {
+    "screenshots": 18,
+    "widths": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "nativeZoomPercent": 200,
+    "visualInspection": true
+  },
+  "launcherTests": {
+    "passed": 9
+  },
+  "sourceHashes": {
+    "fixtures/story-quality-v1.json": "d18ffd9a13465d3d178d695163d2769862f0329e985764452a4e0c2dd51ddb40",
+    "server/src/main/java/com/twisteddiary/story/StoryGenerationInstructions.java": "902ce6f7dcad26b91d33e419e1e3cec8e4400cd4436645407281c7587fad42cf",
+    "server/src/main/java/com/twisteddiary/story/StoryQuality.java": "95be41b05646a7bf12e4889739f97c74fa8251a0caa6a685eafbdd2ce8459cc4",
+    "web/src/domain/story/quality.ts": "a2d56ae385d6651935791af436e6ca7a5c134e1171cae69167beacbdc33c219c",
+    "contracts/api.ts": "990dbc04a6fa14d3f6a61d7f24a2283a76bde48197636bf36c2d01e1f706585d",
+    "fixtures/public-sample.json": "a6a4d25635f9bc4a2e1bae307e910313ed6b54857a183b7a91950278ccb26a41",
+    "fixtures/service-examples.json": "33f481b38d697e11ec560e70c81b1fd8b85a3994bbfec5c2079e36de2529462f",
+    "server/src/main/java/com/twisteddiary/access/PaidProcessing.java": "407d03d0a8194780afbe9eddf8ff61f65d629f5b90defc4ca6893c6aa88182be",
+    "server/src/main/java/com/twisteddiary/api/ApiExceptionHandler.java": "d1d465fe9abaad7c00aa8bdb1d2b44179c1de59b730ed94d165705261abad2c9",
+    "server/src/main/java/com/twisteddiary/providers/FictionalProviders.java": "aecdafabeeb4d2d02832360f93b389e996a391ad83a9bdea2f6de4d79214e3d5",
+    "server/src/main/java/com/twisteddiary/providers/FixtureServices.java": "ee4c27e946f2f6055859d53e5ec62ae547b7d4cdb33ab0032acd30ecf056e6cc",
+    "server/src/main/java/com/twisteddiary/providers/OllamaStoryGenerator.java": "1fab304cbf4b4998a4ffa3b25e47fe1e2562b82f8123abd749403fba3eea57b9",
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamPrompt.java": "04e71d282409e8c688d0a6d1a0cb3e7aa4d2a7ae33080e065748b1eac5171c90",
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamRehearsal.java": "3a9227a569a2bce15d4951caebfa777c4bfcaf1036a88d6bbeae14fedc02ce97",
+    "server/src/main/java/com/twisteddiary/translation/TranslationValidator.java": "7adbd9c98dd4f515c9c2e50459694f675c51e2a5c8589c359cd03a2b28e776a0",
+    "server/src/main/java/com/twisteddiary/translation/Translator.java": "af3e7e509b782497881a7da3a83c0e2132afda3328574de422228cd022efb5c8",
+    "server/src/test/java/com/twisteddiary/access/LiveStartupTest.java": "e3da4e679cec75f90636faabfa93fdab4160c9b3dc88c8a4f1bbf968bcfe984f",
+    "server/src/test/java/com/twisteddiary/providers/FictionalProvidersTest.java": "0c2a265ac892ac2b67ff023c35a555dedb6e5687be41f8f2199fbacf2c374e76",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/SarvamRehearsalTest.java": "6a7c46f02ba13a71663a5e71716fe7695cc8b20fc21ffc7d78528c44da170496",
+    "web/e2e/p3.spec.ts": "7d41db527020899b45d540046214e224c995bfb0c60486801d717a48e766b602",
+    "web/e2e/p7-local-translation.spec.ts": "45d0cf06cefff0cf1027a6c4566c6986c5cf543fade955c59983134e2f6fe134",
+    "web/src/api/stories.test.ts": "a483bdb1eee5ca127955349ffa276643deaf7b109bc6614839c2fbbb88ea4a9a",
+    "web/src/api/stories.ts": "377bb713e3e6fd4e41ebf019ee5238c7b31563bad86b14fdd2f567d5d3c8ca79",
+    "web/src/api/translations.ts": "6837dfaed9b26bcce2aaf08d3dd2f3fa3bf2982ebaa81a3a0753d6b8b72ad604",
+    "web/src/book/FantasyReader.tsx": "8fa74208ed02905038b2433df832c87502f0c7c92ad29503034566e9a28c4ca8",
+    "web/src/diary/StoryFlow.tsx": "58512ce63a5fabba8143e3615807c1a35c3bd42be9ce0bb8c7d606ea428a1da9",
+    "web/src/player/reading/ReaderExperience.test.tsx": "cf4f46065483e8c807228fdfbf9c280e2789274a06d4ab65dbe87b8e647ae657",
+    "web/src/player/reading/ReaderExperience.tsx": "bd3627dfb1f33e97f6d147cbd18bf57da94c24efe72ce729985b77e389b027af",
+    "web/src/player/reading/TranslationEditor.tsx": "60a53071f2e714c5701f3a6dd2e97608b83510fc6a4e34982264a4fcd176c28c",
+    "web/src/player/reading/reading.css": "aba8d5c4c855df8c2f5c9d4ee390d7e163228e046ef66b10899877f8f5d09a38",
+    "web/src/storage/models.ts": "fbe47384708b71f13482aab37c19560135e54b6ce8bfae6642cc2932bd0c39f2",
+    "web/src/storage/prepared-sample.ts": "f555c200fb791dd52490eeb6986f2237cdb3337b2e22717c9b90eb04d4cc1680",
+    "web/src/storage/reading.test.ts": "61367c2521b2877d573f3fe9b84820fedfbe9bdea8996a3c608b07425fa982c4",
+    "web/src/storage/repository.ts": "80c8ae4f00d4d0834deb9428c7d117a924fa16d2ba8814a4c376055c915fe255",
+    "server/src/main/java/com/twisteddiary/text/HindiText.java": "8f545058efb8979bca6750b149925e275a3a45b25636ce5e37787294d7e0c9f0",
+    "server/src/main/java/com/twisteddiary/translation/TranslationContent.java": "7d2ac0f02885b0c18d92d9102108abc465b9f246312632534cc0b152a5c890ff",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/TranslationBundleTest.java": "ad91140569d9b9909148551a377a5c36c3156554b87c55fa770d9478d3e013d2",
+    "web/e2e/translation-title.spec.ts": "34cbe7cc7de90934ceced9d4a6ec0784059a73e638fbd6bd4068506e969ce6c4",
+    "tools/capture-language-polish.mjs": "e2bbe6340e88677821a803d4dba4ba0d106abe1a351c7f4957136d255840ba35",
+    "tools/run-language-polish.py": "cf0f5d07e95a469dcefe46b79acd06bda87d651693eb17aba3ac76d768d7480d",
+    "tools/run-language-polish.test.py": "9862fa07ea30cb204e3b27ce43cfc7a4a0401bfc1edc28b5f976d71718a39444"
+  },
+  "commands": [
+    {
+      "argv": [
+        "./gradlew",
+        "--offline",
+        "--no-daemon",
+        "check",
+        "bootJar",
+        ":server:livePreflight",
+        "--console=plain"
+      ],
+      "cwd": "/private/tmp/days-retold-language-fix-01a2b834/source",
+      "log": "/private/tmp/days-retold-language-fix-01a2b834/combined-pinned.log"
+    },
+    {
+      "argv": [
+        "./node_modules/.bin/playwright",
+        "test",
+        "--workers=1",
+        "--reporter=list,json"
+      ],
+      "cwd": "/private/tmp/days-retold-language-fix-01a2b834/source/web",
+      "baseUrl": "http://127.0.0.1:18217",
+      "log": "/private/tmp/days-retold-language-fix-01a2b834/browser-tests-pinned.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/verify-packaged.py",
+        "--java",
+        "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin/java",
+        "--port",
+        "18218",
+        "--report",
+        "/private/tmp/days-retold-language-fix-01a2b834/packaged-verification-pinned.json"
+      ],
+      "cwd": "/private/tmp/days-retold-language-fix-01a2b834/source"
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/run-language-polish.test.py"
+      ],
+      "cwd": "/private/tmp/days-retold-language-fix-01a2b834/source"
+    },
+    {
+      "argv": [
+        "node",
+        "tools/capture-language-polish.mjs"
+      ],
+      "cwd": "/private/tmp/days-retold-language-fix-01a2b834/source",
+      "baseUrl": "http://127.0.0.1:18217"
+    }
+  ],
+  "liveRerun": "PENDING_OWNER_TERMINAL_START_AND_SIGN_IN",
+  "paidRequestsForOfflineVerification": 0,
+  "sharedWorkspaceSourceHashesMatch": true,
+  "keylessPreflightPassed": true,
+  "keylessPreflightAtUtc": "2026-12-27T20:54:56.269966+00:00",
+  "newScopeUnused": true,
+  "retainedLedgerUnchanged": true
+}

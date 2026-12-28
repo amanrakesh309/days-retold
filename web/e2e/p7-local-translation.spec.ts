@@ -7,7 +7,7 @@ for (const width of [320, 390, 1440]) {
     let restricted = false, storyPosts = 0, translationPosts = 0, unexpected = 0;
     const errors: string[] = [];
     const source = 'Mira narrowed her eyes at the lantern. She did not open the blue door.';
-    const providerText = 'मीरा ने लालटेन को देखा। उसने नीला दरवाज़ा नहीं खोला।';
+    const providerText = 'Mira ने लालटेन को देखा। उसने नीला दरवाज़ा नहीं खोला।';
     const correction = 'मीरा ने आँखें सिकोड़कर लालटेन को देखा। उसने नीला दरवाज़ा नहीं खोला।';
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', route => {
@@ -29,7 +29,7 @@ for (const width of [320, 390, 1440]) {
     });
     await page.route('**/api/v1/translations', route => {
       translationPosts++;
-      return route.fulfill({ json: { text: providerText }, headers: { 'X-Provider': 'sarvam', 'X-Model': 'mayura:v1', 'X-Operation-Id': route.request().headers()['idempotency-key'] } });
+      return route.fulfill({ json: { title: 'लालटेन की समीक्षा', text: providerText }, headers: { 'X-Provider': 'sarvam', 'X-Model': 'mayura:v1', 'X-Operation-Id': route.request().headers()['idempotency-key'] } });
     });
     await page.goto('/today');
     await page.getByRole('textbox', { name: 'World setting', exact: true }).fill('A fictional city of lanterns.');

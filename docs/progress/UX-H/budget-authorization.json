@@ -1,0 +1,21 @@
+{
+  "authorization": "Yes \u2014 allow a fresh cap of 1.847460 credits",
+  "retainedRemainderSubunits": 1597460,
+  "approvedTopUpSubunits": 250000,
+  "maximumNewReservedSubunits": 1847460,
+  "quotedReservationSubunits": 1765760,
+  "headroomSubunits": 81700,
+  "absoluteReservedCeilingSubunits": 14765447,
+  "absoluteOperationCeiling": 22,
+  "baselineSequence": 45,
+  "baselineReservedSubunits": 12917987,
+  "baselineOperationCount": 20,
+  "retainedAllReservations": true,
+  "maximumProviderRequests": 3,
+  "automaticRetries": 0,
+  "repairCalls": 0,
+  "narrationCalls": 0,
+  "grantIssued": false,
+  "keyRead": false,
+  "paidRequests": 0
+}

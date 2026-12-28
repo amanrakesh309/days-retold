@@ -80,7 +80,7 @@ public final class SarvamRehearsal {
             throw SarvamTransport.invalid();
         try { return new StoryPayloadValidator().response(message.get("content").stringValue().getBytes(StandardCharsets.UTF_8), request); }
         catch (StoryFailure failure) {
-            if (failure.code().equals("STORY_REQUIREMENT_UNMET")) throw failure;
+            if (Set.of("STORY_REQUIREMENT_UNMET", "STORY_RECAP_UNCHANGED", "STORY_CUE_TEXT_UNEXPECTED", "STORY_UNREVIEWED_DETAIL", "STORY_LANGUAGE_MISMATCH").contains(failure.code())) throw failure;
             throw SarvamTransport.invalid();
         }
     }
@@ -108,10 +108,22 @@ public final class SarvamRehearsal {
         if (request == null || request.sourceLanguage() == null || request.targetLanguage() == null || request.sourceLanguage() == request.targetLanguage())
             throw invalidInput("INVALID_TRANSLATION_REQUEST");
         TranslationValidator.clean(request.text(), 1000, false);
-        byte[] payload = JsonMapper.builder().build().writeValueAsBytes(Map.of("model", "mayura:v1", "input", request.text(),
-                "source_language_code", SarvamPrompt.language(request.sourceLanguage()), "target_language_code", SarvamPrompt.language(request.targetLanguage())));
+        var prepared = com.twisteddiary.translation.TranslationContent.prepare(request);
+        String title = prepared.title() == null ? null : prepared.restore(translatePart(transport, request, prepared.title()), prepared.title());
+        String text = prepared.restore(translatePart(transport, request, prepared.text()), prepared.text());
+        return TranslationValidator.response(new Translator.Response(text, title), request);
+    }
+    private static String translatePart(SarvamTransport transport, Translator.Request request, String input) {
+        var fields = new java.util.LinkedHashMap<String, Object>();
+        fields.put("model", "mayura:v1"); fields.put("input", input);
+        fields.put("mode", request.targetLanguage() == StoryContracts.Language.HI_IN ? "modern-colloquial" : "classic-colloquial");
+        fields.put("numerals_format", "international");
+        fields.put("source_language_code", SarvamPrompt.language(request.sourceLanguage()));
+        fields.put("target_language_code", SarvamPrompt.language(request.targetLanguage()));
+        if (request.targetLanguage() == StoryContracts.Language.HI_IN) fields.put("output_script", "fully-native");
+        byte[] payload = JsonMapper.builder().build().writeValueAsBytes(fields);
         var result = transport.post("/translate", payload, "application/json", 65536);
-        try { return new Translator.Response(TranslationValidator.clean(result.get("translated_text"), 4000, true)); }
+        try { return TranslationValidator.clean(result.get("translated_text"), 4000, true); }
         catch (StoryFailure ignored) { throw SarvamTransport.invalid(); }
     }
     private static void append(ByteArrayOutputStream body, String text) { body.writeBytes(text.getBytes(StandardCharsets.US_ASCII)); }

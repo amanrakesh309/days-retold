@@ -1,0 +1,27 @@
+{
+  "scope": "Offline quote of the reviewed fictional inputs, not a spending grant",
+  "storyInputBound": 7556,
+  "storyReservationSubunits": 189520,
+  "translationTitleCharacters": 20,
+  "translationSceneCharacters": 362,
+  "protectedNames": [
+    {
+      "name": "Kaelen",
+      "characters": 6,
+      "occurrences": 1
+    },
+    {
+      "name": "Blue Door",
+      "characters": 9,
+      "occurrences": 1
+    }
+  ],
+  "maskedTranslationBillingUnits": 387,
+  "translationReservationSubunits": 1548000,
+  "combinedReservationSubunits": 1737520,
+  "applicationOperations": 2,
+  "maximumProviderRequests": 3,
+  "automaticRetries": 0,
+  "providerClientsCreated": 0,
+  "providerRequestsMade": 0
+}

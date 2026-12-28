@@ -13,6 +13,8 @@ import { browserMedia, withPlaybackLock } from './browser-media';
 import { validateAudioBlob } from './audio';
 import { hasSamplePlan, loadSamplePart, sampleVoices } from './sample-audio';
 import { TranslationEditor } from './TranslationEditor';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
+import sample from '../../../../fixtures/public-sample.json';
 import './reading.css';
 import './reader-polish.css';
 
@@ -26,11 +28,12 @@ export function UnavailableNarration() {
   return <section className="reading-audio reading-audio--unavailable" aria-label="Narration"><details><summary><Icon name="sound"/>Audio unavailable <span aria-hidden="true">⌄</span></summary><p className="field-help">No approved recording matches this passage. You can keep reading.</p></details></section>;
 }
 
-export function ReaderExperience({ take, capabilities, afterStory }: { take: Take; capabilities: Capabilities | null; afterStory?: ReactNode }) {
+export function ReaderExperience({ take, capabilities, afterStory, titleId }: { take: Take; capabilities: Capabilities | null; afterStory?: ReactNode; titleId?: string }) {
   const { diary, repository, purpose } = useWorkspace();
   const [snapshot, setSnapshot] = useState<TakeSnapshot | null>(null); const [translated, setTranslated] = useState(false);
   const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   const [translationBlocked, setTranslationBlocked] = useState(false);
+  const [refreshTranslation, setRefreshTranslation] = useState(false);
   const [editing, setEditing] = useState<Parameters<typeof TranslationEditor>[0]['initial'] | null>(null);
   const [localNotice, setLocalNotice] = useState(''); const editButton = useRef<HTMLButtonElement>(null); const returnEditFocus = useRef(false);
   useEffect(() => { if (!editing && returnEditFocus.current) { returnEditFocus.current = false; editButton.current?.focus(); } }, [editing]);
@@ -38,6 +41,12 @@ export function ReaderExperience({ take, capabilities, afterStory }: { take: Tak
   const current = snapshot?.take ?? take; const alternate: Language = current.language === 'en-IN' ? 'hi-IN' : 'en-IN';
   const displayedTranslation = translated ? current.translation : null;
   const text = displayedTranslation?.text ?? current.scene; const language = displayedTranslation?.language ?? current.language;
+  const pairedSample = current.model === 'prepared-sample-v1' && displayedTranslation?.language === 'hi-IN'
+    ? sample.chapters.find(row => row.scene === current.scene && row.hindi === displayedTranslation.text || row.comedy === current.scene && row.comedyHindi === displayedTranslation.text) : undefined;
+  const translatedTitle = displayedTranslation?.title ?? (pairedSample ? current.style === 'comedy' ? pairedSample.comedyHindiTitle : pairedSample.hindiTitle : undefined);
+  const nameCandidates = [current.reviewedContext?.alias, current.reviewedContext?.nameHint, current.reviewedContext?.requiredDetail?.name,
+    ...(current.reviewedContext?.facts?.map(fact => fact.name) ?? []), current.proposal?.alias, current.proposal?.detail?.name];
+  const preserveNames = [...new Set(nameCandidates.filter((name): name is string => Boolean(name && (current.scene.includes(name) || current.title.includes(name)))))];
   function cancelTranslation() { if (translationAction.current && capabilities?.mode === 'sarvam') setTranslationBlocked(true); translationAction.current?.abort(); translationAction.current = null; if (translationTimer.current) clearTimeout(translationTimer.current); translationTimer.current = null; setBusy(false); }
   useEffect(() => {
     if (!diary) return;
@@ -48,20 +57,21 @@ export function ReaderExperience({ take, capabilities, afterStory }: { take: Tak
     });
     return () => { active = false; translationAction.current?.abort(); translationAction.current = null; if (translationTimer.current) clearTimeout(translationTimer.current); translationTimer.current = null; subscription.unsubscribe(); };
   }, [diary?.diaryId, take.takeId, repository]);
-  async function translate() {
+  async function translate(replace = false) {
     if (busy || !snapshot || !diary) return;
-    if (current.translation?.language === alternate) { setTranslated(true); setError(''); return; }
+    if (!replace && current.translation?.language === alternate) { setTranslated(true); setError(''); return; }
     if (translationBlocked || purpose === 'sample' || !capabilities?.allowedOperations.includes('translations')) return;
     const action = new AbortController(); translationAction.current = action; setBusy(true); setError(''); const guard = snapshot.guard;
-    const timer = setTimeout(() => { if (translationAction.current === action) { if (capabilities.mode === 'sarvam') setTranslationBlocked(true); action.abort(); translationAction.current = null; setBusy(false); setError('The translation took too long. Your original story is still here.'); } }, 20_000); translationTimer.current = timer;
+    const timer = setTimeout(() => { if (translationAction.current === action) { if (capabilities.mode === 'sarvam') setTranslationBlocked(true); action.abort(); translationAction.current = null; setBusy(false); setError('The translation took too long. Your original story is still here.'); } }, 40_000); translationTimer.current = timer;
     try {
       const fresh = await getCapabilities(action.signal);
       if (fresh.mode !== capabilities.mode || fresh.serverProfile !== diary.profile || !fresh.allowedOperations.includes('translations') || fresh.mode === 'restricted') throw new Error('Mode changed');
       const latest = await repository.getTakeSnapshot(guard.diaryId, guard.takeId);
       if (!matchingGuard(guard, latest.guard) || action.signal.aborted) throw new Error('Story changed');
-      const response = await translateScene({ text: current.scene, sourceLanguage: current.language, targetLanguage: alternate }, fresh.mode, crypto.randomUUID(), action.signal);
+      const response = await translateScene({ title: current.title, text: current.scene, preserveNames, sourceLanguage: current.language, targetLanguage: alternate }, fresh.mode, crypto.randomUUID(), action.signal);
       if (translationAction.current !== action || action.signal.aborted) return;
-      const updated = await repository.saveTranslation(guard, { text: response.text, language: alternate, provider: response.provider, model: response.model }, action.signal);
+      const updated = await repository.saveTranslation(guard, { title: response.title, text: response.text, language: alternate, provider: response.provider, model: response.model,
+        ...(current.translation ? { previousText: current.translation.text, ...(current.translation.title ? { previousTitle: current.translation.title } : {}) } : {}) }, action.signal);
       if (translationAction.current !== action || action.signal.aborted) return;
       setSnapshot(previous => previous ? { ...previous, take: updated, guard: { ...previous.guard, translationRevision: updated.translationRevision ?? previous.guard.translationRevision + 1 } } : previous); setTranslated(true);
     } catch (caught) {
@@ -75,6 +85,7 @@ export function ReaderExperience({ take, capabilities, afterStory }: { take: Tak
     ? displayedTranslation.provider === 'fixture' ? 'Demo · paired translation' : displayedTranslation.provider === 'sarvam' ? 'Sarvam · translation' : 'Saved translation'
     : current.model === 'prepared-sample-v1' ? 'Sample · saved scene' : current.provider === 'fixture' ? 'Demo · fixed example' : current.provider === 'sarvam' ? 'Sarvam · story' : current.provider === 'ollama' ? 'Local · Ollama' : 'Saved story';
   return <>
+    <h1 id={titleId} lang={(translatedTitle ? language : current.language) === 'hi-IN' ? 'hi' : 'en'}>{translatedTitle ?? current.title}</h1>
     <p className="story-prose" lang={language === 'hi-IN' ? 'hi' : 'en'}>{text}</p>
     {afterStory}
     <details className="story-source" aria-label="Story source"><summary><span>{sourceLabel}{displayedTranslation?.editedLocally && ' · edited locally'}</span><span aria-hidden="true">⌄</span></summary><p className="generation-source">{displayedTranslation ? displayedTranslation.provider === 'fixture' ? 'Fictional translation example · paired with this scene.' : displayedTranslation.provider === 'sarvam' ? 'Translated with Sarvam · Mayura v1.' : 'Saved translation.' : current.model === 'prepared-sample-v1' ? 'Prepared fictional sample · no generation request.' : current.provider === 'fixture' ? 'Fictional fixture · fixed example, independent of your words.' : current.provider === 'sarvam' ? 'Generated with Sarvam · sarvam-105b.' : current.provider === 'ollama' ? 'Generated locally · Ollama qwen3:8b.' : 'Saved story.'}{displayedTranslation?.editedLocally && ' Edited locally.'} Saved in this browser.</p></details>
@@ -82,10 +93,13 @@ export function ReaderExperience({ take, capabilities, afterStory }: { take: Tak
     <section className="reading-translation" aria-label="Story language">
       {editing ? <TranslationEditor initial={editing} onCancel={() => { returnEditFocus.current = true; setEditing(null); }} onSaved={updated => { setSnapshot(previous => previous ? { ...previous, take: updated, guard: { ...previous.guard, translationRevision: updated.translationRevision ?? previous.guard.translationRevision + 1 } } : previous); setTranslated(true); returnEditFocus.current = true; setEditing(null); setLocalNotice('Translation changes saved in this browser. No credits used.'); }}/> : <>
       {translated ? <button className="quiet-button" onClick={() => { cancelTranslation(); setTranslated(false); setError(''); }}>Show original story</button> : <button className="quiet-button" disabled={busy || !snapshot || (!current.translation && (translationBlocked || purpose === 'sample' || !capabilities?.allowedOperations.includes('translations')))} onClick={() => void translate()}>Read in {alternate === 'hi-IN' ? 'Hindi' : 'English'}</button>}
-      {!translated && <p className="field-help">{current.translation ? 'The saved translation opens locally.' : purpose === 'sample' ? 'No saved translation matches this sample passage.' : translationBlocked ? 'Translation is paused for review. Your saved story remains readable.' : capabilities?.serverProfile === 'sarvam' || diary?.profile === 'sarvam' ? capabilities?.allowedOperations.includes('translations') ? 'Only this story’s scene and language pair are sent through the app server to Sarvam. Translation may use paid credits.' : 'Translation is unavailable in this session. Your saved story remains readable.' : 'Only this story’s scene and language pair are sent to the app server. Mock and local mode use matching fictional translation examples.'}</p>}
+      {!translated && <p className="field-help">{current.translation ? 'The saved translation opens locally.' : purpose === 'sample' ? 'No saved translation matches this sample passage.' : translationBlocked ? 'Translation is paused for review. Your saved story remains readable.' : capabilities?.serverProfile === 'sarvam' || diary?.profile === 'sarvam' ? capabilities?.allowedOperations.includes('translations') ? 'This story’s title, scene, names within them and language pair are sent through the app server to Sarvam. Translation may use paid credits.' : 'Translation is unavailable in this session. Your saved story remains readable.' : 'This story’s title, scene, names within them and language pair are sent to the app server. Mock and local mode use matching fictional examples.'}</p>}
       {busy && <div className="reading-actions"><p role="status">Preparing a translation…</p><button className="quiet-button" onClick={cancelTranslation}>Cancel translation</button></div>}
       {error && <p className="form-error" role="alert">{error}</p>}
-      {current.translation && snapshot && purpose !== 'sample' && <button ref={editButton} className="quiet-button" disabled={busy} onClick={() => { setLocalNotice(''); setEditing({ guard: { ...snapshot.guard }, source: current.scene, sourceLanguage: current.language === 'hi-IN' ? 'hi' : 'en', translation: { ...current.translation! } }); }}>Edit saved translation</button>}
+      {current.translation && snapshot && purpose !== 'sample' && <><button ref={editButton} className="quiet-button" disabled={busy} onClick={() => { setLocalNotice(''); setEditing({ guard: { ...snapshot.guard }, source: current.scene, sourceTitle: current.title, sourceLanguage: current.language === 'hi-IN' ? 'hi' : 'en', translation: { ...current.translation! } }); }}>Edit saved translation</button>
+        {capabilities?.allowedOperations.includes('translations') && <button className="quiet-button" disabled={busy || translationBlocked} onClick={() => setRefreshTranslation(true)}>Translate title and story again</button>}</>}
+      {preserveNames.length > 0 && !current.translation && <p className="field-help">Names kept exactly: {preserveNames.join(' · ')}.</p>}
+      {refreshTranslation && <ConfirmDialog title="Replace saved translation?" confirmLabel="Replace translation" onCancel={() => setRefreshTranslation(false)} onConfirm={() => { setRefreshTranslation(false); void translate(true); }}><p>Translate the title and scene again, preserving the names within them. This sends them through the app server and may use paid credits. Your saved version stays available until the new translation is ready, then remains available for reference.</p>{preserveNames.length > 0 && <p>Names kept exactly: {preserveNames.join(' · ')}.</p>}</ConfirmDialog>}
       {localNotice && <p role="status">{localNotice}</p>}
       </>}
     </section>

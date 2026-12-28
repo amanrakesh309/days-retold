@@ -1,0 +1,36 @@
+{
+  "observedAt": "2026-12-27T19:15:06.288873+00:00",
+  "oldGrantExpiredAt": "2026-12-27T19:01:44.612382+00:00",
+  "oldScopeProviderOperations": 0,
+  "oldScopeReopened": false,
+  "oldGrantPreserved": true,
+  "freshServerAdmitted": true,
+  "freshGrantExpiresAt": "2026-12-27T20:12:48.867186+00:00",
+  "sameAbsoluteIntegrationCeilingSubunits": 19694840,
+  "sameAbsoluteOperationCeiling": 17,
+  "sourceChanges": [
+    "tools/run-reader-polish-live.py: browser-neutral startup instruction",
+    "tools/run-reader-polish-continuation.py",
+    "tools/run-reader-polish-continuation.test.py"
+  ],
+  "tests": {
+    "originalLauncherPassed": 14,
+    "continuationPassed": 9,
+    "keylessContinuationPreflight": "passed before owner started the new app"
+  },
+  "browserObservation": {
+    "host": "localhost",
+    "port": 18157,
+    "oldSessionAuthenticated": true,
+    "oldTodayRecordDisabled": true,
+    "oldRecordingReady": false,
+    "oldTranscriptPresent": false,
+    "typedFictionalDraftPreserved": true,
+    "retainedTabId": "5",
+    "freshSessionState": "awaiting private operator sign-in after process restart"
+  },
+  "liveProviderRequests": 0,
+  "realKeysReadByAgent": false,
+  "physicalMicrophoneVerified": false,
+  "otherThreadServersRestarted": false
+}

@@ -52,6 +52,23 @@ class FictionalRequiredDetailTest {
 
     @ParameterizedTest
     @EnumSource(Language.class)
+    void mockContinuationAddsANewActionAndRecapInsteadOfRepeatingItsFirstScene(Language language) {
+        for (FactKind kind : FactKind.values()) {
+            Request firstRequest = request(language, kind, "Silver Arch", null);
+            Response first = provider.generate(firstRequest);
+            Context context = new Context(firstRequest.context().setting(), first.proposal().alias(),
+                    List.of(first.proposal().detail()), first.proposal().recap(), null, null,
+                    firstRequest.context().requiredDetail());
+            Request continuation = new Request("A fictional next step.", Style.FANTASY, language, context);
+            Response next = provider.generate(continuation);
+            assertThat(next.scene()).isNotEqualTo(first.scene());
+            assertThat(next.proposal().recap()).isNotEqualTo(first.proposal().recap());
+            assertThat(new StoryPayloadValidator().response(next, continuation)).isEqualTo(next);
+        }
+    }
+
+    @ParameterizedTest
+    @EnumSource(Language.class)
     void requiredDetailUsesTheApprovedAliasWithoutProposingAConflictingIdentity(Language language) {
         Response response = provider.generate(request(language, FactKind.PLACE, "Silver Arch", "The Cartographer"));
         assertThat(response.scene()).contains("The Cartographer").doesNotContain("The Traveller", "यात्री");

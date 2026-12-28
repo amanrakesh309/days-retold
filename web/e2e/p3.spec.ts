@@ -135,9 +135,9 @@ test('translation preserves the original scene and returns to it without repeate
   const before = (await savedRows(page)).takes[0];
   await page.getByRole('button', { name: 'Read in Hindi', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Show original story', exact: true })).toBeVisible();
-  expect(sent).toEqual([{ text: before.scene, sourceLanguage: 'en-IN', targetLanguage: 'hi-IN' }]);
+  expect(sent).toEqual([{ title: before.title, text: before.scene, preserveNames: ['The Traveller'], sourceLanguage: 'en-IN', targetLanguage: 'hi-IN' }]);
   expect(JSON.stringify(sent)).not.toContain('ORIGINAL_ONLY_MARKER');
-  await expect(page.getByRole('heading', { name: before.title as string, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'सफ़र की शुरुआत', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Show original story', exact: true }).click();
   await expect(page.locator('.story-prose')).toHaveText(before.scene as string);
   await page.getByRole('button', { name: 'Read in Hindi', exact: true }).click(); expect(sent).toHaveLength(1);

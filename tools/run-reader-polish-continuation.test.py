@@ -1,0 +1,127 @@
+import contextlib
+import copy
+import datetime as dt
+import importlib.util
+import io
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('reader_continuation', Path(__file__).with_name('run-reader-polish-continuation.py'))
+continuation = importlib.util.module_from_spec(spec); spec.loader.exec_module(continuation)
+
+
+class ContinuationTest(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(); self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name); self.root.chmod(0o700)
+        self.parent = self.root / 'parent'; self.parent.mkdir(mode=0o700)
+        self.child = self.root / 'child'; self.child.mkdir(mode=0o700)
+        for key, value in [('PRIVATE', self.child), ('PARENT', self.parent)]:
+            item = patch.object(continuation, key, value); item.start(); self.addCleanup(item.stop)
+        self.engine = continuation.load_engine()
+        self.jar = self.root / 'fixture.jar'; self.write(self.jar, 'fictional artifact')
+        self.engine.ARTIFACT_SHA256 = self.engine.digest(self.jar)
+        self.anchor = self.root / 'anchor'
+        self.write(self.anchor, 'days-retold-budget-v1\n6a30ceda-d229-4462-8e9a-aae67f2cf4cd\n22\n9694840\n0\n0\n10\nfalse\nNONE\n')
+        self.config = {'approved': True, 'pricesConfirmed': True, 'baseline': copy.deepcopy(self.engine.BASELINE),
+                       'additionalLimitSubunits': 10000000, 'operationLimit': 7, 'services': self.engine.SERVICES,
+                       'rates': self.engine.RATES, 'port': 18157, 'origin': 'http://localhost:18157',
+                       'planSha256': self.engine.digest(self.engine.PLAN), 'artifactSha256': self.engine.ARTIFACT_SHA256,
+                       'jar': str(self.jar), 'anchor': str(self.anchor), 'databaseBase': str(self.root / 'spending'),
+                       'ledgerId': '6a30ceda-d229-4462-8e9a-aae67f2cf4cd', 'sessionId': '565d4b9d-5efc-4c19-a413-43a294701a16',
+                       'java': '/fixture/java', 'ledgerClasspath': '/fixture/classes', 'ledgerCheckSource': '/fixture/check.java',
+                       'cryptoJar': '/fixture/crypto.jar', 'hashSource': '/fixture/hash.java', 'reuseOperatorHash': True}
+        parent_config = {**self.config, 'sessionId': 'd194570a-b78d-4f4d-9989-0a2b950636bb'}
+        self.parent_grant = self.engine.grant(parent_config, dt.datetime(2020, 1, 1, tzinfo=dt.UTC))
+        self.write(self.parent / 'closed-session.json', json.dumps(self.parent_grant))
+        self.write(self.parent / 'attempted', 'fictional used scope')
+        self.hash = '{bcrypt}$2a$10$' + 'A' * 53
+        operator = 'twisted-diary.operator.username=operator\ntwisted-diary.operator.password-hash=' + self.hash + '\n'
+        self.write(self.parent / 'operator.properties', operator)
+        self.write(self.child / 'reused-operator.properties', operator)
+        self.config.update(parentClosedSha256=self.engine.digest(self.parent / 'closed-session.json'),
+                           parentSessionId=self.parent_grant['sessionId'], operatorHashSha256=self.engine.digest(self.parent / 'operator.properties'))
+        self.save()
+
+    @staticmethod
+    def write(path, value):
+        path.write_text(value); path.chmod(0o600)
+
+    def save(self):
+        self.write(self.child / 'setup.json', json.dumps(self.config))
+
+    @staticmethod
+    def process(command, **kwargs):
+        return subprocess.CompletedProcess(command, 1 if command[0] == '/usr/sbin/lsof' else 0,
+                                           '' if command[0] == '/usr/sbin/lsof' else 'LEDGER_READY_EXPECTED_BASELINE', '')
+
+    def test_keyless_continuation_preserves_closed_parent_and_retained_anchor(self):
+        paths = [self.parent / 'closed-session.json', self.parent / 'attempted', self.parent / 'operator.properties', self.anchor]
+        before = [path.read_bytes() for path in paths]
+        with patch.object(self.engine.subprocess, 'run', side_effect=self.process), patch.object(self.engine.getpass, 'getpass') as key:
+            self.assertEqual(self.config, self.engine.load_setup()); key.assert_not_called()
+        self.assertEqual(before, [path.read_bytes() for path in paths])
+        self.assertFalse((self.child / 'attempted').exists()); self.assertFalse((self.child / 'live-session.json').exists())
+
+    def test_grant_uses_fresh_id_and_same_absolute_money_and_operation_ceilings(self):
+        grant = self.engine.grant(self.config, dt.datetime.now(dt.UTC))
+        self.assertNotEqual(self.parent_grant['sessionId'], grant['sessionId'])
+        self.assertEqual((19694840, 17), (grant['baselineReservedSubunits'] + grant['sessionLimitSubunits'], grant['baselineOperationCount'] + grant['operationLimit']))
+        self.assertEqual(self.parent_grant['services'], grant['services']); self.assertNotIn('NARRATION', grant['services'])
+        self.assertLessEqual(len(grant['priceReview']), 240)
+        self.assertEqual(dt.timedelta(hours=1, seconds=1), dt.datetime.fromisoformat(grant['expiresAt']) - dt.datetime.fromisoformat(grant['issuedAt']))
+
+    def test_still_active_parent_never_opens_ledger_or_reads_key(self):
+        self.write(self.parent / 'live-session.json', '{}')
+        with patch.object(self.engine.subprocess, 'run') as process, patch.object(self.engine.getpass, 'getpass') as key:
+            with self.assertRaisesRegex(self.engine.shared.Failure, 'PARENT_STILL_ACTIVE'): self.engine.load_setup()
+            process.assert_not_called(); key.assert_not_called()
+
+    def test_any_consumption_of_original_allowance_prevents_replenishment(self):
+        self.write(self.anchor, self.anchor.read_text().replace('\n22\n9694840\n', '\n24\n9794840\n').replace('\n10\nfalse\n', '\n11\nfalse\n'))
+        with patch.object(self.engine.subprocess, 'run') as process:
+            with self.assertRaisesRegex(self.engine.shared.Failure, 'RETAINED_BUDGET_CHANGED'): self.engine.load_setup()
+            process.assert_not_called()
+
+    def test_changed_parent_grant_cannot_be_reopened_as_approved_capacity(self):
+        changed = {**self.parent_grant, 'operationLimit': 8}
+        self.write(self.parent / 'closed-session.json', json.dumps(changed))
+        self.config['parentClosedSha256'] = self.engine.digest(self.parent / 'closed-session.json'); self.save()
+        with patch.object(self.engine.subprocess, 'run') as process:
+            with self.assertRaisesRegex(self.engine.shared.Failure, 'PARENT_SCOPE_CHANGED'): self.engine.load_setup()
+            process.assert_not_called()
+
+    def test_changed_operator_hash_refuses_without_disclosing_it(self):
+        self.write(self.child / 'reused-operator.properties', 'fictional tampering')
+        with patch.object(self.engine.subprocess, 'run') as process:
+            with self.assertRaisesRegex(self.engine.shared.Failure, 'OPERATOR_CHANGED') as failure: self.engine.load_setup()
+            process.assert_not_called(); self.assertNotIn(self.hash, str(failure.exception))
+
+    def test_scope_expansion_and_reusing_parent_id_are_rejected(self):
+        original = copy.deepcopy(self.config)
+        for field, value in [('additionalLimitSubunits', 11000000), ('operationLimit', 8), ('sessionId', self.parent_grant['sessionId'])]:
+            self.config = copy.deepcopy(original); self.config[field] = value; self.save()
+            with self.subTest(field=field), patch.object(self.engine.subprocess, 'run') as process:
+                with self.assertRaises(self.engine.shared.Failure): self.engine.load_setup()
+                process.assert_not_called()
+
+    def test_reused_operator_needs_no_password_prompt_and_hash_is_never_printed(self):
+        output = io.StringIO()
+        with patch.object(self.engine.getpass, 'getpass') as prompt, contextlib.redirect_stdout(output):
+            self.assertEqual(self.hash, self.engine.read_operator_hash(self.config, {}, 'fictional-unused-key'))
+            prompt.assert_not_called()
+        self.assertNotIn(self.hash, output.getvalue())
+
+    def test_used_child_scope_cannot_restart(self):
+        self.write(self.child / 'attempted', '{}')
+        with patch.object(self.engine.subprocess, 'run') as process:
+            with self.assertRaisesRegex(self.engine.shared.Failure, 'SCOPE_USED_NO_RESTART'): self.engine.load_setup()
+            process.assert_not_called()
+
+
+if __name__ == '__main__':
+    unittest.main()

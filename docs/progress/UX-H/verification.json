@@ -1,0 +1,117 @@
+{
+  "recordedAtUtc": "2026-12-28T11:09:41.277189+00:00",
+  "status": "OFFLINE_VERIFIED_LIVE_PENDING_OWNER_TERMINAL",
+  "artifactSha256": "ffab9bfe697d67ac1058e923de240139143dab7a5e177649699260c9a35afe6a",
+  "productionFilesChanged": 5,
+  "applicationTestFilesChanged": 3,
+  "junit": {
+    "passed": 218,
+    "failures": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 322,
+    "files": 36
+  },
+  "typecheck": "PASS",
+  "productionFrontend": "PASS",
+  "combinedBuild": "PASS",
+  "browser": {
+    "passed": 84,
+    "unexpected": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "packagedCases": 13,
+  "admissionCases": 6,
+  "launcherTests": 17,
+  "captures": 18,
+  "nativeZoomPercent": 200,
+  "manualImageInspection": [
+    "320-hindi-title.png",
+    "1440-title-editor.png",
+    "zoom-200-refresh-review.png"
+  ],
+  "physicalDevices": false,
+  "providerLanguageQuality": "NOT_YET_RETESTED_LIVE",
+  "liveHttpCompatibility": "NOT_YET_RETESTED_LIVE",
+  "audiblePlayback": "NOT_TESTED_THIS_TASK",
+  "paidRequests": 0,
+  "providerClientsForOfflineWork": 0,
+  "budget": {
+    "baselineSequence": 45,
+    "baselineReservedSubunits": 12917987,
+    "baselineOperations": 20,
+    "allReservationsRetained": true,
+    "freshCapSubunits": 1847460,
+    "approvedTopUpSubunits": 250000,
+    "quoteSubunits": 1765760,
+    "quoteHeadroomSubunits": 81700,
+    "absoluteReservedCeilingSubunits": 14765447,
+    "absoluteOperationCeiling": 22,
+    "maximumProviderRequests": 3
+  },
+  "tdd": {
+    "applicationRedTests": 36,
+    "applicationExpectedFailures": 4,
+    "launcherInitialRedTests": 15,
+    "launcherExpectedFailures": 15,
+    "publicPlanRegressionExpectedFailures": 1,
+    "finalLauncherTestsPassed": 17
+  },
+  "commands": [
+    {
+      "command": "./gradlew --offline --no-daemon check bootJar --console=plain",
+      "environment": "Empty environment; Java 21; isolated HOME, Gradle and npm caches; npm offline; separate empty user/global npm configs.",
+      "result": "PASS: 218 JUnit/MockMvc, 322 Vitest, TypeScript, frontend and combined JAR."
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:18457 PLAYWRIGHT_BROWSERS_PATH=/private/tmp/days-retold-p9-01a2b834/browsers npm run test:e2e -- --reporter=json",
+      "environment": "Isolated web directory; packaged mock; disposable browser contexts.",
+      "result": "PASS: 84 expected, zero skipped, flaky or unexpected."
+    },
+    {
+      "command": "python3 tools/verify-packaged.py --java /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin/java --port 18458 --report docs/progress/UX-H/packaged-verification.json",
+      "environment": "Empty environment, loopback only, fixed dummy key in negative tests.",
+      "result": "PASS: 13 cases, zero paid requests."
+    },
+    {
+      "command": "python3 tools/verify-p7-admission.py --java /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin/java --port 18459 --report docs/progress/UX-H/admission-verification.json",
+      "environment": "Empty environment; fake private sessions; no real key or ledger.",
+      "result": "PASS: 6 cases, zero provider posts or ledger provisioning."
+    },
+    {
+      "command": "python3 tools/run-language-final.test.py",
+      "environment": "Temporary fake artifact, ledger, scope and opaque operator hash; subprocesses stubbed.",
+      "result": "PASS: 17 tests."
+    },
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/days-retold-p9-01a2b834/browsers node tools/capture-language-final.mjs",
+      "environment": "Packaged mock on loopback 18457; disposable browser profiles.",
+      "result": "PASS: 18 captures at 320, 390, 430, 768 and 1440 px and native 200% zoom."
+    }
+  ],
+  "logDigests": {
+    "red-language-tests.log": "dcab2f865eee05bc8d54e9608f399fdd2daaed1150cad88983c7270c2354ecd6",
+    "combined-verification.log": "df2b93e84e96fcc8260d5c60639b69b205ea20e3d34e926466fb507aeda9e8c8",
+    "browser-tests.json": "091a87fdbc1478ec17a7d60de6239cd157894bb0c074b27e7982c74563e843d1",
+    "red-launcher-tests.log": "b139d8a1b5e1994280557479388ac30079f62ff1125cd9d3476b1896f5171c77",
+    "red-public-plan-tests.log": "4237c496710573bcfcc4895b3a2d385a68114549afe36064a0411b906101b91a",
+    "green-launcher-tests.log": "9d88caf079055814b35eea79521d1d8cc23a208ec21f12d0f484191df67de71a",
+    "browser-capture.log": "8393bbf85060929b903d23fd1a525ea8e739d34ae530e7246f37b07921ab218d"
+  },
+  "versions": {
+    "Java": "21.0.13.0.3",
+    "SpringBoot": "4.2.1",
+    "Gradle": "9.8.2",
+    "Node": "26.12.1",
+    "npm": "11.20.0",
+    "React": "19.3.1",
+    "TypeScript": "7.1.2",
+    "Vite": "8.4.6",
+    "Vitest": "5.1.2",
+    "Dexie": "4.4.7",
+    "Playwright": "1.66.1",
+    "Chromium": "161.0.8219.4 (revision 1260)"
+  }
+}

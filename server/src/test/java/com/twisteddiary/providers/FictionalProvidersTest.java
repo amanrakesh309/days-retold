@@ -7,6 +7,13 @@ import com.twisteddiary.translation.Translator;
 import org.junit.jupiter.api.Test;
 
 class FictionalProvidersTest {
+    @Test void namedMockTranslationUsesAMatchingTitleAndPreservesTheSelectedAlias() {
+        var request = new Translator.Request("The Traveller took a first step into the evening light. A small idea became a lantern for the road. The next page was still unwritten.",
+                StoryContracts.Language.EN_IN, StoryContracts.Language.HI_IN, "A Beginning", java.util.List.of("The Traveller"));
+        var response = com.twisteddiary.translation.TranslationValidator.response(new FictionalProviders.Translation().translate(request), request);
+        assertThat(response.title()).isEqualTo("सफ़र की शुरुआत");
+        assertThat(response.text()).startsWith("The Traveller ने");
+    }
     @Test void fantasyAndComedyExamplesAreDeterministicAndComedyHasNoMemory() {
         var provider = new FictionalProviders.Story();
         var fantasy = new StoryContracts.Request("Fictional input", StoryContracts.Style.FANTASY, StoryContracts.Language.EN_IN, null);

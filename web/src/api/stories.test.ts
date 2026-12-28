@@ -8,7 +8,7 @@ describe('reviewed story API boundary', () => {
     let outgoing: RequestInit | undefined;
     vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
       expect(url).toBe('/api/v1/stories'); outgoing = init;
-      return new Response(JSON.stringify({ title: 'The Committee', scene: 'They formed a committee to find the missing spoon.', proposal: null }), { headers: { 'X-Provider': 'fixture', 'X-Model': 'fixture-v1', 'X-Operation-Id': '9c596c1b-917c-4e84-969c-3211658608cd' } });
+      return new Response(JSON.stringify({ title: 'समिति', scene: 'उन्होंने गुम हुए चम्मच को खोजने के लिए एक समिति बनाई।', proposal: null }), { headers: { 'X-Provider': 'fixture', 'X-Model': 'fixture-v1', 'X-Operation-Id': '9c596c1b-917c-4e84-969c-3211658608cd' } });
     });
     const result = await createStory({ excerpt: 'The spoon went missing.', style: 'comedy', language: 'hi-IN' }, 'mock', '9c596c1b-917c-4e84-969c-3211658608cd');
     expect(JSON.parse(outgoing!.body as string)).toEqual({ excerpt: 'The spoon went missing.', style: 'comedy', language: 'hi-IN' });

@@ -33,7 +33,7 @@ public final class FixtureServices {
         try {
             var result = translator.translate(request);
             if (result == null) throw invalid();
-            return new Translator.Response(TranslationValidator.clean(result.text(), 4000, true));
+            return TranslationValidator.response(result, request);
         } catch (ProviderUnavailableException ignored) { throw unavailable(); }
     }
     private static StoryFailure unavailable() { return new StoryFailure(503, "FIXTURE_UNAVAILABLE", false); }

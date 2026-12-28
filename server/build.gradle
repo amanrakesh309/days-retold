@@ -25,6 +25,7 @@ tasks.named('test') {
     inputs.file(rootProject.layout.projectDirectory.file('fixtures/narration-planner-v1.json'))
     inputs.file(rootProject.layout.projectDirectory.file('fixtures/service-examples.json'))
     inputs.file(rootProject.layout.projectDirectory.file('fixtures/book-sequence.json'))
+    inputs.file(rootProject.layout.projectDirectory.file('fixtures/story-quality-v1.json'))
 }
 tasks.named('processResources') {
     dependsOn rootProject.tasks.named('webBuild')

@@ -66,7 +66,9 @@ public final class StoryPayloadValidator {
     public Response response(byte[] bytes, Request request) {
         JsonNode n = json(bytes, true);
         requireDetail(n, request);
-        return response(n, request.style());
+        Response result = response(n, request.style());
+        StoryQuality.require(result, request);
+        return result;
     }
     private Response response(JsonNode n, Style style) {
         object(n, Set.of("title", "scene", "proposal", "cues"), true);

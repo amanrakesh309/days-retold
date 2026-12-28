@@ -92,12 +92,14 @@ export interface TranscriptionResponse {
 }
 
 export interface TranslationRequest {
+  title?: string;
   text: string;
   sourceLanguage: Language;
   targetLanguage: Language;
+  preserveNames?: string[];
 }
 
-export interface TranslationResponse { text: string }
+export interface TranslationResponse { text: string; title?: string }
 
 /** One part only; the complete planner and dispatch pipeline begin in later phases. */
 export interface NarrationRequest {

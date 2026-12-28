@@ -165,7 +165,7 @@ def run(config):
                 raise shared.Failure('READER_LIVE_STARTUP_TIMEOUT')
             if 'Live processing admission: LIVE_SESSION_READY' not in (PRIVATE / 'app.log').read_text():
                 raise shared.Failure('READER_LIVE_ADMISSION_NOT_READY')
-            print(f'\nIn Google Chrome open {ORIGIN}/operator and sign in as operator with the password you just chose.')
+            print(f'\nOpen {ORIGIN}/operator and sign in as operator with your temporary password.')
             print('Return to Codex after login. Keep this terminal open. Each reviewed action is explicit; no automatic retries.')
             print('Ctrl+C stops only this child server. --stop also requests shutdown. The scope cannot be reused.')
             closed = False

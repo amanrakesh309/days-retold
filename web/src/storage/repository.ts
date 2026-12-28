@@ -204,6 +204,7 @@ export class DiaryRepository {
   }
   async saveTranslation(guard: TakeGuard, value: SavedTranslation & { provider: string; model: string }, signal?: AbortSignal): Promise<Take> {
     if (!value.text.trim() || [...value.text].length > 4000 || !value.provider || !value.model) throw new StorageError('CONFLICT');
+    if (value.title !== undefined && (!value.title.trim() || [...value.title].length > 240)) throw new StorageError('CONFLICT');
     return this.storage(() => this.cancellableWrite(signal, async () => {
       const take = await this.checkedTake(guard);
       if ((take.translationRevision ?? 0) !== guard.translationRevision || value.language === take.language
@@ -215,11 +216,12 @@ export class DiaryRepository {
       return updated;
     }));
   }
-  async correctTranslation(guard: TakeGuard, text: string, signal?: AbortSignal): Promise<Take> {
+  async correctTranslation(guard: TakeGuard, text: string, signal?: AbortSignal, title?: string): Promise<Take> {
     const { take } = await this.getTakeSnapshot(guard.diaryId, guard.takeId);
     const previous = take.translation;
     if (!previous || !previous.provider || !previous.model) throw new StorageError('CONFLICT');
     return this.saveTranslation(guard, { ...previous, text, provider: previous.provider, model: previous.model,
+      ...(title !== undefined ? { title, ...(previous.title !== undefined ? { providerTitle: previous.providerTitle ?? previous.title } : {}) } : {}),
       providerText: previous.providerText ?? previous.text, editedLocally: true }, signal);
   }
   async getNarratorPreference(diaryId: string, style: StoryStyle, language: Language): Promise<string | null> {

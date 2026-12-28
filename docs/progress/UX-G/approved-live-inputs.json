@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fictional": true,
+  "purpose": "Owner-authorised HTTP-400 compatibility fix followed by one Hindi story and title/scene translation using only the 1.802900-credit remainder.",
+  "operationLimit": 2,
+  "maximumProviderRequests": 3,
+  "absoluteReservedCeilingSubunits": 14515447,
+  "absoluteOperationCeiling": 21,
+  "automaticRetries": 0,
+  "narrationCalls": 0,
+  "paidCalls": [
+    {
+      "service": "STORY",
+      "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+      "style": "fantasy",
+      "language": "hi-IN",
+      "context": {
+        "setting": "A city of lanterns at dusk, with doors that open onto unexpected streets."
+      },
+      "acceptIntoBook": false,
+      "review": "Both title and proposed book title must be Hindi. Preserve negation. Replace only the existing unaccepted fictional preview after confirmation."
+    },
+    {
+      "service": "TRANSLATION",
+      "source": "Existing first accepted fictional English chapter in the reader-test browser",
+      "maximumCharacters": 800,
+      "maximumTitleCharacters": 80,
+      "sourceLanguage": "en-IN",
+      "targetLanguage": "hi-IN",
+      "translateTitle": true,
+      "preserveNames": [
+        "Kaelen",
+        "Blue Door"
+      ],
+      "providerRequests": 2,
+      "review": "Explicitly refresh the saved translation. Review title, Hindi wording, every exact name and unchanged meaning; then toggle and reload without another paid operation."
+    }
+  ],
+  "stop": "Stop on provider, invalid-response or failed required-content review. No automatic repair, retry, hidden extra model or scope reopening. Keep all originals, accepted chapters, previous translation reference and reservations.",
+  "approved": true,
+  "maximumNewReservedSubunits": 1802900,
+  "originalAbsoluteReservedCeilingSubunits": 19694840
+}

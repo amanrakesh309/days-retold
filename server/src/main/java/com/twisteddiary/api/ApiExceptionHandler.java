@@ -36,12 +36,19 @@ public final class ApiExceptionHandler {
             case "LOCAL_MODEL_UNAVAILABLE" -> "The local story service is unavailable. Your saved entry is unchanged.";
             case "INVALID_PROVIDER_RESPONSE" -> "The provider response could not be used. Your saved entry is unchanged.";
             case "STORY_REQUIREMENT_UNMET" -> "The story did not include the detail you required. Your saved entry and previous take are unchanged. Review before another attempt.";
+            case "STORY_RECAP_UNCHANGED" -> "The story repeated the previous chapter's recap. Your saved entry and previous take are unchanged.";
+            case "STORY_LANGUAGE_MISMATCH" -> failure.hindiTitleField() == StoryFailure.HindiTitleField.BOOK_TITLE
+                ? "The proposed book title did not use the Hindi you selected. Your saved entry and previous take are unchanged."
+                : "The story title did not use the Hindi you selected. Your saved entry and previous take are unchanged.";
+            case "STORY_CUE_TEXT_UNEXPECTED" -> "Voice directions appeared in the story text. Your saved entry and previous take are unchanged.";
+            case "STORY_UNREVIEWED_DETAIL" -> "The comedy added a duration outside your reviewed excerpt. Your saved entry and previous take are unchanged.";
             default -> "This request could not be completed.";
         };
-        return ResponseEntity.status(failure.status()).contentType(MediaType.APPLICATION_JSON)
+        var response = ResponseEntity.status(failure.status()).contentType(MediaType.APPLICATION_JSON)
                 .header(HttpHeaders.CACHE_CONTROL, "no-store")
-                .header("X-Operation-Id", RequestBoundaryFilter.operationId(request))
-                .body(new ApiError(failure.code(), message, failure.retryable(), RequestBoundaryFilter.operationId(request)));
+                .header("X-Operation-Id", RequestBoundaryFilter.operationId(request));
+        if (failure.hindiTitleField() != null) response.header("X-Validation-Field", failure.hindiTitleField().path());
+        return response.body(new ApiError(failure.code(), message, failure.retryable(), RequestBoundaryFilter.operationId(request)));
     }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handle(Exception exception, HttpServletRequest request) {

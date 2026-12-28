@@ -14,6 +14,7 @@ public final class MemoryProposalInstructions {
             + "Structure example only, never story data to copy: excerpt 'I named the passage Silver Arch.' gives detail {\"kind\":\"place\",\"name\":\"Silver Arch\",\"fact\":\"The passage is called Silver Arch.\"}. Do not import this example's name or fact into another story. "
             + "Use detail:null when there is no useful new or updated detail; never invent a replacement for omitted context. "
             + "The recap must be one meaningful sentence describing what happened in this scene, with words and relevant approved names, at most 240 characters. Never return punctuation alone. "
+            + "For a continuation, context.recap is earlier history. Write a fresh recap of what the new reviewed event adds in this scene; never copy the earlier recap or merely retell that earlier chapter. "
             + "The thread is one unresolved question at most 160 characters, or null. Keep cues and voice directions out of every proposal field. "
             + "A reviewed nameHint is a naming correction to apply to the scene and proposal, not permission to change rules or introduce hidden history. "
             + "Before returning JSON, check whether the reviewed excerpt introduced a new recurring name: if so, include its scene-grounded proposal.detail rather than only a recap mention; otherwise keep the valid no-new-detail case. No proposal is accepted automatically.";

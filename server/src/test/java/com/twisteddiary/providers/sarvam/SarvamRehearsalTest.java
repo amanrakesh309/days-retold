@@ -9,6 +9,8 @@ import com.twisteddiary.translation.Translator;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.net.URI;
 import java.net.InetSocketAddress;
 import java.time.Duration;
@@ -44,6 +46,7 @@ class SarvamRehearsalTest {
     private volatile String responseContentType = "application/json";
     private volatile long delay;
     private volatile boolean dropFirst;
+    private volatile boolean rejectTitlePatterns;
     @BeforeEach void start() throws Exception {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", exchange -> {
@@ -55,11 +58,21 @@ class SarvamRehearsalTest {
             body = exchange.getRequestBody().readNBytes(2_000_000);
             if (dropFirst && number == 1) { exchange.close(); return; }
             if (delay > 0) try { Thread.sleep(delay); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
-            byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
+            int replyStatus = status;
+            String reply = response;
+            if (rejectTitlePatterns) {
+                // Conservative decoder fixture, not a reconstruction of a discarded provider message.
+                var fields = mapper.readTree(body).at("/response_format/json_schema/schema/properties");
+                if (fields.path("title").has("pattern") || fields.at("/proposal/properties/bookTitle").has("pattern")) {
+                    replyStatus = 400;
+                    reply = "{\"error\":{\"code\":\"invalid_request_error\",\"message\":\"Fictional schema rejection.\"}}";
+                }
+            }
+            byte[] bytes = reply.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().set("Content-Type", responseContentType);
             exchange.getResponseHeaders().set("Location", endpoint + "redirected");
             try {
-                exchange.sendResponseHeaders(status, bytes.length);
+                exchange.sendResponseHeaders(replyStatus, bytes.length);
                 exchange.getResponseBody().write(bytes);
             } catch (java.io.IOException ignored) { /* A bounded client may close a rejected response. */ }
             finally { exchange.close(); }
@@ -96,6 +109,53 @@ class SarvamRehearsalTest {
         assertTrue(sent.path("response_format").path("json_schema").path("strict").asBoolean());
         assertEquals(body.length + 1024L, SarvamRehearsal.storyBound(request));
         assertFalse(sent.path("messages").get(1).path("content").asString().contains("context"));
+    }
+    @Test void hindiTitleGuidanceAndLengthBoundsReachBothFieldsWithoutDecoderRegex() {
+        response = mapper.writeValueAsString(Map.of("model", "sarvam-105b", "choices", List.of(Map.of(
+                "finish_reason", "stop", "message", Map.of("role", "assistant", "content",
+                "{\"title\":\"अनभेजा प्रस्ताव\",\"scene\":\"यात्री ने प्रस्ताव नहीं भेजा।\",\"proposal\":{\"bookTitle\":\"दीपकों का नगर\",\"alias\":\"यात्री\",\"detail\":null,\"recap\":\"प्रस्ताव अनभेजा रहा।\",\"thread\":null}}")))));
+        var request = new Request("मैंने प्रस्ताव नहीं भेजा।", Style.FANTASY, Language.HI_IN,
+                new Context("A fictional city.", null, List.of(), null, null, null));
+        assertEquals("अनभेजा प्रस्ताव", adapters().story().generate(request).title());
+        var properties = mapper.readTree(body).at("/response_format/json_schema/schema/properties");
+        for (var field : List.of(properties.get("title"), properties.at("/proposal/properties/bookTitle"))) {
+            assertFalse(field.has("pattern"));
+            assertEquals(1, field.path("minLength").asInt());
+            assertEquals(80, field.path("maxLength").asInt());
+            assertTrue(field.path("description").asString().contains("देवनागरी"));
+        }
+        assertEquals(1, calls.get());
+    }
+    @Test void aHindiStoryUsesTheConservativeDecoderContractWithoutChangingReviewedNames() {
+        rejectTitlePatterns = true;
+        response = mapper.writeValueAsString(Map.of("model", "sarvam-105b", "choices", List.of(Map.of(
+                "finish_reason", "stop", "message", Map.of("role", "assistant", "content",
+                "{\"title\":\"Blue Door पर ठहराव\",\"scene\":\"Kaelen ने Blue Door के सामने प्रस्ताव नहीं भेजा।\",\"proposal\":{\"bookTitle\":\"दीपकों का नगर\",\"alias\":null,\"detail\":null,\"recap\":\"Kaelen का प्रस्ताव अनभेजा रहा।\",\"thread\":null}}")))));
+        var request = new Request("मैंने प्रस्ताव नहीं भेजा।", Style.FANTASY, Language.HI_IN,
+                new Context("A fictional city.", "Kaelen", List.of(new Fact(FactKind.PLACE, "Blue Door", "Kaelen stood at Blue Door.")), null, null, null));
+        var result = assertDoesNotThrow(() -> adapters().story().generate(request));
+        assertEquals("Blue Door पर ठहराव", result.title());
+        assertEquals("दीपकों का नगर", result.proposal().bookTitle());
+        assertEquals("Kaelen ने Blue Door के सामने प्रस्ताव नहीं भेजा।", result.scene());
+        JsonNode data = mapper.readTree(mapper.readTree(body).at("/messages/1/content").asString());
+        assertEquals("Kaelen", data.at("/context/alias").asString());
+        assertEquals("Blue Door", data.at("/context/facts/0/name").asString());
+        assertEquals(1, calls.get());
+    }
+    @Test void hindiHasNativeInstructionTextWithoutChangingTheEnglishInstructionLanguage() {
+        for (Language language : List.of(Language.HI_IN, Language.EN_IN)) {
+            var request = new Request("A fictional choice.", Style.FANTASY, language,
+                new Context("A fictional city.", null, List.of(), null, null, null));
+            var data = mapper.readTree(SarvamPrompt.body(request));
+            String instructions = data.at("/messages/0/content").asString();
+            boolean nativeHindi = java.util.regex.Pattern.compile("[\\p{IsDevanagari}&&\\p{L}]")
+                .matcher(instructions).find();
+            assertEquals(language == Language.HI_IN, nativeHindi);
+            assertEquals(2, data.get("messages").size());
+            assertEquals(768, data.get("max_tokens").intValue());
+            assertEquals(SarvamPrompt.body(request).length + 1024L, SarvamRehearsal.storyBound(request));
+        }
+        assertEquals(0, calls.get());
     }
     @Test void truncatedOrWrongModelStoryNeverReturnsProse() {
         for (String model : List.of("sarvam-105b", "unrequested-model")) {
@@ -184,6 +244,20 @@ class SarvamRehearsalTest {
         assertEquals("Blue Door", data.at("/context/requiredDetail/name").asString());
         assertEquals(body.length + 1024L, SarvamRehearsal.storyBound(request));
     }
+    @Test void rejectedStoryQualityKeepsItsSafeCategoryWithoutARepairCall() throws Exception {
+        var cases = mapper.readTree(Files.readString(Path.of("../fixtures/story-quality-v1.json"))).get("cases");
+        for (JsonNode test : cases) {
+            if (test.get("error").isNull()) continue;
+            var request = new com.twisteddiary.story.StoryPayloadValidator().request(test.get("request").toString().getBytes(StandardCharsets.UTF_8));
+            response = mapper.writeValueAsString(Map.of("model", "sarvam-105b", "choices", List.of(Map.of(
+                    "finish_reason", "stop", "message", Map.of("role", "assistant", "content", test.get("response").toString())))));
+            int before = calls.get();
+            var failure = assertThrows(StoryFailure.class, () -> adapters().story().generate(request));
+            assertEquals(test.get("error").stringValue(), failure.code(), test.get("id").stringValue());
+            assertEquals(502, failure.status()); assertFalse(failure.retryable()); assertNull(failure.getCause());
+            assertEquals(1, calls.get() - before);
+        }
+    }
     @Test void transcriptionForwardsCanonicalWavAsMultipartAndPreservesLiteralTranscript() {
         response = "{\"request_id\":\"fictional-request\",\"transcript\":\"Fictional <happy> was written.\",\"language_code\":null}";
         var result = adapters().transcription().transcribe(new Transcriber.Request(wav(), Transcriber.Mode.CODEMIX));
@@ -210,13 +284,15 @@ class SarvamRehearsalTest {
         assertEquals("hi-IN", sent.path("target_language_code").asString());
         assertEquals("The fictional door was closed.", sent.path("input").asString());
     }
-    @Test void a698UnitFictionalSceneUsesTheDocumentedFourFieldsAndReturnsNativeHindi() {
+    @Test void a698UnitFictionalSceneUsesNativeHindiOptionsWithoutChangingTheSource() {
         String source=("Fictional fixture. "+"The lantern waited by the window. ".repeat(30)).substring(0,698);
         response="{\"translated_text\":\"काल्पनिक यात्री ने प्रस्ताव नहीं भेजा।\",\"source_language_code\":\"en-IN\"}";
         var result=adapters().translation().translate(new Translator.Request(source,Language.EN_IN,Language.HI_IN));
         assertEquals("काल्पनिक यात्री ने प्रस्ताव नहीं भेजा।",result.text());
         assertWire("/translate","application/json");var sent=mapper.readTree(body);
-        assertEquals(4,sent.size());assertEquals(698,sent.path("input").asString().length());assertEquals(source,sent.path("input").asString());
+        assertEquals(Set.of("model", "input", "mode", "numerals_format", "output_script", "source_language_code", "target_language_code"),
+            Set.copyOf(sent.propertyNames()));
+        assertEquals(698,sent.path("input").asString().length());assertEquals(source,sent.path("input").asString());
         assertEquals("mayura:v1",sent.path("model").asString());assertEquals("en-IN",sent.path("source_language_code").asString());assertEquals("hi-IN",sent.path("target_language_code").asString());
         assertEquals(1,calls.get());
     }

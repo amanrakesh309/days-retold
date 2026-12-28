@@ -19,6 +19,26 @@ async function setup(profile: 'mock' | 'sarvam' = 'mock') {
 }
 async function readHindi() { const button=await screen.findByRole('button',{name:'Read in Hindi'}); await waitFor(()=>expect(button).toBeEnabled()); await userEvent.click(button); }
 describe('reader control and translation', () => {
+  it('refreshes an older scene-only translation only after confirmation and retains it for reference', async () => {
+    const { repository, diary, entry, take } = await setup(); let posts = 0;
+    const { guard } = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(guard, { text: 'पुराना अनुवाद।', language: 'hi-IN', provider: 'fixture', model: 'fixture-v1' });
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      if (url.endsWith('capabilities')) return new Response(JSON.stringify(caps));
+      posts++;
+      return new Response(JSON.stringify({ title: 'शांत राह', text: 'यात्री ने प्रस्ताव नहीं भेजा।' }), { headers: { 'X-Provider': 'fixture', 'X-Model': 'fixture-v1', 'X-Operation-Id': (init!.headers as Record<string,string>)['Idempotency-Key'] } });
+    });
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="mock"/></MemoryRouter>);
+    await readHindi(); expect(await screen.findByText('पुराना अनुवाद।')).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Translate title and story again' }));
+    const dialog = screen.getByRole('dialog', { name: 'Replace saved translation?' });
+    expect(dialog).toHaveTextContent('title and scene'); expect(posts).toBe(0);
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' })); expect(screen.getByText('पुराना अनुवाद।')).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Translate title and story again' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Replace translation' }));
+    expect(await screen.findByRole('heading', { name: 'शांत राह' })).toBeVisible(); expect(posts).toBe(1);
+    expect((await repository.getTakeSnapshot(diary.diaryId, take.takeId)).take.translation).toMatchObject({ previousText: 'पुराना अनुवाद।', title: 'शांत राह' });
+  });
   it('edits saved Hindi in a restricted session without any processing request and preserves provider words', async () => {
     const { repository, diary, entry, take } = await setup('sarvam'); let posts = 0;
     const before = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
@@ -100,27 +120,29 @@ describe('reader control and translation', () => {
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=review&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
     expect(await screen.findByText(/Sarvam.*sarvam-105b.*app server/i)).toBeVisible(); expect(screen.getByRole('region', { name: 'Sharing review' })).toHaveTextContent('may use paid credits'); expect(posts).toBe(0);
   });
-  it('translates the scene only, preserves the title/original, returns to source and reuses the saved translation', async () => {
+  it('switches the title with its translated scene and restores both originals without another request', async () => {
     const {db,repository,entry,take} = await setup(); const sent: unknown[] = [];
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
       if (url.endsWith('capabilities')) return new Response(JSON.stringify(caps));
       sent.push(JSON.parse(init!.body as string));
-      return new Response(JSON.stringify({text:'यात्री ने प्रस्ताव नहीं भेजा।'}),{headers:{'X-Provider':'fixture','X-Model':'fixture-v1','X-Operation-Id':(init!.headers as Record<string,string>)['Idempotency-Key']}});
+      return new Response(JSON.stringify({title:'एक शांत राह',text:'यात्री ने प्रस्ताव नहीं भेजा।'}),{headers:{'X-Provider':'fixture','X-Model':'fixture-v1','X-Operation-Id':(init!.headers as Record<string,string>)['Idempotency-Key']}});
     });
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="mock"/></MemoryRouter>);
     expect(await screen.findByRole('heading',{name:'A Quiet Road'})).toBeVisible();
     await readHindi();
     expect(await screen.findByText('यात्री ने प्रस्ताव नहीं भेजा।')).toBeVisible();
-    expect(sent).toEqual([{text:'The traveller did not send the proposal.',sourceLanguage:'en-IN',targetLanguage:'hi-IN'}]);
-    expect(screen.getByRole('heading',{name:'A Quiet Road'})).toBeVisible();
+    expect(sent).toEqual([{title:'A Quiet Road',text:'The traveller did not send the proposal.',sourceLanguage:'en-IN',targetLanguage:'hi-IN',preserveNames:[]}]);
+    expect(screen.getByRole('heading',{name:'एक शांत राह'})).toHaveAttribute('lang','hi');
     expect(screen.queryByRole('button',{name:'Listen unavailable'})).not.toBeInTheDocument();
     expect(screen.getByText(/No approved recording matches/)).not.toBeVisible();
     await userEvent.click(screen.getByText('Audio unavailable'));
     expect(screen.getByText(/No approved recording matches/)).toBeVisible();
     await userEvent.click(screen.getByRole('button',{name:'Show original story'}));
     expect(screen.getByText('The traveller did not send the proposal.')).toBeVisible();
+    expect(screen.getByRole('heading',{name:'A Quiet Road'})).toBeVisible();
     await readHindi();
     expect(await screen.findByText('यात्री ने प्रस्ताव नहीं भेजा।')).toBeVisible(); expect(sent).toHaveLength(1);
+    expect(screen.getByRole('heading',{name:'एक शांत राह'})).toBeVisible();
     expect((await db.takes.toArray())[0].takeId).toBe(take.takeId); expect((await db.entries.toArray())[0].originalText).toBe('ORIGINAL_ONLY: I did not send the proposal.'); expect(await db.chapters.count()).toBe(0);
   });
   it('keeps the source readable when no matching translation fixture exists', async () => {
@@ -209,7 +231,7 @@ describe('reader control and translation', () => {
     const button=await screen.findByRole('button',{name:'Read in Hindi'});await waitFor(()=>expect(button).toBeEnabled());
     vi.useFakeTimers();let posts=0;
     vi.stubGlobal('fetch',(_url:string,init:RequestInit)=>{if(init.method==='POST')posts++;return new Promise((_resolve,reject)=>init.signal!.addEventListener('abort',()=>reject(new DOMException('Cancelled','AbortError'))));});
-    fireEvent.click(button);await act(async()=>{await vi.advanceTimersByTimeAsync(20_000);});
+    fireEvent.click(button);await act(async()=>{await vi.advanceTimersByTimeAsync(40_000);});
     expect(screen.getByRole('alert')).toHaveTextContent('translation took too long');expect(button).toBeEnabled();expect(posts).toBe(0);
   });
   it('does not borrow directed eligibility from another recording model', async () => {

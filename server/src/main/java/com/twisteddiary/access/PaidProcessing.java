@@ -118,12 +118,12 @@ public final class PaidProcessing implements AutoCloseable {
     public Translator.Response translate(UUID operation, Translator.Request request) {
         requireConfigured(Service.TRANSLATION);
         Translator.Request validated = TranslationValidator.request(mapper.writeValueAsBytes(request));
-        long units = Math.max(validated.text().length(), validated.text().codePointCount(0, validated.text().length()));
+        long units = com.twisteddiary.translation.TranslationContent.prepare(validated).units();
         long bound = bound(() -> prices.charge(Service.TRANSLATION, units));
         return dispatch(operation, Service.TRANSLATION, bound, () -> {
             var result = adapters.translation().translate(validated);
             if (result == null) throw invalid();
-            return new Translator.Response(TranslationValidator.clean(result.text(), 4000, true));
+            return TranslationValidator.response(result, validated);
         });
     }
     public Narrator.Clip narrate(UUID operation, Narrator.Request request) {

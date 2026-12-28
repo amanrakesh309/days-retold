@@ -18,6 +18,21 @@ async function source() {
 const translation = { text: 'यात्री ने प्रस्ताव नहीं भेजा।', language: 'hi-IN' as const, provider: 'fixture', model: 'fixture-v1' };
 
 describe('take-owned translations and preferences', () => {
+  it('rejects unusable translated titles without replacing the saved pair', async () => {
+    const { diary, take } = await source(); const { guard } = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(guard, { ...translation, title: 'दीपक' });
+    const next = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    for (const title of [' ', 'क'.repeat(241)]) await expect(repository.saveTranslation(next.guard, { ...translation, title })).rejects.toMatchObject({ code: 'CONFLICT' });
+    expect((await repository.getTakeSnapshot(diary.diaryId, take.takeId)).take.translation?.title).toBe('दीपक');
+  });
+  it('edits the translated title locally while preserving its provider title and the original take', async () => {
+    const { diary, take } = await source(); const { guard } = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    await repository.saveTranslation(guard, { ...translation, title: 'दीपक' });
+    const next = await repository.getTakeSnapshot(diary.diaryId, take.takeId);
+    const updated = await repository.correctTranslation(next.guard, translation.text, undefined, 'शांत दीपक');
+    expect(updated.translation).toMatchObject({ title: 'शांत दीपक', providerTitle: 'दीपक', editedLocally: true });
+    expect(updated.title).toBe('The Lamp'); expect(updated.scene).toBe(take.scene);
+  });
   it('corrects Hindi locally, retains provider words across edits and invalidates only Hindi audio', async () => {
     const { diary, entry, take } = await source();
     const start = await repository.getTakeSnapshot(diary.diaryId, take.takeId);

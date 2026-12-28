@@ -1,0 +1,105 @@
+{
+  "recordedAt": "2026-12-27T22:38:08.758758+00:00",
+  "status": "STOPPED_AFTER_PROVIDER_REQUEST_REJECTION",
+  "candidateSha256": "49da89828ab8ac4151e6a1b1ced9a86d232311ad519965da547683a4b8c9cbd7",
+  "scope": {
+    "maximumNewReservedSubunits": 2000000,
+    "maximumApplicationOperations": 2,
+    "maximumPlannedProviderRequests": 3,
+    "automaticRetries": 0,
+    "repairCalls": 0,
+    "narrationCalls": 0
+  },
+  "before": {
+    "sequence": 39,
+    "reserved": 12515447,
+    "operations": 18,
+    "stopped": false,
+    "reason": "NONE"
+  },
+  "after": {
+    "sequence": 41,
+    "reserved": 12712547,
+    "operations": 19,
+    "stopped": true,
+    "reason": "UNCERTAIN_DEBIT"
+  },
+  "newReservedSubunits": 197100,
+  "newReservedCredits": "0.197100",
+  "capRemainingSubunits": 1802900,
+  "capExceeded": false,
+  "actualProviderDebitIndependentlyVerified": false,
+  "grantClosed": true,
+  "oldScopesReopened": 0,
+  "previousClosedGrantUnchanged": true,
+  "hindi": {
+    "status": "FAILED_PROVIDER_REJECTED_REQUEST",
+    "applicationOperations": 1,
+    "providerRequests": 1,
+    "errorCode": "PROVIDER_REQUEST_REJECTED",
+    "safeProviderMetadata": {
+      "category": "HTTP",
+      "upstreamStatus": 400,
+      "providerCode": "INVALID_REQUEST",
+      "reservationRetained": true
+    },
+    "fictional": true,
+    "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+    "language": "hi-IN",
+    "style": "fantasy",
+    "context": {
+      "setting": "A city of lanterns at dusk, with doors that open onto unexpected streets.",
+      "facts": []
+    },
+    "aliasIncluded": false,
+    "recapIncluded": false,
+    "threadIncluded": false,
+    "replacementExplicitlyConfirmed": true,
+    "replacementSucceeded": false,
+    "newHindiTitleVerified": false,
+    "newHindiBookTitleVerified": false,
+    "oldPreviewPreserved": true,
+    "oldPreviewCharacters": 289,
+    "oldPreviewRetainsNegation": true,
+    "acceptedIntoBook": false
+  },
+  "translation": {
+    "status": "NOT_SENT_STOP_RULE",
+    "applicationOperations": 0,
+    "providerRequests": 0,
+    "translatedTitleVerified": false,
+    "newSceneTranslationQualityVerified": false,
+    "newTranslationNamePreservationVerified": false,
+    "oldSavedTranslationReplaced": false,
+    "originalChapterObserved": {
+      "titleCharacters": 20,
+      "sceneCharacters": 362,
+      "exactKaelenOccurrences": 1,
+      "exactBlueDoorOccurrences": 1
+    }
+  },
+  "browser": {
+    "operatorSignInConfirmedInRetainedTab": true,
+    "acceptedChaptersBefore": 2,
+    "acceptedChaptersAfter": 2,
+    "originalChapterStillReadable": true,
+    "originalBlueDoorPreservedExactly": true,
+    "unacceptedHindiPreviewStillReadable": true,
+    "finalPage": "http://localhost:18157/book?chapter=1"
+  },
+  "investigation": {
+    "observed": "Provider returned HTTP 400 with the allowlisted INVALID_REQUEST category. No usable story response was returned.",
+    "unconfirmed": "The exact request field rejected by the provider is unknown; the Unicode title patterns remain unverified.",
+    "providerRawBodyRetained": false,
+    "providerMessageCopied": false,
+    "documentation": "https://docs.sarvam.ai/api/token-factory/chat-completions"
+  },
+  "checks": {
+    "ledgerAnchorRead": true,
+    "safeFailureMetadataRead": true,
+    "health": "UP",
+    "noNewApplicationCodeChanges": true,
+    "priorOfflineVerification": "offline-verification.json"
+  },
+  "isolation": "Only this thread’s existing live scope, ledger reservations and UX-F evidence changed. Other-thread files and servers were not modified."
+}

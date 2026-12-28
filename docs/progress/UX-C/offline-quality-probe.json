@@ -1,0 +1,12 @@
+{
+  "bareSoundWordsAcceptedByCurrentValidator": true,
+  "bracketedSoundMarkerRejected": true,
+  "unprovidedDurationAcceptedStructurally": true,
+  "detailedMeaningAndNegationRuleInComedyPrompt": false,
+  "detailedMeaningAndNegationRuleInFantasyPrompt": true,
+  "cueHintListsRawSoundNames": true,
+  "providerClientsCreated": 0,
+  "providerRequests": 0,
+  "realKeysRead": false,
+  "data": "independent fictional probes; no diary, recording or provider response stored"
+}

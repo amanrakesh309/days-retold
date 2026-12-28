@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import org.springframework.core.io.ClassPathResource;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -34,7 +36,34 @@ public final class StoryResponseSchema {
             }
             properties.set("proposal", proposal);
         }
+        if (request.language() == Language.HI_IN) {
+            String pattern = hindiTitlePattern(request.context());
+            ((ObjectNode) properties.get("title")).put("pattern", pattern)
+                .put("description", "A fluent Hindi scene title in Devanagari. Preserve an exact reviewed proper name; do not use a generic English heading.");
+            if (request.style() == Style.FANTASY) ((ObjectNode) properties.at("/proposal/properties/bookTitle"))
+                .put("pattern", pattern).put("description", "A Hindi book title in Devanagari, or null when no new title is proposed. Keep exact reviewed proper names.");
+        }
         return schema;
+    }
+
+    private static String hindiTitlePattern(Context context) {
+        Set<String> names = new LinkedHashSet<>();
+        if (context != null) {
+            if (context.alias() != null) names.add(context.alias());
+            if (context.nameHint() != null) names.add(context.nameHint());
+            if (context.requiredDetail() != null) names.add(context.requiredDetail().name());
+            if (context.facts() != null) context.facts().forEach(fact -> names.add(fact.name()));
+        }
+        StringBuilder pattern = new StringBuilder("^(?:[\\s\\S]*[ऄ-हक़-ॡॱ-ॿ][\\s\\S]*");
+        for (String name : names) {
+            pattern.append("|\\s*");
+            for (char letter : name.toCharArray()) {
+                if ("\\.^$|?*+()[]{}".indexOf(letter) >= 0) pattern.append('\\');
+                pattern.append(letter);
+            }
+            pattern.append("\\s*");
+        }
+        return pattern.append(")$").toString();
     }
 
     public static String requirementInstructions(Request request) {

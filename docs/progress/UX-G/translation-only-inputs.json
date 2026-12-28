@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "fictional": true,
+  "purpose": "Finish only the already-approved title-and-scene translation after the Hindi quality failure. No new Hindi attempt; no new budget.",
+  "operationLimit": 1,
+  "maximumProviderRequests": 2,
+  "absoluteReservedCeilingSubunits": 14515447,
+  "absoluteOperationCeiling": 21,
+  "automaticRetries": 0,
+  "narrationCalls": 0,
+  "paidCalls": [
+    {
+      "service": "TRANSLATION",
+      "source": "Existing first accepted fictional English chapter in the reader-test browser",
+      "maximumCharacters": 800,
+      "maximumTitleCharacters": 80,
+      "sourceLanguage": "en-IN",
+      "targetLanguage": "hi-IN",
+      "translateTitle": true,
+      "preserveNames": [
+        "Kaelen",
+        "Blue Door"
+      ],
+      "providerRequests": 2,
+      "review": "Explicitly refresh the saved translation. Review title, Hindi wording, every exact name and unchanged meaning; then toggle and reload without another paid operation."
+    }
+  ],
+  "stop": "Stop on provider, invalid-response or failed required-content review. No automatic repair, retry, hidden extra model or scope reopening. Keep all originals, accepted chapters, previous translation reference and reservations.",
+  "approved": true,
+  "maximumNewReservedSubunits": 1597460,
+  "originalAbsoluteReservedCeilingSubunits": 19694840,
+  "hindiGenerationCalls": 0
+}

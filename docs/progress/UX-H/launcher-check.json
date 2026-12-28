@@ -1,0 +1,19 @@
+{
+  "recordedAtUtc": "2026-12-28T11:10:59.241258+00:00",
+  "status": "LANGUAGE_FINAL_READY",
+  "freshCapSubunits": 1847460,
+  "operationLimit": 2,
+  "maximumProviderRequests": 3,
+  "candidateSha256": "ffab9bfe697d67ac1058e923de240139143dab7a5e177649699260c9a35afe6a",
+  "scopeApproved": true,
+  "planHashMatches": true,
+  "retainedPrivateFilesUnchanged": true,
+  "anchorSha256": "29d09af190b3c812d211ccbe10d51ce334169d6cd9a57c85693209a3a1607276",
+  "keyRead": false,
+  "grantIssued": false,
+  "paidRequests": 0,
+  "postTransferLauncherTests": 17,
+  "postTransferLauncherCheck": "PASS",
+  "postTransferCaptureSyntax": "PASS",
+  "nextStep": "Owner private Terminal key entry, then operator sign-in at localhost:18157."
+}

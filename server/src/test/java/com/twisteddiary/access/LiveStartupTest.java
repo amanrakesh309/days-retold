@@ -36,6 +36,29 @@ class LiveStartupTest {
         return LiveStartup.configure(profile,args,operator,()->{keyReads.incrementAndGet();throw new AssertionError("A key must not be read here.");},
             (session,ledger,key)->{factories.incrementAndGet();throw new AssertionError("No paid client may be constructed here.");},clock);
     }
+    @Test void titleAndMaskedSceneAreReservedTogetherBeforeEitherCallAndFinishAfterGrantCloses() throws Exception {
+        Path file=session(true); var ledgerRef=new java.util.concurrent.atomic.AtomicReference<SpendingLedger>();
+        var reserved=new ArrayList<Long>(); var calls=new AtomicInteger(); var json=JsonMapper.builder().build();
+        HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
+        server.createContext("/translate",exchange->{
+            int number=calls.incrementAndGet(); var input=json.readTree(exchange.getRequestBody().readAllBytes()).get("input").stringValue();
+            reserved.add(ledgerRef.get().status().allowances().get(Allowance.INTEGRATION).reserved());
+            if(number==1) Files.move(file,file.resolveSibling("closed-bundle.json"));
+            String translated=number==1 ? "एक विराम" : input.substring(0,10)+" ने इंतज़ार किया।";
+            byte[] bytes=json.writeValueAsBytes(Map.of("translated_text",translated,"source_language_code","en-IN","request_id","fictional-bundle"));
+            exchange.getResponseHeaders().set("Content-Type","application/json");exchange.sendResponseHeaders(200,bytes.length);exchange.getResponseBody().write(bytes);exchange.close();
+        });server.start();
+        try {
+            var configured=LiveStartup.configure("sarvam",new String[]{"--live-session="+file},true,()->"fictional-bundle-key",
+                (session,ledger,key)->{ledgerRef.set(ledger);return PaidProcessing.authorisedFixture(session,ledger,SarvamRehearsal.create(URI.create("http://127.0.0.1:"+server.getAddress().getPort()),key,Set.of(),Duration.ofSeconds(2)));},clock);
+            try(var processing=configured.processing()) {
+                var result=processing.translate(UUID.randomUUID(),new Translator.Request("Bo waited.",Language.EN_IN,Language.HI_IN,"A Pause",List.of("Bo")));
+                assertEquals("Bo ने इंतज़ार किया।",result.text());assertEquals("एक विराम",result.title());
+                assertEquals(List.of(25L,25L),reserved);assertEquals(2,calls.get());
+                assertEquals(1,ledgerRef.get().status().operationCount());assertFalse(ledgerRef.get().status().stopped());
+            }
+        } finally {server.stop(0);}
+    }
     @Test void mockAndLocalIgnoreSessionArgumentsWithoutOpeningFilesOrReadingKeys() {
         for(String profile:List.of("mock","local")) {
             var result=configure(profile,new String[]{"--live-session=/nonexistent/never-read.json"},true);

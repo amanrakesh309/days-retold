@@ -24,6 +24,8 @@
 .translation-review-grid { display: grid; gap: 24px; margin: 24px 0; }
 .translation-review-grid section { min-width: 0; }
 .translation-editor textarea { display: block; box-sizing: border-box; width: 100%; min-height: 240px; padding: 14px; resize: vertical; font: 18px/1.85 var(--font-ui, system-ui, sans-serif); color: var(--ink, #342a22); background: #fffdf6; border: 1px solid #bba58a; }
+.translation-editor input { display: block; width: 100%; min-height: 48px; margin-bottom: 20px; padding: 12px; font: 18px/1.65 var(--font-ui, system-ui, sans-serif); color: var(--ink, #342a22); background: #fffdf6; border: 1px solid #bba58a; border-radius: 3px; }
+.translation-editor input:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 .translation-editor .reading-actions { margin-top: 20px; }
 .reading-translation > .quiet-button + .quiet-button { margin-left: 16px; }
 @media (min-width: 700px) { .translation-review-grid { grid-template-columns: 1fr 1fr; } }

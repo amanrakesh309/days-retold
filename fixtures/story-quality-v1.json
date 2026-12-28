@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "data": "Independent fictional regression cases, not provider responses or diaries",
+  "cases": [
+    {
+      "id": "copied prior recap is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate."
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper opened a gate.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_RECAP_UNCHANGED"
+    },
+    {
+      "id": "copied recap with case and Unicode spacing is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate."
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "  THE KEEPER  OPENED A GATE. ",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_RECAP_UNCHANGED"
+    },
+    {
+      "id": "current scene recap remains exact",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate."
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "first chapter has no copied recap comparison",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": ""
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "introduced bare sound words are rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The writer gave a SIGH, then a LAUGH.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": "STORY_CUE_TEXT_UNEXPECTED"
+    },
+    {
+      "id": "introduced cue in title is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A SIGH",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": "STORY_CUE_TEXT_UNEXPECTED"
+    },
+    {
+      "id": "introduced cue in recap is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate."
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper let a SIGH escape.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_CUE_TEXT_UNEXPECTED"
+    },
+    {
+      "id": "ordinary lowercase sound words are readable prose",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The writer gave a sigh of relief.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "reviewed literal cue word remains ordinary text",
+      "request": {
+        "excerpt": "I wrote SIGH on a page.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The writer pointed to the word SIGH.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "structured sound cue stays separate from prose",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The writer paused.",
+        "proposal": null,
+        "cues": [
+          {
+            "sentence": 0,
+            "emotion": null,
+            "soundAfter": "SIGH"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "id": "unreviewed comedy duration is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The writer had practised for three weeks before sharing a story.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": "STORY_UNREVIEWED_DETAIL"
+    },
+    {
+      "id": "changed duration is rejected",
+      "request": {
+        "excerpt": "I practised for one week and shared a story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The writer practised for three weeks and shared a story.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": "STORY_UNREVIEWED_DETAIL"
+    },
+    {
+      "id": "reviewed digit duration permits word equivalent",
+      "request": {
+        "excerpt": "I practised for 3 weeks and shared a story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The writer practised for three weeks and shared a story.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "unreviewed Hindi duration is rejected",
+      "request": {
+        "excerpt": "किसी ने मेरी कहानी सुनी।",
+        "style": "comedy",
+        "language": "hi-IN"
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "लेखक ने तीन सप्ताह अभ्यास किया और कहानी सुनाई।",
+        "proposal": null,
+        "cues": []
+      },
+      "error": "STORY_UNREVIEWED_DETAIL"
+    },
+    {
+      "id": "reviewed Hindi digits permit word duration",
+      "request": {
+        "excerpt": "मैंने ३ सप्ताह अभ्यास किया और कहानी सुनाई।",
+        "style": "comedy",
+        "language": "hi-IN"
+      },
+      "response": {
+        "title": "एक काल्पनिक कथा",
+        "scene": "लेखक ने तीन सप्ताह अभ्यास किया और कहानी सुनाई।",
+        "proposal": null,
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "Hindi negation scene is preserved",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": ""
+        }
+      },
+      "response": {
+        "title": "एक काल्पनिक कथा",
+        "scene": "रक्षक ने प्रस्ताव नहीं भेजा। पत्र उसके पास ही रहा।",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "रक्षक ने प्रस्ताव नहीं भेजा और पत्र अपने पास रखा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "ordinary day wording is not a quantified duration",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "comedy",
+        "language": "en-IN"
+      },
+      "response": {
+        "title": "A Day to Remember",
+        "scene": "The writer had a day to remember after someone heard the story.",
+        "proposal": null,
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "reviewed cue-like label in approved context is preserved",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "facts": [
+            {
+              "kind": "object",
+              "name": "SIGH",
+              "fact": "A fictional label on the paper."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper read the SIGH label to the listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "introduced cue in proposed fact is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate."
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "object",
+            "name": "Paper",
+            "fact": "The keeper added a SIGH."
+          },
+          "recap": "The keeper shared a story with a listener.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_CUE_TEXT_UNEXPECTED"
+    },
+    {
+      "id": "Hindi rejects an English scene title",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "The Waiting Gate",
+        "scene": "यात्री ने प्रस्ताव नहीं भेजा।",
+        "proposal": {
+          "bookTitle": "दीपकों का नगर",
+          "alias": "यात्री",
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_LANGUAGE_MISMATCH"
+    },
+    {
+      "id": "Hindi rejects an English proposed book title",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "यात्री ने प्रस्ताव नहीं भेजा।",
+        "proposal": {
+          "bookTitle": "The Lantern Book",
+          "alias": "यात्री",
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_LANGUAGE_MISMATCH"
+    },
+    {
+      "id": "Hindi title and memory remain valid",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "यात्री ने प्रस्ताव नहीं भेजा।",
+        "proposal": {
+          "bookTitle": "दीपकों का नगर",
+          "alias": "यात्री",
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    }
+  ]
+}

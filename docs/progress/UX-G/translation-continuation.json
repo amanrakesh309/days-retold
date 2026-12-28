@@ -1,0 +1,60 @@
+{
+  "recordedAt": "2026-12-27T23:19:01.807619+00:00",
+  "status": "PENDING_TRANSLATION_ONLY_KEYLESS_READY",
+  "purpose": "Complete only the still-pending owner-authorised title/scene translation. The Hindi check remains failed; no story retry is enabled.",
+  "review": {
+    "decision": "RETAIN_ALL_RESERVATIONS",
+    "previousSequence": 44,
+    "nextSequence": 45,
+    "reservedSubunitsBefore": 12917987,
+    "reservedSubunitsAfter": 12917987,
+    "operationsBefore": 20,
+    "operationsAfter": 20,
+    "stoppedAfter": false,
+    "reasonAfter": "NONE",
+    "refunds": 0,
+    "resets": 0,
+    "paidRequests": 0
+  },
+  "scope": {
+    "services": [
+      "TRANSLATION"
+    ],
+    "operationLimit": 1,
+    "maximumProviderRequests": 2,
+    "remainingCapSubunits": 1597460,
+    "forecastReservedSubunits": 1548000,
+    "absoluteReservedCeilingSubunits": 14515447,
+    "absoluteOperationCeiling": 21,
+    "additionalBudgetSubunits": 0,
+    "storyCalls": 0,
+    "repairCalls": 0,
+    "automaticRetries": 0,
+    "narrationCalls": 0,
+    "preserveNames": [
+      "Kaelen",
+      "Blue Door"
+    ]
+  },
+  "approvedSource": {
+    "titleCharacters": 20,
+    "sceneCharacters": 362,
+    "maskedBillingUnits": 387,
+    "exactKaelenOccurrences": 1,
+    "exactBlueDoorOccurrences": 1
+  },
+  "candidateSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "applicationCodeChanged": false,
+  "freshLauncherTests": 12,
+  "testsPassed": true,
+  "keylessCommand": "python3 tools/run-title-translation.py --check",
+  "keylessResult": "TITLE_TRANSLATION_READY: 1.597460 remaining credits / 1 translation operation / 2 provider requests; all earlier holds retained; no key, grant, client or request.",
+  "keyReadByAgent": false,
+  "newGrantCreated": false,
+  "translationProviderRequestsMade": 0,
+  "liveHindiStatus": "FAILED_STORY_LANGUAGE_MISMATCH",
+  "liveTranslationStatus": "NOT_YET_RUN",
+  "actualProviderDebitIndependentlyVerified": false,
+  "otherThreadModified": false,
+  "ownerStep": "Start tools/run-title-translation.py privately, enter the API key at the hidden prompt, reload the handed-off operator tab and sign in with the existing temporary operator password."
+}

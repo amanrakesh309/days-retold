@@ -1,0 +1,32 @@
+{
+  "status": "TRANSFERRED_WITH_TARGET_HASH_GUARDS",
+  "existingFilesChanged": [
+    "server/src/main/java/com/twisteddiary/story/StoryFailure.java",
+    "server/src/main/java/com/twisteddiary/story/StoryQuality.java",
+    "server/src/main/java/com/twisteddiary/api/ApiExceptionHandler.java",
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamPrompt.java",
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamRehearsal.java",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/TranslationBundleTest.java",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/SarvamRehearsalTest.java"
+  ],
+  "newFiles": [
+    "server/src/test/java/com/twisteddiary/api/StoryLanguageErrorTest.java",
+    "tools/run-language-final.py",
+    "tools/run-language-final.test.py",
+    "tools/capture-language-final.mjs",
+    "docs/progress/UX-H-language-final.md"
+  ],
+  "newEvidenceDirectory": "docs/progress/UX-H",
+  "protectedFileCount": 1144,
+  "unrelatedProtectedFilesChangedDuringTransfer": [],
+  "externalDriftBeforeTransfer": [
+    "docs/Hackathon-Posts.md",
+    "docs/Hackathon-Checklist.md"
+  ],
+  "sharedBuildBeforeSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "sharedBuildAfterSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "retainedPrivateFilesUnchanged": true,
+  "anchorSha256": "29d09af190b3c812d211ccbe10d51ce334169d6cd9a57c85693209a3a1607276",
+  "gitIndexOrReferencesWritten": false,
+  "otherProcessesStopped": false
+}

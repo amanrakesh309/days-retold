@@ -1,0 +1,85 @@
+{
+  "observedAt": "2026-12-27T19:31:17.295819+00:00",
+  "state": "grant closed after live comedy quality failure; saved reading remains available",
+  "baselineReservedSubunits": 9694840,
+  "baselineOperations": 10,
+  "retainedReservedSubunits": 10697307,
+  "retainedOperations": 15,
+  "sequence": 32,
+  "stopped": false,
+  "reason": "NONE",
+  "sessionReservedSubunits": 1002467,
+  "sessionOperations": 5,
+  "observedServices": {
+    "transcriptions": 1,
+    "stories": 4,
+    "translations": 0,
+    "narrations": 0
+  },
+  "noAutomaticRetry": true,
+  "remainingPaidChecksDeferred": [
+    "standalone Hindi negation story",
+    "Hindi translation"
+  ],
+  "qualityFindings": [
+    "continuation recap repeated prior recap",
+    "comedy invented a multi-week past activity",
+    "comedy displayed uppercase cue words in prose"
+  ],
+  "transcriptionAccuracy": "not independently verified against the controlled name/negation script; owner supplied a different clip",
+  "rawContentRecorded": false,
+  "activeGrantFile": false,
+  "closedGrantFile": true,
+  "otherThreadServersStopped": false,
+  "finalObservedAt": "2026-12-27T19:40:16.480234+00:00",
+  "applicationOperations": 5,
+  "ownerInitiatedTranscriptions": 1,
+  "assistantInitiatedStoryOperations": 4,
+  "configuredModels": {
+    "story": "sarvam-105b",
+    "transcription": "saaras:v4"
+  },
+  "providerDashboardDebitVerified": false,
+  "providerOnlyLatencyVerified": false,
+  "uiActionToObservedResultMs": {
+    "firstFantasy": 1326,
+    "unacceptedTowerPreview": 7145,
+    "fantasyContinuation": 1337,
+    "standaloneComedy": 1026
+  },
+  "controlsObserved": {
+    "firstPhysicalPlaceAndGroundedFact": true,
+    "cancelReturnedFocus": true,
+    "chapterCounts": [
+      1,
+      1,
+      2
+    ],
+    "unacceptedTowerExcludedFromNextRequest": true,
+    "comedyRequestOmittedContext": true,
+    "acceptedChapterSurvivedReload": true,
+    "reacceptActionAbsent": true,
+    "comedyHasNoBookAction": true,
+    "savedReadingAfterGrantClosure": true,
+    "translationDisabledAfterGrantClosure": true,
+    "transcribedEntrySavedLocally": true
+  },
+  "liveChecksNotPerformed": [
+    "controlled name and negation transcription accuracy comparison",
+    "simultaneous duplicate chapter confirmation",
+    "confirmed rollback of accepted chapters",
+    "standalone Hindi negation story",
+    "new Hindi translation",
+    "new narration",
+    "physical-device or hosted/Mac-off checks"
+  ],
+  "implementationEditsDuringThisLivePass": [],
+  "otherExistingImplementationFilesPreserved": 292,
+  "existingCodeEditFromEarlierContinuation": "reader launcher startup instruction only",
+  "candidateSha256": "e8e37232dba2d44e51cb6e76af965e740dd0ed35df0dd047cba73ad4223fafef",
+  "freshLauncherTests": {
+    "original": 14,
+    "continuation": 9
+  },
+  "rawDiariesOrProviderBodiesWritten": false
+}

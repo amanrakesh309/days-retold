@@ -52,6 +52,15 @@ public final class FictionalProviders {
                     }
                     default -> throw new IllegalStateException("The fictional detail kind is unavailable.");
                 }
+                if (request.context().recap() != null && !request.context().recap().isBlank()) {
+                    String nextAction = switch (required.kind()) {
+                        case PLACE -> hindi ? actor + " ने चौखट पार की।" : actor + " crossed the threshold.";
+                        case PERSON -> hindi ? actor + " अभिवादन के बाद आगे बढ़ा।" : actor + " continued along the road after the greeting.";
+                        case OBJECT -> hindi ? actor + " ने निशानी को पलटकर देखा।" : actor + " turned the token over in the evening light.";
+                    };
+                    scene += " " + nextAction;
+                    recap = nextAction;
+                }
                 return new StoryContracts.Response(hindi ? "काल्पनिक विवरण" : "A Fictional Detail",
                         scene, List.of(), new StoryContracts.Proposal(approvedAlias == null ? hindi ? "अनलिखे रास्ते" : "Unwritten Roads" : null,
                                 approvedAlias == null ? actor : null, new StoryContracts.Fact(required.kind(), required.name(), fact), recap, null));
@@ -73,13 +82,20 @@ public final class FictionalProviders {
 
     public static final class Translation implements Translator {
         @Override public Response translate(Request request) {
+            String title = request.title() == null ? null : paired(request.title(), request);
+            return new Response(paired(request.text(), request), title);
+        }
+        private String paired(String text, Request request) {
             for (var pair : ServiceExamples.BUNDLED.translations) {
                 if (request.sourceLanguage() == StoryContracts.Language.EN_IN
-                        && request.targetLanguage() == StoryContracts.Language.HI_IN && pair.en().equals(request.text())) return new Response(pair.hi());
+                        && request.targetLanguage() == StoryContracts.Language.HI_IN && pair.en().equals(text) && matchingNames(text, pair.hi(), request)) return pair.hi();
                 if (request.sourceLanguage() == StoryContracts.Language.HI_IN
-                        && request.targetLanguage() == StoryContracts.Language.EN_IN && pair.hi().equals(request.text())) return new Response(pair.en());
+                        && request.targetLanguage() == StoryContracts.Language.EN_IN && pair.hi().equals(text) && matchingNames(text, pair.en(), request)) return pair.en();
             }
             throw new ProviderUnavailableException();
+        }
+        private boolean matchingNames(String source, String target, Request request) {
+            return request.preserveNames() == null || request.preserveNames().stream().allMatch(name -> source.contains(name) == target.contains(name));
         }
     }
 

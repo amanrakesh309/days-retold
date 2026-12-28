@@ -1,0 +1,581 @@
+{
+  "recordedAtUtc": "2026-12-27T22:54:47.343778+00:00",
+  "status": "OFFLINE_VERIFIED_LIVE_PROVIDER_PENDING",
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "isolatedSource": "/private/tmp/days-retold-request-compat-01a2b834/source",
+  "changedApplicationFiles": [
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamPrompt.java",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/SarvamRehearsalTest.java"
+  ],
+  "sourceHashes": {
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamPrompt.java": "6bab821d6fd190ef5051f0367656aeaadc2edf398ca59092c12230bdfef1ee0a",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/SarvamRehearsalTest.java": "ee3ffd973f6961ef71e3264dc114fc017d908952ff0047da27d85068bee8d733"
+  },
+  "junitMockMvc": {
+    "tests": 213,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 322,
+    "files": 36
+  },
+  "typecheck": "PASS",
+  "productionFrontend": "PASS",
+  "combinedJar": "PASS",
+  "focusedRed": {
+    "tests": 29,
+    "failures": 2,
+    "names": [
+      "aHindiStoryUsesTheConservativeDecoderContractWithoutChangingReviewedNames",
+      "hindiTitleGuidanceAndLengthBoundsReachBothFieldsWithoutDecoderRegex"
+    ]
+  },
+  "focusedGreen": {
+    "tests": 32,
+    "failures": 0
+  },
+  "launcherTests": {
+    "passed": 12,
+    "keyRead": false,
+    "realLedgerOpened": false,
+    "newGrantCreated": false
+  },
+  "browser": {
+    "startTime": "2026-12-27T22:51:27.347Z",
+    "duration": 60925.726,
+    "expected": 84,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "firstSandboxedBrowserAttempt": {
+    "stats": {
+      "startTime": "2026-12-27T22:50:07.919Z",
+      "duration": 32271.547,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 82,
+      "flaky": 0
+    },
+    "reason": "Chromium launch closed with SIGABRT/EPERM under the sandbox; rerun with approved launch access passed all 84 tests.",
+    "failedTests": [
+      {
+        "file": "composer-review.spec.ts",
+        "line": 40,
+        "title": "the compact composer contains Record and Save, grows for long writing and saves every word locally"
+      },
+      {
+        "file": "composer-review.spec.ts",
+        "line": 66,
+        "title": "native review choices preserve the edited copy and send comedy without fantasy context"
+      },
+      {
+        "file": "composer-review.spec.ts",
+        "line": 87,
+        "title": "closed advanced choices stay visible in the sharing summary and survive style changes"
+      },
+      {
+        "file": "foundation.spec.ts",
+        "line": 3,
+        "title": "fictional sample navigation stays local and needs no processing operation"
+      },
+      {
+        "file": "foundation.spec.ts",
+        "line": 38,
+        "title": "small phone shell, setup, editor and reader fit the viewport"
+      },
+      {
+        "file": "foundation.spec.ts",
+        "line": 38,
+        "title": "mobile shell, setup, editor and reader fit the viewport"
+      },
+      {
+        "file": "foundation.spec.ts",
+        "line": 38,
+        "title": "large phone shell, setup, editor and reader fit the viewport"
+      },
+      {
+        "file": "foundation.spec.ts",
+        "line": 38,
+        "title": "tablet shell, setup, editor and reader fit the viewport"
+      },
+      {
+        "file": "foundation.spec.ts",
+        "line": 38,
+        "title": "desktop shell, setup, editor and reader fit the viewport"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 120,
+        "title": "T02 saves the original exactly across reload without interpreting control-like text"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 137,
+        "title": "an unfinished draft survives reload without becoming a saved original"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 151,
+        "title": "an immediate reload after typing either recovers the draft or protects the unsaved page"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 171,
+        "title": "T22 remembers a chosen world, resumes writing, and leaves the book empty"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 188,
+        "title": "T23 skip chooses the default world locally and remembers setup"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 188,
+        "title": "T23 blank chooses the default world locally and remembers setup"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 201,
+        "title": "multiple entries on one date survive as separate saved originals"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 217,
+        "title": "staged edits preserve the saved original until confirmation and Cancel discards the edit"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 242,
+        "title": "cancelled deletion preserves both entries and confirmation removes only the selected original"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 264,
+        "title": "T17 sample writing and reset never change personal data or a clean browser profile"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 311,
+        "title": "opening the sample first leaves personal setup and book history untouched"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 361,
+        "title": "T18 clear rotates the personal workspace and purges all its stores while preserving the sample"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 397,
+        "title": "T20 a failed IndexedDB write keeps the text onscreen and never reports a saved entry"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 415,
+        "title": "denied browser storage offers a volatile writing path without a false saved state"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 431,
+        "title": "denied-storage volatile text remains isolated when switching personal and sample workspaces"
+      },
+      {
+        "file": "p1.spec.ts",
+        "line": 455,
+        "title": "a late UTC evening belongs to the next local diary date"
+      },
+      {
+        "file": "p2-story.spec.ts",
+        "line": 50,
+        "title": "T06/T07 creates separate styles using only the reviewed excerpt and preserves the original"
+      },
+      {
+        "file": "p2-story.spec.ts",
+        "line": 86,
+        "title": "T14 a failed replacement retains the previous good take and exact original"
+      },
+      {
+        "file": "p2-story.spec.ts",
+        "line": 112,
+        "title": "T16 deleting in another tab while generation is pending cannot restore the entry"
+      },
+      {
+        "file": "p2-story.spec.ts",
+        "line": 146,
+        "title": "concurrent tabs cannot overwrite the first successfully stored take with a late response"
+      },
+      {
+        "file": "p2-story.spec.ts",
+        "line": 182,
+        "title": "T24 returns from a Hindi fantasy preview to the original, focus and scroll without accepting a chapter"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 36,
+        "title": "T03 denied microphone keeps typing available and sends no recording"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 129,
+        "title": "translation preserves the original scene and returns to it without repeated requests"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 150,
+        "title": "T16 deleting the source during translation cannot restore a take or its alternate text"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 48,
+        "title": "T03/T04 prepares real WAV only after consent and inserts an editable fixture without overwriting the draft"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 87,
+        "title": "T03 cancelling capture before transcription sends nothing and preserves the typed words"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 97,
+        "title": "a decoding failure keeps typing available without uploading a renamed recording"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 108,
+        "title": "the recording cap stops the virtual device under a simulated thirty-second clock"
+      },
+      {
+        "file": "p3.spec.ts",
+        "line": 117,
+        "title": "a changed processing mode prevents a previously recorded clip from being uploaded"
+      },
+      {
+        "file": "p4.spec.ts",
+        "line": 20,
+        "title": "P4 default operator access leaves the saved diary and public sample usable with zero provider POSTs"
+      },
+      {
+        "file": "p4.spec.ts",
+        "line": 65,
+        "title": "P4 JSON and WAV processing carry a capability token without a content retry"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 77,
+        "title": "required named detail: keyless mock generation keeps Blue Door pending until the writer confirms one chapter"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 111,
+        "title": "required named detail: an HTTP 200 recap without the requested detail preserves the prior preview and saved audio"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 159,
+        "title": "Blue Door proposal: explicit detail is accepted once and a complete scene beyond 500 characters survives reload"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 188,
+        "title": "Blue Door proposal: a recap with no detail stays empty and cancel preserves the original and saved take"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 206,
+        "title": "T09\u2013T13 Blue Door survives reload and a date gap; rejected tower never enters memory; correction preserves originals and comedy"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 231,
+        "title": "T11 two tabs confirming the same source create one immutable chapter without processing POSTs"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 239,
+        "title": "T20 acceptance quota failure aborts every book change and allows only an explicit local retry"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 252,
+        "title": "T13 omitting Blue Door clears summary context and blocks its manual reintroduction without changing approved memory"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 263,
+        "title": "the first chapter requires a writer-supplied title and alias when the valid response omits them"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 270,
+        "title": "T18 clearing an accepted personal book rotates only that workspace and preserves the separate sample"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 280,
+        "title": "T16 acceptance while regeneration is in flight keeps the accepted take immutable"
+      },
+      {
+        "file": "p5.spec.ts",
+        "line": 296,
+        "title": "B05 a late silent audio response after confirmed source correction cannot restore derived data"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 51,
+        "title": "P6 all saved sample styles, languages, narrators and deliveries play with zero provider operations"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 77,
+        "title": "P6 cached replay survives reload and works after the loaded page goes offline"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 88,
+        "title": "P6 part-two failure preserves the first clip and explicit retry loads only the missing part"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 104,
+        "title": "P6 mismatched saved bytes cannot play or enter the local replay cache"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 117,
+        "title": "P6 resetting during a held sample download rejects late writes to the removed workspace"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 136,
+        "title": "P6 the signed-out restricted profile still plays only its bundled fictional sample"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 148,
+        "title": "P6 320px sample navigation, Hindi, focus and correction controls stay usable"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 148,
+        "title": "P6 390px sample navigation, Hindi, focus and correction controls stay usable"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 148,
+        "title": "P6 430px sample navigation, Hindi, focus and correction controls stay usable"
+      },
+      {
+        "file": "p6.spec.ts",
+        "line": 148,
+        "title": "P6 1440px sample navigation, Hindi, focus and correction controls stay usable"
+      },
+      {
+        "file": "p7-local-translation.spec.ts",
+        "line": 5,
+        "title": "P7 saved translation can be reviewed and corrected without live services at 320px"
+      },
+      {
+        "file": "p7-local-translation.spec.ts",
+        "line": 5,
+        "title": "P7 saved translation can be reviewed and corrected without live services at 390px"
+      },
+      {
+        "file": "p7-local-translation.spec.ts",
+        "line": 5,
+        "title": "P7 saved translation can be reviewed and corrected without live services at 1440px"
+      },
+      {
+        "file": "p7-offline-book.spec.ts",
+        "line": 73,
+        "title": "P7 offline physical Blue Door: accept, reject tower, continue, choose comedy and roll back with originals intact"
+      },
+      {
+        "file": "p7-translation.spec.ts",
+        "line": 5,
+        "title": "P7 paid translation failure pauses the fictional reader at 390px"
+      },
+      {
+        "file": "p7-translation.spec.ts",
+        "line": 5,
+        "title": "P7 paid translation failure pauses the fictional reader at 1440px"
+      },
+      {
+        "file": "reader-polish.spec.ts",
+        "line": 14,
+        "title": "fantasy offers book review directly after prose and ahead of source, audio and translation"
+      },
+      {
+        "file": "reader-polish.spec.ts",
+        "line": 41,
+        "title": "comedy has no book action and compact source/audio disclosures explain availability without requests"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 42,
+        "title": "the saved original has a primary retelling action and an explicit cancellable edit"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 67,
+        "title": "Twist this opens review without dispatch and returns focus to the same original"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 83,
+        "title": "a failed save after opening Edit keeps the editor and the saved original"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 100,
+        "title": "New entry starts a separate blank draft while Done opens that saved original"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 113,
+        "title": "diary options keep clear out of the task row and preserve keyboard confirmation"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 132,
+        "title": "saved and editing states fit at 320px"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 132,
+        "title": "saved and editing states fit at 390px"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 132,
+        "title": "saved and editing states fit at 430px"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 132,
+        "title": "saved and editing states fit at 768px"
+      },
+      {
+        "file": "saved-entry.spec.ts",
+        "line": 132,
+        "title": "saved and editing states fit at 1440px"
+      },
+      {
+        "file": "story-quality.spec.ts",
+        "line": 3,
+        "title": "a replacement with leaked cue text preserves the original and previous saved comedy without retry"
+      },
+      {
+        "file": "translation-title.spec.ts",
+        "line": 3,
+        "title": "translated titles, reviewed names and local title edits survive reload and explicit refresh"
+      }
+    ]
+  },
+  "packagedScenariosPassed": 13,
+  "offlinePaidProviderRequests": 0,
+  "frontendResourcesByteIdenticalToUxF": 27,
+  "screenshots": {
+    "count": 18,
+    "widths": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "nativeZoomPercent": 200,
+    "inspection": [
+      "320-hindi-title.png",
+      "1440-refresh-review.png",
+      "zoom-200-title-editor.png"
+    ],
+    "fictionalOnly": true
+  },
+  "quote": {
+    "storyInputBound": 8352,
+    "storyReservationSubunits": 205440,
+    "translationTitleCharacters": 20,
+    "translationSceneCharacters": 362,
+    "maskedTranslationBillingUnits": 387,
+    "translationReservationSubunits": 1548000,
+    "combinedReservationSubunits": 1753440,
+    "sessionLimitSubunits": 1802900,
+    "providerClientsCreated": 0,
+    "providerRequestsMade": 0
+  },
+  "commands": [
+    [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      ":server:test",
+      "--tests",
+      "com.twisteddiary.providers.sarvam.SarvamRehearsalTest"
+    ],
+    [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      ":server:test",
+      "--tests",
+      "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "--tests",
+      "com.twisteddiary.story.StoryLanguageSchemaTest"
+    ],
+    [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      "check",
+      "bootJar",
+      ":server:livePreflight",
+      "--console=plain"
+    ],
+    [
+      "./node_modules/.bin/playwright",
+      "test",
+      "--workers=1",
+      "--reporter=list,json"
+    ],
+    [
+      "python3",
+      "tools/verify-packaged.py",
+      "--port",
+      "18238",
+      "--report",
+      "/private/tmp/days-retold-request-compat-01a2b834/packaged-verification.json"
+    ],
+    [
+      "node",
+      "tools/capture-request-compat.mjs"
+    ],
+    [
+      "python3",
+      "tools/run-request-compat.test.py"
+    ]
+  ],
+  "versions": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "playwright": "1.66.1"
+  },
+  "warnings": [
+    "Existing frontend bundle-size warning for the unchanged 540.61 kB JS bundle during the first build.",
+    "Existing deprecated API note in StoryHttpTest during initial test compilation."
+  ],
+  "limits": [
+    "The exact field causing the upstream HTTP 400 was not retained; the regex cause remains a hypothesis.",
+    "The loopback conservative decoder fixture does not prove live Sarvam schema acceptance.",
+    "Hindi model output, live translated title/scene quality and exact translated-name preservation remain pending.",
+    "No physical-device, narration or deployment verification."
+  ]
+}

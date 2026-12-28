@@ -29,8 +29,7 @@ export function FantasyReader({ take, chapterNumber, backTo, backState, backLabe
     <div className="reader-content">
       <p className="eyebrow">EPIC FANTASY · {badge.toUpperCase()}</p>
       <div className="chapter-ornament" aria-hidden="true"><span/><Icon name="leaf"/><span/></div>
-      <h1 id={titleId} lang={take.language === 'hi-IN' ? 'hi' : 'en'}>{take.title}</h1>
-      <ReaderExperience key={take.takeId} take={take} afterStory={afterStory} capabilities={capabilities === undefined ? loadedCapabilities : capabilities}/>
+      <ReaderExperience titleId={titleId} key={take.takeId} take={take} afterStory={afterStory} capabilities={capabilities === undefined ? loadedCapabilities : capabilities}/>
       {children}
     </div>
   </article>;

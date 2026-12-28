@@ -1,0 +1,100 @@
+package com.twisteddiary.story;
+
+import com.twisteddiary.story.StoryContracts.*;
+import java.text.Normalizer;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
+/** Request-aware rejection only: never edits prose or invents replacement memory. */
+final class StoryQuality {
+    private StoryQuality() {}
+    private static final Pattern SOUNDS = Pattern.compile("(?<![\\p{L}\\p{N}_])(?:LAUGH|CRY|SIGH|COUGH)(?![\\p{L}\\p{N}_])");
+    private static final List<String> UNITS = List.of("second", "minute", "hour", "day", "week", "month", "year");
+    private static final Map<String, String> NUMBERS = numbers();
+    private static final Pattern DURATIONS = Pattern.compile("(?iuU)(?<![\\p{L}\\p{N}_])(?<quantity>[0-9०-९]+|"
+        + NUMBERS.keySet().stream().sorted((a, b) -> Integer.compare(b.length(), a.length())).map(Pattern::quote).collect(Collectors.joining("|"))
+        + ")[\\s-]+(?:(?<second>seconds?|सेकंड|सेकण्ड|सेकेंड)|(?<minute>minutes?|मिनट)"
+        + "|(?<hour>hours?|घंटा|घंटे|घंटों)|(?<day>days?|दिन|दिनों|din)"
+        + "|(?<week>weeks?|सप्ताह|हफ्ता|हफ्ते|हफ्तों|hafta|hafte)"
+        + "|(?<month>months?|महीना|महीने|महीनों|mahina|mahine)|(?<year>years?|साल|वर्ष|saal))(?![\\p{L}\\p{N}_])");
+
+    static void require(Response response, Request request) {
+        Context context = request.context();
+        if (request.style() == Style.FANTASY && context != null && context.recap() != null && !context.recap().isBlank()
+                && normalized(response.proposal().recap()).equals(normalized(context.recap()))) {
+            throw failure("STORY_RECAP_UNCHANGED");
+        }
+        StringBuilder reviewed = new StringBuilder(request.excerpt());
+        if (context != null) {
+            reviewed.append('\n').append(context.setting()).append('\n').append(context.alias())
+                .append('\n').append(context.recap()).append('\n').append(context.thread()).append('\n').append(context.nameHint());
+            if (context.requiredDetail() != null) reviewed.append('\n').append(context.requiredDetail().name());
+            if (context.facts() != null) for (Fact fact : context.facts()) reviewed.append('\n').append(fact.name()).append('\n').append(fact.fact());
+        }
+        StringBuilder core = new StringBuilder(response.title()).append('\n').append(response.scene());
+        Proposal proposal = response.proposal();
+        if (proposal != null) {
+            core.append('\n').append(proposal.bookTitle()).append('\n').append(proposal.alias())
+                .append('\n').append(proposal.recap()).append('\n').append(proposal.thread());
+            if (proposal.detail() != null) core.append('\n').append(proposal.detail().name()).append('\n').append(proposal.detail().fact());
+        }
+        Set<String> reviewedSounds = soundWords(reviewed.toString());
+        if (!reviewedSounds.containsAll(soundWords(core.toString()))) throw failure("STORY_CUE_TEXT_UNEXPECTED");
+        if (request.style() == Style.COMEDY && !durations(request.excerpt()).containsAll(durations(core.toString()))) {
+            throw failure("STORY_UNREVIEWED_DETAIL");
+        }
+        if (request.language() == Language.HI_IN) {
+            var names = new HashSet<String>();
+            if (context != null) {
+                if (context.alias() != null) names.add(context.alias());
+                if (context.nameHint() != null) names.add(context.nameHint());
+                if (context.requiredDetail() != null) names.add(context.requiredDetail().name());
+                if (context.facts() != null) context.facts().forEach(fact -> names.add(fact.name()));
+            }
+            if (!com.twisteddiary.text.HindiText.title(response.title(), names))
+                throw StoryFailure.hindiTitleMismatch(StoryFailure.HindiTitleField.SCENE_TITLE);
+            if (proposal != null && proposal.bookTitle() != null && !com.twisteddiary.text.HindiText.title(proposal.bookTitle(), names))
+                throw StoryFailure.hindiTitleMismatch(StoryFailure.HindiTitleField.BOOK_TITLE);
+        }
+    }
+    private static String normalized(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFKC).replaceAll("(?U)\\s+", " ").strip().toLowerCase(Locale.ROOT);
+    }
+    private static Set<String> soundWords(String text) {
+        var result = new HashSet<String>();
+        var matcher = SOUNDS.matcher(text);
+        while (matcher.find()) result.add(matcher.group());
+        return result;
+    }
+    private static Set<String> durations(String text) {
+        var result = new HashSet<String>();
+        var matcher = DURATIONS.matcher(normalized(text));
+        while (matcher.find()) {
+            String raw = matcher.group("quantity");
+            String quantity = NUMBERS.get(raw);
+            if (quantity == null) {
+                var digits = new StringBuilder();
+                for (char digit : raw.toCharArray()) digits.append(digit >= '०' && digit <= '९' ? (char) ('0' + digit - '०') : digit);
+                quantity = digits.toString().replaceFirst("^0+(?!$)", "");
+            }
+            for (String unit : UNITS) if (matcher.group(unit) != null) result.add(quantity + ":" + unit);
+        }
+        return result;
+    }
+    private static Map<String, String> numbers() {
+        var values = new HashMap<String, String>();
+        String[] english = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"};
+        String[] hindi = {"शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ", "दस"};
+        for (int i = 0; i < english.length; i++) values.put(english[i], Integer.toString(i));
+        for (int i = 0; i < hindi.length; i++) values.put(hindi[i], Integer.toString(i));
+        values.put("पांच", "5");
+        return Map.copyOf(values);
+    }
+    private static StoryFailure failure(String code) { return new StoryFailure(502, code, false); }
+}

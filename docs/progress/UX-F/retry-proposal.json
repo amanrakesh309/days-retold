@@ -1,0 +1,23 @@
+{
+  "approved": false,
+  "purpose": "Concrete proposal only: one additional Hindi attempt and the pending title/scene translation after explicit operator review.",
+  "storyInputBound": 7935,
+  "storyReservationSubunits": 197100,
+  "translationTitleCharacters": 20,
+  "translationSceneCharacters": 362,
+  "maskedTranslationBillingUnits": 387,
+  "translationReservationSubunits": 1548000,
+  "combinedReservationSubunits": 1745100,
+  "requestedNewCreditCapSubunits": 2000000,
+  "applicationOperations": 2,
+  "maximumProviderRequests": 3,
+  "prospectiveOperationCeiling": 20,
+  "originalAbsoluteMoneyCeilingSubunits": 19694840,
+  "retainedStoppedSequence": 38,
+  "retainedReservedSubunits": 12515447,
+  "retainedOperations": 18,
+  "automaticRetries": 0,
+  "repairCalls": 0,
+  "providerClientsCreated": 0,
+  "providerRequestsMade": 0
+}

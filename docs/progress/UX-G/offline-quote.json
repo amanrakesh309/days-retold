@@ -1,0 +1,12 @@
+{
+  "storyInputBound": 8352,
+  "storyReservationSubunits": 205440,
+  "translationTitleCharacters": 20,
+  "translationSceneCharacters": 362,
+  "maskedTranslationBillingUnits": 387,
+  "translationReservationSubunits": 1548000,
+  "combinedReservationSubunits": 1753440,
+  "sessionLimitSubunits": 1802900,
+  "providerClientsCreated": 0,
+  "providerRequestsMade": 0
+}

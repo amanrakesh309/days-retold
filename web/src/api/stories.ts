@@ -1,6 +1,7 @@
 import type { Fact, RuntimeMode, StoryRequest, StoryResponse, StoryStyle } from '../../../contracts/api';
 import { ApiRequestError, csrfHeaders, sessionReviewError } from './client';
 import { validateCues } from '../domain/narration/planner';
+import { storyQualityIssue } from '../domain/story/quality';
 export interface StoryResult { story: StoryResponse; provider: string; model: string; operationId: string }
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 const keys = (value: Record<string, unknown>, allowed: string[]) => Object.keys(value).every(key => allowed.includes(key));
@@ -34,6 +35,14 @@ export function validateStoryForRequest(value: unknown, request: StoryRequest): 
     if (!detail || detail.kind !== required.kind || detail.name !== required.name || !response.scene.includes(required.name) || !/[\p{L}\p{N}]/u.test(detail.fact)) {
       throw new ApiRequestError(502, { code: 'STORY_REQUIREMENT_UNMET', message: 'The story did not include the named detail you asked to keep. Your saved entry and earlier retelling are still here.', retryable: false, operationId: '' });
     }
+  }
+  const issue = storyQualityIssue(response, request);
+  if (issue) {
+    const message = issue === 'STORY_RECAP_UNCHANGED' ? 'The story repeated the previous chapter’s recap.'
+      : issue === 'STORY_CUE_TEXT_UNEXPECTED' ? 'Voice directions appeared in the story text.'
+      : issue === 'STORY_LANGUAGE_MISMATCH' ? 'The story title did not use the Hindi you selected.'
+      : 'The comedy added a duration outside your reviewed excerpt.';
+    throw new ApiRequestError(502, { code: issue, message: `${message} Your saved entry and earlier retelling are still here.`, retryable: false, operationId: '' });
   }
   return response;
 }

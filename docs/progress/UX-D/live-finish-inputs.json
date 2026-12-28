@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "fictional": true,
+  "purpose": "Finish the two unused operations from the already approved reader test. No new English recap/comedy call, transcription or narration.",
+  "operationLimit": 2,
+  "remainingIntegrationSubunits": 8997533,
+  "absoluteReservedCeilingSubunits": 19694840,
+  "absoluteOperationCeiling": 17,
+  "automaticRetries": 0,
+  "narrationCalls": 0,
+  "paidCalls": [
+    {
+      "service": "STORY",
+      "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+      "style": "fantasy",
+      "language": "hi-IN",
+      "context": { "setting": "A city of lanterns at dusk, with doors that open onto unexpected streets." },
+      "acceptIntoBook": false,
+      "review": "Preserve the negation: the proposal was not sent. Read Devanagari output and check for leaked voice controls."
+    },
+    {
+      "service": "TRANSLATION",
+      "source": "Existing first accepted fictional English chapter in the reader-test browser",
+      "maximumCharacters": 800,
+      "sourceLanguage": "en-IN",
+      "targetLanguage": "hi-IN",
+      "review": "Compare the saved source and translation. Toggle both views and reload without another provider call."
+    }
+  ],
+  "stop": "Stop on any provider or quality failure. Keep every prior reservation and saved original; never retry, repair automatically or reopen a used grant."
+}

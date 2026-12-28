@@ -1,0 +1,46 @@
+{
+  "recordedAt": "2026-12-27T22:58:24.178816+00:00",
+  "status": "REVIEW_APPLIED_FRESH_SCOPE_KEYLESS_READY",
+  "approval": "Explicit owner instruction to fix HTTP 400 and finish the two checks within the remaining budget while retaining every reservation.",
+  "review": {
+    "decision": "RETAIN_ALL_RESERVATIONS",
+    "metadataCheck": "BUDGET_REVIEW_METADATA_READY_NO_MUTATION",
+    "apply": "BUDGET_REVIEW_APPLIED_RETAINED_ALL_RESERVATIONS",
+    "previousSequence": 41,
+    "nextSequence": 42,
+    "reservedSubunitsBefore": 12712547,
+    "reservedSubunitsAfter": 12712547,
+    "operationCountBefore": 19,
+    "operationCountAfter": 19,
+    "stoppedAfter": false,
+    "stopReasonAfter": "NONE",
+    "refunds": 0,
+    "resets": 0,
+    "paidRequests": 0
+  },
+  "freshScope": {
+    "maximumNewReservedSubunits": 1802900,
+    "forecastNewReservedSubunits": 1753440,
+    "additionalTopUpSubunits": 0,
+    "absoluteReservedCeilingSubunits": 14515447,
+    "applicationOperations": 2,
+    "absoluteOperationCeiling": 21,
+    "maximumPlannedProviderRequests": 3,
+    "automaticRetries": 0,
+    "repairCalls": 0,
+    "narrationCalls": 0,
+    "preserveNames": [
+      "Kaelen",
+      "Blue Door"
+    ],
+    "oldScopesReopened": 0
+  },
+  "keylessResult": "REQUEST_COMPAT_READY: 1.802900 remaining credits / 2 operations / 3 provider requests; all earlier holds retained; no key, grant, client or request.",
+  "candidateSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "newGrantCreated": false,
+  "agentReadPrivateKey": false,
+  "newPaidRequests": 0,
+  "liveProviderAcceptance": "NOT_YET_TESTED",
+  "ownerStep": "Run tools/run-request-compat.py in a private Terminal, enter the key at the hidden prompt, then reload and sign in in the retained localhost operator tab.",
+  "isolation": "Transferred two guarded provider/test files and only new UX-G evidence/tools. Stopped only this thread\u2019s previous reader process and its isolated mock verification server; other-thread work and servers were not touched."
+}

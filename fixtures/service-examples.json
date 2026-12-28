@@ -25,6 +25,26 @@
       "id": "negation",
       "en": "I did not send the proposal.",
       "hi": "मैंने प्रस्ताव नहीं भेजा।"
+    },
+    {
+      "id": "mock-fantasy-title",
+      "en": "A Beginning",
+      "hi": "सफ़र की शुरुआत"
+    },
+    {
+      "id": "mock-comedy-title",
+      "en": "A Small Victory",
+      "hi": "एक छोटी जीत"
+    },
+    {
+      "id": "named-mock-fantasy",
+      "en": "The Traveller took a first step into the evening light. A small idea became a lantern for the road. The next page was still unwritten.",
+      "hi": "The Traveller ने शाम की रोशनी में पहला कदम रखा। एक छोटा विचार रास्ते का दीप बन गया। आगे की कहानी अभी लिखी जानी थी।"
+    },
+    {
+      "id": "named-hindi-mock-fantasy",
+      "en": "यात्री took a first step into the evening light. A small idea became a lantern for the road. The next page was still unwritten.",
+      "hi": "यात्री ने शाम की रोशनी में पहला कदम रखा। एक छोटा विचार रास्ते का दीप बन गया। आगे की कहानी अभी लिखी जानी थी।"
     }
   ]
 }

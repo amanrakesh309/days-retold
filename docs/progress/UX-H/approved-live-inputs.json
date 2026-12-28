@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "approved": true,
+  "budgetTopUpApproved": true,
+  "fictional": true,
+  "purpose": "Final Hindi scene/book titles and a complete title/scene translation of the unchanged first accepted fictional chapter; keep every reservation.",
+  "retainedRemainderSubunits": 1597460,
+  "requestedTopUpSubunits": 250000,
+  "maximumNewReservedSubunits": 1847460,
+  "absoluteReservedCeilingSubunits": 14765447,
+  "originalAbsoluteReservedCeilingSubunits": 19694840,
+  "operationLimit": 2,
+  "absoluteOperationCeiling": 22,
+  "maximumProviderRequests": 3,
+  "automaticRetries": 0,
+  "repairCalls": 0,
+  "narrationCalls": 0,
+  "candidateSha256": "ffab9bfe697d67ac1058e923de240139143dab7a5e177649699260c9a35afe6a",
+  "quotedReservationSubunits": 1765760,
+  "paidCalls": [
+    {
+      "service": "STORY",
+      "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+      "style": "fantasy",
+      "language": "hi-IN",
+      "context": {
+        "setting": "A city of lanterns at dusk, with doors that open onto unexpected streets."
+      },
+      "acceptIntoBook": false,
+      "review": "Native Hindi scene title and proposed book title, negation intact; replace only the existing unaccepted preview after confirmation."
+    },
+    {
+      "service": "TRANSLATION",
+      "source": "Existing first accepted fictional English chapter; whole source unchanged, not shortened.",
+      "sourceTitleCharacters": 20,
+      "sourceSceneCharacters": 362,
+      "maximumCharacters": 800,
+      "maximumTitleCharacters": 80,
+      "sourceLanguage": "en-IN",
+      "targetLanguage": "hi-IN",
+      "translateTitle": true,
+      "preserveNames": [
+        "Kaelen",
+        "Blue Door"
+      ],
+      "providerRequests": 2,
+      "review": "Refresh both title and scene once. Review natural wording and exact names. Keep the previous translation as reference, then toggle/reload without a new operation."
+    }
+  ],
+  "stop": "Stop on provider, validation, budget or required-content failure. No automatic retries, repairs, narration, acceptance, refunds, resets or old-scope restart.",
+  "budgetStatus": "Owner explicitly approved a fresh cap of 1.847460 credits in this turn, including up to 0.25 additional credits. All existing reservations remain retained.",
+  "authorization": "Yes — allow a fresh cap of 1.847460 credits"
+}

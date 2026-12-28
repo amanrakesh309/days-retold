@@ -1,0 +1,63 @@
+{
+  "recordedAtUtc": "2026-12-27T21:27:15.154721+00:00",
+  "artifactSha256": "49da89828ab8ac4151e6a1b1ced9a86d232311ad519965da547683a4b8c9cbd7",
+  "isolatedSource": "/private/tmp/days-retold-title-schema-01a2b834/source",
+  "junitMockMvc": {
+    "tests": 212,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 322,
+    "files": 36
+  },
+  "browser": {
+    "startTime": "2026-12-27T21:22:35.571Z",
+    "duration": 61633.641,
+    "expected": 84,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedScenariosPassed": 13,
+  "offlinePaidProviderRequests": 0,
+  "frontendResourcesByteIdenticalToUxE": 27,
+  "sourceHashes": {
+    "server/src/main/java/com/twisteddiary/story/StoryResponseSchema.java": "a95637077ac9d1111c91a1e9b0ce9be93013c7d81e74201c2b1cccb504fc9790",
+    "server/src/test/java/com/twisteddiary/providers/sarvam/SarvamRehearsalTest.java": "bc43e8fc55738a5e7a103d0bf157b841f90d6c225bb3d0b1d53743c106a62bcc",
+    "server/src/test/java/com/twisteddiary/story/StoryLanguageSchemaTest.java": "c0c1329b3c1d1acf8685aaa34b47097ee59c08b58dd9c3172e1442b67c62e7bf"
+  },
+  "commands": [
+    [
+      "./gradlew",
+      "--offline",
+      "--no-daemon",
+      "check",
+      "bootJar",
+      ":server:livePreflight",
+      "--console=plain"
+    ],
+    [
+      "./node_modules/.bin/playwright",
+      "test",
+      "--workers=1",
+      "--reporter=list,json"
+    ],
+    [
+      "python3",
+      "tools/verify-packaged.py",
+      "--java",
+      "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "--port",
+      "18228",
+      "--report",
+      "/private/tmp/days-retold-title-schema-01a2b834/packaged-verification.json"
+    ]
+  ],
+  "baseUrl": "http://127.0.0.1:18227",
+  "liveProviderUnicodePatternAcceptance": "UNTESTED",
+  "budgetReviewApproved": false,
+  "ledgerResumed": false,
+  "liveGrantCreated": false
+}
