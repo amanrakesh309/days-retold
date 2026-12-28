@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "videoSha256": "3fd819906e251c877d8c5eda24008f88d454aa209c794ad47a5d32ffd3f5d4e6",
+  "archiveSha256": "1e6f844cd89d474be06fd8d72fb635b47fa62e8adc965eff6e06d759b4f77ccf",
+  "originalFilesChanged": false,
+  "p8ManifestHashesVerified": 22,
+  "videoBytesMatchArchive": true,
+  "recordingSourceArtifactMatchesPinnedRelease": true,
+  "codec": "vp9",
+  "width": 1280,
+  "height": 900,
+  "durationSeconds": 89.96000000000001,
+  "hasAudio": false,
+  "allVideoFramesDecoded": 2249,
+  "decodeError": false,
+  "approvedSeparateLocalSpeechClips": 3,
+  "newSynthesis": false,
+  "paidRequests": 0,
+  "separatePhysicalDevicePlayback": false,
+  "independentListening": false,
+  "limits": [
+    "Full technical decode and source/hash correspondence do not establish human listening or separate-device compatibility.",
+    "WebM is silent; separate local WAVs are recorded macOS speech, not live Sarvam, Flash or Pro."
+  ]
+}

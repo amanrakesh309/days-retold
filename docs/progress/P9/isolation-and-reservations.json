@@ -1,0 +1,48 @@
+{
+  "preExistingPublicFilesChecked": 1113,
+  "concurrentOtherThreadUpdatesObserved": [
+    "docs/Hackathon-Posts.md",
+    "docs/Hackathon-Checklist.md",
+    "docs/progress/Thirteenth-X-post.md"
+  ],
+  "mainBuildUnchanged": true,
+  "p8ArtifactsUnchanged": true,
+  "ledger": {
+    "sequence": 45,
+    "reservedSubunits": 12917987,
+    "operations": 20,
+    "stopped": false,
+    "reason": "NONE"
+  },
+  "ledgerAnchorSha256Unchanged": true,
+  "reservationDelta": 0,
+  "operationDelta": 0,
+  "sequenceDelta": 0,
+  "allReservationsRetained": true,
+  "closedTranslationScopeRefusesRestart": true,
+  "cancelledBeforeKeyOrGrant": true,
+  "realKeysOrOperatorPasswordRead": false,
+  "realH2SpendingDatabaseOpened": false,
+  "paidRequests": 0,
+  "phase": "P9",
+  "newPathsWritten": [
+    "docs/progress/P9",
+    "docs/progress/P9-report.md",
+    "tools/verify-p9-browser.mjs",
+    "runtime/p9-release"
+  ],
+  "preExistingPublicFilesWritten": false,
+  "otherThreadChangesPreserved": true,
+  "existingFilesChangedDuringTransfer": [],
+  "pretransferSnapshotSha256": "f07a8550a1a75cc3fc12d55c021323f314015c3f7eb0686702b763706fff3925",
+  "p8ArtifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "p8ArchiveSha256": "1e6f844cd89d474be06fd8d72fb635b47fa62e8adc965eff6e06d759b4f77ccf",
+  "p8VideoSha256": "3fd819906e251c877d8c5eda24008f88d454aa209c794ad47a5d32ffd3f5d4e6",
+  "ownRestrictedVerificationProcessStopped": true,
+  "ownMockReviewAppLeftRunning": true,
+  "mockReviewUrl": "http://127.0.0.1:18357",
+  "sharedOllamaOrOtherServersStopped": false,
+  "userBrowserProfilesOrTabsUsed": false,
+  "gitIndexBranchOrCommitsChanged": false,
+  "publishedPushedSubmittedOrMessaged": false
+}

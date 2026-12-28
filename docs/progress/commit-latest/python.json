@@ -1,0 +1,27 @@
+{
+  "verifiedAtUtc": "2026-12-28T11:16:20.300195+00:00",
+  "pythonVersion": "3.15.2",
+  "suitePattern": "tools/*.test.py",
+  "suiteFiles": 20,
+  "testCount": 222,
+  "suitePassCount": 20,
+  "suiteFailureCount": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "durationSeconds": 2.054,
+  "environmentVariablesExcluded": [
+    "SARVAM_API_KEY",
+    "TWISTED_DIARY_LIVE_SESSION"
+  ],
+  "bytecodeWritesDisabled": true,
+  "fixtureSourceReviewComplete": true,
+  "temporaryFictionalInputsOnly": true,
+  "operationalLaunchersExecuted": 0,
+  "paidProviderRequests": 0,
+  "realRuntimeInputsUsed": 0,
+  "realH2FilesOpened": 0,
+  "pythonSourceFilesChecked": 45,
+  "pythonSourceFilesChanged": 0,
+  "pass": true
+}

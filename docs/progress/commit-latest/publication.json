@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "jsonFilesParsed": 68,
+  "changedJavaScriptToolsSyntaxChecked": 7,
+  "publicMarkdownLinkReview": {
+    "files": 22,
+    "links": 168,
+    "repositoryTargetsResolved": 146,
+    "externalNotFetched": 17,
+    "archiveRootLinks": 5
+  },
+  "selectedFilesWithoutSymlinks": 265,
+  "paidRequests": 0,
+  "intentionalMarkdownHardBreaksRetained": true
+}

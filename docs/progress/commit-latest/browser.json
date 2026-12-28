@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "artifactSha256": "ffab9bfe697d67ac1058e923de240139143dab7a5e177649699260c9a35afe6a",
+  "stats": {
+    "startTime": "2026-12-28T11:13:49.023Z",
+    "duration": 60033.387,
+    "expected": 84,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "serverProfile": "mock",
+  "disposableBrowserProfiles": true,
+  "realPaidRequests": 0,
+  "newSarvamCredits": "0",
+  "realApiKeyAndLiveSessionUnset": true,
+  "mockServerStopped": true,
+  "screenshots": [],
+  "audioFixture": "One silent synthetic WAV used solely to assert byte-preserving cache behavior; no narration or audio quality verification."
+}

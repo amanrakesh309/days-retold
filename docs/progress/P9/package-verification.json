@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "archive": "runtime/p9-release/Days-Retold-P9-review.zip",
+  "archiveSha256": "0b39c470665e8f944aa79c77afe685e1540d5c20eb3ef084bb09b5614295155c",
+  "bytes": 43404548,
+  "members": 54,
+  "manifestHashesVerified": 53,
+  "p8PayloadHashesVerifiedViaMapping": 22,
+  "p8SourceArchiveUnchanged": true,
+  "jarAndVideoUnchanged": true,
+  "exactAllowlistedDocuments": true,
+  "fictionalScreenshots": 11,
+  "privateFilesLogsOrLedgersIncluded": false,
+  "realKeysRead": false,
+  "paidRequests": 0,
+  "status": "OWNER_REVIEW_LOCAL_FICTIONAL_DEMO_ONLY",
+  "decision": {
+    "localFictionalDemonstration": "GO",
+    "unrestrictedLiveOrHostedRelease": "HOLD",
+    "betaTestersEvidence": "HOLD",
+    "submissionPerformed": false
+  },
+  "selfReference": "This external verification file is not included in the archive it hashes.",
+  "sourceManifestMapping": "Original P8 START-HERE and manifest are preserved under provenance/; the new root START-HERE and manifest describe P9."
+}

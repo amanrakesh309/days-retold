@@ -1,0 +1,13 @@
+{
+  "cleanBuildSha256": "1e03f9beeaf5da711cec7ad98baab12934ba1314eb3cca9507af030e76d64dc4",
+  "pinnedReleaseSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "cleanBuildBytes": 36322294,
+  "pinnedReleaseBytes": 36322296,
+  "differentMembers": [
+    "BOOT-INF/classpath.idx"
+  ],
+  "classpathEntriesIdenticalIgnoringOrder": true,
+  "applicationClassesStaticAssetsAndDependencyBytesIdentical": true,
+  "testReleaseArtifact": "pinned P8 JAR; clean rebuild retained separately",
+  "mainBuildUntouched": true
+}

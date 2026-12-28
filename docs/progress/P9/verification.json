@@ -1,0 +1,102 @@
+{
+  "phase": "P9",
+  "product": "Days Retold",
+  "dateUtc": "2026-12-28",
+  "releaseArtifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "cleanSourceBuildSha256": "1e03f9beeaf5da711cec7ad98baab12934ba1314eb3cca9507af030e76d64dc4",
+  "applicationCodeChanged": false,
+  "sharedBuildOutputWritten": false,
+  "realKeysRead": false,
+  "paidProviderRequests": 0,
+  "tests": {
+    "junit": 213,
+    "vitest": 322,
+    "vitestFiles": 36,
+    "providerStub": 1,
+    "typecheck": "pass",
+    "productionFrontend": "pass",
+    "combinedBuild": "pass",
+    "browser": 84,
+    "browserSkipped": 0,
+    "browserUnexpected": 0,
+    "browserFlaky": 0,
+    "packagedProfileScenarios": 13,
+    "packagedAdmissionScenarios": 6,
+    "packageTests": 10,
+    "closedScopeTests": 12
+  },
+  "environment": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "npm": "11.20.0",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4",
+    "chromiumRevision": "1260"
+  },
+  "evidence": {
+    "browser": "browser-regressions.json",
+    "server": "server-checks.json",
+    "buildEquivalence": "build-equivalence.json",
+    "signedOutRestricted": "signed-out-browser.json",
+    "packaged": "packaged-verification.json",
+    "admission": "admission-verification.json",
+    "hygiene": "hygiene.json",
+    "backup": "recording-verification.json"
+  },
+  "setupCorrections": [
+    "npm user/global config must be two distinct empty files; the initial setup failed before web checks.",
+    "Cached Chromium revision 1255 did not match required 1260; initial browser run had two API passes and 82 launch errors. Matching Chromium was installed in private P9 storage, then all 84 passed.",
+    "The signed-out probe must navigate from saved Today to Diary before inspecting Saved original; this was a harness assumption, not a lost save.",
+    "Full-page screenshots taken while scrolled can include an offscreen fixed skip link. Native viewport bounds were -80 to -33 px; capture now scrolls to the top. No product fix was needed.",
+    "The optional closed-scope test fixture document was absent from the minimal copy; copying that public fictional manifest resolved setup without any runtime state.",
+    "The clean JAR differs only in BOOT-INF/classpath.idx ordering. All class, static asset and dependency bytes match. The pinned P8 JAR remains the release under test."
+  ],
+  "warnings": [
+    "Existing frontend JS chunk 540.61 kB",
+    "Existing deprecated test API and Java CDS notices",
+    "Existing fsevents optional install-script notice"
+  ],
+  "notObserved": [
+    "Uncoached newcomer timing/hearing",
+    "Physical microphone fidelity",
+    "Physical phone or separate-device backup playback",
+    "Hosted HTTPS and Mac-off live journey",
+    "Fresh Hindi/title-scene translation and exact fresh Blue Door preservation",
+    "Live Pro/Flash narration, access/billing/audition",
+    "Public release/commit correspondence and historical secret audit",
+    "Publication, push, form submission or receipt"
+  ],
+  "privateEvidenceSha256": {
+    "combined-verification.log": "a9e88ec548e76ab46ff574ffc9cf0ff635cfe431b83e9d3d3cf17e8298bb2a25",
+    "browser-tests.json": "876bd89e4fa415606ba0e5b9c86ee05767fe6a99da9f81b2a3b9c55fec96b046",
+    "browser-tests.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packaged-verification.log": "4762503cf6c9131bfbd865887acd568f0ef12b3409aba7b51736beece642ed9b",
+    "admission-verification.log": "6ac12f756407a13a4cf2f46a20147065c8ee661e12179455b5787ceff308f3d6",
+    "signed-out-browser.log": "5d15fc30f3e1bc6a4cbb2d013a9a28ad9a78507b82f3e62556f1779085deba93",
+    "package-tests.log": "872ab051e6ed1cf97408abbfb6cf2b85042b53bfac9584781a2c9aa062f588af",
+    "closed-scope-tests.log": "7c0db65bd775385a687d0f5b80b957bf265ec0f017e797d67a512ee697fc43d6",
+    "video-decode-progress.log": "b12aa7c22d363cf655fbd18e3f504e65060b6fc6697da253b440a1017fe57242"
+  },
+  "decision": {
+    "localFictionalDemonstration": "GO",
+    "unrestrictedLiveOrHostedRelease": "HOLD",
+    "betaTestersEvidence": "HOLD",
+    "submissionPerformed": false
+  },
+  "releaseCheckCounts": {
+    "UNTESTED": 2,
+    "PASS_LOCAL": 13,
+    "PASS_SIMULATED": 13,
+    "PARTIAL": 5,
+    "BLOCKED": 2,
+    "DEFERRED": 1
+  },
+  "closedScopeTestsObserved": true
+}

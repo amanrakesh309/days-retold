@@ -1,0 +1,182 @@
+{
+  "pass": true,
+  "failure": null,
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "browserVersion": "161.0.8219.4",
+  "serverProfile": "sarvam",
+  "effectiveMode": "restricted",
+  "authenticated": false,
+  "realKeysUsed": false,
+  "physicalDevices": false,
+  "independentListeningClaim": false,
+  "paidProviderRequests": 0,
+  "freshTranscriptionOrTranslationClaim": false,
+  "privateBrowserProfilesUsed": false,
+  "personalOriginalPreserved": true,
+  "sampleChaptersPreserved": true,
+  "offlineReplayAssetGets": 0,
+  "playback": [
+    {
+      "arm": "A saved plain",
+      "voiceId": "local-samantha-en",
+      "language": "en-IN",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 229,
+      "providerColdLatencyMs": null,
+      "audibleQualityClaim": false
+    },
+    {
+      "arm": "B saved directed",
+      "voiceId": "local-samantha-en",
+      "language": "en-IN",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 369,
+      "providerColdLatencyMs": null,
+      "audibleQualityClaim": false
+    },
+    {
+      "arm": "C saved directed",
+      "voiceId": "local-daniel-en",
+      "language": "en-IN",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 346,
+      "providerColdLatencyMs": null,
+      "audibleQualityClaim": false
+    },
+    {
+      "arm": "saved Hindi",
+      "voiceId": "local-lekha-hi",
+      "language": "hi-IN",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 244,
+      "providerColdLatencyMs": null,
+      "audibleQualityClaim": false
+    },
+    {
+      "arm": "cached offline after reload",
+      "voiceId": "local-samantha-en",
+      "language": "en-IN",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 231,
+      "providerColdLatencyMs": null,
+      "audibleQualityClaim": false
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/restricted-saved-english.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-saved-hindi.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-320-english.png",
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-320-hindi.png",
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-390-english.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-390-hindi.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-430-english.png",
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-430-hindi.png",
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-1440-english.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-1440-hindi.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    },
+    {
+      "file": "screenshots/restricted-local-original.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1,
+      "scrollY": 0,
+      "fictionalOnly": true
+    }
+  ],
+  "traffic": {
+    "writes": [],
+    "externalRequests": [],
+    "audioAssetGets": 6,
+    "browserErrors": []
+  }
+}

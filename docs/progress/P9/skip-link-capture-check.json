@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "beforeCapture": {
+    "top": -80,
+    "bottom": -33,
+    "focused": false,
+    "scrollY": 488
+  },
+  "afterScrollToTop": {
+    "top": -80,
+    "bottom": -33,
+    "focused": false,
+    "scrollY": 0
+  },
+  "scope": "Normal viewport bounds; offscreen fixed link appeared only in a full-page screenshot taken while scrolled.",
+  "productCodeChanged": false
+}

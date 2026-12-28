@@ -1,0 +1,1079 @@
+{
+  "sourceArtifactSha256": "1e03f9beeaf5da711cec7ad98baab12934ba1314eb3cca9507af030e76d64dc4",
+  "pinnedReleaseSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "applicationClassesIdenticalToPinnedRelease": true,
+  "modes": "Java unit/MockMvc, temporary H2 and loopback provider stubs only",
+  "counts": {
+    "tests": 213,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "class": "com.twisteddiary.access.LiveAdmissionHttpTest",
+      "test": "onlyApprovedServicesAppearAfterLoginAndNarrationNeverDispatches()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveAdmissionHttpTest",
+      "test": "threeExplicitActionsUseTheSharedContractsAndRetainOriginalAdmissionRules()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "anApprovedSessionWithAMissingKeyStillConstructsNoClient()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "closingTheGrantAfterReservationAllowsTheOneInflightTranslationToFinish()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "aStoppedBudgetStillStopsBeforeAnyKeyReadOrClientConstruction()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "anExplicitOneOperationSessionRejectsAnotherCheapTranslationEvenWithoutWatcherRevocation()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "environmentPresenceAloneAndMalformedOrRepeatedArgumentsCannotEnableAnything()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "mockAndLocalIgnoreSessionArgumentsWithoutOpeningFilesOrReadingKeys()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "onlyAnApprovedFileIntactLedgerAndExplicitKeyReachTheInjectedLoopbackFactory()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "titleAndMaskedSceneAreReservedTogetherBeforeEitherCallAndFinishAfterGrantCloses()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "missingLedgerStopsBeforeKeyAccessOrClientConstruction()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.LiveStartupTest",
+      "test": "absentOperatorUnapprovedFileAndMissingFileNeverReadAProviderKey()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "quotaFailureStopsEveryAllowanceAndKeepsItsReservation()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "disabledProductionPathNeverCreatesOrDispatchesAnAdapter()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "cancellationAfterDispatchKeepsTheReservationAndStopsNewWork()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "rejectionLogsOnlyProtocolMetadataAndKeepsItsReservation()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "storyReservesEntireSerializedPromptAndFullBilledOutputCap()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "realHostsCannotBePassedToTheExplicitRehearsalFactory()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "translationReservesTheConservativeUtf16Length()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "invalidInputsCannotReserveOrReachTheProvider()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "unmetStoryRequirementRetainsReservationAndStopsWithoutRetry()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "timeoutHoldsTheDebitAndBlocksTheNextActionWithoutRetry()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "unknownRateStopsBeforeReservationOrProviderDispatch()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "eachNarrationPartNeedsItsOwnReservationAndPartTwoCannotBorrowDemoFunds()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "malformedChargedResponseStopsRatherThanReleasingTheDebit()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "fantasyWithOnlyASettingDoesNotInventNullableContextFields()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "successfulTranslationRetainsItsBoundAndDuplicateMakesOneCall()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.access.PaidDispatchTest",
+      "test": "transcriptionRoundsVerifiedDurationUpToWholeBilledSeconds()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.ContractSerializationTest",
+      "test": "requestEnumsUseTheSharedWireContract()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "fixtureCapabilitiesDescribeOnlyAvailableOperationsAndLocalReplay()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "translationStrictlyRejectsUnknownFieldsTypesLanguagesMarkupAndOversize()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "actionIdsCannotDispatchTwiceOrAcrossAnotherOperation()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "exactPairedNegationWorksInBothDirectionsAndOnlyReturnsText()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "modeEnumAndReviewedRuntimeAreRequiredBeforeFixtureDispatch()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "consentedCanonicalWavReturnsAnHonestFixedTranscriptWithActionMetadata()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "malformedOrNonCanonicalAudioNeverGetsAResult()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FixtureServicesHttpTest",
+      "test": "unsupportedFixtureTranslationIsUnavailableInsteadOfAnUnrelatedPassage()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FoundationHttpTest",
+      "test": "defaultsToMockWithoutConstructingAnyHttpClient()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FoundationHttpTest",
+      "test": "unknownApiAndUnknownUiNeverForwardToTheShellEvenWithHtmlAccept()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FoundationHttpTest",
+      "test": "knownUiRoutesForwardToTheShell()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FoundationHttpTest",
+      "test": "servletErrorEndpointAlwaysUsesSafeJson()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FoundationHttpTest",
+      "test": "healthIsSmallAndUncached()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.FoundationHttpTest",
+      "test": "unimplementedWritesAreDisabledBeforeReadingOrEchoingContent()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.LocalFixtureServicesHttpTest",
+      "test": "localSpeechFixturesNeedNoModelRequestKeyOrFallback()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.LoginRateLimitHttpTest",
+      "test": "repeatedLoginFailuresAreLimitedWithoutAnAccountOrRedirect()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.NarrationRequestValidatorTest",
+      "test": "countsCompletedTagsAndBothUnicodeCeilingsWithoutChangingWords()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.NarrationRequestValidatorTest",
+      "test": "parsesOnlyTheStrictApplicationContract()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.NarrationRequestValidatorTest",
+      "test": "forgedVoiceStaleRulesRawControlAndPlainDirectionAreRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.OperatorSessionHttpTest",
+      "test": "loginAndLogoutRotateTokensAndNeverEnablePaidWork()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.OperatorSessionHttpTest",
+      "test": "expiredSessionCannotReuseItsTokenAndApiNeverRedirects()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.ProcessingSecurityHttpTest",
+      "test": "publicCapabilitiesIssueATokenWithoutEnablingOperatorOrPaidWork()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.ProcessingSecurityHttpTest",
+      "test": "crossOriginIsRejectedEvenWithAToken()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.ProcessingSecurityHttpTest",
+      "test": "jsonAndWavCannotBypassCsrfEvenInMock()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.ProcessingSecurityHttpTest",
+      "test": "noGeneratedPasswordOrLoginRedirectIsAvailableByDefault()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.RehearsalSecurityHttpTest",
+      "test": "forgedNarrationAndMissingOrForeignTokensNeverReachTheStub()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.RehearsalSecurityHttpTest",
+      "test": "staleMockReviewAndExpiredOrAnonymousSessionsNeverReachTheStub()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.RehearsalSecurityHttpTest",
+      "test": "explicitSessionCallsUseEveryAdapterAndOneReservationPerNarrationPart()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.RestrictedFixtureServicesHttpTest",
+      "test": "restrictedServicesRejectBeforeParsingAndCannotExposePayloadsOrVoices()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.RestrictedStoryHttpTest",
+      "test": "restrictedStoriesStayDisabledBeforeParsingAndNeverReflectContent()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "malformedFactsAndExplicitNullOptionalContextAreRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "duplicateJsonKeysAndTrailingValuesAreSyntaxErrors()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "comedyForbidsEvenNullContextAndFantasyRequiresASetting()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "reviewedFantasyReturnsLabelledFixtureWithoutInheritedSampleHistory()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "modeAndActionIdAreRequiredAndAStaleModeDoesNotGenerate()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "unicodeLimitsCountCodePointsAndNeverApplyTheOriginalsUtf16Length()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "repeatedActionIdNeverDispatchesAgainAndReturnsOnlySafeMetadata()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "rejectsUnknownTypesLimitsAndMalformedJsonWithoutEchoingTheInput()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "safeFailuresKeepTheReviewedActionId()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryHttpTest",
+      "test": "explicitReviewedDetailIsHonouredByTheLabelledMockFixture()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.api.StoryRequirementErrorTest",
+      "test": "unmetRequirementHasSafeNonRetryableReviewMessage()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.BudgetReviewTest",
+      "test": "otherStopReasonsAndChangedSequencesCannotBeOverridden()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.BudgetReviewTest",
+      "test": "staleExpectedAmountsCannotReleaseThePause()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.BudgetReviewTest",
+      "test": "explicitReviewRetainsAmountsAndUncertainOperationsAcrossRestartAndCannotReplay()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.BudgetReviewTest",
+      "test": "aReceiptWriteFailureRepausesWithoutReducingAnyReservation()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.BudgetReviewTest",
+      "test": "expiredPublicSymlinkedOrUnknownFieldApprovalsDoNotMutateAnything()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.BudgetReviewTest",
+      "test": "unapprovedOrCheckOnlyReviewNeverChangesTheBudgetOrCreatesAReceipt()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.PriceBoundsTest",
+      "test": "storyIncludesTheEntireInputBoundAndBilledOutputBound()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.PriceBoundsTest",
+      "test": "oversizedBoundsFailClosedInsteadOfWrappingOrBecomingFree()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.PriceBoundsTest",
+      "test": "unknownPriceCannotProduceAReservationBound()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.PriceBoundsTest",
+      "test": "roundsUpAndAppliesTheVerifiedMinimumRatherThanRoundingDown()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "uncompletedReservationAfterRestartStopsAllNewCharges()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "completedReservationsSurviveRestartAndDoNotBorrowAnotherAllowance()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "deletedVolumeDuringTheProcessCannotDispatchAgain()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "twoThreadsCannotDispatchWhenOnlyOneRequestFits()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "smallerApprovedSessionCeilingIsAtomicAndSurvivesRestart()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "oneOperationLimitIsAtomicEvenWhenMultipleCheapCallsFitTheMoneyCap()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "unwritableFilesOrParentDisableReservationsWithoutRepairingPermissions()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "resettingOnlyTheStoredCounterIsDetected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "restoringAnEarlierDatabaseCannotRestoreItsAllowance()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "normalOpenNeverCreatesMissingDatabaseOrAnchor()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "aReplacementLedgerCannotReuseTheExpectedIdentity()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.budget.SpendingLedgerTest",
+      "test": "paymentRequiredOrUncertainCancellationRetainsReservationAndStopsGlobally()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.config.ProfileIsolationTest",
+      "test": "nonLoopbackOllamaAndCredentialBearingUrlsAreRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.config.ProfileIsolationTest",
+      "test": "localCreatesOnlyTheLoopbackAdapterAndMakesNoStartupRequest()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.config.ProfileIsolationTest",
+      "test": "sarvamMissingConfigurationRemainsRestrictedEvenWhenEnableFlagsAreSet()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.config.ProfileIsolationTest",
+      "test": "additionalProfileCannotBypassConflictingProfileRejection()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.config.ProfileIsolationTest",
+      "test": "mockCreatesExactlyOneFictionalProviderPerInterfaceAndNoHttpClients()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.config.ProfileIsolationTest",
+      "test": "conflictingAndUnknownProfilesAreRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "explicitOperationCountIsBoundedAndBothFieldsAreRequiredTogether()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "publicPermissionsSymlinksAndUnknownFieldsAreRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "malformedDuplicateOrUnboundedApprovalCannotLoad()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "preexistingLedgerIdentityIsRequiredAndOpenDoesNotProvisionOne()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "unconfirmedNarrationAndDemonstrationFundsCannotBeEnabled()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "approvalAndConfirmedRatesAreIndependentlyRequired()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "approvedPrivateFileHasOnlyExplicitServicesAndAnAbsoluteCeiling()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "expiryModificationOrRemovalRevokesTheLoadedSession()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.live.LiveSessionTest",
+      "test": "aRunningSessionExpiresWithoutRestartOrReload()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalBookSequenceTest",
+      "test": "exactFictionalSequenceOffersADoorRejectedTowerAndApprovedCallback()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalBookSequenceTest",
+      "test": "unrelatedWordsNeverReceiveThePreparedBookAsPersonalOutput()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalProvidersTest",
+      "test": "unpairedTextCannotReceiveAnUnrelatedTranslation()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalProvidersTest",
+      "test": "fantasyAndComedyExamplesAreDeterministicAndComedyHasNoMemory()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalProvidersTest",
+      "test": "missingApprovedAudioAlwaysReportsUnavailable()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalProvidersTest",
+      "test": "namedMockTranslationUsesAMatchingTitleAndPreservesTheSelectedAlias()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[1] language = EN_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[2] language = HI_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[1] language = EN_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[2] language = HI_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[1] language = EN_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[2] language = HI_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[1] language = EN_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[2] language = HI_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[1] language = EN_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FictionalRequiredDetailTest",
+      "test": "[2] language = HI_IN",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FixtureServicesTest",
+      "test": "currentFixedStoryScenesHaveExactPairedTranslationsInBothDirections()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FixtureServicesTest",
+      "test": "malformedGeneratedTranslationNeverReplacesReadableSourceText()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FixtureServicesTest",
+      "test": "transcriptPreservesLiteralWriterControlLikeWordsAndWhitespace()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FixtureServicesTest",
+      "test": "duplicateActionNeverCallsEitherProviderAgain()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FixtureServicesTest",
+      "test": "malformedTranscriptOrLanguageNeverLeaksAsAUsableResult()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.FixtureServicesTest",
+      "test": "allUnsafeControlsAreRejectedWhileCodePointLimitAllowsAstralCharacters()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "unknownLengthResponsesAreStillBoundedAndPartialBodiesNeverBecomeStories()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "aStoppedLocalModelHasNoCloudOrFixtureFallback()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "escapedProviderControlsAreRejectedWithoutRetryOrProseRepair()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "explicitRequiredDetailSpecializesLocalSchemaAndRejectsUnmetOutputWithoutRetry()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "invalidCueSetDropsAsAUnitWhileValidProseSurvives()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "boundedReadTimeoutCoversAStalledBodyAndNeverRetries()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "localUsesOnlyFixedLoopbackEndpointAndStructuredDataWithoutExcludedMarker()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "comedyPayloadContainsNoWorldOrMemoryEvenWithAContextOnTheInternalDto()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "invalidOrTruncatedOutputNeverBecomesAStoryAndNeverRetries()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.LocalStoryTest",
+      "test": "redirectsAndProviderErrorsNeverFollowRetryOrFallback()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamFailureClassifierTest",
+      "test": "networkCategoriesNeverRetainExceptionMessagesOrCauses()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "storyUsesV2FixedModelSchemaAndBoundedVisibleContent()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "opaqueQualityWarningsKeepValidAudioAndOnlyExposeTheSafeCategory()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "aFantasySettingWithoutOptionalContinuityIsValidAndSendsOnlyApprovedFields()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "missingAccessQuotaOrBusyAreSafeAndNeverRetriedOrChangedToFlash()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "aHindiStoryUsesTheConservativeDecoderContractWithoutChangingReviewedNames()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "timeoutRetainsUncertainDebitWithoutRetry()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "rejectsPaidHostsBeforeAnyClientCanBeCreated()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "documented403AuthenticationAnd503RateLimitRemainDistinctWithoutRetainingBodies()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "onlyExplicitFictionalCredentialsAreAccepted()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "unknownDuplicateOversizedAndNonJsonErrorBodiesNeverEscapeAsDiagnosticText()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "flashDecodesARealSilentMp3FromTheExplicitPlainAdapter()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "translationSetsMayuraAndExactLanguagePair()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "rawTagsWrongVoiceWrongRulesOrWrongPartNeverDispatch()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "transcriptionForwardsCanonicalWavAsMultipartAndPreservesLiteralTranscript()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "redirectsMalformedBase64AndUndecodableAudioFailClosed()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "duplicateFieldsOversizeEnvelopesAndMultipleClipsAreRejected()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "a698UnitFictionalSceneUsesTheDocumentedFourFieldsAndReturnsNativeHindi()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "rejectedStoryQualityKeepsItsSafeCategoryWithoutARepairCall()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "aDroppedConnectionIsNeverRetriedEvenWithJdkPostRetriesEnabled()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "truncatedOrWrongModelStoryNeverReturnsProse()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "invalidWavNeverReachesProvider()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "hindiTitleGuidanceAndLengthBoundsReachBothFieldsWithoutDecoderRegex()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "flashUsesExplicitPlainMp3AndRejectsMismatchedWav()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "utf16AndHindiPartsRetainTheirExactTextAtTheFinalLimit()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "nonJsonSuccessCannotBeAcceptedAsAnApiEnvelope()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "explicitRequiredDetailUsesExactSchemaAndValidationWithoutRetryOrProseRepair()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "proBuildsDirectionsAndDecodesWavWhileSanitizingWarnings()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "namedDetailIsSeparateFromRecapAndTheFictionalResponseStaysExact()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.SarvamRehearsalTest",
+      "test": "finalTaggedLengthIsCheckedBeforeDispatch()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.TranslationBundleTest",
+      "test": "missingNamePlaceholderRejectsTheBundleWithoutARepairRequest()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.TranslationBundleTest",
+      "test": "translatesTitleAndSceneTogetherAndRestoresReviewedNamesExactly()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.providers.sarvam.TranslationBundleTest",
+      "test": "namesMustBePresentInTheVisibleTitleOrSceneAndCannotCarryHiddenContext()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.speech.NarrationPlannerTest",
+      "test": "sharedSentenceCasesPreserveEveryCharacter()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.speech.NarrationPlannerTest",
+      "test": "sharedCompleteScriptPlans()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.speech.NarrationPlannerTest",
+      "test": "dropsInvalidEntireSet()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.speech.NarrationPlannerTest",
+      "test": "ambiguousBoundariesFallBackToPlain()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.speech.NarrationPlannerTest",
+      "test": "keepsCompleteAscendingAllowedCues()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryLanguageSchemaTest",
+      "test": "anExactReviewedLatinNameRemainsAllowedButCannotInjectARegex()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryLanguageSchemaTest",
+      "test": "hindiModelSchemaRejectsEnglishSceneAndBookTitlesBeforeGeneration()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryLanguageSchemaTest",
+      "test": "languageSpecialisationDoesNotLeakIntoTheSharedEnglishSchema()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "requiredDetailUsesOnlyExactReviewedExcerptOrSelectedMatchingFact()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "explicitRequirementRejectsNullWrongKindWrongNameAndRecapOnlyWithoutRepair()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "legacyNoRequirementRetainsNullDetailAndNullableIdentityForManualRecovery()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "requiredDetailCorrectionMustBeReviewedAndCannotAddFactsUnknownFieldsOrInvalidText()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "generatedCoreRejectsUnsafeControlCharactersInEveryTextField()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "generatedLineBreaksAndTabsRemainExact()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "explicitRequirementAcceptsExactDetailAndUnicodeLettersOrNumbersInItsFact()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryPayloadValidatorTest",
+      "test": "bracketedEmotionAndSoundControlsNeverEnterGeneratedCore()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "copied prior recap is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "copied recap with case and Unicode spacing is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "current scene recap remains exact",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "first chapter has no copied recap comparison",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "introduced bare sound words are rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "introduced cue in title is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "introduced cue in recap is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "ordinary lowercase sound words are readable prose",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "reviewed literal cue word remains ordinary text",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "structured sound cue stays separate from prose",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "unreviewed comedy duration is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "changed duration is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "reviewed digit duration permits word equivalent",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "unreviewed Hindi duration is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "reviewed Hindi digits permit word duration",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "Hindi negation scene is preserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "ordinary day wording is not a quantified duration",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "reviewed cue-like label in approved context is preserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "introduced cue in proposed fact is rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "Hindi rejects an English scene title",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "Hindi rejects an English proposed book title",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryQualityTest",
+      "test": "Hindi title and memory remain valid",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryResponseSchemaTest",
+      "test": "schemaSpecializesProposalByStyleAndKeepsLegacyDetailAndIdentityNullable()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryResponseSchemaTest",
+      "test": "requirementMakesDetailNonNullWithExactKindNameEnumsAndBoundedFact()",
+      "status": "passed"
+    },
+    {
+      "class": "com.twisteddiary.story.StoryServiceTest",
+      "test": "applicationBoundaryChecksExplicitRequirementEvenForAnInternalGeneratorAndNeverRetries()",
+      "status": "passed"
+    }
+  ]
+}

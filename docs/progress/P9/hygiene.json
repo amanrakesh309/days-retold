@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "compiledStaticFilesInspected": 27,
+  "privateRuntimePathsInJar": [],
+  "syntheticMarkerLeaksInStatic": [],
+  "syntheticMarkerLeaksInRuntimeLogs": [],
+  "privateFilePathsTracked": [],
+  "logFilesInspected": 5,
+  "realSecretsRead": false,
+  "privateDiaryInspected": false,
+  "historicalGitOrHostedLogAudit": false,
+  "limits": [
+    "Marker and path audit of current packaged assets, selected synthetic-run logs and tracked path names; not an exhaustive historical secret scan.",
+    "Public source and remote commit correspondence are separate from local artifact verification."
+  ]
+}
