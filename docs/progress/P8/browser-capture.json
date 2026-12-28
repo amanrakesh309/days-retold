@@ -1,0 +1,219 @@
+{
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "application": "packaged Spring Boot JAR",
+  "browser": "161.0.8219.4",
+  "mode": "mock",
+  "data": "fictional isolated profiles only",
+  "evidence": [
+    {
+      "file": "screenshots/320-hindi-title.png",
+      "scope": "full page",
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/320-title-editor.png",
+      "scope": "full page",
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/320-refresh-review.png",
+      "scope": "actual dialog viewport",
+      "width": 320,
+      "height": 844,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/390-hindi-title.png",
+      "scope": "full page",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/390-title-editor.png",
+      "scope": "full page",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/390-refresh-review.png",
+      "scope": "actual dialog viewport",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/430-hindi-title.png",
+      "scope": "full page",
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/430-title-editor.png",
+      "scope": "full page",
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/430-refresh-review.png",
+      "scope": "actual dialog viewport",
+      "width": 430,
+      "height": 844,
+      "scrollWidth": 430,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/768-hindi-title.png",
+      "scope": "full page",
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/768-title-editor.png",
+      "scope": "full page",
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/768-refresh-review.png",
+      "scope": "actual dialog viewport",
+      "width": 768,
+      "height": 900,
+      "scrollWidth": 768,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/1440-hindi-title.png",
+      "scope": "full page",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/1440-title-editor.png",
+      "scope": "full page",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/1440-refresh-review.png",
+      "scope": "actual dialog viewport",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "devicePixelRatio": 1
+    },
+    {
+      "file": "screenshots/zoom-200-hindi-title.png",
+      "scope": "actual viewport at native 200% zoom",
+      "width": 640,
+      "height": 450,
+      "scrollWidth": 640,
+      "devicePixelRatio": 2
+    },
+    {
+      "file": "screenshots/zoom-200-title-editor.png",
+      "scope": "actual viewport at native 200% zoom",
+      "width": 640,
+      "height": 450,
+      "scrollWidth": 640,
+      "devicePixelRatio": 2
+    },
+    {
+      "file": "screenshots/zoom-200-refresh-review.png",
+      "scope": "actual viewport at native 200% zoom",
+      "width": 640,
+      "height": 450,
+      "scrollWidth": 640,
+      "devicePixelRatio": 2
+    }
+  ],
+  "traffic": [
+    {
+      "name": "320px",
+      "fixtureStoryPosts": 1,
+      "fixtureTranslationPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "390px",
+      "fixtureStoryPosts": 1,
+      "fixtureTranslationPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "430px",
+      "fixtureStoryPosts": 1,
+      "fixtureTranslationPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "768px",
+      "fixtureStoryPosts": 1,
+      "fixtureTranslationPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "1440px",
+      "fixtureStoryPosts": 1,
+      "fixtureTranslationPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    },
+    {
+      "name": "native-zoom-200",
+      "fixtureStoryPosts": 1,
+      "fixtureTranslationPosts": 1,
+      "unexpectedPosts": 0,
+      "externalRequests": 0,
+      "errors": []
+    }
+  ],
+  "zoom": {
+    "nativeBrowserZoom": 200,
+    "before": {
+      "width": 1280,
+      "ratio": 1
+    },
+    "after": {
+      "width": 640,
+      "ratio": 2
+    },
+    "disposableProfileRemoved": true
+  },
+  "physicalDevices": false,
+  "audiblePlayback": false,
+  "paidRequests": 0,
+  "sarvamCredits": 0
+}

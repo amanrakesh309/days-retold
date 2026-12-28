@@ -1,0 +1,168 @@
+{
+  "phase": "P8",
+  "status": "LOCAL_DEMO_PACKAGE_READY_WITH_DISCLOSED_LIVE_GAPS",
+  "product": "Days Retold",
+  "verifiedUtcDates": [
+    "2026-12-27",
+    "2026-12-28"
+  ],
+  "environment": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "npm": "11.20.0",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4",
+    "ffmpeg": "Playwright build 1013, n7.0.1"
+  },
+  "applicationSourceChanged": false,
+  "sharedBuildOutputWritten": false,
+  "profile": "mock",
+  "paidProviderRequests": 0,
+  "realKeysRead": false,
+  "artifact": {
+    "product": "Days Retold",
+    "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+    "profile": "mock",
+    "fictionalOnly": true,
+    "paidProviderRequests": 0,
+    "proNarration": "disabled",
+    "liveHindiTitleQuality": "deferred; failed",
+    "freshTitleSceneTranslation": "deferred; not run",
+    "ledgerTouchedByP8": false,
+    "artifactPath": "runtime/p8-demo/twisted-diary.jar"
+  },
+  "checks": {
+    "gradle": {
+      "pass": true,
+      "command": "./gradlew --offline --no-daemon check bootJar --console=plain",
+      "junitTests": 213,
+      "junitSuites": 35,
+      "vitestTests": 322,
+      "vitestFiles": 36,
+      "providerStubTests": 1,
+      "typecheck": true,
+      "productionFrontend": true,
+      "combinedJar": true
+    },
+    "playwright": {
+      "pass": true,
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:18257 npm run test:e2e",
+      "expected": 84,
+      "unexpected": 0,
+      "skipped": 0,
+      "flaky": 0
+    },
+    "packagedProfiles": {
+      "pass": true,
+      "command": "python3 tools/verify-packaged.py --java \"$JAVA_HOME/bin/java\" --port 18258 --report packaged-verification.json",
+      "scenarios": 13,
+      "paidProviderRequests": 0,
+      "report": "packaged-verification.json"
+    },
+    "packageUnitTests": {
+      "pass": true,
+      "command": "python3 tools/package-p8.test.py",
+      "tests": 10
+    },
+    "responsive": {
+      "pass": true,
+      "captures": 18,
+      "widths": [
+        320,
+        390,
+        430,
+        768,
+        1440
+      ],
+      "nativeBrowserZoomPercent": 200,
+      "horizontalOverflow": 0,
+      "fixtureStoryPosts": 6,
+      "fixtureTranslationPosts": 6,
+      "paidRequests": 0,
+      "report": "browser-capture.json"
+    },
+    "rehearsal": {
+      "pass": true,
+      "report": "rehearsal-verification.json",
+      "typedFictionalMemory": true,
+      "silent": true,
+      "finalChapterCount": 2,
+      "initialChapterCount": 1,
+      "acceptanceClicks": 1,
+      "preparationFixtureStoryRequests": 1,
+      "recordedFixtureStoryRequests": 2,
+      "externalRequests": 0,
+      "videoSha256": "3fd819906e251c877d8c5eda24008f88d454aa209c794ad47a5d32ffd3f5d4e6",
+      "durationSeconds": 89.96000000000001,
+      "hasAudio": false
+    },
+    "packageArchive": {
+      "report": "package-verification.json",
+      "pass": true,
+      "sha256": "1e6f844cd89d474be06fd8d72fb635b47fa62e8adc965eff6e06d759b4f77ccf",
+      "bytes": 41622004,
+      "members": 23,
+      "extractedJavaOnly": true
+    },
+    "transferredPackage": {
+      "pass": true,
+      "unitTests": 10,
+      "archiveHashMatches": true,
+      "report": "isolation-and-reservations.json"
+    }
+  },
+  "observed": [
+    "Normal UI save/sharing review/callback/comedy/one acceptance/reload in isolated mock profiles",
+    "Native saved local media progressed through three complete matching passages",
+    "VP9 recording metadata and representative decoded frames",
+    "Responsive screenshots and 200% native zoom",
+    "Loopback profile/security/error admission and fixture/stub responses"
+  ],
+  "simulated": [
+    "Provider responses in unit/stub tests",
+    "Mock story/comedy and paired fixture translation",
+    "Earlier synthetic microphone admission tests; no physical microphone claim"
+  ],
+  "untestedOrDeferred": [
+    "Hindi live title-quality fix",
+    "Fresh title/scene translation and exact fresh Blue Door preservation",
+    "Controlled live transcription fidelity",
+    "Pro access, prices, voices and live A/B/C",
+    "New independent audible-quality assessment or owner voiceover",
+    "Physical devices and separate-device backup playback",
+    "Hosted HTTPS, Mac-off operation and cold-start offline shell",
+    "Real Ollama inference in this phase",
+    "P9 36-check go/hold decision",
+    "Public deployment, push, publication and final submission"
+  ],
+  "warnings": [
+    "Existing 540.61 kB frontend JS chunk warning",
+    "Existing deprecated StoryHttpTest API and Java CDS notices",
+    "npm fsevents install script not approved/executed; build and checks passed"
+  ],
+  "scopeNotes": [
+    "Public sample generation remains blocked; a separate fictional diary is prepared through normal UI before recording.",
+    "Mock comedy is a fixed independent example, not evidence of model fidelity.",
+    "UI A/B/C uses the full first sample chapter; the separate comparison WAVs use the short exact passage.",
+    "The approximately 90-second scripted rehearsal is not an onboarding-speed measurement.",
+    "Local recordings are macOS system speech, never presented as Sarvam/Bulbul."
+  ],
+  "evidenceLogSha256": {
+    "combined-verification.log": "6ca9ebfd49e2e6812a2b3d6e876815f152038981a3dd28f05617cbd0e626de61",
+    "browser-tests.json": "7f87683bcc1b74aada5affd5baa633a61f278d2528811e6c153fa55612ebdb9c",
+    "browser-tests.log": "446ca98ad5cb198320284d7fd5d3f6c649c54bdf29b86487974021794b91bb38",
+    "packaged-verification.log": "4762503cf6c9131bfbd865887acd568f0ef12b3409aba7b51736beece642ed9b",
+    "final-package-tests.log": "9b404ac9716a8b7f1139fab9bdac1ac3d689a3a9920eeb22033a64243a46bd3d",
+    "final-readable-rehearsal.log": "cd32e5dd446019dc5054fd6b341473d1aaf292d443623d2ec9d68ac3aadd621d",
+    "responsive-capture.log": "8393bbf85060929b903d23fd1a525ea8e739d34ae530e7246f37b07921ab218d",
+    "frozen-jar-red.log": "00e684858a9b1bc49ebbdea5dd25005d37984e8c710db0702619e1ef554b5b96",
+    "transferred-package-tests.log": "18bf9421abd0c51351c258df7c2fa31b1577ba479551329a10f4c7a093fbb4fc"
+  }
+}

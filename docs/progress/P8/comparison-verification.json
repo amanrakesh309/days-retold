@@ -1,0 +1,46 @@
+{
+  "clips": [
+    {
+      "id": "comparison-local-samantha-en-plain-0",
+      "voiceId": "local-samantha-en",
+      "delivery": "plain",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "sampleRate": 22050,
+      "channels": 1,
+      "sampleWidth": 2,
+      "seconds": 1.8696598639455781,
+      "sha256": "b0f4e5d8cf56edafaa8598b05bfc438ed3bc0300ea92e437323871601c6102cc",
+      "approved": true
+    },
+    {
+      "id": "comparison-local-samantha-en-directed-0",
+      "voiceId": "local-samantha-en",
+      "delivery": "directed",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "sampleRate": 22050,
+      "channels": 1,
+      "sampleWidth": 2,
+      "seconds": 2.0519727891156463,
+      "sha256": "4961ee91cdcf7161a63c02f47481f44533bab513dc4ab56989ccf8d839ccf929",
+      "approved": true
+    },
+    {
+      "id": "comparison-local-daniel-en-directed-0",
+      "voiceId": "local-daniel-en",
+      "delivery": "directed",
+      "model": "macos-system-speech",
+      "provider": "fixture",
+      "sampleRate": 22050,
+      "channels": 1,
+      "sampleWidth": 2,
+      "seconds": 2.286213151927438,
+      "sha256": "f71064b2642c4b78ce4aa3b542702189a32310e9b7baaa403d2f321c7688be41",
+      "approved": true
+    }
+  ],
+  "newSynthesis": false,
+  "paidRequests": 0,
+  "audibleQualityIndependentlyHeardInP8": false
+}

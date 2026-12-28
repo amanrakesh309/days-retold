@@ -1,0 +1,12 @@
+{
+  "product": "Days Retold",
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "profile": "mock",
+  "fictionalOnly": true,
+  "paidProviderRequests": 0,
+  "proNarration": "disabled",
+  "liveHindiTitleQuality": "deferred; failed",
+  "freshTitleSceneTranslation": "deferred; not run",
+  "ledgerTouchedByP8": false,
+  "artifactPath": "runtime/p8-demo/twisted-diary.jar"
+}

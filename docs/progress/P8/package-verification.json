@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "archiveSha256": "1e6f844cd89d474be06fd8d72fb635b47fa62e8adc965eff6e06d759b4f77ccf",
+  "bytes": 41622004,
+  "members": 23,
+  "manifestHashesVerified": 22,
+  "exactAllowlist": true,
+  "zipCrc": true,
+  "compiledStaticFiles": 27,
+  "approvedSeparateLocalClips": 3,
+  "recordingStatus": "SILENT_FICTIONAL_REHEARSAL_NOT_A_LIVE_PROVIDER_DEMO",
+  "runtimeLedgerOrOperatorFilesIncluded": false,
+  "diaryOrRawProviderFilesIncluded": false,
+  "providerKeysRead": false,
+  "paidProviderRequests": 0,
+  "extractedJavaOnly": {
+    "pass": true,
+    "profile": "mock",
+    "port": 18259,
+    "environment": "empty except fixed PATH, temporary HOME/TMPDIR and LANG",
+    "checks": {
+      "health": true,
+      "keylessMockCapabilities": true,
+      "sampleDeepLinkShell": true,
+      "unknownApiSafeJson": true,
+      "noServerDatabaseCreated": true
+    },
+    "ownProcessStopped": true
+  },
+  "limits": [
+    "Allowlist/hash review of selected public material and compiled resources, not a claim of an exhaustive historical Git secret scan.",
+    "No audible quality, physical device, fresh live provider or hosted HTTPS verification."
+  ]
+}

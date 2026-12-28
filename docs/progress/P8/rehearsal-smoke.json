@@ -1,0 +1,117 @@
+{
+  "pass": true,
+  "failure": null,
+  "verificationOnly": true,
+  "fictionalOnly": true,
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "serverProfile": "mock",
+  "paidProviderRequests": 0,
+  "fixtureStoryRequests": 2,
+  "requests": [
+    {
+      "style": "fantasy",
+      "mode": "mock",
+      "provider": "fixture",
+      "excerptMatched": true
+    },
+    {
+      "style": "comedy",
+      "mode": "mock",
+      "provider": "fixture",
+      "excerptMatched": true
+    }
+  ],
+  "unexpectedWrites": [],
+  "externalRequests": [],
+  "browserErrors": [],
+  "initialChapterCount": 1,
+  "finalChapterCount": 2,
+  "acceptanceClicks": 1,
+  "originalsPreserved": true,
+  "unrelatedEntryPreserved": true,
+  "sampleBookPreserved": true,
+  "preparationFixtureStoryRequests": 1,
+  "physicalMicrophoneUsed": false,
+  "transcriptionClaim": "NONE; fictional text was typed",
+  "liveProviderClaim": "NONE; mock scenes and recorded local voices only",
+  "playback": [
+    {
+      "arm": "A",
+      "voiceId": "local-samantha-en",
+      "delivery": "plain",
+      "provider": "fixture",
+      "model": "macos-system-speech",
+      "textUnchanged": true,
+      "playbackTimeAdvanced": true,
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 233,
+      "providerColdLatencyMs": null
+    },
+    {
+      "arm": "B",
+      "voiceId": "local-samantha-en",
+      "delivery": "directed",
+      "provider": "fixture",
+      "model": "macos-system-speech",
+      "textUnchanged": true,
+      "playbackTimeAdvanced": true,
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 379,
+      "providerColdLatencyMs": null
+    },
+    {
+      "arm": "C",
+      "voiceId": "local-daniel-en",
+      "delivery": "directed",
+      "provider": "fixture",
+      "model": "macos-system-speech",
+      "textUnchanged": true,
+      "playbackTimeAdvanced": true,
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 347,
+      "providerColdLatencyMs": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "01-saved-sample",
+      "elapsedSeconds": 0.14
+    },
+    {
+      "name": "02-established-book",
+      "elapsedSeconds": 0.23
+    },
+    {
+      "name": "03-saved-original",
+      "elapsedSeconds": 0.38
+    },
+    {
+      "name": "04-sharing-review",
+      "elapsedSeconds": 0.48
+    },
+    {
+      "name": "05-unaccepted-callback",
+      "elapsedSeconds": 0.57
+    },
+    {
+      "name": "06-recorded-local-voices",
+      "elapsedSeconds": 17.32
+    },
+    {
+      "name": "07-standalone-comedy",
+      "elapsedSeconds": 17.51
+    },
+    {
+      "name": "08-memory-review",
+      "elapsedSeconds": 17.62
+    },
+    {
+      "name": "09-two-chapters",
+      "elapsedSeconds": 17.74
+    },
+    {
+      "name": "10-original-preserved",
+      "elapsedSeconds": 17.88
+    }
+  ]
+}

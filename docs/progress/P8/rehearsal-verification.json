@@ -1,0 +1,125 @@
+{
+  "pass": true,
+  "failure": null,
+  "verificationOnly": false,
+  "fictionalOnly": true,
+  "artifactSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "serverProfile": "mock",
+  "paidProviderRequests": 0,
+  "fixtureStoryRequests": 2,
+  "requests": [
+    {
+      "style": "fantasy",
+      "mode": "mock",
+      "provider": "fixture",
+      "excerptMatched": true
+    },
+    {
+      "style": "comedy",
+      "mode": "mock",
+      "provider": "fixture",
+      "excerptMatched": true
+    }
+  ],
+  "unexpectedWrites": [],
+  "externalRequests": [],
+  "browserErrors": [],
+  "initialChapterCount": 1,
+  "finalChapterCount": 2,
+  "acceptanceClicks": 1,
+  "originalsPreserved": true,
+  "unrelatedEntryPreserved": true,
+  "sampleBookPreserved": true,
+  "preparationFixtureStoryRequests": 1,
+  "physicalMicrophoneUsed": false,
+  "transcriptionClaim": "NONE; fictional text was typed",
+  "liveProviderClaim": "NONE; mock scenes and recorded local voices only",
+  "playback": [
+    {
+      "arm": "A",
+      "voiceId": "local-samantha-en",
+      "delivery": "plain",
+      "provider": "fixture",
+      "model": "macos-system-speech",
+      "textUnchanged": true,
+      "playbackTimeAdvanced": true,
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 232,
+      "providerColdLatencyMs": null
+    },
+    {
+      "arm": "B",
+      "voiceId": "local-samantha-en",
+      "delivery": "directed",
+      "provider": "fixture",
+      "model": "macos-system-speech",
+      "textUnchanged": true,
+      "playbackTimeAdvanced": true,
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 369,
+      "providerColdLatencyMs": null
+    },
+    {
+      "arm": "C",
+      "voiceId": "local-daniel-en",
+      "delivery": "directed",
+      "provider": "fixture",
+      "model": "macos-system-speech",
+      "textUnchanged": true,
+      "playbackTimeAdvanced": true,
+      "wholePassageCompleted": true,
+      "browserLoadToPlayingMs": 337,
+      "providerColdLatencyMs": null
+    }
+  ],
+  "stages": [
+    {
+      "name": "01-saved-sample",
+      "elapsedSeconds": 0.14
+    },
+    {
+      "name": "02-established-book",
+      "elapsedSeconds": 6.1
+    },
+    {
+      "name": "03-saved-original",
+      "elapsedSeconds": 19.09
+    },
+    {
+      "name": "04-sharing-review",
+      "elapsedSeconds": 23.15
+    },
+    {
+      "name": "05-unaccepted-callback",
+      "elapsedSeconds": 30.11
+    },
+    {
+      "name": "06-recorded-local-voices",
+      "elapsedSeconds": 66.69
+    },
+    {
+      "name": "07-standalone-comedy",
+      "elapsedSeconds": 66.86
+    },
+    {
+      "name": "08-memory-review",
+      "elapsedSeconds": 80.1
+    },
+    {
+      "name": "09-two-chapters",
+      "elapsedSeconds": 84.15
+    },
+    {
+      "name": "10-original-preserved",
+      "elapsedSeconds": 86.1
+    }
+  ],
+  "videoFile": "runtime/p8-demo/Days-Retold-P8-rehearsal.webm",
+  "videoSha256": "3fd819906e251c877d8c5eda24008f88d454aa209c794ad47a5d32ffd3f5d4e6",
+  "durationSeconds": 89.96000000000001,
+  "width": 1280,
+  "height": 900,
+  "codec": "vp9",
+  "hasAudio": false,
+  "audioDisclosure": "Silent UI recording. Approved recorded local A/B/C WAV files are supplied separately."
+}

@@ -1,0 +1,68 @@
+{
+  "phase": "P8",
+  "paidProviderRequests": 0,
+  "sarvamCreditsUsed": 0,
+  "realKeysRead": false,
+  "operatorPasswordRead": false,
+  "ledger": {
+    "sequence": 45,
+    "reservedSubunits": 12917987,
+    "operations": 20,
+    "stopped": false,
+    "reason": "NONE"
+  },
+  "ledgerAnchorSha256Unchanged": true,
+  "reservationDelta": 0,
+  "operationDelta": 0,
+  "sequenceDelta": 0,
+  "allReservationsRetained": true,
+  "unusedTranslationScope": {
+    "cancelledBeforeLaunch": true,
+    "grantIssued": false,
+    "keyEntered": false,
+    "restartCheck": "READER_LIVE_SCOPE_USED_NO_RESTART",
+    "anchorUnchangedAfterCheck": true
+  },
+  "otherThread": {
+    "protectedDocumentsUnchanged": {
+      "docs/Twisted-Diary-Plan.md": true,
+      "docs/progress/Repository-rules.md": true,
+      "docs/Hackathon-Checklist.md": true,
+      "docs/Hackathon-Posts.md": true,
+      "docs/progress/checkpoint-3/Submission-draft.md": true,
+      "docs/progress/checkpoint-3/recording-verification.json": true
+    },
+    "applicationFilesIdenticalToIsolatedCandidate": 263,
+    "applicationSourceWrittenByP8": false,
+    "sharedBuildOutputWritten": false,
+    "otherServersStoppedOrRestarted": false,
+    "existingBrowserProfileOrTabsModified": false,
+    "gitIndexBranchOrCommitsWritten": false
+  },
+  "transferredPaths": [
+    "README.md",
+    "docs/progress/P8",
+    "docs/progress/P8-report.md",
+    "runtime/p8-demo",
+    "tools/package-p8.py",
+    "tools/package-p8.test.py",
+    "tools/rehearse-p8.mjs",
+    "tools/capture-p8.mjs"
+  ],
+  "readmeBeforeHashGuardMatched": true,
+  "mainPackagingTestsPass": 10,
+  "mainRebuiltArchiveHashMatches": true,
+  "mockReview": {
+    "url": "http://127.0.0.1:18257",
+    "profile": "mock",
+    "health": true,
+    "capabilities": true,
+    "paidNarrationAvailable": false,
+    "ownProcessLeftRunning": true
+  },
+  "publishedPushedSubmittedOrMessaged": false,
+  "limits": [
+    "Other-thread protection compares named protected documents and 263 application/dependency/fixture files; it does not freeze unrelated ongoing work.",
+    "Ledger amounts are retained application reservations, not independently verified provider debits."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "product": "Days Retold",
+  "scope": "P8 fictional offline demonstration",
+  "demoProfile": "mock",
+  "demoPaidProviderRequests": 0,
+  "story": {
+    "configuredModel": "sarvam-105b",
+    "historicalLiveOperations": "observed",
+    "latestHindiRequestFormat": "accepted; HTTP 400 did not recur",
+    "latestHindiTitleQuality": "failed STORY_LANGUAGE_MISMATCH; deferred"
+  },
+  "transcription": {
+    "configuredModel": "saaras:v4",
+    "historicalLiveOperation": "observed",
+    "controlledFidelity": "unverified"
+  },
+  "translation": {
+    "configuredModel": "mayura:v1",
+    "historicalSceneTranslation": "observed on an older scope",
+    "freshTitleSceneTranslation": "not run; deferred",
+    "exactFreshBlueDoorPreservation": "unverified"
+  },
+  "narration": {
+    "paidAvailable": false,
+    "proAccessPriceVoices": "unconfirmed",
+    "sampleProvider": "fixture",
+    "sampleModel": "macos-system-speech",
+    "sampleEnglishVoices": [
+      "local-samantha-en",
+      "local-daniel-en"
+    ],
+    "sampleHindiVoice": "local-lekha-hi",
+    "samplePlayback": "approved saved matching recordings; no new synthesis"
+  },
+  "originals": "browser owned; never replaced by a provider result",
+  "otherThread": "documents and servers left untouched",
+  "publicRelease": "not performed"
+}
