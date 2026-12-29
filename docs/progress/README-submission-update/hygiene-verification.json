@@ -1,0 +1,8 @@
+{
+  "scope": "Recognisable credential patterns in current public text, all main-reachable public text blobs and first-party packaged classes/resources; ignored real-key/runtime files not read. Binary media and nested third-party JARs are outside this scan; not a complete security certification.",
+  "sourceTextFiles": 937,
+  "mainHistoryBlobs": 1676,
+  "mainHistoryTextBlobs": 1276,
+  "packagedFirstPartyEntries": 149,
+  "findings": []
+}
