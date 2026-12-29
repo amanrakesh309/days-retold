@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "artifactSha256": "1ded518f6380f7379db8aa6b41d7afd3c2b009108780651a2728a104bbc34201",
+  "checks": [
+    {
+      "asset": "botanical-vases.png",
+      "bytes": 287189,
+      "packagedUrl": "/assets/botanical-vases-D4HQwATK.png",
+      "httpStatus": 200,
+      "unchangedBytes": true
+    },
+    {
+      "asset": "lakeside-tree.png",
+      "bytes": 792882,
+      "packagedUrl": "/assets/lakeside-tree-CpgE96t1.png",
+      "httpStatus": 200,
+      "unchangedBytes": true
+    },
+    {
+      "asset": "misty-hills.png",
+      "bytes": 346484,
+      "packagedUrl": "/assets/misty-hills-idR6wJws.png",
+      "httpStatus": 200,
+      "unchangedBytes": true
+    }
+  ],
+  "scope": "Final packaged mock JAR on loopback. Only static artwork was requested; no AI or OAuth request."
+}

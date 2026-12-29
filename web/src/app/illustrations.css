@@ -1,0 +1,30 @@
+/* Supplied artwork lives in the paper's background, below every interactive surface. */
+.journal > main[data-page-art] {
+  --page-art: url('../assets/ambient/misty-hills.png');
+  --page-art-width: min(86%, 740px);
+  --page-art-position: right bottom;
+  --page-art-wash: linear-gradient(to bottom, var(--paper) 2%, color-mix(in srgb, var(--paper) 96%, transparent) 28%, color-mix(in srgb, var(--paper) 85%, transparent) 100%);
+  background-image: linear-gradient(to right, var(--paper), transparent 28%), var(--page-art-wash), var(--page-art);
+  background-repeat: no-repeat;
+  background-size: var(--page-art-width) 100%, 100% 100%, var(--page-art-width) auto;
+  background-position: var(--page-art-position), center, var(--page-art-position);
+  background-blend-mode: normal, normal, multiply;
+}
+.journal > main[data-page-art='botanical'] {
+  --page-art: url('../assets/ambient/botanical-vases.png');
+  --page-art-width: min(66%, 460px);
+}
+.journal > main[data-page-art='shore'] {
+  --page-art: url('../assets/ambient/lakeside-tree.png');
+  --page-art-width: min(72%, 480px);
+}
+@media (max-width: 600px) {
+  .journal > main[data-page-art] {
+    --page-art-width: 100%;
+    --page-art-wash: linear-gradient(to bottom, var(--paper), color-mix(in srgb, var(--paper) 92%, transparent));
+  }
+  .journal > main[data-page-art='botanical'] { --page-art-width: 88%; }
+}
+@media (forced-colors: active) {
+  .journal > main[data-page-art] { background-image: none; }
+}

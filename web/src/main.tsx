@@ -16,3 +16,4 @@ import './app/workspace.css';
 import './app/paper.css';
 
 import './app/writing-flow.css';
+import './app/illustrations.css';

@@ -24,3 +24,143 @@ body:has(.auth-paper) { min-width: 0; }
 .privacy-content h2 { font-size: 26px; line-height: 1.35; }
 .privacy-content > .field-help { font: 13px/1.7 var(--sans); color: var(--muted); }
 @media (max-width: 600px) { .auth-paper { width: calc(100% - 20px); margin: 10px auto; }.auth-masthead { padding: 18px 20px; }.auth-masthead .brand-type { font-size: 22px; }.auth-content { padding: 28px 22px; } }
+
+/* A quiet illustrated entrance, with one clear card for both account methods. */
+.auth-entry {
+  width: min(calc(100% - 40px), 1320px);
+  min-height: calc(100svh - 40px);
+  margin: 20px auto;
+  border-color: var(--rule);
+  background: var(--paper);
+  box-shadow: 0 8px 44px #51482c08;
+}
+.auth-entry .auth-masthead { padding: 20px 36px; border-bottom: 1px solid #e0ddce80; }
+.auth-entry .auth-masthead > .text-link { font-size: 13px; }
+.auth-entry .auth-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 146px);
+  margin: 0;
+  padding: 44px 24px 28px;
+}
+.auth-illustration {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  mix-blend-mode: multiply;
+}
+.auth-illustration--shore {
+  left: 0;
+  bottom: 0;
+  width: min(42%, 480px);
+  height: min(84%, 720px);
+  opacity: .27;
+  background-image: url('../assets/ambient/lakeside-tree.png');
+  background-position: left bottom;
+  mask-image: linear-gradient(to right, #000 42%, transparent), linear-gradient(to top, #000 54%, transparent 95%);
+  mask-composite: intersect;
+}
+.auth-illustration--botanical {
+  right: 0;
+  bottom: 36px;
+  width: min(38%, 410px);
+  height: min(76%, 620px);
+  opacity: .15;
+  background-image: url('../assets/ambient/botanical-vases.png');
+  background-position: right bottom;
+  mask-image: linear-gradient(to left, #000 44%, transparent), linear-gradient(to top, #000 65%, transparent);
+  mask-composite: intersect;
+}
+.auth-card {
+  width: min(100%, 450px);
+  padding: 32px 36px;
+  border: 1px solid #e4e1d5;
+  border-radius: 16px;
+  background: #fffef9;
+  box-shadow: 0 16px 48px #51482c0b, 0 2px 8px #51482c04;
+}
+.auth-card-heading { text-align: center; }
+.auth-card-heading > .eyebrow { margin-bottom: 12px; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
+.auth-entry .auth-card-heading h1 { margin-bottom: 12px; font-size: clamp(32px, 4vw, 39px); line-height: 1.12; }
+.auth-card-heading .intro { max-width: 32ch; margin-inline: auto; font-size: 14px; line-height: 1.65; }
+.auth-entry .auth-form-area { margin-top: 26px; }
+.auth-entry .auth-form-area > [role='status'], .auth-entry .auth-form-area > [role='alert'] { margin-bottom: 16px; font: 13px/1.65 var(--sans); }
+.auth-entry .auth-form-area input {
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #dcd9cd;
+  border-radius: 7px;
+  background: #fffefb;
+  font: 400 16px/1.5 var(--sans);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.auth-entry .auth-form-area input:hover:not(:disabled) { border-color: #b7b297; }
+.auth-entry .auth-form-area input:focus-visible { border-color: #767a55; background: #fff; }
+.auth-entry .field-label { margin-bottom: 8px; font: 500 14px/1.5 var(--sans); }
+.auth-entry .auth-form-area .field-label:not(:first-child) { margin-top: 18px; }
+.auth-entry .auth-form-area .field-help { font-size: 12px; }
+.auth-entry .auth-google, .auth-entry .auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 49px;
+  padding: 11px 16px;
+  border-radius: 7px;
+  font: 500 15px/1.5 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.auth-entry .auth-google { border: 1px solid #dcd9cd; background: #fffefb; color: var(--ink); }
+.auth-entry .auth-google > svg { flex: none; }
+.auth-entry .auth-google:hover { border-color: #a9ac8d; background: #f7f7ef; }
+.auth-entry .auth-google-help { text-align: center; }
+.auth-entry .auth-submit { margin-top: 22px; border-color: var(--midnight); background: var(--midnight); color: #fffef5; }
+.auth-entry .auth-submit::after { display: none; }
+.auth-entry .auth-submit:hover:not(:disabled) { border-color: #50553c; background: #50553c; color: #fffef5; }
+.auth-entry .auth-divider { gap: 12px; margin: 22px 0; font-size: 11px; }
+.auth-entry .auth-divider > span { text-align: center; }
+.auth-entry .auth-divider::before, .auth-entry .auth-divider::after { min-width: 12px; }
+.auth-entry .auth-switch { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--rule); font: 13px/1.7 var(--sans); }
+.auth-entry .auth-switch > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.auth-entry .auth-privacy { max-width: 450px; margin-top: 22px; padding: 0 8px; border: 0; font: 12px/1.75 var(--sans); text-align: center; }
+.auth-entry .auth-privacy > .text-link { margin-top: 3px; font-size: 12px; }
+@media (max-width: 900px) {
+  .auth-illustration--shore { width: 48%; opacity: .17; }
+  .auth-illustration--botanical { width: 46%; opacity: .1; }
+}
+@media (max-width: 600px) {
+  .auth-entry { width: 100%; min-height: 100svh; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .auth-entry .auth-masthead { padding: 16px max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left)); gap: 12px; }
+  .auth-entry .auth-stage { min-height: calc(100svh - 96px); padding: 26px 16px max(24px, env(safe-area-inset-bottom)); }
+  .auth-entry .auth-card { padding: 28px 24px 22px; border-radius: 12px; }
+  .auth-entry .auth-card-heading h1 { font-size: 33px; }
+  .auth-entry .auth-card-heading .intro { font-size: 13px; }
+  .auth-entry .auth-privacy { padding-inline: 12px; }
+  .auth-illustration--shore { width: 75%; height: 520px; opacity: .1; }
+  .auth-illustration--botanical { display: none; }
+}
+@media (max-width: 350px) {
+  .auth-entry .auth-masthead { padding-inline: 16px; gap: 4px; }
+  .auth-entry .auth-masthead .brand-type { font-size: 21px; }
+  .auth-entry .auth-masthead > .text-link { font-size: 12px; }
+  .auth-entry .auth-stage { padding-inline: 12px; }
+  .auth-entry .auth-card { padding-inline: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-entry .auth-form-area input { transition: none; }
+}
+@media (forced-colors: active) {
+  .auth-illustration { display: none; }
+  .auth-entry .auth-card { border-color: CanvasText; background: Canvas; box-shadow: none; }
+  .auth-entry .auth-google, .auth-entry .auth-submit { color: ButtonText; background: ButtonFace; border-color: ButtonText; }
+}

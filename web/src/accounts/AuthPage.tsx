@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrandMark } from '../components/BrandMark';
+import { GoogleMark } from '../components/GoogleMark';
 import { useWriter } from './WriterContext';
 import './auth.css';
 
@@ -31,17 +32,24 @@ export function AuthPage({ registration = false }: { registration?: boolean }) {
     finally { setBusy(false); }
   }
   const disabled = busy || status !== 'ready' || registration && !session?.registrationAvailable;
-  return <div className="auth-paper">
+  return <div className={`auth-paper auth-entry${registration ? ' auth-entry--registration' : ''}`}>
     <a className="skip-link" href="#auth-main">Skip to page</a>
     <header className="auth-masthead"><Link className="brand" to="/" aria-label="Days Retold home"><BrandMark/><span className="brand-type"><span>Days Retold</span><span className="brand-tagline">Your days, another way.</span></span></Link><Link className="text-link" to="/sample">Read the sample</Link></header>
-    <main id="auth-main" className="auth-content">
-      <p className="eyebrow">A PLACE FOR YOUR DAYS</p>
-      <h1>{registration ? 'Create your account' : 'Sign in to Days Retold'}</h1>
-      <p className="intro">{registration ? 'Keep an everyday memory. Find another way to tell it.' : 'Return to your diary and the book you’re making.'}</p>
-      <div className="auth-form-area">
+    <main id="auth-main" className="auth-content auth-stage" tabIndex={-1}>
+      <div className="auth-illustration auth-illustration--shore" aria-hidden="true"/>
+      <div className="auth-illustration auth-illustration--botanical" aria-hidden="true"/>
+      <section className="auth-card" aria-labelledby="auth-title">
+        <header className="auth-card-heading">
+          <p className="eyebrow">A PLACE FOR YOUR DAYS</p>
+          <h1 id="auth-title">{registration ? 'Create your account' : 'Sign in to Days Retold'}</h1>
+          <p className="intro">{registration ? 'Keep an everyday memory. Find another way to tell it.' : 'Return to your diary and the book you’re making.'}</p>
+        </header>
+        <div className="auth-form-area">
         {status === 'loading' && <p role="status">Checking sign-in…</p>}
         {status === 'unavailable' && <p role="alert">Sign-in is unavailable. <button className="quiet-button" onClick={() => void refresh().catch(() => {})}>Try again</button></p>}
         {registration && session && !session.registrationAvailable && <p role="alert">Registration is closed on this installation. You can still sign in to an existing account.</p>}
+        {session?.googleAvailable ? <a className="button button--secondary auth-google" href="/oauth2/authorization/google"><GoogleMark/>Continue with Google</a> : <><button className="button button--secondary auth-google" disabled><GoogleMark/>Continue with Google</button><p className="field-help auth-google-help">{status === 'ready' ? 'Google sign-in is not configured on this installation.' : 'Google availability will be checked with the sign-in service.'}</p></>}
+        <div className="auth-divider"><span>{registration ? 'or choose a username' : 'or use your username'}</span></div>
         <form onSubmit={event => void submit(event)}>
           {registration && <><label className="field-label" htmlFor="writer-display-name">Your name</label><input id="writer-display-name" name="displayName" autoComplete="name" maxLength={80} value={displayName} onChange={event => setDisplayName(event.target.value)} disabled={disabled}/></>}
           <label className="field-label" htmlFor="writer-username">Username</label>
@@ -53,11 +61,10 @@ export function AuthPage({ registration = false }: { registration?: boolean }) {
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button auth-submit" type="submit" disabled={disabled}>{busy ? (registration ? 'Creating account…' : 'Signing in…') : (registration ? 'Create account' : 'Sign in')}</button>
         </form>
-        <div className="auth-divider"><span>or</span></div>
-        {session?.googleAvailable ? <a className="button button--secondary auth-google" href="/oauth2/authorization/google">Continue with Google</a> : <><button className="button button--secondary auth-google" disabled>Continue with Google</button><p className="field-help">{status === 'ready' ? 'Google sign-in is not configured on this installation.' : 'Google availability will be checked with the sign-in service.'}</p></>}
         <p className="auth-switch">{registration ? 'Already have an account?' : 'New to Days Retold?'} <Link to={`${registration ? '/login' : '/register'}?returnTo=${encodeURIComponent(returnTo)}`}>{registration ? 'Sign in' : 'Create an account'}</Link></p>
-      </div>
-      <aside className="auth-privacy"><p>Your writing and recordings stay in this browser. Your account keeps your sign-in details; it does not sync or back up your diary.</p><p>Use your own browser profile on a shared device. Sign-in does not encrypt local files.</p><Link className="text-link" to="/privacy">Privacy and account data</Link></aside>
+        </div>
+      </section>
+      <aside className="auth-privacy"><p>Your writing and recordings stay in this browser. Sign-in does not sync, back up or encrypt your diary. Use your own browser profile on shared devices.</p><Link className="text-link" to="/privacy">Privacy and account data</Link></aside>
     </main>
   </div>;
 }

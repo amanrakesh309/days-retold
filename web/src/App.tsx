@@ -73,6 +73,7 @@ function DiaryShell() {
   const sample = pathname === '/sample';
   const storyReader = pathname === '/diary' && new URLSearchParams(search).get('view') === 'story' && new URLSearchParams(search).get('style') !== 'comedy';
   const bookReader=pathname==='/book' && new URLSearchParams(search).has('chapter');
+  const pageArt: Record<string, string> = { '/': 'mist', '/home': 'mist', '/today': 'botanical', '/diary': 'mist', '/files': 'shore', '/book': 'mist', '/settings': 'botanical' };
   return <>
     <ActionHints/>
     <a className="skip-link" href="#main">{t("Skip to page")}</a>
@@ -84,7 +85,7 @@ function DiaryShell() {
       <Navigation publicPage={publicPage}/>
       <div className="masthead-settings"><InterfaceSelector/>{publicPage && !writer?.session?.account ? <Link className="public-signin text-link" to="/login">{t('Sign in')}</Link> : <AccountMenu/>}</div>
       <WorkspaceControls placement="banner"/>
-      <main id="main" ref={content} tabIndex={-1}>
+      <main id="main" ref={content} tabIndex={-1} data-page-art={sample || storyReader || bookReader ? undefined : pageArt[pathname]}>
         <RecoveredWordsNotice/>
         {connectionNotice && <p className="connection-note">{t("Service details are unavailable. Your diary stays local; no processing will be sent.")}</p>}
         {loading ? <div className="page-content opening-page"><p role="status">{t("Opening your diary…")}</p></div> : <PreviewDiaryGate enabled={!publicPage && pathname !== '/operator'}><Routes>
