@@ -1,25 +1,25 @@
 # Days Retold · final submission readiness
 
-Updated on **29 December 2026 IST** after writer accounts, Google verification and final-demo publication. Personal diaries require username/password or configured Google sign-in; the fictional sample remains public. [Implementation and current verification](Writer-Accounts.md), [Google setup](../Writer-Accounts.md), [published demo](Final-Demo-Publication.md). The initial assessment below used the owner's announcement, the final form and an anonymous repository check; this is not a final submission receipt.
+**Final submission acknowledged on 29 December 2026 IST: Solo · Open Initiative.** The form displayed **Form submitted** after one Submit action, observed by **23:59:10.869 IST**, before its displayed midnight cutoff. The [submission record](Final-Submission.md) distinguishes this observation from an exact server timestamp and records the links and limitations entered. Contact details and the private confirmation image are omitted from this repository.
 
-**Deadline:** submit before **29 December, 23:59 IST**, following the owner's latest organiser email. The [live final form](https://tally.so/r/GeLR4p) displays **30 December, 12:00 AM IST**, the same midnight boundary. Use the earlier email time as the deadline. The leaderboard wall and daily checkpoints are separate from this final submission.
+The organiser's December 29 announcement used an **11:59 PM IST** deadline; the [live final form](https://tally.so/r/GeLR4p) and [official FAQ](https://www.sarvam.ai/year-end-hackathon/faq) show the midnight boundary after December 29. The final-day announcement and reminder link that form. No second submission was made. Leaderboard updates, TTS feedback and checkpoint bonuses have separate status.
 
 ## Requirement status
 
-| Requirement | Current evidence | Still needed |
-|---|---|---|
-| Project identity and explanation | **Days Retold — Your days, another way.** Browser-owned diary, reviewed fantasy or voluntary dry comedy, and accepted fantasy chapters form a continuing book. | Final short description matching the submitted build. |
-| Core product | Writer-account candidate passed 268 backend tests, 426 frontend tests, 150 Chromium cases, 13 packaged scenarios, six admission negatives and two packaged account scenarios. Real local Google login/logout/repeat sign-in and normal password login with Google configured are verified. Regular writers no longer see operator sign-in; spending controls remain separate. [Current verification](Google-Sign-In.md). | Match the final recorded demonstration to this candidate. Hosted Google sign-in remains untested. Offline checks do not establish fresh live-model quality. |
-| At least one Sarvam product/model | Existing live records cover **Sarvam 105B**, **Saaras v4**, and **Mayura v1**. This provides evidence of actual use beyond mock adapters. | Show and describe the particular working Sarvam path accurately. Historical successful use does not establish that every current language or operation passes. |
-| Track | **Open Initiative** is the practical recommendation and matches Checkpoints 2–4. | Final owner selection. Original Beta Testers ambitions remain unsupported by live Pro evidence. |
-| Team | Prior checkpoint identity is available for use privately in the form. The first page asks full name, email, and Solo/Team. | Confirm Solo, or include every member's name/email and have only the team leader submit once. No contact details are recorded here. |
-| Public GitHub repository | [Current main](https://github.com/amanrakesh309/days-retold/tree/main) includes writer accounts and Google sign-in. The filmed application source is `2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52`; the final demo tag identifies it. | Use main and the exact submitted commit. The earlier P6-only default-branch observation is historical. |
-| README | Refreshed for the current app, setup/API/privacy, actual integrations, verification limits and the public final demo and captions. | The documentation commit does not complete the final submission. |
-| Demo video | [Published final demo](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29): **2:00 / 1080p**, conversational AI narration, captions, native login, fictional memory, saved Sarvam replay, one accepted chapter and the unchanged original. Signed-out release access and anonymous MP4/SRT downloads passed; both files match local SHA-256 values. [Publication record](Final-Demo-Publication.md). | Full audible pronunciation/playback review is not established by the technical access checks. Recheck the submitted links and complete the final form separately. |
-| Live link | No verified deployed public application URL is recorded. Vercel preparation remains marked pending deployment. | Optional. If supplied, check stable HTTPS and anonymous access; provide a test account only if the submitted experience needs login. A localhost URL cannot serve as a judge's live link. A restricted sample must be labelled as such. |
-| No keys/passwords in code | The final selected source/docs, main-reachable text history and unchanged first-party JAR passed recognizable credential-pattern checks. Ignored private credentials/runtime files remain excluded. [Scope](Final-Demo-Publication.md). | These checks do not certify every possible secret. Keep real keys, operator passwords, ledgers and private writing outside the package. |
-| Checkpoint 5 | No checkpoint link, completed record or receipt has been supplied or found. P5 development/book-memory completion is a different milestone. | Inspect the actual Checkpoint 5 instructions/record when available and preserve its acknowledgement; do not infer it from Checkpoints 1–4 or the final form. |
-| Private-window access | Earlier repository checks used Incognito. The final demo release opened signed out of GitHub; anonymous MP4 and caption downloads returned HTTP 200 and matched local hashes. | Recheck the submitted source/video links and any optional deployment before submitting; complete audible playback review is separate from these access checks. |
+| Requirement | Submitted evidence / current state | Remaining limit |
+| --- | --- | --- |
+| Project and explanation | **Days Retold — Your days, another way.** The form describes browser-owned writing, reviewed fantasy/comedy, explicit chapter acceptance and preserved originals. | Organiser judging is pending. |
+| Core product | Recorded candidate checks: 268 backend tests, 426 frontend tests, 150 Chromium cases, packaged security/account checks and the production build. Local Google and password flows are verified. [Evidence](Google-Sign-In.md). | These tests were not rerun for this documentation-only follow-up. Hosted account/provider paths were not verified during submission. |
+| Sarvam usage | Recorded live **105B, Saaras v4 and Mayura v1** use was identified. Video's saved 105B replay and separate Sound voiceover are disclosed. | Hindi meaning/quality limits, unverified live Flash narration and disabled Pro were disclosed. |
+| Track / team | Owner explicitly selected **Solo · Open Initiative**; registered identity was entered privately. | No team member or contact data is published here. |
+| Public source | Submitted public main with commit `129ffd2aeb09d2417369809e9188cc9bbbde3e98` identified in the notes. Filmed application source is `2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52`. | Subsequent documentation records the receipt without replacing the filmed application. |
+| README | Current setup, accounts, provider evidence, privacy, limits, final video and captions are documented. | The README now links the actual submission record. |
+| Demo | [Public 2:00 / 1080p video](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29). Signed-out release access and anonymous MP4/SRT downloads passed, with matching hashes. [Evidence](Final-Demo-Publication.md). | Complete audible pronunciation/playback review is not established by technical checks. |
+| Live link | [days-retold.vercel.app](https://days-retold.vercel.app) was supplied. Public landing and fictional sample chapters were observed before submission. | Hosted registration/login, Google callback, paid providers and audible sample playback were not verified during submission. The form supplies local setup/self-registration and these limits. |
+| Credential hygiene | Previously selected source/docs, main-reachable text history and unchanged first-party JAR passed recognizable credential-pattern checks. [Scope](Final-Demo-Publication.md). | Ignored private/runtime data, binary media and nested third-party JARs are outside that scan. |
+| Final receipt | **Form submitted / Your project is in.** observed by `2026-12-29T18:29:10.869Z`; one final Submit action. | No receipt ID, organiser approval or points award was supplied. |
+| Checkpoint 5 | The inspected December 29 organiser announcement directs builders to the final form and lists no separate Checkpoint 5 form. | No separate checkpoint acknowledgement or bonus is confirmed. P5 development completion is unrelated. |
+| TTS feedback | Final form answered **No** and was accepted. Separate saved feedback draft was inspected without changes. | Genuine voice ID, exact issue/audio evidence and complete explanations are still needed for that feedback. |
 
 ## Material product limitations
 
@@ -28,17 +28,11 @@ Updated on **29 December 2026 IST** after writer accounts, Google verification a
 - **Bulbul v4 Pro remains disabled**. Saved Samantha/Daniel/Lekha clips are macOS system speech and cannot establish Sarvam narration or Beta Testers eligibility.
 - These limits must shape the video, README and product selection. An English story demonstration with accurately labelled genuine saved/live Sarvam output can explain the core product without claiming unverified Hindi or narration quality. Saved results must be labelled as saved; fixtures must be labelled as examples.
 
-## Finish in this order
+## Completion and follow-up
 
-1. **Freeze and verify one final version.** Coordinate with the active source work; run the combined build, appropriate frontend/server tests, packaged route/profile/security checks, and the complete fictional demo journey. Preserve all existing work and spending state. Match the demo build and source commit.
-2. **Use the published final video.** It shows fictional memory saving, excerpt review, a labelled saved Sarvam result, one accepted chapter and the unchanged original. Preserve its saved-result, fixture and separate AI-voiceover disclosures when sharing.
-3. **Publish the final source and README after review.** Include what it does, how a judge can run it, the Sarvam products actually used, clear sample/live labels, limitations and the final demo URL. Make `main` or a clearly identified submitted branch/commit represent that version. Do the final secret/history check before publishing.
-4. **Check the links privately.** Open source, video, optional app and attachment links without the owner's login. Verify actual playback and any necessary test account. Fix access before sending the form. A stable public deployment is optional and should not consume the time needed for source/video completion.
-5. **Submit once through the final Tally form and keep the receipt.** Enter the registered identity, complete Solo/Team details, Days Retold, chosen track, accurate product description, actual Sarvam usage, repo, video and optional live URL as requested on the form. Preserve its final acknowledgement. Do not wait for leaderboard points to settle.
+The final source, public video and authorised final form submission are complete. Preserve the saved acknowledgement and avoid a duplicate entry. Keep the submitted source and filmed version identifiable while later work continues.
 
-Example project description:
-
-> Days Retold is a personal diary that turns a writer-reviewed memory into continuing fantasy or voluntary dry comedy, while keeping the original words separate and letting the writer choose which chapters their book remembers.
+The remaining event-related uncertainties are organiser review/points, any separately announced Checkpoint 5 bonus, and the incomplete latest-TTS feedback. The [submission report](Final-Submission.md) records the actual announcement review and why the feedback was not invented. No further paid test, social post or form submission was made during this follow-up.
 
 ## Initial assessment observations — historical
 

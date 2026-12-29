@@ -1,0 +1,42 @@
+{
+  "form": "https://tally.so/r/GeLR4p",
+  "project": "Days Retold",
+  "team": "Solo",
+  "track": "Open Initiative",
+  "status": "Form submitted",
+  "acknowledgement": "Your project is in.",
+  "observedByUTC": "2026-12-29T18:29:10.869Z",
+  "observationIsServerTimestamp": false,
+  "submitClicks": 1,
+  "receiptIdSupplied": false,
+  "repo": "https://github.com/amanrakesh309/days-retold",
+  "repoCommitAtSubmission": "129ffd2aeb09d2417369809e9188cc9bbbde3e98",
+  "filmedApplicationSource": "2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52",
+  "video": "https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4",
+  "liveUrl": "https://days-retold.vercel.app",
+  "publicLandingAndFictionalSampleObserved": true,
+  "hostedAccountOrProviderPathsVerified": false,
+  "fullAudiblePlaybackReviewVerified": false,
+  "ttsFeedbackAnswer": "No",
+  "ttsFeedbackSubmitted": false,
+  "checkpoint5": {
+    "organiserAnnouncementsInspected": "https://discord.com/channels/1273898584864985098/1273898584864985101",
+    "finalDayPostDisplayed": "29 December 2026 at 12:04 PM IST",
+    "separateFormFoundInInspectedAnnouncements": false,
+    "separateReceiptRecorded": false,
+    "bonusConfirmed": false
+  },
+  "organiserReviewConfirmed": false,
+  "contactDetailsIncluded": false,
+  "applicationCodeChanged": false,
+  "newPaidProviderRequests": 0,
+  "documentationChecks": {
+    "localMarkdownTargets": 30,
+    "publicTextFilesScanned": 4,
+    "receiptFieldsMatched": 10,
+    "trailingWhitespace": false,
+    "credentialPatternFindings": 0,
+    "privateContactFindings": 0,
+    "applicationTestsRerun": false
+  }
+}
