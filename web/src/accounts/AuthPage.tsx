@@ -57,7 +57,7 @@ export function AuthPage({ registration = false }: { registration?: boolean }) {
         {session?.googleAvailable ? <a className="button button--secondary auth-google" href="/oauth2/authorization/google">Continue with Google</a> : <><button className="button button--secondary auth-google" disabled>Continue with Google</button><p className="field-help">{status === 'ready' ? 'Google sign-in is not configured on this installation.' : 'Google availability will be checked with the sign-in service.'}</p></>}
         <p className="auth-switch">{registration ? 'Already have an account?' : 'New to Days Retold?'} <Link to={`${registration ? '/login' : '/register'}?returnTo=${encodeURIComponent(returnTo)}`}>{registration ? 'Sign in' : 'Create an account'}</Link></p>
       </div>
-      <aside className="auth-privacy"><p>Your writing and recordings stay in this browser. Your account keeps your sign-in details; it does not sync or back up your diary.</p><p>Use your own browser profile on a shared device. Sign-in does not encrypt local files.</p></aside>
+      <aside className="auth-privacy"><p>Your writing and recordings stay in this browser. Your account keeps your sign-in details; it does not sync or back up your diary.</p><p>Use your own browser profile on a shared device. Sign-in does not encrypt local files.</p><Link className="text-link" to="/privacy">Privacy and account data</Link></aside>
     </main>
   </div>;
 }

@@ -173,6 +173,8 @@ Report B01–B06 separately from product readiness. Distinguish live Pro, fixtur
 
 ## Authorised follow-up · writer accounts before the final video
 
+Later owner-authorised deployment follow-up: configure and test Google on the existing public origin using a separate production project, preserving normal username/password registration/login. Add the public privacy disclosure required for public Google sign-in. Keep credentials private, retain the live cap/account files across the configuration restart and record real Google observations separately from fictional OIDC tests. Signing in must send no AI processing request.
+
 The owner has requested real writer registration/sign-in using username/password and Google, with personal diaries requiring sign-in and the fictional sample remaining public. Implement the account extension recorded in the plan, architecture and UI brief. Preserve original local work, the spending ledger, zero-credit fixtures and operator separation.
 
 Test first: registration/persistence, wrong credentials, CSRF/origin/rate limits, session rotation/expiry/logout, no writer-to-operator escalation, account-scoped IndexedDB/reset/legacy handling, and Google OIDC using a fictional loopback provider. Use Spring Security rather than custom token validation. Google client credentials do not exist yet: provide private setup instructions and leave Google unavailable until configured; never fabricate live Google verification.

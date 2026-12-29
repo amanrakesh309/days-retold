@@ -18,4 +18,9 @@
 body:has(.auth-paper) { min-width: 0; }
 .auth-masthead .brand { flex-wrap: wrap; }
 .auth-form-area input { min-width: 0; }
+.privacy-content { max-width: 720px; overflow-wrap: anywhere; }
+.privacy-content > p, .privacy-content section p { margin-top: 14px; font-size: 17px; line-height: 1.75; }
+.privacy-content section { margin-top: 28px; }
+.privacy-content h2 { font-size: 26px; line-height: 1.35; }
+.privacy-content > .field-help { font: 13px/1.7 var(--sans); color: var(--muted); }
 @media (max-width: 600px) { .auth-paper { width: calc(100% - 20px); margin: 10px auto; }.auth-masthead { padding: 18px 20px; }.auth-masthead .brand-type { font-size: 22px; }.auth-content { padding: 28px 22px; } }

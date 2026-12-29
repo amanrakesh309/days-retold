@@ -10,22 +10,22 @@ Built for the **Sarvam Year-End Hackathon 2026**. **Solo · Open Initiative** wa
 
 ## Current status
 
-**Writer accounts and local Google sign-in are verified, and the final two-minute demo is published. The final submission was acknowledged as Solo · Open Initiative; any separate Checkpoint 5 acknowledgement remains unconfirmed.** This README describes the current app, rather than the older P8 demonstration snapshot.
+**Writer accounts and public Google sign-in are verified, and the final two-minute demo is published. The final submission was acknowledged as Solo · Open Initiative; any separate Checkpoint 5 acknowledgement remains unconfirmed.** This README describes the current app, rather than the older P8 demonstration snapshot.
 
-- Personal diaries require sign-in. Username/password registration and Google OAuth support use separate writer identities and local workspaces; the fictional sample remains public. Fresh installations need a privately configured Web application client; the owner’s local installation is configured and tested.
+- Personal diaries require sign-in. Username/password registration and Google OAuth support use separate writer identities and local workspaces; the fictional sample remains public. The public app and owner’s local installation are configured and tested. Fresh installations need their own privately configured Web application client.
 - The implemented journey covers writing, recoverable drafts, explicit saves, reviewed story creation, chapter acceptance, approved continuity, translation controls and matching saved audio.
 - Recorded live work used **Sarvam 105B**, **Saaras v4** and **Mayura v1**. Their quality limitations are described below; a successful request is not a blanket quality claim.
 - **Bulbul v4 Flash** controls, catalogue checks and audio caching are implemented and verified offline. Live account access and audible voice quality remain unverified. **Bulbul v4 Pro stays disabled.**
 - The [final two-minute demo](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29) is public, with English AI narration and captions. Its Sarvam story is clearly labelled as a saved replay.
 - The official final form displayed **Form submitted** after one submission. The final-day organiser announcement linked that form and listed no separate Checkpoint 5 form. [Submission record](docs/progress/Final-Submission.md).
 
-The writer-account candidate passed **268 backend tests, 426 frontend tests and 150 Chromium cases**, plus the production build, packaged security/profile checks and account persistence across restart. [Current verification and limits](docs/progress/Writer-Accounts.md). Real Google sign-in, sign-out and repeat sign-in have also passed on the owner’s configured local installation. [Google and account-menu follow-up](docs/progress/Google-Sign-In.md).
+The writer-account baseline passed **268 backend tests, 426 frontend tests and 150 Chromium cases**, plus the production build, packaged security/profile checks and account persistence across restart. [Current verification and limits](docs/progress/Writer-Accounts.md). Real Google sign-in, sign-out and repeat sign-in have also passed on the owner’s configured local installation. [Google and account-menu follow-up](docs/progress/Google-Sign-In.md).
 
 ## Hosted app
 
 [**Open Days Retold**](https://days-retold.vercel.app) · [Public fictional sample](https://days-retold.vercel.app/sample)
 
-The public installation supports username/password accounts and **real Saaras v4 transcription** for signed-in writers under a **shared 10-credit total allowance**. Usage survives restarts; the allowance closes on exhaustion or expiry. This approval covers transcription only. Fresh story generation, translation and narration are not enabled by it; the saved fictional sample remains available. Production Google OAuth still needs its own configuration.
+The public installation supports username/password accounts and **real Saaras v4 transcription** for signed-in writers under a **shared 10-credit total allowance**. Usage survives restarts; the allowance closes on exhaustion or expiry. This approval covers transcription only. Fresh story generation, translation and narration are not enabled by it; the saved fictional sample remains available. Google sign-in is configured and verified at the same public origin, alongside username/password registration and login.
 
 Speech language, transcript format and the after-stop option are beside **Record**. Settings keeps world, artwork and local-data controls without repeating those recording dropdowns. Review every transcript before inserting it. Public tests used short fictional English/Hindi speech with explicit languages and Original-language format; they do not establish arbitrary recording or physical-microphone accuracy.
 
@@ -123,9 +123,11 @@ Choose **Sign in → Create an account** for a username/password account. Userna
 
 Writer accounts keep sign-in metadata in a **separate H2 accounts file**. Originals, drafts, stories, chapters and audio stay in account-scoped IndexedDB on the current browser/origin. Signing into another device does not copy a diary. Signing out preserves saved data; failed draft writes keep the words visible for copying. Sign-in does not encrypt browser storage, provide password recovery or grant operator access to paid processing.
 
-**Google setup is required before its button becomes available.** Create a Google **Web application** OAuth client with the exact callback, then supply its client ID, secret and public origin privately to the server. For the default packaged app, the callback is `http://127.0.0.1:8087/login/oauth2/code/google`. The client secret never belongs in browser code or Git. [Complete setup, HTTPS/Vite callbacks, storage, account limits and troubleshooting](docs/Writer-Accounts.md).
+**The public app supports Google sign-in and username/password registration/login.** Fresh installations need their own Google **Web application** OAuth client and private server configuration. The default local callback is `http://127.0.0.1:8087/login/oauth2/code/google`. The public installation uses a separate production project with the exact callback `https://days-retold.vercel.app/login/oauth2/code/google`. Keep the matching client ID/secret and public origin on the server; the secret never belongs in browser code or Git. [Complete setup, HTTPS/Vite callbacks, storage, account limits and troubleshooting](docs/Writer-Accounts.md).
 
-Google accounts use verified issuer/subject IDs. They are separate from password accounts, even when the same person uses both; there is no automatic email linking or account merge. The application requests only `openid` and `profile`, and retains no Google access/refresh token after the callback. Real Google consent/callback, logout and repeat sign-in were verified locally after the owner completed Google’s device verification. Password registration/login remains enabled and was retested with Google configured. New installations still need their own private client settings; hosted Google sign-in remains untested.
+Google accounts use verified issuer/subject IDs. They are separate from password accounts, even when the same person uses both; there is no automatic email linking or account merge. The application requests only `openid` and `profile`, and retains no Google access/refresh token after the callback. Real Google consent/callback, logout and repeat sign-in were verified on the public app, with the same Google writer identity restored. Username/password registration/login and the published reviewer account were retested after the production configuration restart. The existing accounts, separate spending ledger and shared transcription cap were retained. [Hosted Google verification](docs/progress/Hosted-Google.md).
+
+The production Google project currently remains **Testing** with only `openid` / `profile`. Google documents a [basic-sign-in exception](https://support.google.com/cloud/answer/15549945) to its normal test-user restriction and seven-day authorization expiry. The owner’s account was manually tested; other Google accounts and Workspace restrictions were not. Google currently shows the app’s domain in its consent screen; brand verification has not been completed.
 
 Earlier unowned local diaries are preserved. **Home** and **Settings** offer an explicit local transfer into an empty account after the writer confirms ownership. No old diary is silently assigned to the first account. The move rotates the diary ID to reject late writes from old tabs and preserves the other workspaces.
 
@@ -251,6 +253,8 @@ Reservations are committed before dispatch. Duplicate actions are deduplicated, 
 
 ## Data, privacy and sharing
 
+The [public privacy page](https://days-retold.vercel.app/privacy) explains account metadata, browser-owned writing, chosen provider requests, retained backups and the account-removal contact. It is readable without signing in.
+
 **The browser owns the diary and book. Spring Boot handles account identity, transient processing and separate spending metadata.**
 
 | Action | What can leave the browser |
@@ -322,7 +326,7 @@ The four server interfaces are `StoryGenerator`, `Transcriber`, `Translator` and
 
 Processing POSTs require the current `X-CSRF-TOKEN`, `X-Expected-Mode` and `Idempotency-Key`, plus live authorisation when applicable. The typed clients manage these headers and refreshed capabilities. Provider/model/operation metadata is supplied by the server. Unknown API paths and authentication failures return safe JSON, not the app shell.
 
-The packaged app serves deep links for `/`, `/home`, `/today`, `/files`, `/diary`, `/book`, `/sample`, `/settings`, `/operator`, `/login` and `/register`.
+The packaged app serves deep links for `/`, `/home`, `/today`, `/files`, `/diary`, `/book`, `/sample`, `/settings`, `/operator`, `/login`, `/register` and `/privacy`.
 
 Pinned versions include Spring Boot **4.2.1**, React **19.3.1**, React Router **7.18.8**, TypeScript **7.1.2**, Vite **8.4.6**, Dexie **4.4.7**, Vitest **5.1.2** and Playwright **1.66.1**. Gradle/npm lockfiles are committed. See the [dependency compatibility record](docs/progress/P0-dependency-compatibility.md) and current verification reports rather than assuming every future dependency release is compatible.
 
@@ -354,7 +358,9 @@ python3 tools/verify-p7-admission.py --java java --port 18090 --report /tmp/days
 
 These checks cover health/capabilities, deep links, safe unknown routes, profile conflicts, missing live prerequisites, CSRF, mode/origin controls and zero paid-client/request creation. Browser recording, quota failures, multilingual replies and Flash audio tests use synthetic input or labelled interceptions; silent decoder fixtures are not speech-quality evidence.
 
-Current writer-account verification, **29 December 2026**:
+**Public Google/privacy follow-up, 30 December 2026:** the deployed candidate passed **276 JUnit/MockMvc tests**, **433 Vitest tests in 58 files**, TypeScript and production frontend/combined JAR builds. Thirteen packaged profile/security cases and two packaged account cases passed. Real public Google login/logout/repeat login, password login and registration were checked separately; authentication testing made **zero AI requests**. [Build, public browser and deployment evidence](docs/progress/Hosted-Google.md).
+
+Writer-account baseline verification, **29 December 2026**:
 
 | Check | Result |
 | --- | --- |
@@ -365,7 +371,7 @@ Current writer-account verification, **29 December 2026**:
 | Packaged account checks | **2 passed**; identity persisted across restart, cookie configuration observed |
 | Production frontend and combined JAR | Passed; **43.01 MiB** |
 
-[The account implementation evidence](docs/progress/Writer-Accounts.md) records its initial native/loopback tests. [Current Google verification](docs/progress/Google-Sign-In.md) adds real local sign-in/logout/repeat observations and the owner-only menu cleanup; hosted Google sign-in remains untested. Older published verification, before writer accounts:
+[The account implementation evidence](docs/progress/Writer-Accounts.md) records its initial native/loopback tests. [Local Google verification](docs/progress/Google-Sign-In.md) adds the original local sign-in/logout/repeat observations and owner-only menu cleanup. [Public Google verification](docs/progress/Hosted-Google.md) records the later production callback, password registration/login, persistent account identities and private configuration checks. Older published verification, before writer accounts:
 
 | Check | Result |
 | --- | --- |
@@ -380,9 +386,9 @@ Current writer-account verification, **29 December 2026**:
 
 [The scoped verification report](docs/progress/Repository-size-cleanup.md) and [aggregate](docs/progress/Repository-size-cleanup/verification.json) record commands, artifact hash, versions and limits. The verified JAR was **42,213,021 bytes / 40.26 MiB**, SHA-256 `7c2081ab1de1a62c40fa2da7e7199d2c421fed4c59cf60ad65acb5e812b4fec1`.
 
-Current writer-account verification is recorded in [Writer Accounts](docs/progress/Writer-Accounts.md), including native registration/login, account isolation, loopback OAuth callbacks and responsive sign-in pages. Its artifact differs from the earlier JAR above.
+The writer-account baseline is recorded in [Writer Accounts](docs/progress/Writer-Accounts.md), including native registration/login, account isolation, loopback OAuth callbacks and responsive sign-in pages. Its artifact differs from the earlier JAR above.
 
-Physical-phone behaviour, microphone fidelity, live Sarvam voice quality and current model fluency remain unverified. Public HTTPS landing/sample access was observed during submission; hosted account/provider paths were not verified in that review. [Public demo availability](docs/progress/Final-Demo-Publication.md) was checked separately using signed-out access and anonymous asset downloads. Legacy P8 ZIP/rehearsal tooling is tied to its frozen manifest and private/local release inputs; it must not be presented as a newly verified package of current main.
+Physical-phone behaviour, microphone fidelity, live Sarvam voice quality and current model fluency remain unverified. Public HTTPS landing/sample access was observed during submission; hosted account/provider paths were not verified in that review. Hosted authentication was verified later in the [public Google follow-up](docs/progress/Hosted-Google.md). [Public demo availability](docs/progress/Final-Demo-Publication.md) was checked separately using signed-out access and anonymous asset downloads. Legacy P8 ZIP/rehearsal tooling is tied to its frozen manifest and private/local release inputs; it must not be presented as a newly verified package of current main.
 
 ## Checkpoint 5 and final submission status
 
@@ -394,7 +400,7 @@ Physical-phone behaviour, microphone fidelity, live Sarvam voice quality and cur
 | Team / track | **Solo · Open Initiative**, explicitly confirmed by the owner. Contact details were entered privately into the form. |
 | Sarvam evidence | Recorded live 105B, Saaras and Mayura use; known Hindi and narration limitations were disclosed. |
 | Final demo | [Two-minute MP4](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4) and [English captions](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.srt). Saved Sarvam replay with separate Sound AI narration. |
-| Hosted app | [Days Retold](https://days-retold.vercel.app). Public landing and fictional sample observed during submission. Hosted personal accounts, Google and provider results were not verified in that review; the form includes local setup and self-registration instructions. |
+| Hosted app | [Days Retold](https://days-retold.vercel.app). Landing/sample access was observed during submission. A later [hosted follow-up](docs/progress/Hosted-Google.md) verified Google sign-in/logout/repeat sign-in and username/password registration/login. The original submission’s review scope and instructions remain historical. |
 | Checkpoint 5 | The organiser's December 29 announcement directs builders to the final form above; no separate checkpoint form was listed in the inspected announcements. No separate Checkpoint 5 receipt or bonus is claimed. |
 | TTS feedback | **Not submitted.** The final form accepted No. The separate feedback draft still needs genuine voice/audio evidence and complete explanatory answers. |
 | Organiser review | Final submission acknowledged; judging, leaderboard and checkpoint awards remain unconfirmed. |

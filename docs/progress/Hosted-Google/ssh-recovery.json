@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "sshOnlyCurrentSingleIpv4": true,
+  "guestFirewallOnlySourceChanged": true,
+  "activeAndPersistentRulesMatch": true,
+  "sshPublicKeyOnly": true,
+  "rootLoginDisabled": true,
+  "normalBootWithoutRecoveryArguments": true,
+  "applicationAndProxyActive": true,
+  "persistentStatePresent": true,
+  "temporaryConsoleDeletedObserved": true,
+  "temporaryConsolePrivateKeyRemoved": true,
+  "oracleIngressCurrentSingleIpv4Observed": true,
+  "strictKnownSshHostKeyRetained": true
+}

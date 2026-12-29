@@ -47,7 +47,7 @@ class FoundationHttpTest {
     }
 
     @Test void knownUiRoutesForwardToTheShell() throws Exception {
-        for (String route : new String[]{"/", "/home", "/files", "/today", "/diary", "/book", "/sample", "/operator", "/settings", "/login", "/register"}) {
+        for (String route : new String[]{"/", "/home", "/files", "/today", "/diary", "/book", "/sample", "/operator", "/settings", "/login", "/register", "/privacy"}) {
             mvc.perform(get(route).accept(MediaType.TEXT_HTML)).andExpect(status().isOk())
                     .andExpect(forwardedUrl("/index.html"));
         }

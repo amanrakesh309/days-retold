@@ -131,6 +131,8 @@ Use the handwritten treatment from the concept only for a short illustrative sam
 
 Add warm-paper `/login` and `/register` pages using the existing Days Retold masthead, typography, controls and responsive spacing. Sign-in offers username/password and Continue with Google. Registration offers username, display name, password and confirmation. Show password-manager autocomplete, visible field labels, accessible errors and busy states. Keep the Google option honestly unavailable until configured. Never ask for a provider API key in this UI.
 
+The owner-authorised public Google setup adds `/privacy`, accessible from sign-in, registration and the public landing page. Reuse the warm-paper account layout and disclose account identity, local diary storage, chosen provider processing, essential sessions, hosting and account-removal contact. The page stays public during an authentication outage and must not create or open a personal diary.
+
 Personal Home/Today/Diary/All files/My Book/Settings require writer sign-in. Preserve a safe relative return route; keep the fictional sample public and labelled. The account menu identifies the writer and offers sign-out; operator processing access is a separately labelled action. Signing in never starts a waiting AI operation.
 
 Owner clarification after live Google testing: ordinary writer sign-in must not show a second operator sign-in in the account menu or guide. Show **Manage processing access** only when the server already confirms an operator session. Keep `/operator` as the owner's direct setup route and retain all server spending/access controls; writer registration or Google sign-in never grants that role.

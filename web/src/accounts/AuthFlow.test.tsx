@@ -81,6 +81,17 @@ it('keeps the fictional sample readable without a writer session', async () => {
   expect(screen.queryByRole('heading', { name: 'Sign in to Days Retold' })).not.toBeInTheDocument();
 });
 
+it('keeps privacy readable when sign-in is unavailable without opening a personal workspace', async () => {
+  const fetcher = vi.fn(async (_input: RequestInfo | URL) => { throw new Error('Fictional sign-in outage'); });
+  vi.stubGlobal('fetch', fetcher);
+  const { database } = open('/privacy');
+  expect(await screen.findByRole('heading', { name: 'Privacy at Days Retold' })).toBeVisible();
+  expect(screen.getByRole('link', { name: /^Sign in$/ })).toHaveAttribute('href', '/login');
+  await waitFor(() => expect(fetcher).toHaveBeenCalled());
+  expect(await database.diaries.count()).toBe(0);
+  expect(fetcher.mock.calls.every(call => String(call[0]) === '/auth/session')).toBe(true);
+});
+
 it('locks an expired session and restores that writer’s unsaved buffer after signing in again', async () => {
   const state = { account: alice as typeof alice | null }; backend({ state });
   const { repository } = open('/today');

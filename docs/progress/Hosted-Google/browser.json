@@ -1,0 +1,24 @@
+{
+  "pass": true,
+  "publicOrigin": "https://days-retold.vercel.app",
+  "browser": "Actual ChatGPT in-app browser",
+  "realGoogleConsentAndCallback": true,
+  "onlyRequestedGoogleScopes": [
+    "openid",
+    "profile"
+  ],
+  "googleSessionProviderObserved": "google",
+  "googleLogoutObserved": true,
+  "repeatGoogleLoginObserved": true,
+  "sameGoogleWriterIdentityAcrossRepeatLogin": true,
+  "usernamePasswordBrowserLogin": "Published fictional reviewer account",
+  "nativeBrowserLogoutObserved": true,
+  "registrationFormAndGoogleLinkObserved": true,
+  "freshRegistrationVerifiedSeparatelyByPublicHttp": true,
+  "publicPrivacyPageReadableSignedOut": true,
+  "finishedAtSignedOutLoginPage": true,
+  "personalDiaryReadOrEdited": false,
+  "aiProcessingRequests": 0,
+  "googleAccountIdsAndCredentialsPublished": false,
+  "otherGoogleAccountsAndPhysicalDevicesTested": false
+}

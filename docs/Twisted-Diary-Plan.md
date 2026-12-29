@@ -372,6 +372,8 @@ The daily hour allocations, acceptance targets, release rules and example scenes
 
 ## Authorised extension · writer accounts · 29 December 2026
 
+**Public Google setup · owner authorised 30 December 2026.** Enable real Google sign-in at the existing public origin while retaining username/password registration and login. Use a separate production OAuth project, an exact HTTPS callback and private server credentials. Publish an accessible factual privacy disclosure; keep it readable without sign-in or diary storage. Verify real Google consent/callback, logout/repeat login, native account persistence and unchanged processing permissions. Authentication testing must request no AI processing.
+
 The owner explicitly requested username/password registration and sign-in, Google sign-in with setup instructions, and mandatory sign-in for personal diaries before recording the final video. This extends the original operator-only scope. The fictional sample remains public.
 
 Persist only opaque account IDs, login identifiers, display names, salted password hashes and creation metadata on the server. Keep accounts in a separate H2 database from spending. Originals, drafts, stories, chapters and replay audio stay in IndexedDB. Account sign-in is not cloud diary sync or encryption of browser storage.

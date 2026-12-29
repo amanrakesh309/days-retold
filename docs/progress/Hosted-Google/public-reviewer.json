@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "publicOrigin": "https://days-retold.vercel.app",
+  "username": "daysretold_demo",
+  "intentionallyPublicFictionalReviewerAccount": true,
+  "newRegistrationSucceeded": true,
+  "caseInsensitivePasswordLogin": true,
+  "sameIdentityAfterLogoutLogin": true,
+  "signedOutAfterCheck": true,
+  "operatorAccess": false,
+  "existingSharedTranscriptionGrantOnly": true,
+  "aiRequests": 0,
+  "privateGoogleCredentialsIncluded": false
+}

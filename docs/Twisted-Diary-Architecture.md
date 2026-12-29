@@ -292,6 +292,8 @@ Spring Security maintains separate writer and operator security contexts in the 
 
 Google uses Spring Security OIDC authorization code with state, nonce and PKCE, fixed Google endpoints and an explicitly configured public callback origin. Missing/partial Google configuration leaves the option unavailable. Tests substitute a loopback provider and fictional credentials; startup and ordinary fixtures must not contact Google or Sarvam. The owner creates/configures a Web client privately after implementation.
 
+For the owner-authorised public installation, production OAuth uses a separate Google project/client and only `https://days-retold.vercel.app/login/oauth2/code/google`. Load its credentials from a private server configuration outside the JAR and repository. `/privacy` is a known public shell route that bypasses personal workspace creation, even if authentication is unavailable. Adding Google preserves the native provider, account database and separate durable spending state.
+
 Extend personal IndexedDB workspace keys with writer ID while retaining old unowned keys and the shared fictional sample. Preserve owner ID during resets and guard any explicit legacy transfer transaction against concurrent changes or an occupied target. No new server diary endpoints are introduced. Sessions and unsaved buffers must not cross users; stop pending recording/playback on sign-out. UI gating is not encryption or protection against someone directly reading the browser profile's IndexedDB files.
 
 ## Hosted transcription extension · owner authorised 30 December 2026 IST

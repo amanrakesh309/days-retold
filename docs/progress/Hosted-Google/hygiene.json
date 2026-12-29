@@ -1,0 +1,14 @@
+{
+  "selectedStagedFilesScanned": 29,
+  "selectedSourceCredentialPatternHits": [],
+  "firstPartyJarEntriesScanned": 195,
+  "jarCredentialPatternHits": [],
+  "packagedPrivateFiles": [],
+  "privateOauthFileMode": "0o600",
+  "actualGoogleCredentialsComparedPrivately": 2,
+  "referencedGitTextHistoryRevisionsScanned": 21,
+  "exactGoogleCredentialHistoryMatches": [],
+  "trackedPrivateRuntimeOrCredentialFiles": [],
+  "intentionallyPublicFictionalReviewerPasswordRetained": true,
+  "scope": "Staged OAuth/privacy source, README and evidence; all referenced Git text revisions checked for the two actual private Google credentials; first-party packaged resources scanned for exact credentials and recognizable key patterns. Binary history and nested third-party JAR contents are outside this scan."
+}

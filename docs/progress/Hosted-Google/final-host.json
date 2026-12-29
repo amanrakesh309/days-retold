@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "deployedJarSha256": "e9ec98f763b62118f5c469388125e2e139e73ad82e94b81f458dbe468d0c5a3e",
+  "googleConfigurationPrivateMode": "0640 root:days-retold",
+  "ledgerOperationCountAfterAuthChecks": 34,
+  "operationCountAtDeploymentWas34": true,
+  "noNewLedgerOperationsDuringAuthChecks": true,
+  "temporaryUploadDirectoryRemoved": true,
+  "incorrectCredentialBackupRemoved": true,
+  "persistentAccountAndBudgetBackupsRetained": true,
+  "applicationAndProxyActive": true
+}

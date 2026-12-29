@@ -99,7 +99,7 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
             assert 'httponly' in cookie_header and 'samesite=lax' in cookie_header
             assert ('secure' in cookie_header) is (expected == 'sarvam')
             session_headers = {'X-CSRF-TOKEN': capabilities['csrfToken']}
-            for route in ['/', '/home', '/files', '/today', '/diary', '/book', '/sample', '/operator', '/settings', '/login', '/register']:
+            for route in ['/', '/home', '/files', '/today', '/diary', '/book', '/sample', '/operator', '/settings', '/login', '/register', '/privacy']:
                 page_status, page_headers, page = request(route, accept='text/html')
                 assert page_status == 200 and b'<div id="root"' in page, route
             for route in ['/api/v1/unknown', '/api/unknown', '/not-a-ui-route', '/error', '/assets/missing.js', '/auth/unknown']:
@@ -188,7 +188,7 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
             assert 'P4_SYNTHETIC_DO_NOT_LOG' not in log_text
             assert 'fictional-rejected-password' not in log_text
             results.append({'case': profile or 'default', 'pass': True, 'dummyKeyPresent': dummy_key,
-                            'mode': capabilities['mode'], 'knownUiRoutes': 11,
+                            'mode': capabilities['mode'], 'knownUiRoutes': 12,
                             'safeErrorRoutes': 6, 'blockedProcessingRoutes': 1 if enabled else 4,
                             'fixtureTranscription': enabled, 'pairedNegationTranslation': enabled,
                             'storyRoute': 'fixture' if expected == 'mock' else 'unavailable or restricted',

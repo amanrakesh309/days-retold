@@ -1,0 +1,11 @@
+{
+  "jarSha256": "e9ec98f763b62118f5c469388125e2e139e73ad82e94b81f458dbe468d0c5a3e",
+  "jarBytes": 45109556,
+  "junitTests": 276,
+  "junitFailures": 0,
+  "junitErrors": 0,
+  "vitestTests": 433,
+  "typecheck": true,
+  "combinedBuild": true,
+  "paidTestRequests": 0
+}

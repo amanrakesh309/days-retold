@@ -5,6 +5,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public final class FrontendController {
-    @GetMapping({"/", "/home", "/files", "/today", "/diary", "/book", "/sample", "/operator", "/settings", "/login", "/register"})
+    @GetMapping({"/", "/home", "/files", "/today", "/diary", "/book", "/sample", "/operator", "/settings", "/login", "/register", "/privacy"})
     public String page() { return "forward:/index.html"; }
 }

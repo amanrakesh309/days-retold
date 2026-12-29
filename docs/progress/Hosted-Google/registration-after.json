@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "publicOrigin": "https://days-retold.vercel.app",
+  "googleAvailableDuringNativeChecks": true,
+  "publicReviewerIdentityRetainedAfterRestart": true,
+  "freshFictionalRegistrationObservedDuringFollowup": true,
+  "registeredAccountReusedForFinalCheck": true,
+  "newNativeAccountLoginLogout": true,
+  "sameNewIdentityAfterLogoutLogin": true,
+  "caseInsensitiveUsername": true,
+  "operatorAccess": false,
+  "existingTranscriptionGrantOnly": true,
+  "signedOutAfterCheck": true,
+  "aiProcessingRequests": 0,
+  "privateCredentialsPrinted": false
+}
