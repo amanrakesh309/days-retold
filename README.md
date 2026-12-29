@@ -31,6 +31,17 @@ Speech language, transcript format and the after-stop option are beside **Record
 
 If you used the earlier demo, sign in and choose **Move my demo diary here** when offered to keep that same account's writing in the live version. This is a local, guarded move into an empty diary; nothing is sent to Sarvam. Automatic transcription is off until chosen again. [Deployment repair, verification and limits](docs/progress/Hosted-repair.md).
 
+### Registration and public reviewer login
+
+New writers can [create an account](https://days-retold.vercel.app/register) and [sign in with a username and password](https://days-retold.vercel.app/login). Registration remains open alongside Google sign-in support.
+
+For fictional reviewer testing, use this intentionally public account:
+
+- **Username:** `daysretold_demo`
+- **Password:** `Paper-Kites-Open-2026!`
+
+Anyone can use these credentials. Keep this account for fictional entries; create your own account for personal writing. Diaries are stored in the browser you use. The public account has ordinary writer access and shares the same capped transcription allowance; it has no operator privileges.
+
 ## Final demo
 
 [**Final two-minute demo (MP4)**](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4) · [Public release](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29) · [English captions (SRT)](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.srt)
