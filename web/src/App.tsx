@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { BrandMark } from './components/BrandMark';
 import { Navigation } from './components/Navigation';
 import { Welcome } from './diary/Welcome';
@@ -20,15 +20,41 @@ import { AccountMenu } from './components/AccountMenu';
 import { Home } from './home/Home';
 import { Files } from './files/Files';
 import { ActionHints } from './components/ActionHints';
+import { WriterProvider, useWriter, useOptionalWriter, type WorkspaceMemory } from './accounts/WriterContext';
+import { AuthPage, safeReturn } from './accounts/AuthPage';
 
 export function App({ repository, initialProfile }: { repository?: DiaryRepository; initialProfile?: ServerProfile } = {}) {
-  return <WorkspaceProvider repository={repository} initialProfile={initialProfile}><InterfaceLanguageProvider><DiaryShell/></InterfaceLanguageProvider></WorkspaceProvider>;
+  return <WriterProvider><WriterGate repository={repository} initialProfile={initialProfile}/></WriterProvider>;
+}
+
+function WriterGate(props: { repository?: DiaryRepository; initialProfile?: ServerProfile }) {
+  const { session, status, memory } = useWriter();
+  const { pathname, search } = useLocation();
+  const sample = pathname === '/sample' || new URLSearchParams(search).get('workspace') === 'sample';
+  const personal = ['/home', '/files', '/today', '/diary', '/book', '/settings'].includes(pathname) && !sample;
+  const account = session?.account;
+  if (pathname === '/login' || pathname === '/register') {
+    if (status === 'ready' && account) return <Navigate to={safeReturn(new URLSearchParams(search).get('returnTo'))} replace/>;
+    return <AuthPage key={pathname} registration={pathname === '/register'}/>;
+  }
+  if (personal && status === 'loading') return <div className="auth-paper auth-content"><p role="status">Checking sign-in…</p></div>;
+  if (personal && !account) return <Navigate to={`/login?returnTo=${encodeURIComponent(pathname + search)}`} replace/>;
+  const owner = sample ? 'sample' : account?.id ?? 'public';
+  return <DiaryApp key={owner} {...props} ownerId={account?.id} enabled={sample || Boolean(account)} memory={memory(owner)}/>;
+}
+
+/** Diary composition; the application root confirms identity before enabling personal storage. */
+export function DiaryApp({ repository, initialProfile, ownerId, enabled = true, memory }: {
+  repository?: DiaryRepository; initialProfile?: ServerProfile; ownerId?: string; enabled?: boolean; memory?: WorkspaceMemory;
+} = {}) {
+  return <WorkspaceProvider repository={repository} initialProfile={initialProfile} ownerId={ownerId} enabled={enabled} memory={memory}><InterfaceLanguageProvider><DiaryShell/></InterfaceLanguageProvider></WorkspaceProvider>;
 }
 
 function DiaryShell() {
   const { pathname, search, state } = useLocation();
   const { diary, loading, connectionNotice, path } = useWorkspace();
   const { t } = useInterfaceLanguage();
+  const writer = useOptionalWriter();
   const publicPage = pathname === '/';
   const content = useRef<HTMLElement>(null);
   const currentPath = pathname + search;
@@ -53,7 +79,7 @@ function DiaryShell() {
 
       </header>
       <Navigation publicPage={publicPage}/>
-      <div className="masthead-settings"><InterfaceSelector/>{publicPage ? <Link className="public-signin text-link" to={path('/operator')}>{t('Sign in')}</Link> : <AccountMenu/>}</div>
+      <div className="masthead-settings"><InterfaceSelector/>{publicPage && !writer?.session?.account ? <Link className="public-signin text-link" to="/login">{t('Sign in')}</Link> : <AccountMenu/>}</div>
       <WorkspaceControls placement="banner"/>
       <main id="main" ref={content} tabIndex={-1}>
         <RecoveredWordsNotice/>

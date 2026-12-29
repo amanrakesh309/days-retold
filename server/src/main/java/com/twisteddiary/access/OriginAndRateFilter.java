@@ -10,7 +10,7 @@ import java.time.Clock;
 import java.util.Collections;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-final class OriginAndRateFilter extends OncePerRequestFilter {
+public final class OriginAndRateFilter extends OncePerRequestFilter {
     private final ActionRateLimiter login = new ActionRateLimiter(Clock.systemUTC(), 5);
     private final ActionRateLimiter processing = new ActionRateLimiter(Clock.systemUTC(), 120);
     @Override protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)

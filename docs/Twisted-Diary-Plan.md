@@ -366,3 +366,16 @@ For a live run, unlock the demo allowance on the server and start from a copy of
 The daily hour allocations, acceptance targets, release rules and example scenes are proposed project decisions. The event organiser provides the official track and submission requirements.
 
 [Sarvam Bulbul v4 Pro beta guide](https://sarvam-preview-01a2a6dd-b898-7320-b77f-85dbd2eaa570.docs.buildwithfern.com/api/api-guides-tutorials/text-to-speech/bulbul-v4-pro) · Preview reviewed 24 December 2026. Recheck access, speaker availability and billing at kickoff.
+
+
+## Authorised extension · writer accounts · 29 December 2026
+
+The owner explicitly requested username/password registration and sign-in, Google sign-in with setup instructions, and mandatory sign-in for personal diaries before recording the final video. This extends the original operator-only scope. The fictional sample remains public.
+
+Persist only opaque account IDs, login identifiers, display names, salted password hashes and creation metadata on the server. Keep accounts in a separate H2 database from spending. Originals, drafts, stories, chapters and replay audio stay in IndexedDB. Account sign-in is not cloud diary sync or encryption of browser storage.
+
+Personal workspaces include the authenticated writer ID in their identity; switching users cannot display the other writer's entries, drafts, chapters or audio. Existing unowned local work is retained and is never silently assigned to a new account. Offer an explicit local transfer only into an empty account workspace, or leave it untouched. Reset must retain the account scope and preserve every other workspace.
+
+Use established Spring Security password/session and Google OIDC implementations. Registration/sign-in/sign-out must make zero AI requests. Writer roles never become operator roles. Keep rate limits, CSRF, same-origin checks, safe errors and private credential handling. Missing Google configuration means visibly unavailable Google sign-in, not a simulated success.
+
+Acceptance: persistent registration; correct/incorrect credentials; session fixation and logout/expiry; cross-account and legacy-workspace isolation; sample access signed out; no privilege escalation or paid-client construction; configured Google authorization-code flow verified against a fictional loopback OIDC provider, including invalid state/token failures; setup instructions for an actual Google Web client. No real Google login is claimed until owner configuration and observation. Password recovery/email delivery and diary sync are not part of this request.

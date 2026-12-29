@@ -167,3 +167,12 @@ Report B01–B06 separately from product readiness. Distinguish live Pro, fixtur
 ```
 
 [Sarvam Bulbul v4 Pro beta guide](https://sarvam-preview-01a2a6dd-b898-7320-b77f-85dbd2eaa570.docs.buildwithfern.com/api/api-guides-tutorials/text-to-speech/bulbul-v4-pro) · Preview reviewed 24 December 2026. Recheck access, speaker availability and billing at kickoff.
+
+
+## Authorised follow-up · writer accounts before the final video
+
+The owner has requested real writer registration/sign-in using username/password and Google, with personal diaries requiring sign-in and the fictional sample remaining public. Implement the account extension recorded in the plan, architecture and UI brief. Preserve original local work, the spending ledger, zero-credit fixtures and operator separation.
+
+Test first: registration/persistence, wrong credentials, CSRF/origin/rate limits, session rotation/expiry/logout, no writer-to-operator escalation, account-scoped IndexedDB/reset/legacy handling, and Google OIDC using a fictional loopback provider. Use Spring Security rather than custom token validation. Google client credentials do not exist yet: provide private setup instructions and leave Google unavailable until configured; never fabricate live Google verification.
+
+Run the full offline application checks, packaged profiles/security and actual browser journeys/layouts. Keep generated media local/ignored, write a compact progress report, update the README and distinguish real username/password/browser observations from simulated OIDC and untested live Google/device behaviour. No paid Sarvam request, deployment or external submission is authorised by this follow-up.

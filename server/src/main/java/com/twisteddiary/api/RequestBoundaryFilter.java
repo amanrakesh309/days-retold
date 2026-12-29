@@ -22,7 +22,7 @@ public final class RequestBoundaryFilter extends OncePerRequestFilter {
         request.setAttribute(OPERATION_ID, UUID.randomUUID().toString());
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("Referrer-Policy", "no-referrer");
-        if (request.getRequestURI().startsWith("/api") || request.getRequestURI().startsWith("/session/") || request.getRequestURI().equals("/error")) {
+        if (request.getRequestURI().startsWith("/api") || request.getRequestURI().startsWith("/session/") || request.getRequestURI().startsWith("/auth/") || request.getRequestURI().equals("/error")) {
             response.setHeader("Cache-Control", "no-store");
         }
         chain.doFilter(request, response);

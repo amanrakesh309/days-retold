@@ -1,6 +1,6 @@
 # Days Retold · final submission readiness
 
-Updated on **29 December 2026 IST** after publishing the current application on main and refreshing the README. The initial assessment below used the owner's announcement, the final form and an anonymous repository check. Current source/test evidence is now linked separately; this is not a final submission receipt.
+Updated on **29 December 2026 IST** after the writer-account extension and README refresh. Personal diaries now require username/password or configured Google sign-in; the fictional sample remains public. [Implementation and current verification](Writer-Accounts.md), [Google setup](../Writer-Accounts.md). The initial assessment below used the owner's announcement, the final form and an anonymous repository check; this is not a final submission receipt.
 
 **Deadline:** submit before **29 December, 23:59 IST**, following the owner's latest organiser email. The [live final form](https://tally.so/r/GeLR4p) displays **30 December, 12:00 AM IST**, the same midnight boundary. Use the earlier email time as the deadline. The leaderboard wall and daily checkpoints are separate from this final submission.
 
@@ -9,7 +9,7 @@ Updated on **29 December 2026 IST** after publishing the current application on 
 | Requirement | Current evidence | Still needed |
 |---|---|---|
 | Project identity and explanation | **Days Retold — Your days, another way.** Browser-owned diary, reviewed fantasy or voluntary dry comedy, and accepted fantasy chapters form a continuing book. | Final short description matching the submitted build. |
-| Core product | Current runtime candidate `914b2a8` passed 247 backend tests, 412 frontend tests, 142 Chromium cases, 13 packaged scenarios and six admission negatives on Dec 29. The fictional diary-to-book journey is covered. [Verification](Repository-size-cleanup.md). | Match the final recorded demonstration to this candidate. Rerun relevant checks if application behaviour changes. Offline checks do not establish fresh live-model quality. |
+| Core product | Writer-account candidate passed 268 backend tests, 426 frontend tests, 150 Chromium cases, 13 packaged scenarios, six admission negatives and two packaged account scenarios. The fictional diary-to-book journey and required personal sign-in are covered. [Verification](Writer-Accounts.md). | Match the final recorded demonstration to this candidate. Create/configure the Google Web OAuth client and verify real consent/sign-in before presenting Google as live. Offline checks do not establish fresh live-model quality. |
 | At least one Sarvam product/model | Existing live records cover **Sarvam 105B**, **Saaras v4**, and **Mayura v1**. This provides evidence of actual use beyond mock adapters. | Show and describe the particular working Sarvam path accurately. Historical successful use does not establish that every current language or operation passes. |
 | Track | **Open Initiative** is the practical recommendation and matches Checkpoints 2–4. | Final owner selection. Original Beta Testers ambitions remain unsupported by live Pro evidence. |
 | Team | Prior checkpoint identity is available for use privately in the form. The first page asks full name, email, and Solo/Team. | Confirm Solo, or include every member's name/email and have only the team leader submit once. No contact details are recorded here. |

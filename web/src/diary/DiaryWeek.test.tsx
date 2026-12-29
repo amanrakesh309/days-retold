@@ -3,7 +3,7 @@ import { render,screen,waitFor,within } from '@testing-library/react';
 import { MemoryRouter,useLocation } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import { afterEach,it,expect,vi } from 'vitest';
-import { App } from '../App';
+import { DiaryApp as App } from '../App';
 import { DiaryDatabase,DiaryRepository } from '../storage';
 
 const databases:DiaryDatabase[]=[];

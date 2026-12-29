@@ -2,7 +2,7 @@ import { DIARY_TEXT_LIMIT, WORLD_SETTING_LIMIT, textLength } from '../domain/inp
 import { isLanguage } from '../../../contracts/languages';
 import { validArtwork, validRecordingPreferences, type BookArtworkId, type RecordingPreferences } from '../domain/preferences';
 import type { FantasyContext, Language, ServerProfile, StoryStyle } from '../../../contracts/api';
-import Dexie, { type Transaction } from 'dexie';
+import Dexie, { type Transaction, type Table } from 'dexie';
 import { DiaryDatabase } from './database';
 import type { Diary, Entry, Take, MemorySnapshot, WorkspacePurpose, SavedTranslation, AudioClip, Chapter } from './models';
 import { audioCacheKey } from './audio-identity';
@@ -150,9 +150,15 @@ export class DiaryRepository {
       throw new StorageError('STORAGE_UNAVAILABLE');
     }
   }
-  private newDiary(profile: ServerProfile, purpose: WorkspacePurpose): Diary {
+  private workspaceKey(profile: ServerProfile, purpose: WorkspacePurpose, ownerId?: string): string {
+    if (purpose === 'sample' || ownerId === undefined) return `${profile}:${purpose}`;
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u.test(ownerId)) throw new StorageError('WORKSPACE_CHANGED');
+    return `${profile}:${purpose}:writer:${ownerId}`;
+  }
+  private newDiary(profile: ServerProfile, purpose: WorkspacePurpose, ownerId?: string): Diary {
     const now = new Date().toISOString();
-    return { diaryId: crypto.randomUUID(), workspaceKey: `${profile}:${purpose}`, profile, purpose,
+    return { diaryId: crypto.randomUUID(), workspaceKey: this.workspaceKey(profile, purpose, ownerId), profile, purpose,
+      ...(purpose === 'personal' && ownerId ? { ownerId } : {}),
       setting: purpose === 'sample' ? DEFAULT_WORLD_SETTING : null, setupComplete: purpose === 'sample',
       latestChapterNumber: 0, bookRevision: 0, activeDraftId: null, createdAt: now, updatedAt: now };
   }
@@ -170,11 +176,11 @@ export class DiaryRepository {
     if (!diary) throw new StorageError('WORKSPACE_CHANGED');
     return diary;
   }
-  async openWorkspace(profile: ServerProfile, purpose: WorkspacePurpose): Promise<Diary> {
+  async openWorkspace(profile: ServerProfile, purpose: WorkspacePurpose, ownerId?: string): Promise<Diary> {
     return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
-      const existing = await this.db.diaries.where('workspaceKey').equals(`${profile}:${purpose}`).first();
+      const existing = await this.db.diaries.where('workspaceKey').equals(this.workspaceKey(profile, purpose, ownerId)).first();
       if (existing) return existing;
-      const diary = this.newDiary(profile, purpose);
+      const diary = this.newDiary(profile, purpose, ownerId);
       await this.db.diaries.add(diary);
       return this.seedSample(diary);
     }));
@@ -191,6 +197,36 @@ export class DiaryRepository {
       const updated = { ...diary, setting, setupComplete: true, updatedAt: new Date().toISOString() };
       await this.db.diaries.put(updated);
       return updated;
+    }));
+  }
+  async findLegacyWorkspace(profile: ServerProfile): Promise<Diary | undefined> {
+    return this.storage(() => this.db.diaries.where('workspaceKey').equals(this.workspaceKey(profile, 'personal')).first());
+  }
+  /** Explicit local ownership change. Never merges into a diary that has already been used. */
+  async claimLegacyWorkspace(profile: ServerProfile, ownerId: string, expectedLegacyId: string, expectedTargetId: string): Promise<Diary> {
+    return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
+      const source = await this.activeDiary(expectedLegacyId);
+      const target = await this.activeDiary(expectedTargetId);
+      if (source.workspaceKey !== this.workspaceKey(profile, 'personal') || source.ownerId
+        || target.workspaceKey !== this.workspaceKey(profile, 'personal', ownerId) || target.ownerId !== ownerId) throw new StorageError('WORKSPACE_CHANGED');
+      if (target.setupComplete || target.setting !== null || target.activeDraftId !== null || target.bookRevision !== 0 || target.latestChapterNumber !== 0
+        || await this.db.entries.where('diaryId').equals(target.diaryId).count()
+        || await this.db.takes.where('diaryId').equals(target.diaryId).count()
+        || await this.db.chapters.where('diaryId').equals(target.diaryId).count()
+        || await this.db.audio.where('diaryId').equals(target.diaryId).count()) throw new StorageError('CONFLICT');
+      await this.db.diaries.delete(target.diaryId);
+      const transferred = { ...source, diaryId: crypto.randomUUID(), ownerId, workspaceKey: target.workspaceKey, updatedAt: new Date().toISOString() };
+      async function move<T extends { diaryId: string }, K>(table: Table<T, K>) {
+        const rows = await table.where('diaryId').equals(source.diaryId).toArray();
+        await table.where('diaryId').equals(source.diaryId).delete();
+        await table.bulkAdd(rows.map(row => ({ ...row, diaryId: transferred.diaryId })));
+      }
+      await move(this.db.entries); await move(this.db.takes); await move(this.db.chapters);
+      const audio = await this.db.audio.where('diaryId').equals(source.diaryId).toArray();
+      await this.db.audio.where('diaryId').equals(source.diaryId).delete();
+      await this.db.audio.bulkAdd(audio.map(row => { const moved = { ...row, diaryId: transferred.diaryId }; return { ...moved, cacheKey: audioCacheKey(moved) }; }));
+      await this.db.diaries.delete(source.diaryId);
+      await this.db.diaries.add(transferred); return transferred;
     }));
   }
   async getDiary(diaryId: string): Promise<Diary | undefined> { return this.storage(() => this.db.diaries.get(diaryId)); }
@@ -534,13 +570,14 @@ export class DiaryRepository {
   }
   async resetWorkspace(profile: ServerProfile, purpose: WorkspacePurpose, expectedDiaryId: string): Promise<Diary> {
     return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
-      const current = await this.db.diaries.where('workspaceKey').equals(`${profile}:${purpose}`).first();
-      if (!current || current.diaryId !== expectedDiaryId) throw new StorageError('WORKSPACE_CHANGED');
+      const current = await this.db.diaries.get(expectedDiaryId);
+      if (!current || current.profile !== profile || current.purpose !== purpose
+        || current.workspaceKey !== this.workspaceKey(profile, purpose, current.ownerId)) throw new StorageError('WORKSPACE_CHANGED');
       for (const table of [this.db.entries, this.db.takes, this.db.chapters, this.db.audio]) {
         await table.where('diaryId').equals(expectedDiaryId).delete();
       }
       await this.db.diaries.delete(expectedDiaryId);
-      const replacement = this.newDiary(profile, purpose);
+      const replacement = this.newDiary(profile, purpose, current.ownerId);
       await this.db.diaries.add(replacement);
       return this.seedSample(replacement);
     }));

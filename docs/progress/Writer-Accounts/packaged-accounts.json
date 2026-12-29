@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "pass": true,
+      "googleConfigured": false,
+      "cookieHttpOnly": true,
+      "cookieSameSite": "Lax",
+      "cookieSecure": false,
+      "persistentIdentityRestoredAfterRestart": false,
+      "operatorAccess": false
+    },
+    {
+      "pass": true,
+      "googleConfigured": true,
+      "cookieHttpOnly": true,
+      "cookieSameSite": "Lax",
+      "cookieSecure": true,
+      "persistentIdentityRestoredAfterRestart": true,
+      "operatorAccess": false
+    }
+  ],
+  "artifactSha256": "ba08d0154cf39f8805b57476c9bd0a6525599b7ad6dc755507dab8e775bbea05",
+  "accountFileMode": "0o600",
+  "scope": "Fictional local registration, login across process restart, logout, CSRF, identity/operator separation and cookie configuration. Secure cookies carried explicitly over loopback for inspection; hosted TLS/browser transport and live Google consent are untested. No OAuth entry/callback or Sarvam request is opened."
+}

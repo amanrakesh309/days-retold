@@ -280,3 +280,16 @@ The server issues `POST https://api.sarvam.ai/text-to-speech` with the server-he
 - [Pricing](https://docs.sarvam.ai/api/getting-started/pricing) · [Shared credit limits](https://docs.sarvam.ai/api/platform/faq) · [Event FAQ](https://www.sarvam.ai/year-end-hackathon/faq)
 
 [Sarvam Bulbul v4 Pro beta guide](https://sarvam-preview-01a2a6dd-b898-7320-b77f-85dbd2eaa570.docs.buildwithfern.com/api/api-guides-tutorials/text-to-speech/bulbul-v4-pro) · Preview reviewed 24 December 2026. Recheck access, speaker availability and billing at kickoff.
+
+
+## Writer-account extension · owner authorised 29 December 2026
+
+The new writer-account interface is independent of operator processing access. Add `/auth/session`, `/auth/register`, `/auth/login` and `/auth/logout`, plus Spring's Google authorization/callback endpoints. `/login` and `/register` serve the app shell; personal UI routes require a confirmed writer session. Public sample routes remain available.
+
+Use a separate private H2 account file under `runtime/accounts/`, never the retained spending database/anchor. Store no diary content, raw password, OAuth access/refresh token or provider credential there. Account IDs are opaque UUIDs. Passwords use Spring's PBKDF2-HMAC-SHA256 encoder with unique salts and 600,000 iterations, allowing 15–128 Unicode characters without truncation. Google identities are keyed by validated issuer plus subject; do not automatically link accounts by email.
+
+Spring Security maintains separate writer and operator security contexts in the server session. A writer identity change clears operator approval; operator sign-out preserves a separately signed-in writer. Writer sign-out closes both. All authentication mutations use CSRF and same-origin checks, and rotate session identifiers/tokens. Change SameSite from Strict to Lax for the top-level Google callback, retaining HttpOnly, Secure in the live/HTTPS configuration, CSRF and Origin enforcement. This is the standard OAuth redirect compatibility change; no token is stored in browser localStorage.
+
+Google uses Spring Security OIDC authorization code with state, nonce and PKCE, fixed Google endpoints and an explicitly configured public callback origin. Missing/partial Google configuration leaves the option unavailable. Tests substitute a loopback provider and fictional credentials; startup and ordinary fixtures must not contact Google or Sarvam. The owner creates/configures a Web client privately after implementation.
+
+Extend personal IndexedDB workspace keys with writer ID while retaining old unowned keys and the shared fictional sample. Preserve owner ID during resets and guard any explicit legacy transfer transaction against concurrent changes or an occupied target. No new server diary endpoints are introduced. Sessions and unsaved buffers must not cross users; stop pending recording/playback on sign-out. UI gating is not encryption or protection against someone directly reading the browser profile's IndexedDB files.

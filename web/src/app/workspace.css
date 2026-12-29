@@ -20,6 +20,7 @@
 .account-menu > summary::-webkit-details-marker { display: none; }
 .account-menu > summary > .icon { width: 19px; height: 19px; }
 .account-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1000px) { .account-name, .account-chevron { display: none; } }
 .account-popover { position: absolute; right: 0; top: 48px; z-index: 20; width: 226px; padding: 16px; border: 1px solid var(--rule); border-radius: 4px; background: var(--field); box-shadow: 0 10px 35px #4b452620; }
 .account-popover .account-status { font: 400 10px/1.6 var(--sans); color: var(--muted); }
 .account-display-name { margin-top: 3px; overflow-wrap: anywhere; font: 400 15px/1.5 var(--sans); }

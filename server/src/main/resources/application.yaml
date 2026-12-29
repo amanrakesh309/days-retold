@@ -16,7 +16,7 @@ server:
       timeout: 10m
       cookie:
         http-only: true
-        same-site: strict
+        same-site: lax
   error:
     include-message: never
     include-binding-errors: never

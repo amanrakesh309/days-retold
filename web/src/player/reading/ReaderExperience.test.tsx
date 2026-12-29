@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { Blob as NodeBlob } from 'node:buffer';
-import { App } from '../../App';
+import { DiaryApp as App } from '../../App';
 import { audioCacheKey, DiaryDatabase, DiaryRepository } from '../../storage';
 const databases: DiaryDatabase[] = [];
 afterEach(async () => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); await Promise.all(databases.splice(0).map(db => db.delete())); });

@@ -3,7 +3,7 @@ import { Blob as NodeBlob } from 'node:buffer';
 import { afterEach, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { App } from '../../App';
+import { DiaryApp as App } from '../../App';
 import { DiaryDatabase, DiaryRepository } from '../../storage';
 import { installOfflineAudioContext } from './test-offline-audio';
 let database: DiaryDatabase | undefined;

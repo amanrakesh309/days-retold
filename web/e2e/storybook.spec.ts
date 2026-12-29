@@ -9,7 +9,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const settings = (await link(page, new URL(page.url()).pathname === '/' ? 'Sign in' : 'Settings').boundingBox())!;
+    const settings = (await link(page, 'Settings').boundingBox())!;
     expect(settings.width).toBeGreaterThanOrEqual(44); expect(settings.height).toBeGreaterThanOrEqual(44);
     await page.screenshot({ path: info.outputPath(`${name}-${width}.png`), fullPage: true, animations: 'disabled' });
   }

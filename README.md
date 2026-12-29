@@ -6,23 +6,24 @@ Days Retold is a browser-owned diary that turns a writer-reviewed memory into a 
 
 Built for the **Sarvam Year-End Hackathon 2026**. **Open Initiative** is the recommended final track and the track used for Checkpoints 2–4. The current application source is on [`main`](https://github.com/amanrakesh309/days-retold/tree/main).
 
-[Quick start](#quick-start) · [Product journey](#the-product-journey) · [Sarvam integrations](#sarvam-integrations-and-evidence) · [Privacy](#data-privacy-and-sharing) · [Verification](#verification) · [Submission status](#checkpoint-5-and-final-submission-status)
+[Quick start](#quick-start) · [Product journey](#the-product-journey) · [Sarvam integrations](#sarvam-integrations-and-evidence) · [Writer accounts](#writer-accounts-and-google-sign-in) · [Privacy](#data-privacy-and-sharing) · [Verification](#verification) · [Submission status](#checkpoint-5-and-final-submission-status)
 
 ## Current status
 
-**Source and local verification are ready; the final video and submission receipt are still pending.** This README describes the current app, rather than the older P8 demonstration snapshot.
+**Writer accounts are implemented; Google configuration, the final video and submission receipt still need owner follow-through.** This README describes the current app, rather than the older P8 demonstration snapshot.
 
+- Personal diaries require sign-in. Username/password registration and Google OAuth support use separate writer identities and local workspaces; the fictional sample remains public. Google needs an owner-supplied Web application client.
 - The implemented journey covers writing, recoverable drafts, explicit saves, reviewed story creation, chapter acceptance, approved continuity, translation controls and matching saved audio.
 - Recorded live work used **Sarvam 105B**, **Saaras v4** and **Mayura v1**. Their quality limitations are described below; a successful request is not a blanket quality claim.
 - **Bulbul v4 Flash** controls, catalogue checks and audio caching are implemented and verified offline. Live account access and audible voice quality remain unverified. **Bulbul v4 Pro stays disabled.**
 - A final public demo-video URL and verified public application URL have not been supplied. Older checkpoint recordings are historical evidence, not a final demonstration of this build.
 - No Checkpoint 5 or final-submission acknowledgement is recorded. The final form must be completed separately; a Git push or leaderboard update does not submit the project.
 
-The most recent application verification is recorded for [`914b2a8`](https://github.com/amanrakesh309/days-retold/commit/914b2a8ec270ce80174d328d1ac3be89ec960038): **247 backend tests, 412 frontend tests and 142 Chromium cases passed**, along with the production build and packaged security/profile checks. See [verification evidence](docs/progress/Repository-size-cleanup.md).
+The writer-account candidate passed **268 backend tests, 426 frontend tests and 150 Chromium cases**, plus the production build, packaged security/profile checks and account persistence across restart. [Current verification and limits](docs/progress/Writer-Accounts.md). Google callback tests use fictional loopback responses; live Google still needs the owner's OAuth client.
 
 ## Quick start
 
-The default `mock` profile needs **no provider key, operator login or paid credits**. It returns labelled fictional examples. Use it to explore the interface, storage and complete diary-to-book journey.
+The default `mock` profile needs **no provider key, operator login or paid credits**. Create a local writer account to open personal diaries, or read the public sample. It returns labelled fictional examples. Use it to explore the interface, storage and complete diary-to-book journey.
 
 ### Prerequisites
 
@@ -83,7 +84,19 @@ npm ci --no-audit --no-fund
 npm run dev
 ```
 
-Open [the Vite development app](http://127.0.0.1:5177). Vite uses port **5177** and proxies `/api` and `/session` to **8087**. The development origin and packaged-app origin have separate diaries.
+Open [the Vite development app](http://127.0.0.1:5177). Vite uses port **5177** and proxies `/api`, `/session`, `/auth`, `/oauth2` and `/login/oauth2` to **8087**. The development origin and packaged-app origin have separate diaries.
+
+## Writer accounts and Google sign-in
+
+Choose **Sign in → Create an account** for a username/password account. Usernames are case-insensitive, 3–32 ASCII characters; passwords require 15–128 Unicode characters and confirmation. Registration signs the writer in automatically. The account menu provides sign-out. Personal routes require a confirmed session; the fictional sample stays public.
+
+Writer accounts keep sign-in metadata in a **separate H2 accounts file**. Originals, drafts, stories, chapters and audio stay in account-scoped IndexedDB on the current browser/origin. Signing into another device does not copy a diary. Signing out preserves saved data; failed draft writes keep the words visible for copying. Sign-in does not encrypt browser storage, provide password recovery or grant operator access to paid processing.
+
+**Google setup is required before its button becomes available.** Create a Google **Web application** OAuth client with the exact callback, then supply its client ID, secret and public origin privately to the server. For the default packaged app, the callback is `http://127.0.0.1:8087/login/oauth2/code/google`. The client secret never belongs in browser code or Git. [Complete setup, HTTPS/Vite callbacks, storage, account limits and troubleshooting](docs/Writer-Accounts.md).
+
+Google accounts use verified issuer/subject IDs. They are separate from password accounts, even when the same person uses both; there is no automatic email linking or account merge. The application requests only `openid` and `profile`, and retains no Google access/refresh token after the callback. Live Google consent/sign-in has not been verified because no OAuth client has been supplied; loopback callback verification is recorded separately.
+
+Earlier unowned local diaries are preserved. **Home** and **Settings** offer an explicit local transfer into an empty account after the writer confirms ownership. No old diary is silently assigned to the first account. The move rotates the diary ID to reject late writes from old tabs and preserves the other workspaces.
 
 ## The product journey
 
@@ -95,7 +108,7 @@ Sample voices **Samantha, Daniel and Lekha** are recorded **macOS system speech*
 
 ### Keep a memory, then choose its retelling
 
-1. Choose **Start my diary** and write a memory. The direct writing path uses **The City of Doors** as its default world; world settings can be changed later in Settings. The separate setup path also supports a custom world or Skip.
+1. Create/sign into your writer account, choose **Start my diary** and write a memory. The direct writing path uses **The City of Doors** as its default world; world settings can be changed later in Settings. The separate setup path also supports a custom world or Skip.
 2. Draft autosave preserves recoverable work. **Save entry** explicitly commits the original. Editing a saved original stages a separate draft until another explicit save.
 3. Open the saved entry and choose **Twist this** or **Retwist**. Review and edit the outgoing excerpt, select a style/language and inspect any fantasy context before choosing **Create story**.
 4. Read the result. **Epic fantasy** can use the selected world and approved book memory. **Dry comedy** is standalone and receives no fantasy setting, identity, facts, recap or thread.
@@ -108,6 +121,7 @@ For a fictional first check, use: “I had three ideas. I chose one and called i
 
 | Screen | What it provides |
 | --- | --- |
+| Sign in / Register | Username/password accounts, Google when configured, safe session feedback and a public sample link |
 | Home | Calendar and entry points into writing and the saved collection |
 | Today | Ruled notebook, recoverable draft, recording, explicit Save, Edit, New entry and existing-page navigation |
 | All files | Illustrated Gallery/List views of saved entries, stories and the book; local search, date/style/language filters, sort and quick preview |
@@ -206,10 +220,11 @@ Reservations are committed before dispatch. Duplicate actions are deduplicated, 
 
 ## Data, privacy and sharing
 
-**The browser owns the diary and book. Spring Boot handles transient processing and spending metadata.**
+**The browser owns the diary and book. Spring Boot handles account identity, transient processing and separate spending metadata.**
 
 | Action | What can leave the browser |
 | --- | --- |
+| Register or sign in | Native credentials sent to this server over its origin; configured Google sign-in sends identity requests to Google, never diary content |
 | Type, autosave a draft, save, choose artwork/world, accept a chapter or browse saved files | No diary-processing request |
 | Record/play/discard locally | Nothing until Transcribe, or Stop after explicit prior opt-in to automatic transcription |
 | Transcribe | The consented recording parts, transcription mode and selected language hint |
@@ -221,14 +236,15 @@ Reservations are committed before dispatch. Duplicate actions are deduplicated, 
 A complete original can leave the browser if the writer leaves all of it in the reviewed excerpt. Provider-side retention or deletion is not controlled by deleting local data.
 
 - **Storage:** Dexie/IndexedDB stores drafts, committed originals, retellings, translations, chapter snapshots, preferences and permitted replay audio. There are no server diary CRUD endpoints or server-side diary backups.
-- **Isolation:** each server-profile/purpose workspace has its own ID. Sample reset preserves personal data; personal clear preserves the sample. Reset rotates the selected workspace ID so late responses cannot recreate removed content.
+- **Accounts:** a separate server H2 file stores stable account IDs, safe display names, salted password hashes or Google issuer/subject IDs. It contains no diary text or recordings. The accounts volume must persist across app releases.
+- **Isolation:** each writer/server-profile/purpose workspace has its own ID. Sample reset preserves personal data; personal clear preserves the sample. Reset rotates the selected workspace ID so late responses cannot recreate removed content.
 - **Conflicts:** writes check both original and draft revisions. Stale responses and superseded audio cannot replace newer material. Failed writes keep the on-screen words and do not claim a successful save.
 - **Book control:** acceptance is transactional and deduplicated. Editing/deleting an accepted source shows the affected chapter suffix before confirmation, rolls back its dependent fantasy memory and preserves unrelated originals.
 - **Recording:** raw microphone buffers are transient and are not stored in IndexedDB or H2.
-- **Local privacy limits:** there is no encrypted vault, cross-device sync, cloud diary account or recovery service. Anyone sharing the browser profile may see its saved diary; clearing site data or eviction may remove it. A loaded app can work locally, but cold-start offline loading is outside this release.
+- **Local privacy limits:** there is no encrypted vault, cross-device diary sync, diary backup or password recovery service. Anyone sharing the browser profile may see its saved diary; clearing site data or eviction may remove it. Personal pages require a confirmed server session; losing or expiring that session locks the pages. Unsaved buffers remain in memory for that writer until the page closes. Cold-start offline loading is outside this release.
 - **Logs/errors:** request-detail, wire/header and access logging are disabled in the application configuration. Safe errors avoid diary text, raw provider bodies and credentials. Hosting/proxy logging must follow the same boundary.
 
-The operator account gates processing; it is not authentication or encryption for the locally stored diary.
+Writer sign-in controls personal pages; the separate operator account gates authorised paid processing. Operator sign-out preserves the writer session; writer sign-out closes both. Neither changes ownership of a saved original or authorises an automatic processing request.
 
 ## Architecture and API
 
@@ -238,6 +254,9 @@ One repository builds **one Spring MVC JAR containing React**, rather than a sep
 flowchart LR
     Writer[Writer] --> UI[React interface]
     UI --> Browser[(Dexie / IndexedDB)]
+    UI -->|Sign-in metadata| Identity[Writer authentication]
+    Identity --> Accounts[(Separate H2 accounts)]
+    Identity --> Google[Configured Google OIDC]
     UI -->|Reviewed processing only| Server[Spring Boot API]
     Server --> Fixtures[Labelled fixtures]
     Server --> Ollama[Loopback Ollama]
@@ -265,11 +284,14 @@ The four server interfaces are `StoryGenerator`, `Transcriber`, `Translator` and
 | `POST /api/v1/transcriptions` | Bounded `audio/wav`, mode/language query controls |
 | `POST /api/v1/translations` | Generated title/scene or supported text translation contract |
 | `POST /api/v1/narrations` | One validated narration part per request |
+| `GET /auth/session` | Writer identity/availability and CSRF token |
+| `POST /auth/register`, `POST /auth/login`, `POST /auth/logout` | Writer registration and session actions; form-encoded mutations require CSRF |
+| `GET /oauth2/authorization/google`, `GET /login/oauth2/code/google` | Configured Google OAuth entry and standard Spring callback |
 | `POST /session/login`, `POST /session/logout` | Operator session actions |
 
 Processing POSTs require the current `X-CSRF-TOKEN`, `X-Expected-Mode` and `Idempotency-Key`, plus live authorisation when applicable. The typed clients manage these headers and refreshed capabilities. Provider/model/operation metadata is supplied by the server. Unknown API paths and authentication failures return safe JSON, not the app shell.
 
-The packaged app serves deep links for `/`, `/home`, `/today`, `/files`, `/diary`, `/book`, `/sample`, `/settings` and `/operator`.
+The packaged app serves deep links for `/`, `/home`, `/today`, `/files`, `/diary`, `/book`, `/sample`, `/settings`, `/operator`, `/login` and `/register`.
 
 Pinned versions include Spring Boot **4.2.1**, React **19.3.1**, React Router **7.18.8**, TypeScript **7.1.2**, Vite **8.4.6**, Dexie **4.4.7**, Vitest **5.1.2** and Playwright **1.66.1**. Gradle/npm lockfiles are committed. See the [dependency compatibility record](docs/progress/P0-dependency-compatibility.md) and current verification reports rather than assuming every future dependency release is compatible.
 
@@ -301,7 +323,18 @@ python3 tools/verify-p7-admission.py --java java --port 18090 --report /tmp/days
 
 These checks cover health/capabilities, deep links, safe unknown routes, profile conflicts, missing live prerequisites, CSRF, mode/origin controls and zero paid-client/request creation. Browser recording, quota failures, multilingual replies and Flash audio tests use synthetic input or labelled interceptions; silent decoder fixtures are not speech-quality evidence.
 
-Latest recorded application result, **29 December 2026**:
+Current writer-account verification, **29 December 2026**:
+
+| Check | Result |
+| --- | --- |
+| JUnit / MockMvc | **268 passed** |
+| Vitest / TypeScript | **426 passed in 57 files**; type check passed |
+| Chromium | **150 passed**, zero unexpected, skipped or flaky cases |
+| Packaged profile/security / paid-admission negatives | **13 / 6 passed**; zero paid requests |
+| Packaged account checks | **2 passed**; identity persisted across restart, cookie configuration observed |
+| Production frontend and combined JAR | Passed; **43.01 MiB** |
+
+[Current evidence](docs/progress/Writer-Accounts.md) records the artifact, exact scope, native and loopback-OAuth tests, layouts and untested live Google setup. Older published verification, before writer accounts:
 
 | Check | Result |
 | --- | --- |
@@ -315,6 +348,8 @@ Latest recorded application result, **29 December 2026**:
 | Sarvam requests / credits in that verification | **0 / 0** |
 
 [The scoped verification report](docs/progress/Repository-size-cleanup.md) and [aggregate](docs/progress/Repository-size-cleanup/verification.json) record commands, artifact hash, versions and limits. The verified JAR was **42,213,021 bytes / 40.26 MiB**, SHA-256 `7c2081ab1de1a62c40fa2da7e7199d2c421fed4c59cf60ad65acb5e812b4fec1`.
+
+Current writer-account verification is recorded in [Writer Accounts](docs/progress/Writer-Accounts.md), including native registration/login, account isolation, loopback OAuth callbacks and responsive sign-in pages. Its artifact differs from the earlier JAR above.
 
 This is not a claim of physical-phone, microphone fidelity, live voice quality, current model fluency, hosted HTTPS or final published-video verification. Legacy P8 ZIP/rehearsal tooling is tied to its frozen manifest and private/local release inputs; it must not be presented as a newly verified package of current main.
 
@@ -374,6 +409,8 @@ Third-party notices are retained in [public font licences](web/public/licenses),
 | Gradle cannot find Java 21 | Check `java -version` and select the correct `JAVA_HOME`; use the wrapper. |
 | Address already in use | Keep the existing process intact; choose another port and open that exact origin. |
 | Writing appears missing | Confirm the same browser profile, server profile, sample/personal workspace, scheme, host and port. Storage is local to that combination. |
+| Google button disabled | Follow the [Google setup](docs/Writer-Accounts.md). An enabled flag alone or a partial client configuration does not enable sign-in. |
+| Personal pages show sign-in | Register or sign in. There is no guest personal diary; the sample stays public. Accounts do not sync diaries across origins/devices. |
 | Storage warning or unsaved text | Keep the page open and preserve the visible words; retry storage. Autosave or an error message is not a committed original. |
 | Transcription repeats unrelated Sthira text | The app is probably in `mock`/`local`, returning a labelled fixed fixture per part. Check capabilities; this does not measure real speech recognition. |
 | No live operations or voice list | Check profile, operator session, explicit grant, retained ledger and service/voice allowlist. A key or sign-in alone is insufficient. |

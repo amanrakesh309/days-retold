@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { writerStorage } from './writer-storage';
 
 const WORLD = 'A floating city where letters travel by kite.';
 const ORIGINAL = '  I did not send the proposal.\n<whisper> is literal, as is [SIGH].\nमैंने प्रस्ताव नहीं भेजा।  ';
@@ -88,7 +89,7 @@ async function storedRows(page: Page): Promise<StoredRows> {
 }
 
 function personal(rows: StoredRows) {
-  const diary = rows.diaries.find((row) => row.workspaceKey === 'mock:personal');
+  const diary = rows.diaries.find((row) => row.profile === 'mock' && row.purpose === 'personal' && row.workspaceKey.includes(':writer:'));
   expect(diary, 'The personal diary belongs to its server profile').toBeDefined();
   return diary!;
 }
@@ -297,7 +298,7 @@ test('T17 sample writing and reset never change personal data or a clean browser
   await page.getByRole('link', { name: 'Diary', exact: true }).click();
   await expect(page.getByRole('link', { name: /PERSONAL_MARKER:/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /SAMPLE_MARKER:/ })).toHaveCount(0);
-  const clean = await browser.newContext();
+  const clean = await browser.newContext({ storageState: writerStorage });
   try {
     const other = await clean.newPage();
     const traffic = await observeLocalTraffic(other);
@@ -318,7 +319,7 @@ test('opening the sample first leaves personal setup and book history untouched'
   await page.getByRole('link', { name: 'Leave sample', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Start my diary', exact: true })).toBeVisible();
   const rows = await storedRows(page);
-  const own = rows.diaries.find((row) => row.workspaceKey === 'mock:personal');
+  const own = rows.diaries.find((row) => row.profile === 'mock' && row.purpose === 'personal' && row.workspaceKey.includes(':writer:'));
   if (own) {
     expect(own.setupComplete).toBe(false);
     expect(own.setting).toBeNull();

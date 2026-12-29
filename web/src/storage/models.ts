@@ -7,6 +7,8 @@ export interface Diary {
   workspaceKey: string;
   profile: ServerProfile;
   purpose: WorkspacePurpose;
+  /** Server-issued writer identity; absent on the public sample and legacy local diaries. */
+  ownerId?: string;
   setting: string | null;
   setupComplete: boolean;
   latestChapterNumber: number;

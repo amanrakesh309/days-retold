@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import { App } from '../App';
+import { DiaryApp as App } from '../App';
 import { DiaryDatabase, DiaryRepository } from '../storage';
 const databases: DiaryDatabase[] = [];
 afterEach(async () => { vi.restoreAllMocks(); await Promise.all(databases.splice(0).map(db => db.delete())); });

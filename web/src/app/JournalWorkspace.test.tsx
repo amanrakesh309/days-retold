@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
-import { App } from '../App';
+import { DiaryApp as App } from '../App';
 import { DiaryDatabase, DiaryRepository } from '../storage';
 import { isoDay } from '../domain/calendar';
 

@@ -12,6 +12,7 @@ import { guidePath, type GuideSection } from './guide-link';
 import './settings.css';
 import { JournalPreferences } from './JournalPreferences';
 import { WorldSettings } from './WorldSettings';
+import { LegacyDiaryNotice } from '../accounts/LegacyDiaryNotice';
 
 export function Settings() {
   const { t } = useInterfaceLanguage();
@@ -44,6 +45,7 @@ export function Settings() {
     <header className="settings-heading"><div><h1>{guide ? t("How to use Days Retold") : t("Settings")}</h1><p className="intro">{guide ? t("From a moment in your diary to a chapter you choose to keep.") : t("Your story world and the words you keep here.")}</p></div><JourneyArtwork kind="book" className="settings-heading-art"/></header>
     <nav className="settings-sections" aria-label={t("Settings sections")}><Link to={path('/settings')} aria-label={t("Diary settings")} aria-current={!guide ? 'page' : undefined}>{t("Settings")}</Link><Link to={guidePath(path('/settings'))} aria-current={guide ? 'page' : undefined}>{t("How to use")}</Link></nav>
     {guide ? <HowToUse capabilities={capabilities} unavailable={unavailable} accessPath={path('/operator')}/> : <div className="settings-layout"><div className="settings-main">
+    <LegacyDiaryNotice/>
     <WorldSettings key={`world:${diary?.diaryId}`}/>
     <JournalPreferences key={`preferences:${diary?.diaryId}`} capabilities={capabilities}/>
     <WorkspaceControls placement="settings"/>

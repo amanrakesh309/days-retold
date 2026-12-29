@@ -96,13 +96,13 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
             assert isinstance(capabilities['csrfToken'], str) and capabilities['csrfToken']
             assert headers.get('Cache-Control') == 'no-store'
             cookie_header = headers.get('Set-Cookie', '').lower()
-            assert 'httponly' in cookie_header and 'samesite=strict' in cookie_header
+            assert 'httponly' in cookie_header and 'samesite=lax' in cookie_header
             assert ('secure' in cookie_header) is (expected == 'sarvam')
             session_headers = {'X-CSRF-TOKEN': capabilities['csrfToken']}
-            for route in ['/', '/home', '/files', '/today', '/diary', '/book', '/sample', '/operator', '/settings']:
+            for route in ['/', '/home', '/files', '/today', '/diary', '/book', '/sample', '/operator', '/settings', '/login', '/register']:
                 page_status, page_headers, page = request(route, accept='text/html')
                 assert page_status == 200 and b'<div id="root"' in page, route
-            for route in ['/api/v1/unknown', '/api/unknown', '/not-a-ui-route', '/error', '/assets/missing.js']:
+            for route in ['/api/v1/unknown', '/api/unknown', '/not-a-ui-route', '/error', '/assets/missing.js', '/auth/unknown']:
                 error_status, error_headers, error_body = request(route, accept='text/html')
                 assert error_status >= 400 and 'application/json' in error_headers.get('Content-Type', ''), route
                 error = json.loads(error_body)
@@ -188,8 +188,8 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
             assert 'P4_SYNTHETIC_DO_NOT_LOG' not in log_text
             assert 'fictional-rejected-password' not in log_text
             results.append({'case': profile or 'default', 'pass': True, 'dummyKeyPresent': dummy_key,
-                            'mode': capabilities['mode'], 'knownUiRoutes': 6,
-                            'safeErrorRoutes': 5, 'blockedProcessingRoutes': 1 if enabled else 4,
+                            'mode': capabilities['mode'], 'knownUiRoutes': 11,
+                            'safeErrorRoutes': 6, 'blockedProcessingRoutes': 1 if enabled else 4,
                             'fixtureTranscription': enabled, 'pairedNegationTranslation': enabled,
                             'storyRoute': 'fixture' if expected == 'mock' else 'unavailable or restricted',
                             'modeMismatchRejected': enabled, 'comedyContextRejected': enabled,
@@ -197,7 +197,7 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
                             'forgedOriginRejected': True, 'sessionErrorsJson': True,
                             'csrfRefreshedAfterSessionActions': True,
                             'operatorLoginAvailable': False, 'sessionCookieHttpOnly': True,
-                            'sessionCookieSameSite': 'Strict', 'sessionCookieSecure': expected == 'sarvam',
+                            'sessionCookieSameSite': 'Lax', 'sessionCookieSecure': expected == 'sarvam',
                             'environmentFlagsIgnored': True, 'syntheticMarkersAbsentFromLogs': True})
         finally:
             if process.poll() is None:

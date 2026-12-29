@@ -17,7 +17,8 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 @Configuration(proxyBeanMethods=false)
 public class SecurityConfiguration {
-    @Bean PasswordEncoder operatorPasswordEncoder() { return PasswordEncoderFactories.createDelegatingPasswordEncoder(); }
+    @Bean @org.springframework.context.annotation.Primary
+    PasswordEncoder operatorPasswordEncoder() { return PasswordEncoderFactories.createDelegatingPasswordEncoder(); }
     @Bean UserDetailsService operatorUsers(OperatorAccess operator) {
         return username -> {
             if (!operator.available() || !operator.username().equals(username)) throw new UsernameNotFoundException("Operator unavailable.");
@@ -26,6 +27,7 @@ public class SecurityConfiguration {
     }
     @Bean SecurityFilterChain applicationSecurity(HttpSecurity http, RuntimeMode runtime, PaidProcessing paid) throws Exception {
         http.requestCache(cache -> cache.disable())
+                .securityContext(context -> context.securityContextRepository(new org.springframework.security.web.context.HttpSessionSecurityContextRepository()))
                 .csrf(csrf -> csrf.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
                 .addFilterBefore(new OriginAndRateFilter(), CsrfFilter.class)
                 .addFilterAfter(new ProcessingAvailabilityFilter(runtime, paid), AuthorizationFilter.class)
@@ -39,7 +41,14 @@ public class SecurityConfiguration {
                 .formLogin(form -> form.loginPage("/operator").loginProcessingUrl("/session/login")
                         .successHandler((request, response, auth) -> SecurityResponses.session(response, true))
                         .failureHandler((request, response, error) -> SecurityResponses.error(request, response, 401, "UNAUTHENTICATED")))
-                .logout(logout -> logout.logoutUrl("/session/logout").deleteCookies("JSESSIONID")
+                .logout(logout -> logout.logoutUrl("/session/logout").invalidateHttpSession(false)
+                        .addLogoutHandler((request, response, auth) -> {
+                            if (com.twisteddiary.accounts.WriterSessions.account(request) == null) {
+                                var session = request.getSession(false);
+                                if (session != null) session.invalidate();
+                                new org.springframework.security.web.authentication.logout.CookieClearingLogoutHandler("JSESSIONID").logout(request, response, auth);
+                            }
+                        })
                         .logoutSuccessHandler((request, response, auth) -> SecurityResponses.session(response, false)))
                 .sessionManagement(session -> session.sessionFixation(fixation -> fixation.changeSessionId()))
                 .headers(headers -> headers.frameOptions(frame -> frame.deny()));

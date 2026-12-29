@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-29",
+  "baseCommit": "5bcd61de74ddd84f8ea722e81da9d77d029d4aad",
+  "scope": "Authorised writer accounts: native registration/login, required personal sign-in and Google integration/setup; browser-owned diaries remain local.",
+  "backend": {
+    "tests": 268,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "tests": 426,
+    "files": 57,
+    "failures": 0,
+    "typecheck": true
+  },
+  "browser": {
+    "startTime": "2026-12-29T16:27:53.049Z",
+    "duration": 41300.306000000004,
+    "expected": 150,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedProfileScenarios": 13,
+  "paidAdmissionNegatives": 6,
+  "packagedAccountScenarios": 2,
+  "combinedBuild": {
+    "pass": true,
+    "command": "./gradlew --offline --no-daemon check bootJar --console=plain",
+    "productionFrontend": true
+  },
+  "finalFrontendScope": "All 426 frontend cases and the type check passed in the final combined build.",
+  "artifact": {
+    "bytes": 45100523,
+    "miB": 43.01,
+    "sha256": "ba08d0154cf39f8805b57476c9bd0a6525599b7ad6dc755507dab8e775bbea05"
+  },
+  "productionInputs": {
+    "count": 274,
+    "sha256": "2d2a354e7a11b27efa415e57c561b2dc80a4f4ed06925fbb4e8aa9dcf6f5a77a",
+    "matchVerifiedBuildCopy": true,
+    "scope": "Public production source/assets/contracts/fixtures and build manifests; tests and ignored local material excluded."
+  },
+  "credits": {
+    "sarvamRequests": 0,
+    "sarvamCredits": 0
+  },
+  "versions": {
+    "java": "21.0.13.0.3",
+    "gradle": "9.8.2",
+    "springBoot": "4.2.1",
+    "springSecurity": "7.2.1",
+    "node": "26.12.1",
+    "npm": "11.20.0",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "dexie": "4.4.7",
+    "vitest": "5.1.2",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "limits": [
+    "No live Google client/consent verification; OAuth provider responses and signed test tokens were fictional loopback fixtures.",
+    "No Sarvam paid traffic, new voice/model quality, physical device/microphone, hosted deployment or final video verification.",
+    "Secure cookies inspected using synthetic loopback transport; hosted HTTPS/browser Secure-cookie transport untested.",
+    "Accounts do not encrypt or synchronise browser diaries; password recovery/account linking outside this release."
+  ],
+  "documentation": {
+    "localLinksChecked": 39,
+    "shellBlocksParsedWithoutExecution": 13,
+    "missingLocalLinks": 0
+  }
+}

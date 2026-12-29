@@ -86,14 +86,16 @@ test('Hindi interface labels and dates persist without translating saved writing
   await expect(page.getByRole('heading', { name: 'Your days, kept close.' })).toBeVisible();
 });
 
-test('the account menu shows the authenticated principal from capabilities, without inventing a personal profile', async ({ page }) => {
+test('the account menu keeps writer identity separate from paid operator capabilities', async ({ page }) => {
   await page.route('**/api/v1/capabilities', async route => {
     const response = await route.fetch(); const capabilities = await response.json();
     await route.fulfill({ response, json: { ...capabilities, serverProfile: 'sarvam', mode: 'restricted', allowedOperations: [], access: { operatorLoginAvailable: true, authenticated: true, displayName: 'fictional-reader' } } });
   });
   await page.goto('/home');
   await page.getByRole('button', { name: 'Account', exact: true }).click();
-  await expect(page.locator('.account-display-name')).toHaveText('fictional-reader');
+  const session = await (await page.request.get('/auth/session')).json();
+  await expect(page.locator('.account-display-name')).toHaveText(session.account.displayName);
+  await expect(link(page, 'Operator access')).toBeVisible();
   await expect(link(page, 'Account settings')).toBeVisible();
   await link(page, 'Account settings').click(); await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
 });

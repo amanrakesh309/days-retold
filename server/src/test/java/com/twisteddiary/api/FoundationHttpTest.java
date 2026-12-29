@@ -47,14 +47,14 @@ class FoundationHttpTest {
     }
 
     @Test void knownUiRoutesForwardToTheShell() throws Exception {
-        for (String route : new String[]{"/", "/home", "/files", "/today", "/diary", "/book", "/sample", "/operator", "/settings"}) {
+        for (String route : new String[]{"/", "/home", "/files", "/today", "/diary", "/book", "/sample", "/operator", "/settings", "/login", "/register"}) {
             mvc.perform(get(route).accept(MediaType.TEXT_HTML)).andExpect(status().isOk())
                     .andExpect(forwardedUrl("/index.html"));
         }
     }
 
     @Test void unknownApiAndUnknownUiNeverForwardToTheShellEvenWithHtmlAccept() throws Exception {
-        for (String route : new String[]{"/api/v1/not-found", "/api", "/not-a-ui-route", "/login"}) {
+        for (String route : new String[]{"/api/v1/not-found", "/api", "/not-a-ui-route", "/auth/not-found"}) {
             mvc.perform(get(route).accept(MediaType.TEXT_HTML)).andExpect(status().isNotFound())
                     .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                     .andExpect(jsonPath("$.code").value("NOT_FOUND"))

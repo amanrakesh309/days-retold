@@ -1,0 +1,108 @@
+{
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "cssZoom": [
+    1,
+    2
+  ],
+  "routes": [
+    "/login",
+    "/register"
+  ],
+  "assertions": "Actual Chromium: headings, enabled fields, keyboard Tab to password, no horizontal overflow at each size and CSS zoom. Screenshots are local ignored fictional media.",
+  "inspected": [
+    "login-320.png",
+    "login-390.png",
+    "register-430.png",
+    "register-768.png",
+    "register-1440.png",
+    "login-768-zoom.png"
+  ],
+  "captures": [
+    {
+      "file": "screenshots/login-1440-zoom.png",
+      "sha256": "c9f0ddad378d15907e2f9e890a9e6131b3c1ed7d0882db69e96f98f996e7bf49"
+    },
+    {
+      "file": "screenshots/login-1440.png",
+      "sha256": "758685f1d2265e99a5de183fc474dc279b774a937a5981d3f401b00f2fbf7959"
+    },
+    {
+      "file": "screenshots/login-320-zoom.png",
+      "sha256": "9c803d5028b21328bad73abe48669f8243c62491d7f0f408bad9d16f18f0ef44"
+    },
+    {
+      "file": "screenshots/login-320.png",
+      "sha256": "1feed03f945303f711e35611bdc23fca7822a7c07a3104d98e0d58c522cf9039"
+    },
+    {
+      "file": "screenshots/login-390-zoom.png",
+      "sha256": "d422c4feda47b7ca095957544e6e48f372733b454d6a316f01954134c574b3e2"
+    },
+    {
+      "file": "screenshots/login-390.png",
+      "sha256": "b77794d4ff2e739b154e7a81d4dcc30ec83609a40f32b25e76195e751c971ce1"
+    },
+    {
+      "file": "screenshots/login-430-zoom.png",
+      "sha256": "d592732bfb70704b56c490ed17a5434df9852b5d09d4b0e6904a3a2c20fb72a2"
+    },
+    {
+      "file": "screenshots/login-430.png",
+      "sha256": "8dbb0a3a5991cfb2ae7cea0b3dc92fe3b2a851ee655240bf40587fb80936912a"
+    },
+    {
+      "file": "screenshots/login-768-zoom.png",
+      "sha256": "372a4728a76b583215272451d1badcbe4d7375dcd6a5c8d0a4a27308b5f40dc5"
+    },
+    {
+      "file": "screenshots/login-768.png",
+      "sha256": "a0fa9e9591d9648b66092e84f7555a979d1e5b928633b79991f4ae5439a50bd1"
+    },
+    {
+      "file": "screenshots/register-1440-zoom.png",
+      "sha256": "41c980925de485fdc2669c52304f3a35bc518ee685b930c209c79e43a29f85b7"
+    },
+    {
+      "file": "screenshots/register-1440.png",
+      "sha256": "055a61a4378d6d00b62ba1a974e6c9c2d7fe145433e96f94b8887ba0b7c47f42"
+    },
+    {
+      "file": "screenshots/register-320-zoom.png",
+      "sha256": "fffe57b9478418bf409fa61fcefe097c87e5c15ea56fb19e2be47081f8641991"
+    },
+    {
+      "file": "screenshots/register-320.png",
+      "sha256": "c3e33a4c709c43f9505178c4d7ec57f9af3c2180ba253b10f5983cb59241e79e"
+    },
+    {
+      "file": "screenshots/register-390-zoom.png",
+      "sha256": "4bdfece592f240a98c1fd6512b3379617c741702d3246218ff9dda9f4387849e"
+    },
+    {
+      "file": "screenshots/register-390.png",
+      "sha256": "560870b0a53ae86eec8f1b902889298d5907c1be180fb83d76589437f5ba195f"
+    },
+    {
+      "file": "screenshots/register-430-zoom.png",
+      "sha256": "30158a6b26509cd285225b8c4605d9f59181d9e24de10e40693129a4ab027bc7"
+    },
+    {
+      "file": "screenshots/register-430.png",
+      "sha256": "8eba3050b18b1e104921cc348fb796b0f3f615180bb91b23fe0fa2830488ef8f"
+    },
+    {
+      "file": "screenshots/register-768-zoom.png",
+      "sha256": "9e75a3168c3182854bffd6e07fcaa05c7b7698c6d144e6092f90db803ee01135"
+    },
+    {
+      "file": "screenshots/register-768.png",
+      "sha256": "e7507f6c387ffd08eb63ed020e721afaa368f001ce018003b329510303d52a78"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import type { ServerProfile } from '../../../contracts/api';
 import { getCapabilities } from '../api/client';
 import { diaryRepository, type Diary, type DiaryRepository, type WorkspacePurpose } from '../storage';
 import type { DraftSession } from './draft-session';
+import type { WorkspaceMemory } from '../accounts/WriterContext';
 
 const PROFILE_KEY = 'days-retold:last-profile';
 let runtimeProfile: Promise<ServerProfile> | undefined;
@@ -42,8 +43,8 @@ interface WorkspaceState {
 }
 const WorkspaceContext = createContext<WorkspaceState | null>(null);
 
-export function WorkspaceProvider({ children, repository = diaryRepository, initialProfile }: {
-  children: ReactNode; repository?: DiaryRepository; initialProfile?: ServerProfile;
+export function WorkspaceProvider({ children, repository = diaryRepository, initialProfile, ownerId, enabled = true, memory }: {
+  children: ReactNode; repository?: DiaryRepository; initialProfile?: ServerProfile; ownerId?: string; enabled?: boolean; memory?: WorkspaceMemory;
 }) {
   const location = useLocation();
   const purpose: WorkspacePurpose = location.pathname === '/sample' || new URLSearchParams(location.search).get('workspace') === 'sample' ? 'sample' : 'personal';
@@ -54,9 +55,14 @@ export function WorkspaceProvider({ children, repository = diaryRepository, init
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
   const [connectionNotice, setConnectionNotice] = useState(false);
-  const [volatileBuffers, setVolatileBuffers] = useState<Record<string, string>>({});
-  const sessions = useRef(new Map<string, DraftSession>()).current;
-  const key = `${profile ?? 'unknown'}:${purpose}`;
+  const [volatileBuffers, updateBuffers] = useState<Record<string, string>>(memory?.buffers ?? {});
+  function setVolatileBuffers(update: (previous: Record<string, string>) => Record<string, string>) {
+    updateBuffers(previous => { const next = update(previous); if (memory) memory.buffers = next; return next; });
+  }
+  const sessions = useRef(memory?.sessions ?? new Map<string, DraftSession>()).current;
+  const workspaceOwner = purpose === 'personal' ? ownerId : undefined;
+  const suffix = workspaceOwner ? `:writer:${workspaceOwner}` : '';
+  const key = `${profile ?? 'unknown'}:${purpose}${suffix}`;
   const activeDiary = loadedKey === key ? diary : null;
   const unboundKey = `${key}:unbound`;
   const volatileKey = `${key}:${activeDiary?.diaryId ?? 'unbound'}`;
@@ -82,15 +88,16 @@ export function WorkspaceProvider({ children, repository = diaryRepository, init
   }, [initialProfile]);
   useEffect(() => {
     if (!resolved) return;
-    if (!profile) { updateDiary(null); setUnavailable(true); setLoading(false); setLoadedKey(`unknown:${purpose}`); return; }
+    if (!enabled) { updateDiary(null); setUnavailable(false); setLoading(false); setLoadedKey(key); return; }
+    if (!profile) { updateDiary(null); setUnavailable(true); setLoading(false); setLoadedKey(key); return; }
     let active = true;
     setLoading(true);
-    repository.openWorkspace(profile, purpose).then(value => {
+    repository.openWorkspace(profile, purpose, workspaceOwner).then(value => {
       if (active) { updateDiary(value); setUnavailable(false); }
     }).catch(() => { if (active) { updateDiary(null); setUnavailable(true); } })
-      .finally(() => { if (active) { setLoading(false); setLoadedKey(`${profile}:${purpose}`); } });
+      .finally(() => { if (active) { setLoading(false); setLoadedKey(key); } });
     return () => { active = false; };
-  }, [profile, purpose, repository, resolved]);
+  }, [profile, purpose, repository, resolved, workspaceOwner, enabled, key]);
   useEffect(() => {
     const protect = (event: BeforeUnloadEvent) => {
       if (Object.values(volatileBuffers).some(Boolean) || [...sessions.values()].some(session => session.needsProtection)) {
@@ -101,15 +108,16 @@ export function WorkspaceProvider({ children, repository = diaryRepository, init
     return () => window.removeEventListener('beforeunload', protect);
   }, [sessions, volatileBuffers]);
   async function refresh() {
+    if (!enabled) return;
     if (!profile) {
       const confirmedProfile = await resolveProfile();
       setVolatileBuffers(previous => {
-        const next = { ...previous, [`${confirmedProfile}:${purpose}:unbound`]: previous[unboundKey] ?? '' };
+        const next = { ...previous, [`${confirmedProfile}:${purpose}${suffix}:unbound`]: previous[unboundKey] ?? '' };
         delete next[unboundKey]; return next;
       });
       setProfile(confirmedProfile); setConnectionNotice(false); return;
     }
-    const next = await repository.openWorkspace(profile, purpose);
+    const next = await repository.openWorkspace(profile, purpose, workspaceOwner);
     updateDiary(next); setUnavailable(false); setLoadedKey(key); setLoading(false);
   }
   return <WorkspaceContext.Provider value={{ repository, profile, purpose,

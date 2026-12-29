@@ -123,3 +123,12 @@ Use the handwritten treatment from the concept only for a short illustrative sam
 **Review standard.** Test keyboard and screen-reader labels, text at 200% zoom, Hindi vowel marks, long names, double taps, reduced motion, safe areas, back navigation, shared-browser disclosure and the transition from a labelled sample to a fresh diary. A visual concept does not establish that these checks pass.
 
 [Sarvam Bulbul v4 Pro beta guide](https://sarvam-preview-01a2a6dd-b898-7320-b77f-85dbd2eaa570.docs.buildwithfern.com/api/api-guides-tutorials/text-to-speech/bulbul-v4-pro) · Preview reviewed 24 December 2026. Recheck access, speaker availability and billing at kickoff.
+
+
+## Writer sign-in extension · owner authorised 29 December 2026
+
+Add warm-paper `/login` and `/register` pages using the existing Days Retold masthead, typography, controls and responsive spacing. Sign-in offers username/password and Continue with Google. Registration offers username, display name, password and confirmation. Show password-manager autocomplete, visible field labels, accessible errors and busy states. Keep the Google option honestly unavailable until configured. Never ask for a provider API key in this UI.
+
+Personal Home/Today/Diary/All files/My Book/Settings require writer sign-in. Preserve a safe relative return route; keep the fictional sample public and labelled. The account menu identifies the writer and offers sign-out; operator processing access is a separately labelled action. Signing in never starts a waiting AI operation.
+
+Retain earlier local diaries. Any transfer to a new account needs explicit confirmation and an empty target; never merge or overwrite another account's book. Explain that accounts identify the writer while writing remains on this browser/device, without claiming sync or an encrypted vault. Verify sign-in, validation, unavailable Google, loading/failure, account switch and sign-out at 320, 390, 430, 768 and 1440 CSS pixels and 200% zoom using fictional accounts only.
