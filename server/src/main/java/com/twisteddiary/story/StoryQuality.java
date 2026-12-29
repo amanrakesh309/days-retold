@@ -17,6 +17,12 @@ final class StoryQuality {
     private static final Pattern SOUNDS = Pattern.compile("(?<![\\p{L}\\p{N}_])(?:LAUGH|CRY|SIGH|COUGH)(?![\\p{L}\\p{N}_])");
     private static final List<String> UNITS = List.of("second", "minute", "hour", "day", "week", "month", "year");
     private static final Map<String, String> NUMBERS = numbers();
+    private static final Pattern PROPOSAL = Pattern.compile("(?<![\\p{L}\\p{M}])प्रस्ताव(?![\\p{L}\\p{M}])");
+    private static final Pattern PAST_UNSENT = Pattern.compile("(?U)(?:नहीं\\s+भेज[ाीे](?![\\p{L}\\p{M}])"
+        + "|भेज[ाीे]\\s+(?:ही\\s+)?नहीं(?![\\p{L}\\p{M}])"
+        + "|अनभेज[ाीे]\\s+(?:रहा|रही|रहे|था|थी|थे)(?![\\p{L}\\p{M}]))");
+    private static final Pattern ENGLISH_PROPOSAL = Pattern.compile("\\bproposal\\b");
+    private static final Pattern ENGLISH_PAST_UNSENT = Pattern.compile("\\b(?:(?:did\\s+not|didn['’]t|had\\s+not|hadn['’]t)\\s+send|(?:was|were)\\s+not\\s+sent|remained\\s+unsent)\\b");
     private static final Pattern DURATIONS = Pattern.compile("(?iuU)(?<![\\p{L}\\p{N}_])(?<quantity>[0-9०-९]+|"
         + NUMBERS.keySet().stream().sorted((a, b) -> Integer.compare(b.length(), a.length())).map(Pattern::quote).collect(Collectors.joining("|"))
         + ")[\\s-]+(?:(?<second>seconds?|सेकंड|सेकण्ड|सेकेंड)|(?<minute>minutes?|मिनट)"
@@ -49,6 +55,12 @@ final class StoryQuality {
         if (request.style() == Style.COMEDY && !durations(request.excerpt()).containsAll(durations(core.toString()))) {
             throw failure("STORY_UNREVIEWED_DETAIL");
         }
+        if(request.language()!=Language.EN_IN && request.language()!=Language.HI_IN) {
+            var names=new java.util.ArrayList<String>();
+            if(context!=null){if(context.alias()!=null)names.add(context.alias());if(context.nameHint()!=null)names.add(context.nameHint());if(context.requiredDetail()!=null)names.add(context.requiredDetail().name());if(context.facts()!=null)context.facts().forEach(fact->names.add(fact.name()));}
+            if(!com.twisteddiary.language.LanguageSupport.title(response.title(),request.language(),names)
+                || proposal!=null && proposal.bookTitle()!=null && !com.twisteddiary.language.LanguageSupport.title(proposal.bookTitle(),request.language(),names)) throw failure("STORY_LANGUAGE_MISMATCH");
+        }
         if (request.language() == Language.HI_IN) {
             var names = new HashSet<String>();
             if (context != null) {
@@ -61,7 +73,21 @@ final class StoryQuality {
                 throw StoryFailure.hindiTitleMismatch(StoryFailure.HindiTitleField.SCENE_TITLE);
             if (proposal != null && proposal.bookTitle() != null && !com.twisteddiary.text.HindiText.title(proposal.bookTitle(), names))
                 throw StoryFailure.hindiTitleMismatch(StoryFailure.HindiTitleField.BOOK_TITLE);
+            if (reviewedPastProposalNotSent(request.excerpt()) && (!pastProposalNotSent(response.scene())
+                    || proposal != null && !pastProposalNotSent(proposal.recap()))) throw failure("STORY_MEANING_CHANGED");
         }
+    }
+    // Deliberately bounded to the explicit negative-past sending predicate. Other meaning still needs review.
+    private static boolean reviewedPastProposalNotSent(String text) {
+        if (pastProposalNotSent(text)) return true;
+        for (String clause : normalized(text).split("[।.!?;,\\n]"))
+            if (ENGLISH_PROPOSAL.matcher(clause).find() && ENGLISH_PAST_UNSENT.matcher(clause).find()) return true;
+        return false;
+    }
+    private static boolean pastProposalNotSent(String text) {
+        for (String clause : normalized(text).split("[।.!?;,\\n]"))
+            if (PROPOSAL.matcher(clause).find() && PAST_UNSENT.matcher(clause).find()) return true;
+        return false;
     }
     private static String normalized(String text) {
         return Normalizer.normalize(text, Normalizer.Form.NFKC).replaceAll("(?U)\\s+", " ").strip().toLowerCase(Locale.ROOT);

@@ -1,6 +1,6 @@
 # Days Retold — deferred Hindi and translation fixes
 
-The isolated candidate is verified offline. Live language quality and HTTP compatibility remain pending owner Terminal startup. No paid request has been made in this task. The owner explicitly approved a fresh **1.847460-credit** cap, retaining every existing reservation.
+The candidate passes offline verification and the live Hindi request now returns both titles in native Devanagari. The live scene failed semantic review: a completed past non-event became a future intention. Paid work stopped under the approved stop rule, so fresh title/scene translation remains untested. One story operation retained **0.217760 credits** of the approved **1.847460-credit** cap; **1.629700 credits** remain unused. All earlier reservations remain intact.
 
 ## Changes
 
@@ -51,8 +51,20 @@ There are at most two operations and three provider requests. Stop on any provid
 
 The transferred launcher also passed its real keyless `--check`; all 17 fixture tests and capture syntax passed again in the shared workspace. [Launcher evidence](UX-H/launcher-check.json) records the pinned artifact and unused scope. [Isolation evidence](UX-H/isolation-verification.json) confirms that 1,144 protected files were compared, the other thread's concurrent document edits were preserved, and the shared build and retained private files were unchanged.
 
-## Remaining live work
+## Observed live result and stop
 
-The owner must run the new launcher in their private Terminal and enter the API key at its hidden prompt. It reuses the existing temporary operator password. The key was never saved, so a newly built live process requires fresh private entry. No key should be pasted into chat. After the process is ready, sign in at the retained localhost reader origin; the two checks can then proceed within the enforced cap.
+The owner started the pinned candidate privately and signed in. The operator session, active fresh grant, exact artifact hash, full approved plan, sequence 45, 20 operations and all previous holds were verified before submission. The Hindi review showed the approved negation sentence, Hindi selected and only the world setting. Alias, Blue Door detail, recap and thread were omitted from this request. Exactly one replacement of the unaccepted preview was submitted.
 
-Live model wording, title translation, exact-name rendering and current provider HTTP acceptance are **not yet observed for this candidate**. P8/P9 frozen evidence remains unchanged; this patch does not change their live-readiness holds until the new checks are actually observed.
+Both the scene title and proposed book title were visibly native Devanagari. The application accepted and rendered the response; the former HTTP rejection and English-title failures did not recur in this attempt. The fixed provider transport accepts only HTTP 200, but no raw network response was captured. The resulting scene was 314 characters and its title 20 characters.
+
+**Semantic review failed.** Negation remained present as a word, but the completed past fact became a future intention. The proposed recap also omitted the central non-event. This does not pass the plan's meaning-preservation check. The preview was left unaccepted. No paid retry, repair, translation or narration followed.
+
+The two accepted chapters remain. The first chapter's complete 20-character original title and 362-character scene compare exactly with the reviewed source. Kaelen and Blue Door each still occur once with exact spelling. The old saved translation remains available. Exact names in a *new translation*, fluent translated wording, translated title and local reuse after a new translation are still **untested live**; no translation was submitted.
+
+The single-use grant was closed and its child stopped. The other existing server remains listening. Read-only H2 metadata confirmed that all 20 earlier operations still retain 12.917987 credits and the one new STORY operation is COMPLETED with a 0.217760-credit reservation. Final state: sequence **47**, operations **21**, integration reserved **13.135747 credits**, beta/demo zero, ledger healthy with stop reason NONE. The fresh cap has **1.629700 credits unused**. These are retained conservative reservations; provider invoice debit was not observed. No refund, release, reset, replenishment or reuse of the closed grant occurred.
+
+[Live review](UX-H/live-result.json), [read-only ledger proof](UX-H/live-ledger-check.json), [process closure](UX-H/live-process-check.json) and [preflight](UX-H/live-preflight.json) distinguish observed results from untested checks. Earlier scope/review files, the shared build and frozen P8/P9 artifacts still match their retained hashes. No other-thread files or Git state were written.
+
+## Remaining work
+
+Preserve completed-past negation in the Hindi scene and proposed memory before another Hindi attempt. The new title/scene translation wording and exact-name restoration still need their live check. The current scope is used and sealed; any continuation must retain all reservations and use a fresh, explicitly bounded scope within the unused allowance. Do not restart or edit the closed grant. P8/P9 frozen evidence and their live-readiness holds remain unchanged.

@@ -1,0 +1,104 @@
+{
+  "artifactSha256": "291605336637d6d9362e0929927d09ed3fc7c6a0b7891cc1d9fe0ce7eec8b14c",
+  "mode": "mock / local loopback stubs only",
+  "junit": {
+    "suites": 40,
+    "passed": 247,
+    "failed": 0
+  },
+  "vitest": {
+    "suites": 51,
+    "passed": 394,
+    "failed": 0
+  },
+  "browser": {
+    "uniqueScenariosPassed": 118,
+    "outstandingFailures": 0,
+    "skipped": 0,
+    "fullRun": {
+      "startTime": "2026-12-29T08:35:51.068Z",
+      "duration": 35983.93,
+      "expected": 117,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "correctedLimitsRerun": {
+      "startTime": "2026-12-29T08:37:15.237Z",
+      "duration": 1837.909,
+      "expected": 2,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "finalScreenshotsRun": {
+      "startTime": "2026-12-29T08:39:54.434Z",
+      "duration": 4919.222000000001,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "note": "The full run passed 117 of 118. The one obsolete assertion expected a flat primary color; the requested glass finish replaced it. Both affected limit checks and all five screenshot/hover checks passed on the same immutable application JAR. No application code changed after the final build.",
+    "screenshotCapture": "900px-high viewport layout assertions followed by one-frame full content capture at unchanged CSS width; avoids software-Chromium tile repetition."
+  },
+  "packagedScenariosPassed": 13,
+  "admissionScenariosPassed": 6,
+  "paidProviderRequests": 0,
+  "creditsUsed": 0,
+  "screenshots": [
+    "done-explanation-1440.png",
+    "editing-paper-1440.png",
+    "editing-paper-1920.png",
+    "editing-paper-320.png",
+    "editing-paper-390.png",
+    "editing-paper-430.png",
+    "editing-paper-768.png",
+    "hindi-paper-1440.png",
+    "hindi-paper-1920.png",
+    "hindi-paper-320.png",
+    "hindi-paper-390.png",
+    "hindi-paper-430.png",
+    "hindi-paper-768.png",
+    "saved-paper-1440.png",
+    "saved-paper-1920.png",
+    "saved-paper-320.png",
+    "saved-paper-390.png",
+    "saved-paper-430.png",
+    "saved-paper-768.png"
+  ],
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440,
+    1920
+  ],
+  "versions": {
+    "React": "19.3.1",
+    "TypeScript": "7.1.2",
+    "Vite": "8.4.6",
+    "Vitest": "5.1.2",
+    "Dexie": "4.4.7",
+    "React Router": "7.18.8",
+    "Playwright": "1.66.1",
+    "Java": "21.0.13.0.3",
+    "Spring Boot": "4.2.1",
+    "Gradle": "9.8.2",
+    "Node": "26.12.1"
+  },
+  "limits": [
+    "Chromium desktop responsive emulation; physical phones and Safari untested.",
+    "No real microphone, acoustic transcription, live narration or provider quality retest in this UI change.",
+    "No deployment, publishing or changes to live grants/reservations."
+  ],
+  "finalIsolationCheck": {
+    "unrelatedPublicFilesUnchanged": 6447,
+    "retainedPrivateFilesUnchanged": 67,
+    "sharedJarUnchanged": true,
+    "sourceTransferMatches": true,
+    "liveReservationsTouched": false
+  },
+  "reviewUrl": "http://binder-review-01a2b834.localhost:19367/today?entry=b1341a4c-5f59-4275-9451-ac3c7495d005"
+}

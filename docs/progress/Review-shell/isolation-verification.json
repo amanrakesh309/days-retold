@@ -1,0 +1,274 @@
+{
+  "artifactSha256": "add3c21f527f9e3af37848972539d36d7c7c58f3726f013579e263b95a099f64",
+  "implementationBuildAndVerification": "Task-specific isolated source and caches; guarded targeted transfer only",
+  "existingFilesUpdated": [
+    "web/src/App.tsx",
+    "web/src/main.tsx",
+    "web/src/book/MemoryReview.tsx",
+    "web/src/diary/Today.tsx",
+    "web/src/diary/story-review.css",
+    "web/src/diary/StoryFlow.tsx",
+    "web/src/diary/WorldSetup.tsx"
+  ],
+  "newFilesAdded": [
+    "web/src/components/JourneyArtwork.tsx",
+    "web/src/app/app-frame.css",
+    "web/src/book/memory-review.css",
+    "web/e2e/review-shell.spec.ts",
+    "tools/capture-review-shell.mjs",
+    "tools/verify-review-zoom.mjs",
+    "tools/check-review-shell-host.mjs",
+    "docs/progress/Review-shell.md",
+    "docs/progress/Review-shell/preview-host-proof.json",
+    "docs/progress/Review-shell/packaged-verification.json",
+    "docs/progress/Review-shell/index.html",
+    "docs/progress/Review-shell/browser-tests.json",
+    "docs/progress/Review-shell/build-verification.json",
+    "docs/progress/Review-shell/admission-verification.json",
+    "docs/progress/Review-shell/before/390-story-review.png",
+    "docs/progress/Review-shell/before/captures.json",
+    "docs/progress/Review-shell/before/390-welcome.png",
+    "docs/progress/Review-shell/before/1440-story-review.png",
+    "docs/progress/Review-shell/before/390-today.png",
+    "docs/progress/Review-shell/before/390-memory-review.png",
+    "docs/progress/Review-shell/before/1440-today.png",
+    "docs/progress/Review-shell/before/1440-memory-review.png",
+    "docs/progress/Review-shell/before/1440-welcome.png",
+    "docs/progress/Review-shell/zoom/200-story-review.png",
+    "docs/progress/Review-shell/zoom/200-memory-review.png",
+    "docs/progress/Review-shell/zoom/verification.json",
+    "docs/progress/Review-shell/after/430-story-review.png",
+    "docs/progress/Review-shell/after/390-my-book.png",
+    "docs/progress/Review-shell/after/390-story-review.png",
+    "docs/progress/Review-shell/after/390-complete-memory.png",
+    "docs/progress/Review-shell/after/1920-story-review.png",
+    "docs/progress/Review-shell/after/390-fantasy-preview.png",
+    "docs/progress/Review-shell/after/390-expanded-review.png",
+    "docs/progress/Review-shell/after/captures.json",
+    "docs/progress/Review-shell/after/390-diary.png",
+    "docs/progress/Review-shell/after/1440-settings.png",
+    "docs/progress/Review-shell/after/390-world-setup.png",
+    "docs/progress/Review-shell/after/390-illustration-unavailable.png",
+    "docs/progress/Review-shell/after/1440-diary.png",
+    "docs/progress/Review-shell/after/1440-world-setup.png",
+    "docs/progress/Review-shell/after/390-welcome.png",
+    "docs/progress/Review-shell/after/430-memory-review.png",
+    "docs/progress/Review-shell/after/1440-story-review.png",
+    "docs/progress/Review-shell/after/1024-story-review.png",
+    "docs/progress/Review-shell/after/1440-my-book.png",
+    "docs/progress/Review-shell/after/1440-long-entry.png",
+    "docs/progress/Review-shell/after/390-long-entry.png",
+    "docs/progress/Review-shell/after/390-comedy-review.png",
+    "docs/progress/Review-shell/after/1024-memory-review.png",
+    "docs/progress/Review-shell/after/1440-comedy-review.png",
+    "docs/progress/Review-shell/after/390-today.png",
+    "docs/progress/Review-shell/after/1440-illustration-unavailable.png",
+    "docs/progress/Review-shell/after/320-memory-review.png",
+    "docs/progress/Review-shell/after/320-story-review.png",
+    "docs/progress/Review-shell/after/390-sample-reader.png",
+    "docs/progress/Review-shell/after/390-memory-review.png",
+    "docs/progress/Review-shell/after/1920-memory-review.png",
+    "docs/progress/Review-shell/after/390-saved-entry.png",
+    "docs/progress/Review-shell/after/1440-today.png",
+    "docs/progress/Review-shell/after/1440-sample-reader.png",
+    "docs/progress/Review-shell/after/1440-memory-review.png",
+    "docs/progress/Review-shell/after/1440-saved-entry.png",
+    "docs/progress/Review-shell/after/390-settings.png",
+    "docs/progress/Review-shell/after/1440-expanded-review.png",
+    "docs/progress/Review-shell/after/1440-fantasy-preview.png",
+    "docs/progress/Review-shell/after/1440-complete-memory.png",
+    "docs/progress/Review-shell/after/768-story-review.png",
+    "docs/progress/Review-shell/after/768-memory-review.png",
+    "docs/progress/Review-shell/after/1440-welcome.png"
+  ],
+  "unrelatedPublicFilesPreserved": 1605,
+  "unrelatedPublicFilesUnchangedDuringTransfer": true,
+  "concurrentBaselineChangesRetained": [],
+  "retainedPrivateGuards": [
+    {
+      "path": "runtime/p7-anchor/state",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/setup.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/attempted",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/closed-session.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/stop-requested",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-language-final-live/closed-session.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-title-translation-live/cancelled.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-title-translation-review/budget-review-receipt.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p8-demo/twisted-diary.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p9-release/Days-Retold-P9-review.zip",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/ui-overhaul-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/ui-overhaul-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/type-settings-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/type-settings-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/entry-limits-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/entry-limits-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-spending/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-translation-retry/before-reviewed-continuation/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-hindi-key-retry/before-reviewed-continuation/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/desktop-diary-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/desktop-diary-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/book-reader-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/book-reader-preview/preview.json",
+      "unchanged": true
+    }
+  ],
+  "retainedLedgerFilesPreserved": 3,
+  "sharedBuildSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "sharedBuildUnchanged": true,
+  "approvedIllustrationsAndDesignFilesUnchanged": true,
+  "previousPreviewArtifactsUnchanged": true,
+  "frozenArtifactsUnchanged": true,
+  "otherThreadProcessesSignalled": 0,
+  "otherThreadOwnerTabsOperated": 0,
+  "reservationsReleasedOrReopened": 0,
+  "realKeysRead": 0,
+  "paidRequests": 0,
+  "sarvamCredits": 0,
+  "preview": "runtime/review-shell-preview",
+  "previewHost": "review-shell-01a2b834.localhost",
+  "previewPort": 18557,
+  "transferredFileHashes": {
+    "web/src/App.tsx": "00ecc6bb9c3482ef2326835475d4cb4b178e7afb92c0f2c2bdb24e6cfb514083",
+    "web/src/main.tsx": "62f512039ffc7d3b0246469672febe878dc41245b99e24378bfaa3881b307a9a",
+    "web/src/book/MemoryReview.tsx": "ca44e2db24da10da412275438e0848a0378eea693bc1d6a03fa047854bd09071",
+    "web/src/diary/Today.tsx": "ec5403ea95fe615daf0eb1339c555a0eb3a14fa3919223525f076154173d5bc9",
+    "web/src/diary/story-review.css": "0a31d7cd033e12cf6ef309dca85782744e81b07e5de42722ea96e6bbb22b69a2",
+    "web/src/diary/StoryFlow.tsx": "a113d0c6be02eb9a85dc8e008a7d8e4a116eb330763d912a0796511ed0a8ea84",
+    "web/src/diary/WorldSetup.tsx": "14ee8588084273265fcc7705919ea8bd21c69de99e0b85857ada0b38cd66fc44",
+    "web/src/components/JourneyArtwork.tsx": "532145173717274f3a33a2879d49f32f6f91df45764736eaf6602e94d6e0595f",
+    "web/src/app/app-frame.css": "2a680a8d2203fc568c4c2b7fc66d0d2db8efd4cfad0c2ea671c8cbbaa7d94f8c",
+    "web/src/book/memory-review.css": "f246d9e3e5241f981b44cb2107c9a5452d719b967cc6212bb9e284ae3d3ae3d0",
+    "web/e2e/review-shell.spec.ts": "b43e50dd368fc2d9045f69e0cfe053f6a585dc0a481aa4e239a86018b3fb1e08",
+    "tools/capture-review-shell.mjs": "2628cba2cbf1246ff12a221ff8d75a66d6f85a3e0c304d38550a20e7f0010af9",
+    "tools/verify-review-zoom.mjs": "6dc4f7d637bc3548698279ef230053af2a401db93365fce31be1659b6fd2f77e",
+    "tools/check-review-shell-host.mjs": "f47de74814451dcbc86b076380bef5257773827d35dd36ce3914ffa24ecf8954",
+    "docs/progress/Review-shell.md": "253c676277e8e11507e5e576757dd1aad3f79b4f835cd47d706ac10a831ec429",
+    "docs/progress/Review-shell/preview-host-proof.json": "3e4ffdc8869ae7acc5518f08a235fd08128b52963a3ac42fe452f503cd064d6f",
+    "docs/progress/Review-shell/packaged-verification.json": "2233ad38f97b22c59877273d2bcc04febea1c6e7a4b16de621e34783ea780a55",
+    "docs/progress/Review-shell/index.html": "8223721eb8be0550f809bb9a485b077de78c128847dcfb54eb0702f75fe4fe63",
+    "docs/progress/Review-shell/browser-tests.json": "fa74f8a62d25295599b39f05c3858eb87fb029f366b5f7f8340643a90789c93f",
+    "docs/progress/Review-shell/build-verification.json": "7f5b0ef5a205e71840be7530b831945c967e67b753ff87d7602501d2cf6bbd80",
+    "docs/progress/Review-shell/admission-verification.json": "72206160f260faf9fba84bb88822ceef46ce13afd2121da98a742accc588b436",
+    "docs/progress/Review-shell/before/390-story-review.png": "17ef2ce2a39af0328a2e1ea008a27df8911eced5454f553ba9b5d3ebbe9beff6",
+    "docs/progress/Review-shell/before/captures.json": "ee425fa8baf6d6e4b5c9f50c18750cc517d02b81bb829bf93cc125dddffbddfe",
+    "docs/progress/Review-shell/before/390-welcome.png": "870b6e94925e6990993dead1e6ab0b6cc89ffc67699e2ac19eca8f73beeaec44",
+    "docs/progress/Review-shell/before/1440-story-review.png": "24d2301c1d2801dbdab98a8557287e6462e54844605fd48c2f64011e7dbc4c80",
+    "docs/progress/Review-shell/before/390-today.png": "770ec821275158c5716c105e5582891eb6edbba387bcc6238d0927c57bfed706",
+    "docs/progress/Review-shell/before/390-memory-review.png": "90c2aa5f55839c4ec5b5ac0e6aeb05073785f987d3f0d6e1cd3620c249b77fd5",
+    "docs/progress/Review-shell/before/1440-today.png": "888704826977c9db6af59ec229a1a4e02462bf7c58f1423f383e2da8e7d7928c",
+    "docs/progress/Review-shell/before/1440-memory-review.png": "e95da0b10edcb9453fb8625cca684f6535bdf55e9ff1211e5ac9097e27aad600",
+    "docs/progress/Review-shell/before/1440-welcome.png": "4d037aae35acf90576e1240197f2548696e0ee3e1135b2249963a575a4129b8a",
+    "docs/progress/Review-shell/zoom/200-story-review.png": "63f0134a632e202d0a06fd494cb2ca1d8d701798d89e9caa90a65d7136202534",
+    "docs/progress/Review-shell/zoom/200-memory-review.png": "bab94553eba550c1bc49344cceb6d5105b0c014b2868edd0e0fc7e3b157f3338",
+    "docs/progress/Review-shell/zoom/verification.json": "1982711ecbb2219904a5b6fe364f3ba1ee65374a074a268ae39c93cb24da42d2",
+    "docs/progress/Review-shell/after/430-story-review.png": "6e6fbfab3be2ae1a9348901929c27f4548357a5fe0081f5b8688c388c00fe3cc",
+    "docs/progress/Review-shell/after/390-my-book.png": "715d527c597bc8ae1035dcbf440df78b133286a9ebaada600ebf5bdc676905e9",
+    "docs/progress/Review-shell/after/390-story-review.png": "1a8c06284e08f08b793614c78b6edf315ca89f9f53f4a949eb49841ba5660241",
+    "docs/progress/Review-shell/after/390-complete-memory.png": "28c207dadade5f15dd06f4a324a3d57eb691343a6e0b1b25ac2cc26630ac8f78",
+    "docs/progress/Review-shell/after/1920-story-review.png": "2ba4b43d39abed4ce7ff66d553ef3dd8fed7b36e2936ec797595905ba3e62720",
+    "docs/progress/Review-shell/after/390-fantasy-preview.png": "225216c75472cd19f6be9dcf82bc80406ac428acf43c2c480eb1c742fde07088",
+    "docs/progress/Review-shell/after/390-expanded-review.png": "777aeccbafa251db4135615bdd86516d38598ea87682eccc94729c48aabf5e53",
+    "docs/progress/Review-shell/after/captures.json": "2c51d39249e2a1ab40a2b1d41bc7db962d277aa85a10a31504a8537562235d36",
+    "docs/progress/Review-shell/after/390-diary.png": "d7da865362004be92abf1bc866f71b7d6b6a98ba9629cdf6aaa7bf8313338273",
+    "docs/progress/Review-shell/after/1440-settings.png": "5ff49456adb4333c3c8c38ddaa727271e37a818c9f9c419c2f498ac8337b6729",
+    "docs/progress/Review-shell/after/390-world-setup.png": "a99fd64b28c1a9dd6f5c26483f3c6420c763369a70da01c29aad65054a0cb064",
+    "docs/progress/Review-shell/after/390-illustration-unavailable.png": "97bbcb49dc31cdb8de499e3edbbc537e5d5b3493b84778c21a68aeec01c474a2",
+    "docs/progress/Review-shell/after/1440-diary.png": "7ca58cf68f30a36b3b9b7bbd244182ddc602e890709c295febaeae782741c16c",
+    "docs/progress/Review-shell/after/1440-world-setup.png": "0bd79d1891698a9f4bd2493475b1023595719025fd5bc4c8c97b738aaea805c4",
+    "docs/progress/Review-shell/after/390-welcome.png": "75966f5cb98f43ced7fd99e95a444d59e1b5a6d5636f3860debb69804d9106fe",
+    "docs/progress/Review-shell/after/430-memory-review.png": "7995265db9b4d73ff5b5b90347bd0f86c6f9c45d409cab6986672f937a51d25d",
+    "docs/progress/Review-shell/after/1440-story-review.png": "714f61362a559ae92272b8dfa82cfc763fc8fc76dba1429c3140fc0c57786cfd",
+    "docs/progress/Review-shell/after/1024-story-review.png": "3eab9e94ad8c6c088b6b91e189d235998625ddb122a4ec3c5c9103c5b1585f9b",
+    "docs/progress/Review-shell/after/1440-my-book.png": "8847ff4dca2c5d9b47d5ff121f762c1db4ffb5dce0c270a2288151158b920109",
+    "docs/progress/Review-shell/after/1440-long-entry.png": "67802302b5bd715d0bf97429985608d95b9528ba4bb695366ac484fe84ae3009",
+    "docs/progress/Review-shell/after/390-long-entry.png": "679c018799301521719e07c0b39bc52cd92df1164bca4e5c39f562911d3782ba",
+    "docs/progress/Review-shell/after/390-comedy-review.png": "3c7181bbd96a648ac66cbcfb0b43033450068f8ac05cea5c03cbbdcbb015f6b0",
+    "docs/progress/Review-shell/after/1024-memory-review.png": "06a71c2142c773c0f9f91f2f03207fbf1882e9bed99be1ae4d221a6227535941",
+    "docs/progress/Review-shell/after/1440-comedy-review.png": "d1f922e7172a24a3603847f81633a298bf8f2cd0bf30d3e970419db920c75f2e",
+    "docs/progress/Review-shell/after/390-today.png": "dc31dd03d14cdf261eab23506bdda8dacc9e36e0ad4e0d78a78d4b356472c548",
+    "docs/progress/Review-shell/after/1440-illustration-unavailable.png": "8f391280a9726c15b7e274152a2d5dae27356fdedc75f504eac6971a31cb9a7a",
+    "docs/progress/Review-shell/after/320-memory-review.png": "1bdf3e933bf48539eda724d55335c3d85df945cf39f01a3e28aeff5fe86e43d1",
+    "docs/progress/Review-shell/after/320-story-review.png": "dd18681c33b117409e3ac1d51a06a8dbcb8a4efb40f5ba6110e5a1687fc8af8d",
+    "docs/progress/Review-shell/after/390-sample-reader.png": "fad1723437b57279858518223636f84e70c7377c2e879bb9752a913e1429871c",
+    "docs/progress/Review-shell/after/390-memory-review.png": "d539d746c6b2fd74ad18215f80b08b6798459181752251043344700248c6fe82",
+    "docs/progress/Review-shell/after/1920-memory-review.png": "6150401138cba8dd93c12f84eefbc6cf13ef141730a402322e173bdc361900bb",
+    "docs/progress/Review-shell/after/390-saved-entry.png": "4aab0c99b1b002418067df9009ca8e620d75c065d823dc2f5c15b6d406d35cd7",
+    "docs/progress/Review-shell/after/1440-today.png": "8f93064694f36ddd7c9b0baa9fe638c1a9b243917a4e04b9cd84ae98b6a99b01",
+    "docs/progress/Review-shell/after/1440-sample-reader.png": "460a98d206f148c80926b151a8e2a522bbaea3ed9ade91e19a29624de6c24346",
+    "docs/progress/Review-shell/after/1440-memory-review.png": "d01f39ab82d2a75275028683b2fc34241f69784befd7bb2f19f72924c3c1dd95",
+    "docs/progress/Review-shell/after/1440-saved-entry.png": "acc519bb726fb9a655b7c2118fd25dba322ac7ef8b352893fc4302958a0a708e",
+    "docs/progress/Review-shell/after/390-settings.png": "a3e8e82e23027e3f304453821e604710810bcd2fffebf5d2fd03a33823485e8a",
+    "docs/progress/Review-shell/after/1440-expanded-review.png": "5c321150c53c1f4627045f66ca7e4c349134f4b51672e343967bd4a0c038f3af",
+    "docs/progress/Review-shell/after/1440-fantasy-preview.png": "13384432b8e6de531e13a7f48dc259ed59d07f1a5d0abc81ea54c815a682bc61",
+    "docs/progress/Review-shell/after/1440-complete-memory.png": "95525a962628df3d47cc99e5774d7c9902699aac72fb5c49dc101b13f4cb81e7",
+    "docs/progress/Review-shell/after/768-story-review.png": "58644baa3e35483c826a3fc7291bb29a92fd8beae8ad2f22022c64e766c79b21",
+    "docs/progress/Review-shell/after/768-memory-review.png": "4cf31ade5fa84d2ad4a038fed4149cf39b60f43e875109825c08840b9ea40e99",
+    "docs/progress/Review-shell/after/1440-welcome.png": "07b0721f9ac83aea2aa783936d6c6b9828d2bed74a51edda76afc9b9cdbcb0bc"
+  }
+}

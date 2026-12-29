@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { WorkspaceProvider } from '../app/WorkspaceContext';
 import { DiaryDatabase, DiaryRepository, type MemorySnapshot, type Take } from '../storage';
@@ -35,22 +35,27 @@ describe('a book of accepted chapters', () => {
   it('shows accepted titles in acceptance order without exposing original or reviewed source words', async () => {
     const { repository } = await setup(); open(repository);
     expect(await screen.findByRole('heading', { name: 'The Lantern Book' })).toBeVisible();
+    expect(screen.queryByRole('region', { name: 'Saved storybook' })).not.toBeInTheDocument();
     expect(screen.getByText('The Keeper')).toBeVisible();
     const links = screen.getAllByRole('link', { name: /Chapter [12]/ });
     expect(links[0]).toHaveTextContent('A Knock in Reply'); expect(links[1]).toHaveTextContent('The Returning Light');
-    fireEvent.click(await screen.findByText('From your last chapter'));
-    expect(screen.getByText('The fictional light returned after a quiet gap.')).toBeVisible();
+    expect(within(links[1]).getByText('The fictional light returned after a quiet gap.')).toBeVisible();
+    fireEvent.click(screen.getByText('What your book remembers'));
+    expect(within(screen.getByText('What your book remembers').closest('details')!).getByText('The Keeper chose a door.')).toBeVisible();
     expect(screen.queryByText(/PRIVATE_ORIGINAL|PRIVATE_EXCERPT/)).not.toBeInTheDocument();
     expect(vi.mocked(fetch).mock.calls.every(([, init]) => !init?.method || init.method === 'GET')).toBe(true);
   });
   it('reuses the reader with chapter badges and previous and next chapter navigation', async () => {
     const { repository } = await setup(); open(repository, '/book?chapter=2');
     expect(await screen.findByRole('heading', { name: 'The Returning Light' })).toBeVisible();
+    expect(screen.getByRole('region', { name: 'Saved storybook' })).toBeVisible();
+    expect(screen.getByText('Page 2 of 2')).toBeVisible();
     expect(screen.getByText('Chapter 2', { exact: true })).toBeVisible();
     expect(screen.getByText('The fictional light returned after a quiet gap.')).toBeVisible();
     expect(screen.queryByText('Preview', { exact: true })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: /Previous chapter/ }));
     expect(await screen.findByRole('heading', { name: 'A Knock in Reply' })).toBeVisible();
+    expect(screen.getByText('Page 1 of 2')).toBeVisible();
     expect(screen.getByRole('link', { name: /Next chapter/ })).toBeVisible();
     expect(screen.queryByText(/PRIVATE_ORIGINAL|PRIVATE_EXCERPT/)).not.toBeInTheDocument();
   });

@@ -1,0 +1,100 @@
+{
+  "task": "Saved notebook actions and bounded page navigation",
+  "transferredFiles": [
+    {
+      "path": "web/src/diary/EntryEditor.tsx",
+      "sha256": "50aa905911e82a9644c3430a09f498acfedc2cd5074894dfd21f45daf4154ecd"
+    },
+    {
+      "path": "web/src/diary/EntryRetellings.tsx",
+      "sha256": "1e4c02b426d81bf89552fc6059254e9d48678e97896df69384f515847c224608"
+    },
+    {
+      "path": "web/src/diary/Today.tsx",
+      "sha256": "fd6628634d8f1a3b0405aa6a61c3523dc3e0e389c2089bd18d269e403f05f5ab"
+    },
+    {
+      "path": "web/src/app/writing-flow.css",
+      "sha256": "182a9791db8c6edb0c163bd713690e936fe4db4cdc341e2f01a2f4484d9df1ff"
+    },
+    {
+      "path": "web/src/components/action-hints.ts",
+      "sha256": "9c90e5c094e28d35d1870b2b011aae41d833e9396345cbf51e00959d841de46c"
+    },
+    {
+      "path": "web/src/app/messages-hi.ts",
+      "sha256": "545156db2218f5d709af2be4c7aacbb065271ef71dd95b6330446fd500451c2c"
+    },
+    {
+      "path": "web/src/diary/DiaryPages.test.tsx",
+      "sha256": "7a5493513d11fe7289f6c23040dc97c8824de80936ac1087c1f098459165390b"
+    },
+    {
+      "path": "web/src/player/recording/editor-recording.test.tsx",
+      "sha256": "42454babc1b1821939037e1aa506772e73549b4cc953f3ab84bd9e33bb4fdb04"
+    },
+    {
+      "path": "web/e2e/diary-pages.spec.ts",
+      "sha256": "536647802648dbf38fc24392114217b91279a8812a37ee2677e3ba0764bac179"
+    },
+    {
+      "path": "docs/Twisted-Diary-UI.md",
+      "sha256": "c82278c9367b66d4786c60d40ed7612de91c415b1f50e7a14c97e842aa3bda18"
+    },
+    {
+      "path": "docs/progress/Notebook-actions.md",
+      "sha256": "bed4ca2ace8f65d9fe2c73efe059f1da9e83fdec5f2ed59bf12dd297b2d15f44"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/notebook-actions-1117.png",
+      "sha256": "d52a2745f19c1fd72f2f572bbbf868db509c47180b93a15a0c1a176d62dff62a"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/packaged.json",
+      "sha256": "3588433c20a54d2ec94011e0dcc4f1c870148c6ed423b629855c79660744cd95"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/gallery.md",
+      "sha256": "8cd76a0f0e04e61b694c4f47ec9c681101ca400dc397c444c51c896bc7a6b47d"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/notebook-actions-320.png",
+      "sha256": "538bec3ed1248475c6446a160b4fdb08100ad9503c692d35a79c879acd0e9f36"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/verification.json",
+      "sha256": "94340cc0d409e38d945f57ca72beb92d865f408380a05f65f052faac5f3443c5"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/browser-summary.json",
+      "sha256": "78d96af34c4e86c322cee974062aa9187b11205c25e52313b4a07abc9f676d45"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/notebook-actions-390.png",
+      "sha256": "fd07c847e01467d2bbd51de5108cee5acce9ab25c39dff0729590c57b8660473"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/notebook-actions-1440.png",
+      "sha256": "000b800ca2c359da8ad6c90f1a7902529d6b80f8abdc419a672c67936fc1d061"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/notebook-actions-768.png",
+      "sha256": "b989cc36c1b40cfc2650d50bf63719ef9bdd48b38701cffa33c82a3cf71987c0"
+    },
+    {
+      "path": "docs/progress/Notebook-actions/admission.json",
+      "sha256": "416fef35ff8075291e0767bb01c8046129fcf274fb415c8108683e9866292165"
+    }
+  ],
+  "protectedPublicFiles": 6689,
+  "retainedPrivateFiles": 67,
+  "unrelatedPublicFilesUnchanged": true,
+  "retainedPrivateFilesUnchanged": true,
+  "sharedRootJarUnchanged": true,
+  "reviewedSourceParity": true,
+  "paidRequests": 0,
+  "finalPreservationCheck": "passed",
+  "previewUpdatedOnSameOrigin": true,
+  "isolatedTestServerStopped": true,
+  "otherThreadStillRunning": true
+}

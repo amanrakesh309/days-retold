@@ -23,5 +23,12 @@ export async function changeOperatorSession(action: 'login' | 'logout', credenti
   }
   // Login and logout rotate session tokens. Refresh even when the action was rejected;
   // never use this response to retry or submit another operation.
-  return { capabilities: await getCapabilities(signal), error };
+  const capabilities = await getCapabilities(signal);
+  notifyOperatorAccess(capabilities.access);
+  return { capabilities, error };
+}
+
+/** Share access labels in memory; no credentials, tokens or diary material. */
+export function notifyOperatorAccess(access: Capabilities['access']) {
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('days-retold:access-change', { detail: access }));
 }

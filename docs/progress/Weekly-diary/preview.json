@@ -1,0 +1,13 @@
+{
+  "pid": 84589,
+  "port": 19367,
+  "profile": "mock",
+  "jar": "/private/tmp/days-retold-week-diary-01a2b834/release/app.jar",
+  "sha256": "9ad6f9679926b4b57878541554e13eedb8e9f11664a0ca30f1c55fae1f9fd44b",
+  "livePidPreserved": 30784,
+  "replacedMockPid": 83206,
+  "url": "http://diary-actions-review-01a2b834.localhost:19367/diary",
+  "existingBrowserTabsUntouched": true,
+  "requiresPageRefresh": true,
+  "health": "UP"
+}

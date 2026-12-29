@@ -1,7 +1,8 @@
 /** Application contracts, revision 1. No provider credentials or diary storage API. */
 export type ServerProfile = 'mock' | 'local' | 'sarvam';
 export type RuntimeMode = 'mock' | 'local' | 'sarvam' | 'restricted';
-export type Language = 'en-IN' | 'hi-IN';
+export type Language = 'en-IN' | 'hi-IN' | 'bn-IN' | 'gu-IN' | 'kn-IN' | 'ml-IN' | 'mr-IN' | 'od-IN' | 'pa-IN' | 'ta-IN' | 'te-IN';
+export type SpeechLanguage = Language | 'as-IN' | 'brx-IN' | 'doi-IN' | 'kok-IN' | 'ks-IN' | 'mai-IN' | 'mni-IN' | 'ne-IN' | 'sa-IN' | 'sat-IN' | 'sd-IN' | 'ur-IN';
 export type StoryStyle = 'fantasy' | 'comedy';
 export type Delivery = 'plain' | 'directed';
 export type Emotion = 'happy' | 'sad' | 'angry' | 'fear' | 'confused' | 'lust' | 'whisper' | 'shout';
@@ -20,8 +21,9 @@ export interface Capabilities {
   mode: RuntimeMode;
   allowedOperations: string[];
   languages: Language[];
+  languageSupport?: { stories: Language[]; transcriptions: SpeechLanguage[]; translations: Language[]; narrations: Language[] };
   csrfToken: string | null;
-  access?: { operatorLoginAvailable: boolean; authenticated: boolean };
+  access?: { operatorLoginAvailable: boolean; authenticated: boolean; displayName?: string | null };
   story: {
     provider: 'fixture' | 'ollama' | 'sarvam' | 'disabled';
     model: string;
@@ -88,7 +90,7 @@ export interface StoryResponse {
 
 export interface TranscriptionResponse {
   transcript: string;
-  detectedLanguage: Language | null;
+  detectedLanguage: SpeechLanguage | null;
 }
 
 export interface TranslationRequest {

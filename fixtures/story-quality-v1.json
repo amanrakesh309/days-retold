@@ -463,6 +463,444 @@
         "cues": []
       },
       "error": null
+    },
+    {
+      "id": "past negation: future scene cannot replace completed past",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने सोचा कि वह प्रस्ताव नहीं भेजेगी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "माया ने प्रस्ताव नहीं भेजा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: past scene cannot conceal omitted recap fact",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने प्रस्ताव नहीं भेजा।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "माया गलियों में पहुँची।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: past recap cannot conceal future scene",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने तय किया कि वह प्रस्ताव नहीं भेजेगी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: an unrelated negative cannot replace the proposal fact",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया प्रस्ताव भेजेगी। उसने पत्र नहीं भेजा।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: future recap cannot replace completed past",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने प्रस्ताव नहीं भेजा।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "माया प्रस्ताव नहीं भेजेगी।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: negative sending remains past after English input",
+      "request": {
+        "excerpt": "I did not send the proposal.",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने सोचा कि वह प्रस्ताव नहीं भेजेगी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: trailing source negation is still a past fact",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव भेजा ही नहीं।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया प्रस्ताव नहीं भेजेगी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: third person active past passes unchanged",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने प्रस्ताव नहीं भेजा। वह Blue Door के सामने ठहरी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "माया ने प्रस्ताव नहीं भेजा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: passive past is a valid paraphrase",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "प्रस्ताव भेजा नहीं गया था। माया द्वार पर ठहरी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव नहीं भेजा गया।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: unsent past state is a valid paraphrase",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "प्रस्ताव अनभेजा रहा। माया Blue Door के पास ठहरी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: negative past can coexist with later future plans",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने प्रस्ताव नहीं भेजा। वह कल रास्ता चुनेगी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: past perfect retains its non event",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा था।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने प्रस्ताव नहीं भेजा था।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा था।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: a genuinely future input stays future",
+      "request": {
+        "excerpt": "मैं प्रस्ताव नहीं भेजूँगी।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया प्रस्ताव नहीं भेजेगी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "माया प्रस्ताव नहीं भेजेगी।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: affirmative input does not invent a negative constraint",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव भेजा।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने प्रस्ताव भेजा।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "माया ने प्रस्ताव भेजा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: other reviewed actions are not inferred as sending",
+      "request": {
+        "excerpt": "मैंने दरवाजा नहीं खोला।",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने दरवाजा नहीं खोला।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "दरवाजा बंद रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: comedy future intent is rejected",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "comedy",
+        "language": "hi-IN"
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया प्रस्ताव नहीं भेजेगी।",
+        "proposal": null,
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "past negation: comedy needs no fantasy memory",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "comedy",
+        "language": "hi-IN"
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया ने प्रस्ताव नहीं भेजा।",
+        "proposal": null,
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: an English target is not checked as Hindi",
+      "request": {
+        "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "The Unsent Proposal",
+        "scene": "Maya did not send the proposal.",
+        "proposal": {
+          "bookTitle": "The City",
+          "alias": null,
+          "detail": null,
+          "recap": "The proposal remained unsent.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "past negation: English contraction retains its negative past",
+      "request": {
+        "excerpt": "I didn't send the proposal.",
+        "style": "fantasy",
+        "language": "hi-IN",
+        "context": {
+          "setting": "A fictional city."
+        }
+      },
+      "response": {
+        "title": "अनभेजा प्रस्ताव",
+        "scene": "माया प्रस्ताव नहीं भेजेगी।",
+        "proposal": {
+          "bookTitle": "दीपों का नगर",
+          "alias": null,
+          "detail": null,
+          "recap": "प्रस्ताव अनभेजा रहा।",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_MEANING_CHANGED"
     }
   ]
 }

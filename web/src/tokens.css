@@ -1,17 +1,35 @@
 :root {
-  --paper: #fff8ea;
-  --ink: #2a221d;
-  --rust: #8a3d22;
-  --forest: #293d2c;
-  --midnight: #152843;
-  --brass: #ab6a2e;
-  --muted: #6f6256;
-  --rule: #ded0b8;
-  --paper-edge: #f1e4ce;
-  --surround: #ddd0c4;
-  --serif: Georgia, 'Noto Serif Devanagari', 'Kohinoor Devanagari', serif;
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --page-gutter: 58px;
+  color-scheme: light;
+  font-synthesis: none;
+  --weight-text: 400;
+  --weight-control: 400;
+  --weight-brand: 400;
+  --paper: #f8f7ee;
+  --ink: #332f27;
+  --rust: #68553c;
+  --forest: #ada163;
+  --midnight: #5e6248;
+  --brass: #9a8d51;
+  --muted: #716e61;
+  --rule: #e0ddce;
+  --line: var(--rule);
+  --paper-edge: #e3dac6;
+  --surround: #f8f7ee;
+  --field: #fcfbf5;
+  --serif: 'Instrument Serif', Georgia, 'Noto Serif Devanagari', 'Kohinoor Devanagari', serif;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ui: var(--sans);
+  --page-gutter: 48px;
+  --content-width: 760px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius: 6px;
 }
+@media (max-width: 760px) { :root { --page-gutter: 28px; } }
 @media (max-width: 600px) { :root { --page-gutter: 24px; } }
 @media (max-width: 350px) { :root { --page-gutter: 20px; } }

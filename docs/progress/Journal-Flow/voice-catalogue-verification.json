@@ -1,0 +1,98 @@
+{
+  "source": "https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/voices",
+  "reviewDateUtc": "2026-12-28",
+  "selectedModel": "bulbul:v4-flash",
+  "pairs": [
+    {
+      "speaker": "sanchita_en_companion",
+      "language": "en-IN"
+    },
+    {
+      "speaker": "aparna_en_edtech",
+      "language": "en-IN"
+    },
+    {
+      "speaker": "anand_hi_documentary",
+      "language": "hi-IN"
+    },
+    {
+      "speaker": "roopa_hi_companion",
+      "language": "hi-IN"
+    },
+    {
+      "speaker": "arnab_bn_conversation",
+      "language": "bn-IN"
+    },
+    {
+      "speaker": "roopa_bn_conversational",
+      "language": "bn-IN"
+    },
+    {
+      "speaker": "bhavik_gu_conversation",
+      "language": "gu-IN"
+    },
+    {
+      "speaker": "pooja_gu_conversational",
+      "language": "gu-IN"
+    },
+    {
+      "speaker": "chaitra_kn_narration",
+      "language": "kn-IN"
+    },
+    {
+      "speaker": "prajwal_kn_narration",
+      "language": "kn-IN"
+    },
+    {
+      "speaker": "anagha_ml_companion",
+      "language": "ml-IN"
+    },
+    {
+      "speaker": "midhun_ml_companion",
+      "language": "ml-IN"
+    },
+    {
+      "speaker": "mrunal_mr_narration",
+      "language": "mr-IN"
+    },
+    {
+      "speaker": "mukul_mr_stories",
+      "language": "mr-IN"
+    },
+    {
+      "speaker": "debasish_or_narration",
+      "language": "od-IN"
+    },
+    {
+      "speaker": "barsha_or_stories",
+      "language": "od-IN"
+    },
+    {
+      "speaker": "harpreet_pa_narration",
+      "language": "pa-IN"
+    },
+    {
+      "speaker": "anand_pa_conversation",
+      "language": "pa-IN"
+    },
+    {
+      "speaker": "gokul_ta_narration",
+      "language": "ta-IN"
+    },
+    {
+      "speaker": "meenakshi_ta_narration",
+      "language": "ta-IN"
+    },
+    {
+      "speaker": "kavitha_te_narration",
+      "language": "te-IN"
+    },
+    {
+      "speaker": "tarun_te_narration",
+      "language": "te-IN"
+    }
+  ],
+  "selectedPairsFoundInPublishedCatalogue": true,
+  "catalogueAudioFetched": false,
+  "accountVoiceAccessTested": false
+}

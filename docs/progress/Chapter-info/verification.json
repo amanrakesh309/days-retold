@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-29",
+  "frontendTests": 405,
+  "frontendSuites": 54,
+  "javaTests": 247,
+  "javaSuites": 40,
+  "browserLatestPassingScenarios": 135,
+  "packagedChecks": 13,
+  "admissionChecks": 6,
+  "creditsUsed": 0,
+  "paidRequests": 0,
+  "jarSha256": "02e09f1a700fa79489e1356fae7cc222c2b87f5046f3c8a6a6cbfb99e5caf9dc",
+  "screenshots": [
+    "diary-actions-1440.png",
+    "diary-actions-1920.png",
+    "diary-actions-320.png",
+    "diary-actions-390.png",
+    "diary-actions-430.png",
+    "diary-actions-768.png",
+    "chapter-info-1440.png",
+    "chapter-info-320.png",
+    "chapter-info-390.png",
+    "chapter-info-768.png",
+    "diary-actions-hindi-zoom.png"
+  ],
+  "versions": {
+    "dexie": "4.4.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.8",
+    "@playwright/test": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1"
+  }
+}

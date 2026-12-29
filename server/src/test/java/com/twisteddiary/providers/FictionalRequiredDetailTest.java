@@ -13,7 +13,7 @@ class FictionalRequiredDetailTest {
     private final FictionalProviders.Story provider = new FictionalProviders.Story();
 
     @ParameterizedTest
-    @EnumSource(Language.class)
+    @EnumSource(value=Language.class,names={"EN_IN","HI_IN"})
     void requiredPlaceTurnsANamedIdeaIntoAPhysicalStoryLocation(Language language) {
         for (String name : List.of("Silver Arch", "Blue Door")) {
             Request request = request(language, FactKind.PLACE, name, null);
@@ -29,7 +29,7 @@ class FictionalRequiredDetailTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Language.class)
+    @EnumSource(value=Language.class,names={"EN_IN","HI_IN"})
     void requiredPersonAppearsAsACharacterRatherThanAPlaceOrNameOnly(Language language) {
         Response response = provider.generate(request(language, FactKind.PERSON, "Mira", null));
         assertThat(response.scene()).contains("Mira", language == Language.HI_IN ? "यात्री से हुई" : "a fellow traveller");
@@ -40,7 +40,7 @@ class FictionalRequiredDetailTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Language.class)
+    @EnumSource(value=Language.class,names={"EN_IN","HI_IN"})
     void requiredObjectAppearsAsAnItemRatherThanAPlaceOrNameOnly(Language language) {
         Response response = provider.generate(request(language, FactKind.OBJECT, "Amber Token", null));
         assertThat(response.scene()).contains("Amber Token", language == Language.HI_IN ? "हाथ में लिया" : "held");
@@ -51,7 +51,7 @@ class FictionalRequiredDetailTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Language.class)
+    @EnumSource(value=Language.class,names={"EN_IN","HI_IN"})
     void mockContinuationAddsANewActionAndRecapInsteadOfRepeatingItsFirstScene(Language language) {
         for (FactKind kind : FactKind.values()) {
             Request firstRequest = request(language, kind, "Silver Arch", null);
@@ -68,7 +68,7 @@ class FictionalRequiredDetailTest {
     }
 
     @ParameterizedTest
-    @EnumSource(Language.class)
+    @EnumSource(value=Language.class,names={"EN_IN","HI_IN"})
     void requiredDetailUsesTheApprovedAliasWithoutProposingAConflictingIdentity(Language language) {
         Response response = provider.generate(request(language, FactKind.PLACE, "Silver Arch", "The Cartographer"));
         assertThat(response.scene()).contains("The Cartographer").doesNotContain("The Traveller", "यात्री");

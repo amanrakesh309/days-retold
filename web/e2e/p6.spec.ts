@@ -123,6 +123,7 @@ test('P6 resetting during a held sample download rejects late writes to the remo
   await page.goto('/sample'); await expect(page.getByRole('heading', { name: 'A Knock in Reply', exact: true })).toBeVisible();
   const old = (await rows(page)).diaries.find(row => row.purpose === 'sample');
   await page.getByRole('button', { name: 'Listen', exact: true }).click(); await reached;
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'Reset sample', exact: true }).click();
   await page.getByRole('dialog', { name: 'Reset the sample?', exact: true }).getByRole('button', { name: 'Reset sample', exact: true }).click();
   await expect.poll(async () => (await rows(page)).diaries.find(row => row.purpose === 'sample')?.diaryId).not.toBe(old.diaryId);

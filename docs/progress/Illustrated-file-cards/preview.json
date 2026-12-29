@@ -1,0 +1,15 @@
+{
+  "pid": 71637,
+  "port": 19367,
+  "mode": "mock",
+  "artifact": "/private/tmp/days-retold-cards-01a2b834/release-final/app.jar",
+  "artifactSha256": "5e679a23c7660032b874b0640d8c1ed30568fafbda465a15377978af7361d7c8",
+  "previousMockPid": 63412,
+  "livePidRetained": 30784,
+  "livePortRetained": 18657,
+  "health": "UP",
+  "paidRequests": 0,
+  "origin": "http://cards-review-01a2b834.localhost:19367",
+  "reviewUrl": "http://cards-review-01a2b834.localhost:19367/files?workspace=sample",
+  "handoffObserved": "New in-app tab on a fresh origin with the isolated fictional sample. Gallery and List controls were exercised; a fantasy quick preview opened without navigation, then closed with focus returned. Gallery was restored and the tab marked deliverable. Existing user tabs were not read or changed."
+}

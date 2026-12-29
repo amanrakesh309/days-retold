@@ -20,7 +20,7 @@ public final class NarrationRequestValidator {
             String id=text(value,"playbackId");
             UUID playback=UUID.fromString(id);
             if (!playback.toString().equals(id.toLowerCase(Locale.ROOT))) throw invalid();
-            Language language=switch(text(value,"language")) { case "en-IN"->Language.EN_IN; case "hi-IN"->Language.HI_IN; default->throw invalid(); };
+            Language language=com.twisteddiary.language.LanguageSupport.language(text(value,"language"));
             Narrator.Delivery delivery=switch(text(value,"delivery")) {case "plain"->Narrator.Delivery.PLAIN;case "directed"->Narrator.Delivery.DIRECTED;default->throw invalid();};
             Emotion emotion=value.get("emotion").isNull()?null:Emotion.valueOf(text(value,"emotion").toUpperCase(Locale.ROOT));
             Sound sound=value.get("soundAfter").isNull()?null:Sound.valueOf(text(value,"soundAfter"));

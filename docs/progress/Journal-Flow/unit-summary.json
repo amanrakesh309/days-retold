@@ -1,0 +1,17 @@
+{
+  "suites": 40,
+  "junit": {
+    "tests": 247,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "files": 43,
+    "tests": 369,
+    "failed": 0
+  },
+  "sarvamRequests": 0,
+  "realApiKeysRead": 0,
+  "modelOutputQualityVerified": false
+}

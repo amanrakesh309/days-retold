@@ -1,0 +1,120 @@
+{
+  "product": "Days Retold",
+  "scope": "Paper writing spread, saved-state simplification and shared action explanations",
+  "jarSha256": "341a828b5eb7e557a0df7f760f23d8826324721a5a5a3c13590232db0f899ae4",
+  "build": "PASS",
+  "typecheck": "PASS",
+  "productionFrontendBuild": "PASS",
+  "providerStubTests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "junit": {
+    "suites": 40,
+    "passed": 247,
+    "failures": 0
+  },
+  "vitest": {
+    "suites": 50,
+    "passed": 387,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-12-29T07:54:29.089Z",
+    "duration": 35118.699,
+    "expected": 116,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedScenarios": 13,
+  "admissionChecks": 6,
+  "paidProviderRequests": 0,
+  "newVisualWidths": [
+    320,
+    390,
+    430,
+    768,
+    1440,
+    1920
+  ],
+  "cssZoom": "200%",
+  "observed": [
+    "Ruled original and editor preserve exact words",
+    "Single Today shortcut with date only on left page",
+    "Done and Edit together; secondary actions underlined",
+    "White hover states and help for writer and reader actions",
+    "Keyboard descriptions, Escape, hover persistence and scroll re-entry",
+    "Hindi UI and help without translating original text"
+  ],
+  "simulated": [
+    "Local storage failures and revision races in existing suite",
+    "Service responses and recording/audio flows",
+    "Touch-event suppression in component test"
+  ],
+  "notObserved": [
+    "Physical microphone or phone",
+    "New real Sarvam processing",
+    "Production deployment",
+    "Human Hindi-language review"
+  ],
+  "isolationBeforeTransfer": {
+    "protectedFiles": {
+      "checked": 6414,
+      "unchanged": true
+    },
+    "retainedPrivateFiles": {
+      "checked": 67,
+      "unchanged": true
+    }
+  },
+  "sharedBuildUnchanged": true,
+  "notes": [
+    "No real API key read or paid request sent; all prior reservations retained.",
+    "Presentation only: no provider, Java/API, domain, storage schema or dependency change.",
+    "Build approval timeout resolved with standard-permission offline build; Chromium checks used authorised native process permissions.",
+    "Existing Vite large-chunk advisory remains."
+  ],
+  "isolationAfterTransfer": {
+    "filesTransferred": 42,
+    "existingFilesChanged": 11,
+    "newFiles": 31,
+    "unrelatedPublicFilesUnchanged": 6403,
+    "retainedPrivateGuardsUnchanged": 67,
+    "sharedJarUnchanged": true,
+    "transferredHashesMatch": true
+  },
+  "nativeHandoff": {
+    "stoppedOwnedProcesses": [
+      {
+        "port": 19367,
+        "pid": 44870
+      },
+      {
+        "port": 19578,
+        "pid": 46644
+      }
+    ],
+    "liveServerPidRetained": 30784,
+    "previousImmutableJarRetained": true,
+    "newPreviewPid": 47177,
+    "detached": true,
+    "health": {
+      "status": "UP"
+    },
+    "profile": "mock",
+    "previewUrl": "http://workspace-review-01a2b834.localhost:19367/today",
+    "jarSha256": "341a828b5eb7e557a0df7f760f23d8826324721a5a5a3c13590232db0f899ae4",
+    "nativePreviewUrl": "http://paper-review-01a2b834.localhost:19367/today?entry=30c7fd7c-4162-4d53-a6d5-d34ad3a7e456",
+    "nativeTab": 2,
+    "nativeObserved": [
+      "Fictional entry saved exactly",
+      "One Today shortcut and left-page date",
+      "Done with Edit; New entry and Twist this underlined",
+      "Hover displayed the Done explanation",
+      "Saved-date link reopened the same original"
+    ],
+    "existingUserTabsReadOrReloaded": false,
+    "additionalHandoffReports": 2
+  }
+}

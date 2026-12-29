@@ -1,0 +1,5 @@
+{
+  "scope": "recognisable credential patterns in blobs introduced by the five existing commits ahead of origin/main; no ignored credential files read; not a complete security audit",
+  "blobsScanned": 648,
+  "findings": []
+}

@@ -1,0 +1,49 @@
+/* A quiet writing page, with global controls kept at the end of the header. */
+.journal { position: relative; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: 'masthead navigation settings' 'banner banner banner' 'main main main' 'privacy privacy privacy'; }
+.journal .masthead-settings { grid-area: settings; display: flex; align-items: center; justify-content: center; padding: 18px 28px 18px 4px; border-bottom: 1px solid var(--brass); }
+.journal .masthead-settings .settings-link { margin: 0; }
+.journal .page-navigation { padding-right: 12px; }
+.preference-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 420px; margin-block: 20px; font: var(--weight-control) 15px/1.5 var(--sans); }
+.preference-field select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--field); color: var(--ink); font: 16px/1.5 var(--sans); }
+.preference-check, .recording-auto { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding-block: 10px; font: 15px/1.6 var(--sans); }
+.preference-check input, .recording-auto input { flex: none; width: 18px; height: 18px; margin-top: 3px; accent-color: var(--forest); }
+.journal-preferences .artwork-settings-title { margin-top: 36px; }
+.artwork-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border: 0; padding: 0; margin-block: 20px; min-width: 0; }
+.artwork-options label { min-width: 0; padding: 8px; border: 1px solid var(--rule); border-radius: var(--radius); cursor: pointer; }
+.artwork-options label:has(input:checked) { border-color: var(--forest); background: #293d2c08; }
+.artwork-options img { display: block; width: 100%; height: 96px; object-fit: cover; border-radius: 3px; }
+.artwork-options label > span { display: flex; align-items: center; gap: 7px; padding-top: 10px; font: 14px/1.5 var(--sans); }
+.artwork-options input { accent-color: var(--forest); }
+.journal-preferences > .button { margin-top: 20px; }
+.recording-options { margin-top: 12px; }
+.recording-options > summary { min-height: 44px; padding-block: 10px; color: var(--rust); cursor: pointer; font: 14px/1.5 var(--sans); }
+.recording-preferences { display: flex; gap: 0 20px; align-items: flex-start; flex-wrap: wrap; }
+.recording-preferences .recording-language { flex: 1 1 220px; margin-block: 8px; }
+.recording-preferences .recording-auto { flex-basis: 100%; }
+.recording-playback { margin: 12px 0 20px; }
+.recording-playback audio { display: block; width: min(100%, 460px); min-height: 44px; }
+.diary-book-action { margin-block: 24px; padding-block: 20px; border-block: 1px solid var(--rule); }
+.diary-book-action .field-help { max-width: 58ch; margin-bottom: 0; }
+.story-language-choice { margin: 0; min-width: min(100%, 240px); }
+.reading-translation .preference-field { margin-top: 0; }
+.book-page .book-chapters a { grid-template-columns: 32px 88px minmax(0, 1fr) 16px; }
+.chapter-thumbnail { width: 88px; height: 72px; object-fit: cover; border-radius: 4px; }
+:is(.story-prose, .original-prose, .reading-translation, .recording-review) :is([lang='bn'], [lang='gu'], [lang='kn'], [lang='ml'], [lang='mr'], [lang='or'], [lang='pa'], [lang='ta'], [lang='te']) { line-height: 1.9; letter-spacing: normal; }
+@media (min-width: 601px) and (max-width: 900px) {
+  .journal { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'masthead settings' 'navigation navigation' 'banner banner' 'main main' 'privacy privacy'; grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+  .journal .masthead { justify-content: flex-start; padding-right: 8px; }
+  .journal .masthead-settings { border-bottom: 0; padding-bottom: 8px; }
+  .journal .page-navigation { padding-right: 20px; }
+}
+@media (max-width: 600px) {
+  .journal .masthead { justify-content: flex-start; padding-right: 80px; }
+  .journal .masthead-settings { position: absolute; top: 18px; right: 20px; z-index: 2; padding: 0; border: 0; }
+  .journal .page-navigation { padding-right: var(--page-gutter); }
+  .diary-book-action > .button { width: 100%; }
+  .artwork-options { gap: 8px; }
+  .artwork-options label { padding: 6px; }
+  .artwork-options img { height: 76px; }
+  .artwork-options label > span { align-items: flex-start; font-size: 12px; }
+  .book-page .book-chapters a { grid-template-columns: 22px 60px minmax(0, 1fr) 12px; gap: 8px; }
+  .chapter-thumbnail { width: 60px; height: 64px; }
+}

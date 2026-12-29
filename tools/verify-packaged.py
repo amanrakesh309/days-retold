@@ -92,14 +92,14 @@ def verify_profile(profile, extra=(), reject=False, dummy_key=True):
             assert capabilities['narration']['fixtureAvailable'] is False
             assert capabilities['narration']['provider'] == 'disabled'
             assert capabilities['narration']['rulesVersion'] == 1
-            assert capabilities['access'] == {'operatorLoginAvailable': False, 'authenticated': False}
+            assert capabilities['access'] == {'operatorLoginAvailable': False, 'authenticated': False, 'displayName': None}
             assert isinstance(capabilities['csrfToken'], str) and capabilities['csrfToken']
             assert headers.get('Cache-Control') == 'no-store'
             cookie_header = headers.get('Set-Cookie', '').lower()
             assert 'httponly' in cookie_header and 'samesite=strict' in cookie_header
             assert ('secure' in cookie_header) is (expected == 'sarvam')
             session_headers = {'X-CSRF-TOKEN': capabilities['csrfToken']}
-            for route in ['/', '/today', '/diary', '/book', '/sample', '/operator']:
+            for route in ['/', '/home', '/files', '/today', '/diary', '/book', '/sample', '/operator', '/settings']:
                 page_status, page_headers, page = request(route, accept='text/html')
                 assert page_status == 200 and b'<div id="root"' in page, route
             for route in ['/api/v1/unknown', '/api/unknown', '/not-a-ui-route', '/error', '/assets/missing.js']:

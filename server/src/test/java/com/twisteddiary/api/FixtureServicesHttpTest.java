@@ -23,6 +23,12 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 @AutoConfigureMockMvc
 class FixtureServicesHttpTest {
     @Autowired MockMvc mvc;
+    @Test void optionalLanguageHintIsExactAndNeverExpandsFixtureCoverage() throws Exception {
+        mvc.perform(reviewed("/api/v1/transcriptions?mode=codemix&language=hi-IN",UUID.randomUUID().toString()).contentType("audio/wav").content(wav(160))).andExpect(status().isOk());
+        for(String query:java.util.List.of("mode=codemix&language=hi-IN&language=en-IN","mode=codemix&language=fr-FR","mode=codemix&language=ta-IN","mode=codemix&language=unknown&extra=1")) {
+            mvc.perform(reviewed("/api/v1/transcriptions?"+query,UUID.randomUUID().toString()).contentType("audio/wav").content(wav(160))).andExpect(status().isBadRequest());
+        }
+    }
     static final String EN = "I did not send the proposal.";
     static final String HI = "मैंने प्रस्ताव नहीं भेजा।";
     private MockHttpServletRequestBuilder reviewed(String path, String id) {

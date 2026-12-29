@@ -1,3 +1,4 @@
+import { RECORDING_SAMPLES } from './limits';
 export interface WavData { bytes: ArrayBuffer; sampleCount: number; limited: boolean }
 export class RecordingError extends Error {
   constructor(message = 'This recording could not be prepared. You can record again or keep typing.') { super(message); }
@@ -7,7 +8,7 @@ export function encodeWav(channels: readonly Float32Array[], sampleRate: number)
   if (!Number.isFinite(sampleRate) || sampleRate < 8000 || sampleRate > 384000 || !channels.length || channels.length > 32
     || !channels[0].length || channels.some(channel => channel.length !== channels[0].length)) throw new RecordingError();
   const available = Math.floor(channels[0].length * 16000 / sampleRate);
-  const sampleCount = Math.min(480000, available);
+  const sampleCount = Math.min(RECORDING_SAMPLES, available);
   if (!sampleCount) throw new RecordingError();
   const bytes = new ArrayBuffer(44 + sampleCount * 2); const view = new DataView(bytes);
   const label = (offset: number, value: string) => [...value].forEach((letter, index) => view.setUint8(offset + index, letter.charCodeAt(0)));
@@ -26,7 +27,7 @@ export function encodeWav(channels: readonly Float32Array[], sampleRate: number)
     mono = Math.max(-1, Math.min(1, mono));
     view.setInt16(44 + index * 2, Math.round(mono * (mono < 0 ? 32768 : 32767)), true);
   }
-  return { bytes, sampleCount, limited: available > 480000 };
+  return { bytes, sampleCount, limited: available > RECORDING_SAMPLES };
 }
 
 export interface PreparedRecording { wav: Blob; durationSeconds: number; limited: boolean }
@@ -42,7 +43,7 @@ export async function prepareWav(recording: Blob, signal?: AbortSignal): Promise
     const audio = await context.decodeAudioData(await recording.arrayBuffer());
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     const available = Math.floor(audio.getChannelData(0).length * 16000 / audio.sampleRate);
-    const frames = Math.min(480000, available);
+    const frames = Math.min(RECORDING_SAMPLES, available);
     if (!Number.isFinite(frames) || frames < 1) throw new RecordingError();
     const renderer = new OfflineAudioContext(1, frames, 16000);
     source = renderer.createBufferSource(); source.buffer = audio; source.connect(renderer.destination); source.start();
@@ -50,7 +51,7 @@ export async function prepareWav(recording: Blob, signal?: AbortSignal): Promise
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     const prepared = encodeWav([rendered.getChannelData(0)], rendered.sampleRate);
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-    return { wav: new Blob([prepared.bytes], { type: 'audio/wav' }), durationSeconds: prepared.sampleCount / 16000, limited: available > 480000 };
+    return { wav: new Blob([prepared.bytes], { type: 'audio/wav' }), durationSeconds: prepared.sampleCount / 16000, limited: available > RECORDING_SAMPLES };
   } catch (error) {
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     if (error instanceof RecordingError) throw error;

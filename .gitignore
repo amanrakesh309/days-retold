@@ -32,3 +32,30 @@ runtime/
 *.webm
 *.pem
 *.key
+
+# Local design exports and superseded artwork; runtime artwork lives in assets/ink.
+/docs/design/days-retold/
+/web/src/assets/illustrations/
+
+# Generated verification media and raw browser output stay local.
+/docs/progress/**/*.png
+/docs/progress/**/*.jpg
+/docs/progress/**/*.jpeg
+/docs/progress/**/*.webp
+/docs/progress/**/*.gif
+/docs/progress/**/*.mp4
+/docs/progress/**/*.html
+/docs/progress/**/*.zip
+/docs/progress/**/screenshots/
+/docs/progress/**/before/
+/docs/progress/**/after/
+/docs/progress/**/zoom/
+/docs/progress/**/browser-*.json
+/docs/progress/**/captures.json
+
+# Event operations and social drafts are not application source.
+/docs/Hackathon-*.md
+/docs/progress/*-X-post*
+/docs/progress/Leaderboard-*
+/docs/progress/Checkpoint-*.md
+/docs/progress/checkpoint-*/

@@ -1,6 +1,7 @@
+import { nativeTitle } from '../../../../contracts/languages';
 import type { StoryRequest, StoryResponse } from '../../../../contracts/api';
 
-export type StoryQualityIssue = 'STORY_RECAP_UNCHANGED' | 'STORY_CUE_TEXT_UNEXPECTED' | 'STORY_UNREVIEWED_DETAIL' | 'STORY_LANGUAGE_MISMATCH';
+export type StoryQualityIssue = 'STORY_RECAP_UNCHANGED' | 'STORY_CUE_TEXT_UNEXPECTED' | 'STORY_UNREVIEWED_DETAIL' | 'STORY_LANGUAGE_MISMATCH' | 'STORY_MEANING_CHANGED';
 const sounds = /(?<![\p{L}\p{N}_])(?:LAUGH|CRY|SIGH|COUGH)(?![\p{L}\p{N}_])/gu;
 const normalized = (text: string) => text.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase();
 const numbers: Record<string, string> = { पांच: '5' };
@@ -23,6 +24,16 @@ function durations(text: string): Set<string> {
   }
   return result;
 }
+const proposal = /(?<![\p{L}\p{M}])प्रस्ताव(?![\p{L}\p{M}])/u;
+const pastUnsent = /(?:नहीं\s+भेज[ाीे](?![\p{L}\p{M}])|भेज[ाीे]\s+(?:ही\s+)?नहीं(?![\p{L}\p{M}])|अनभेज[ाीे]\s+(?:रहा|रही|रहे|था|थी|थे)(?![\p{L}\p{M}]))/u;
+// Bounded rejection of an explicit negative-past sending fact, not general semantic inference.
+function pastProposalNotSent(text: string): boolean {
+  return normalized(text).split(/[।.!?;,\n]/u).some(clause => proposal.test(clause) && pastUnsent.test(clause));
+}
+function reviewedPastProposalNotSent(text: string): boolean {
+  return pastProposalNotSent(text) || normalized(text).split(/[।.!?;,\n]/u).some(clause => /\bproposal\b/u.test(clause)
+    && /\b(?:(?:did\s+not|didn['’]t|had\s+not|hadn['’]t)\s+send|(?:was|were)\s+not\s+sent|remained\s+unsent)\b/u.test(clause));
+}
 /** Reject a new result without modifying it or requesting a repair. */
 export function storyQualityIssue(response: StoryResponse, request: StoryRequest): StoryQualityIssue | null {
   const context = request.style === 'fantasy' ? request.context : null;
@@ -43,10 +54,16 @@ export function storyQualityIssue(response: StoryResponse, request: StoryRequest
     const reviewedDurations = durations(request.excerpt);
     if ([...durations(core.join('\n'))].some(value => !reviewedDurations.has(value))) return 'STORY_UNREVIEWED_DETAIL';
   }
+  if (request.language !== 'en-IN' && request.language !== 'hi-IN') {
+    const names = [context?.alias, context?.nameHint, context?.requiredDetail?.name, ...(context?.facts?.map(fact => fact.name) ?? [])];
+    if (!nativeTitle(response.title, request.language, names) || response.proposal?.bookTitle && !nativeTitle(response.proposal.bookTitle, request.language, names)) return 'STORY_LANGUAGE_MISMATCH';
+  }
   if (request.language === 'hi-IN') {
     const names = [context?.alias, context?.nameHint, context?.requiredDetail?.name, ...(context?.facts?.map(fact => fact.name) ?? [])];
     const hindiTitle = (title: string) => /[\u0904-\u0939\u0958-\u0961\u0971-\u097F]/u.test(title) || names.includes(title.trim());
     if (!hindiTitle(response.title) || response.proposal?.bookTitle && !hindiTitle(response.proposal.bookTitle)) return 'STORY_LANGUAGE_MISMATCH';
+    if (reviewedPastProposalNotSent(request.excerpt) && (!pastProposalNotSent(response.scene)
+      || response.proposal && !pastProposalNotSent(response.proposal.recap))) return 'STORY_MEANING_CHANGED';
   }
   return null;
 }

@@ -1,0 +1,1 @@
+JOURNAL_UPDATE_LEDGER_WAITING_FOR_STOP: stop the current Days Retold live Terminal with Ctrl+C so it can finish closing its ledger, then run this command again. The disposable copy was not ready; no original file, reservation, key or grant was changed.

@@ -15,7 +15,7 @@ test('a replacement with leaked cue text preserves the original and previous sav
   await page.getByRole('textbox', { name: 'What stayed with you today?', exact: true }).fill(original);
   await page.getByRole('button', { name: 'Save entry', exact: true }).click();
   await page.getByRole('link', { name: 'Twist this', exact: true }).click();
-  await page.getByRole('combobox', { name: 'Story style', exact: true }).selectOption('comedy');
+  await page.getByRole('radio', { name: 'Dry comedy', exact: true }).check();
   await page.getByRole('button', { name: 'Create story', exact: true }).click();
   await expect(page.locator('.story-prose')).toBeVisible();
   const scene = await page.locator('.story-prose').innerText();

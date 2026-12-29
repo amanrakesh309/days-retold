@@ -1,0 +1,12 @@
+{
+  "status": "READ_ONLY_LEDGER_CONFIRMED",
+  "oldOperations": 20,
+  "oldReservedSubunits": 12917987,
+  "newStoryOperations": 1,
+  "newReservedSubunits": 217760,
+  "newOperationState": "COMPLETED",
+  "newTranslationOperations": 0,
+  "newNarrationOperations": 0,
+  "oldHoldsRetained": true,
+  "anchorUnchangedByRead": true
+}

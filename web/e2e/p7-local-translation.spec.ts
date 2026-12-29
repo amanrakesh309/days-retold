@@ -59,7 +59,7 @@ for (const width of [320, 390, 1440]) {
     await page.getByRole('button', { name: 'Save local changes', exact: true }).click();
     await expect(page.getByText('Translation changes saved in this browser. No credits used.', { exact: true })).toBeVisible();
     await expect(page.locator('.story-prose')).toHaveText(correction);
-    await page.getByText('Sarvam · translation · edited locally', { exact: true }).click();
+    await page.getByText('About this translation · edited locally', { exact: true }).click();
     await expect(page.getByText(/Translated with Sarvam.*Edited locally/)).toBeVisible();
     await page.reload(); await page.getByRole('button', { name: 'Read in Hindi', exact: true }).click();
     await expect(page.locator('.story-prose')).toHaveText(correction);

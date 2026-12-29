@@ -1,0 +1,15 @@
+{
+  "browserPreviewUrl": "http://entry-limits-01a2b834.localhost:18527",
+  "loopbackOnly": true,
+  "chromiumLocalhostSubdomainResolution": "observed",
+  "fixtureStoryStatus": 200,
+  "fixtureStoryPosts": 1,
+  "externalRequests": 0,
+  "simulatedOtherHostSessionCookiesPreserved": true,
+  "protectedHostCount": 4,
+  "previewCookieHostOnly": true,
+  "settingsDeepLinkObserved": true,
+  "ownerCookiesInspectedOrChanged": false,
+  "paidRequests": 0,
+  "sarvamCredits": 0
+}

@@ -1,0 +1,13 @@
+{
+  "pid": 85586,
+  "port": 19367,
+  "profile": "mock",
+  "jar": "/private/tmp/days-retold-columns-retwist-01a2b834/release/app.jar",
+  "sha256": "f0a47d2faca36db0445d8478b01d8bbd11f799607b8f82343f111be75236e5b4",
+  "livePidPreserved": 30784,
+  "replacedMockPid": 84589,
+  "url": "http://diary-actions-review-01a2b834.localhost:19367/diary",
+  "existingBrowserTabsUntouched": true,
+  "requiresPageRefresh": true,
+  "health": "UP"
+}

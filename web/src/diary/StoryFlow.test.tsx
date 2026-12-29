@@ -44,7 +44,7 @@ describe('explicit story review', () => {
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}`]}><App repository={repository} initialProfile="mock"/></MemoryRouter>);
     await userEvent.click(await screen.findByRole('link', { name: 'Twist this' }));
     fireEvent.change(await screen.findByRole('textbox', { name: 'Words to retell' }), { target: { value: 'A fictional afternoon.' } });
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Story style' }), 'comedy'); await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Story language' }), 'hi-IN');
+    await userEvent.click(screen.getByRole('radio', { name: 'Dry comedy' })); await userEvent.click(screen.getByRole('radio', { name: 'Hindi' }));
     await userEvent.click(screen.getByRole('button', { name: 'Create story' }));
     expect(await screen.findByRole('heading', { name: 'चम्मच की बैठक' })).toBeVisible();
     expect(sent).toEqual([{ excerpt: 'A fictional afternoon.', style: 'comedy', language: 'hi-IN' }]);
@@ -126,11 +126,11 @@ describe('optional named detail review', () => {
     const expected: StoryRequest = { excerpt: 'I carried the Silver Key.', style: 'fantasy', language: 'en-IN', context: { setting: 'A city of lanterns.', requiredDetail: { kind: 'object', name: 'Silver Key' } } };
     expect(outgoingFields()).toEqual(expected);
     expect(screen.getByRole('textbox', { name: 'Name to keep' })).toHaveAccessibleDescription(/exact name.*reviewed excerpt or selected approved details.*80 characters.*propose a fact.*prior preview stays/i);
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Story style' }), 'comedy');
+    await userEvent.click(screen.getByRole('radio', { name: 'Dry comedy' }));
     expect(screen.queryByRole('checkbox', { name: 'Keep a named detail in this story' })).not.toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'Name to keep' })).not.toBeInTheDocument();
     expect(outgoingFields()).toEqual({ excerpt: 'I carried the Silver Key.', style: 'comedy', language: 'en-IN' });
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Story style' }), 'fantasy');
+    await userEvent.click(screen.getByRole('radio', { name: 'Epic fantasy' }));
     expect(await requiredDetail()).toBeChecked();
     expect(screen.getByRole('textbox', { name: 'Name to keep' })).toHaveValue('Silver Key');
     expect(screen.getByRole('combobox', { name: 'Detail kind' })).toHaveValue('object');
@@ -171,7 +171,7 @@ describe('optional named detail review', () => {
     fireEvent.change(await screen.findByRole('textbox', { name: 'Words to retell' }), { target: { value: 'I chose the Blue Door.' } });
     await userEvent.click(await requiredDetail());
     fireEvent.change(screen.getByRole('textbox', { name: 'Name to keep' }), { target: { value: 'Blue Door' } });
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Story style' }), 'comedy');
+    await userEvent.click(screen.getByRole('radio', { name: 'Dry comedy' }));
     expect(sent).toEqual([]);
     const create = screen.getByRole('button', { name: 'Create story' });
     await waitFor(() => expect(create).toBeEnabled());

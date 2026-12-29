@@ -1,0 +1,16 @@
+{
+  "pid": 81992,
+  "port": 19367,
+  "profile": "mock",
+  "jar": "/private/tmp/days-retold-diary-actions-01a2b834/release/app.jar",
+  "sha256": "8676cc899077b92bfb053f8af23ad7380cd451c45f9c7eb3996984ffb62f3be8",
+  "livePidPreserved": 30784,
+  "replacedMockPid": 80776,
+  "origin": "http://diary-actions-review-01a2b834.localhost:19367",
+  "url": "http://diary-actions-review-01a2b834.localhost:19367/diary",
+  "tabId": "10",
+  "health": "UP",
+  "nativeLayoutObserved": true,
+  "fictionalContentOnly": true,
+  "existingUserTabsUntouched": true
+}

@@ -1,4 +1,5 @@
 import type { Language, NarrationCue, StoryResponse, StoryStyle, ServerProfile, FantasyContext } from '../../../contracts/api';
+import type { BookArtworkId, RecordingPreferences } from '../domain/preferences';
 
 export type WorkspacePurpose = 'personal' | 'sample';
 export interface Diary {
@@ -15,6 +16,9 @@ export interface Diary {
   createdAt: string;
   updatedAt: string;
   narratorPreferences?: Partial<Record<StoryStyle, Partial<Record<Language, string>>>>;
+  recordingPreferences?: RecordingPreferences;
+  bookArtwork?: BookArtworkId;
+  interfaceLanguage?: 'en' | 'hi';
 }
 export interface Entry {
   diaryId: string;
@@ -58,6 +62,7 @@ export interface SavedTranslation {
   providerTitle?: string;
   previousText?: string;
   previousTitle?: string;
+  previousLanguage?: Language;
 }
 export interface MemorySnapshot {
   bookTitle: string;

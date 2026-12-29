@@ -1,37 +1,34 @@
-.saved-entry-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 20px;
-  margin: 22px 0 12px;
-}
-
-.entry-editor.entry-editor--saved h1,
-.saved-entry .saved-entry-heading h2 {
-  margin: 0;
-  font: 400 clamp(28px, 3vw, 34px)/1.25 var(--serif);
-  letter-spacing: -.6px;
-}
-
-.saved-entry-heading .quiet-button { padding-inline: 12px; }
-.entry-editor--saved .original-prose { margin-top: 12px; }
+.saved-entry-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 12px 0 16px; }
+.entry-editor.entry-editor--saved h1 { margin: 0; font: var(--weight-text) clamp(34px, 4vw, 44px)/1.2 var(--serif); letter-spacing: -.03em; }
+.saved-entry .saved-entry-heading h2 { margin: 0; font: var(--weight-text) 28px/1.3 var(--serif); }
+.saved-entry-heading .quiet-button { padding-inline: 8px; }
 .saved-entry .saved-entry-heading { margin-top: 0; }
-
-.entry-retellings .saved-entry-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-top: 24px;
+.saved-entry-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; margin-left: auto; }
+.entry-retellings .saved-entry-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 0; align-items: center; }
+/* Saved retellings use the same illustrated rows on Today and in Diary. */
+.entry-retellings .retelling-links { display: flex; flex-direction: column; gap: 0; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.retelling-heading { display: flex; align-items: center; gap: 16px; margin: 0 0 8px; color: var(--rust); font: italic 20px/1.5 var(--serif); }
+.retelling-heading::after { content: ''; height: 1px; flex: 1; background: var(--rule); }
+.retelling-links > .text-link { display: grid; grid-template-columns: 96px minmax(0, 1fr) 16px; gap: 16px; justify-content: initial; padding: 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+.retelling-links > .text-link:hover { background: #8a3d2206; }
+.retelling-thumbnail { display: grid; place-items: center; overflow: hidden; width: 96px; height: 68px; object-fit: cover; object-position: 28% 30%; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-edge); }
+.retelling-thumbnail > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 28% 30%; }
+.retelling-thumbnail--comedy > img { object-position: 50% 65%; }
+.retelling-thumbnail > .icon { width: 26px; height: 26px; color: var(--brass); }
+.retelling-copy { min-width: 0; }
+.retelling-style { display: block; color: var(--muted); font: var(--weight-text) 13px/1.5 var(--sans); }
+.retelling-title { display: block; margin-top: 3px; color: var(--ink); font: var(--weight-text) 20px/1.4 var(--serif); overflow-wrap: anywhere; }
+.retelling-arrow { justify-self: end; font: 25px/1 var(--serif); }
+.entry-retellings--diary .retelling-links { border-top: 0; padding-top: 0; margin-top: 28px; }
+.entry-retellings--diary .saved-entry-actions { display: flex; justify-content: flex-start; max-width: none; margin: 12px 0 0; }
+.entry-retellings--diary .saved-entry-actions .text-link { gap: 12px; scroll-margin-block: 16px; }
+.saved-original-panel { padding: 24px; border: 1px solid var(--rule); border-radius: 8px; background: #fffcf550; }
+.saved-original-panel > .note-label { margin-bottom: 12px; }
+.saved-original-panel > .original-prose { margin: 0; }
+@media (max-width: 600px) {
+  .saved-original-panel { padding: 20px; }
+  .retelling-links > .text-link { grid-template-columns: 72px minmax(0, 1fr) 12px; gap: 12px; }
+  .retelling-thumbnail { width: 72px; height: 58px; }
+  .retelling-title { font-size: 18px; }
+  .retelling-style { font-size: 12px; }
 }
-
-.saved-entry-actions .button--secondary {
-  background: transparent;
-  border-color: var(--rule);
-  color: var(--ink);
-}
-
-.saved-entry-actions .button--secondary:hover { background: #293d2c0a; }
-.saved-entry-actions > .text-link { min-width: 44px; }
-.entry-retellings .retelling-links { margin-top: 12px; }

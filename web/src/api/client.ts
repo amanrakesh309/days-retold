@@ -1,3 +1,4 @@
+import { isLanguage, isSpeechLanguage } from '../../../contracts/languages';
 import type { Capabilities, ApiError as ApiErrorResponse } from '../../../contracts/api';
 
 export class ApiRequestError extends Error {
@@ -28,7 +29,14 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isLanguage(value: unknown): boolean { return value === 'en-IN' || value === 'hi-IN'; }
+function validLanguageSupport(value: unknown): boolean {
+  if (value === undefined) return true;
+  if (!isObject(value) || Object.keys(value).sort().join(',') !== 'narrations,stories,transcriptions,translations') return false;
+  return ['stories','translations','narrations','transcriptions'].every(key => {
+    const languages=value[key]; return Array.isArray(languages) && languages.length <= (key === 'transcriptions' ? 23 : 11)
+      && new Set(languages).size === languages.length && languages.every(key === 'transcriptions' ? isSpeechLanguage : isLanguage);
+  });
+}
 
 function isCapabilities(value: unknown): value is Capabilities {
   if (!isObject(value) || !isObject(value.story) || !isObject(value.narration)) return false;
@@ -38,9 +46,10 @@ function isCapabilities(value: unknown): value is Capabilities {
     && typeof value.serverProfile === 'string' && ['mock', 'local', 'sarvam'].includes(value.serverProfile)
     && typeof value.mode === 'string' && ['mock', 'local', 'sarvam', 'restricted'].includes(value.mode)
     && Array.isArray(value.allowedOperations) && value.allowedOperations.every((item) => typeof item === 'string')
-    && Array.isArray(value.languages) && value.languages.every(isLanguage)
+    && Array.isArray(value.languages) && value.languages.every(isLanguage) && validLanguageSupport(value.languageSupport)
     && (value.csrfToken === null || (typeof value.csrfToken === 'string' && value.csrfToken.length > 0 && value.csrfToken.length <= 4096 && !/[^\x21-\x7E]/u.test(value.csrfToken)))
-    && (value.access === undefined || (isObject(value.access) && typeof value.access.operatorLoginAvailable === 'boolean' && typeof value.access.authenticated === 'boolean'))
+    && (value.access === undefined || (isObject(value.access) && typeof value.access.operatorLoginAvailable === 'boolean' && typeof value.access.authenticated === 'boolean'
+      && (value.access.displayName === undefined || value.access.displayName === null || (typeof value.access.displayName === 'string' && value.access.displayName.length <= 200))))
     && (value.mode !== 'sarvam' || (value.serverProfile === 'sarvam' && isObject(value.access) && value.access.authenticated === true))
     && typeof story.provider === 'string' && ['fixture', 'ollama', 'sarvam', 'disabled'].includes(story.provider)
     && typeof story.model === 'string' && typeof story.available === 'boolean'

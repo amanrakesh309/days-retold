@@ -1,0 +1,13 @@
+{
+  "scope": "Observed local IAB on 127.0.0.1:18431; not hosted verification",
+  "welcome": true,
+  "trySampleOpensFictionalChapter": true,
+  "savedHindiTranslation": true,
+  "sampleLabelAndLocalSpeechProvenanceVisible": true,
+  "fictionalDiarySaved": true,
+  "savedEntryPresentInDiaryAfterReload": true,
+  "recordButtonDisabled": true,
+  "paidGenerationAttempted": false,
+  "audiblePlaybackVerified": false,
+  "phoneVerified": false
+}

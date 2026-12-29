@@ -1,3 +1,5 @@
+import { isSpeechLanguage } from '../../../contracts/languages';
+import type { SpeechLanguage } from '../../../contracts/api';
 import type { RuntimeMode, TranscriptionResponse } from '../../../contracts/api';
 import { ApiRequestError, csrfHeaders, sessionReviewError } from './client';
 export type TranscriptionMode = 'transcribe' | 'codemix';
@@ -8,11 +10,11 @@ function transcript(value: unknown): value is TranscriptionResponse {
   if (!object(value) || Object.keys(value).length !== 2 || !Object.hasOwn(value, 'transcript') || !Object.hasOwn(value, 'detectedLanguage')) return false;
   return typeof value.transcript === 'string' && Boolean(value.transcript.trim()) && Array.from(value.transcript).length <= 8000
     && !/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(value.transcript)
-    && [null, 'en-IN', 'hi-IN'].includes(value.detectedLanguage as string | null);
+    && (value.detectedLanguage === null || isSpeechLanguage(value.detectedLanguage));
 }
 /** Called only after explicit consent; the caller cannot select a provider or destination. */
-export async function transcribeRecording(wav: Blob, mode: TranscriptionMode, runtime: RuntimeMode, operationId: string, signal?: AbortSignal): Promise<TranscriptionResult> {
-  if (!['mock', 'local', 'sarvam'].includes(runtime) || !['transcribe', 'codemix'].includes(mode) || wav.type !== 'audio/wav' || wav.size < 46 || wav.size > 960044) {
+export async function transcribeRecording(wav: Blob, mode: TranscriptionMode, runtime: RuntimeMode, operationId: string, signal?: AbortSignal, languageCode: SpeechLanguage | 'unknown' = 'unknown'): Promise<TranscriptionResult> {
+  if (!['mock', 'local', 'sarvam'].includes(runtime) || !['transcribe', 'codemix'].includes(mode) || languageCode !== 'unknown' && !isSpeechLanguage(languageCode) || wav.type !== 'audio/wav' || wav.size < 46 || wav.size > 960044) {
     throw new ApiRequestError(422, { code: 'INVALID_TRANSCRIPTION_REQUEST', message: 'This recording is unavailable. You can record again or keep typing.', retryable: false, operationId });
   }
   const controller = new AbortController(); let timedOut = false;
@@ -20,7 +22,7 @@ export async function transcribeRecording(wav: Blob, mode: TranscriptionMode, ru
   if (signal?.aborted) controller.abort(); else signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 20000);
   try {
-    const response = await fetch(`/api/v1/transcriptions?mode=${mode}`, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'audio/wav', 'X-Expected-Mode': runtime, 'Idempotency-Key': operationId, ...csrfHeaders() }, body: wav, cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+    const response = await fetch(`/api/v1/transcriptions?mode=${mode}${languageCode === 'unknown' ? '' : '&language=' + encodeURIComponent(languageCode)}`, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'audio/wav', 'X-Expected-Mode': runtime, 'Idempotency-Key': operationId, ...csrfHeaders() }, body: wav, cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
     if (response.status === 401 || response.status === 403) throw sessionReviewError(response.status, operationId);
     const value: unknown = await response.json().catch(() => null);
     if (!response.ok) {

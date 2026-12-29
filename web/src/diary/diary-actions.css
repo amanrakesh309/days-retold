@@ -1,0 +1,24 @@
+.diary-page .diary-intro { display: flex; align-items: flex-start; gap: 16px 32px; }
+.diary-page .diary-intro .diary-write-action { display: grid; place-items: center; flex: none; width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 10px; }
+.diary-page .diary-write-action .icon { width: 22px; height: 22px; stroke-width: 1.4; }
+.diary-page .saved-entry { display: flex; flex-direction: column; min-height: 480px; }
+.diary-page .saved-entry .saved-entry-heading { flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.diary-page .diary-entry-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 20px; min-width: 0; margin-left: auto; }
+.diary-page .diary-entry-actions > :is(.quiet-button, .text-link) { min-height: 44px; padding: 8px 0; font: 400 12px/1.6 var(--sans); }
+.diary-page .entry-retellings--diary { margin-top: auto; padding-top: 20px; }
+.diary-page .entry-retellings--diary .retelling-links { margin-top: 0; }
+.diary-page .diary-entry-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 32px; padding-top: 28px; }
+.diary-page .diary-entry-footer .diary-flourish { flex: none; width: 24px; height: 44px; margin: 0; }
+.diary-page .diary-book-action { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 400px; margin: 0 0 0 auto; padding: 0; }
+.diary-page .diary-book-action > .button { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 52px); width: fit-content; margin: 0; }
+.diary-page .chapter-info-button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 10px; color: var(--muted); }
+.chapter-info-popover { position: fixed; z-index: 120; overflow-y: auto; padding: 14px 16px; border: 1px solid #d9d1bd; border-radius: 18px; background: #f8f7ee; color: var(--ink); box-shadow: 0 8px 30px #3d342526; font: 400 12px/1.7 var(--sans); text-align: left; }
+@media (max-width: 600px) {
+  .diary-page .diary-intro { gap: 16px; }
+  .diary-page .saved-entry { min-height: 440px; }
+  .diary-page .saved-entry .saved-entry-heading { align-items: flex-start; }
+  .diary-page .diary-entry-actions { width: 100%; gap: 4px 18px; }
+  .diary-page .diary-entry-footer { gap: 16px; }
+  .diary-page .diary-entry-footer .diary-flourish { display: none; }
+  .diary-page .diary-book-action > .button { padding-inline: 12px; }
+}

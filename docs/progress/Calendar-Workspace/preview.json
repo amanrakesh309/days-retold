@@ -1,0 +1,21 @@
+{
+  "stoppedOwnedEditorialPreview": 36753,
+  "previewPort": 19367,
+  "previousImmutableJarPreserved": true,
+  "liveServerPidRetained": 30784,
+  "finalJarSha256": "a8cff1cb808985254421fc959124d48caa6f31dfcbf512d441b16a956b6b8aa6",
+  "newDeliverableUrl": "http://workspace-review-01a2b834.localhost:19367/",
+  "health": {
+    "status": "UP"
+  },
+  "mode": "mock",
+  "newTabOnly": 21,
+  "nativeObserved": [
+    "saved calendar date opens correct original",
+    "Hindi labels preserve English original",
+    "Hindi archive filters and saved book/story links",
+    "public landing ready for writing"
+  ],
+  "existingUserTabsReadOrReloaded": false,
+  "transientTestServerStopped": 40335
+}

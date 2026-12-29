@@ -1,3 +1,4 @@
+import { isLanguage, nativeTitle } from '../../../contracts/languages';
 import type { RuntimeMode, TranslationRequest } from '../../../contracts/api';
 import { ApiRequestError, csrfHeaders, sessionReviewError } from './client';
 export interface TranslationResult { text: string; title?: string; provider: string; model: string; operationId: string }
@@ -11,7 +12,7 @@ export async function translateScene(request: TranslationRequest, mode: RuntimeM
   if (!object(request) || Object.keys(request).some(key => !['title', 'text', 'preserveNames', 'sourceLanguage', 'targetLanguage'].includes(key)) || !text(request.text)
     || (request.title !== undefined && !text(request.title, 80))
     || (request.preserveNames !== undefined && (!Array.isArray(request.preserveNames) || request.preserveNames.length > 8 || new Set(request.preserveNames).size !== request.preserveNames.length || request.preserveNames.some(name => !text(name, 80) || !(request.text.includes(name) || request.title?.includes(name)))))
-    || !['en-IN', 'hi-IN'].includes(request.sourceLanguage) || !['en-IN', 'hi-IN'].includes(request.targetLanguage) || request.sourceLanguage === request.targetLanguage) throw invalid('INVALID_TRANSLATION_REQUEST', 422);
+    || !isLanguage(request.sourceLanguage) || !isLanguage(request.targetLanguage) || request.sourceLanguage === request.targetLanguage) throw invalid('INVALID_TRANSLATION_REQUEST', 422);
   const controller = new AbortController(); let timedOut = false;
   const abort = () => controller.abort();
   if (signal?.aborted) controller.abort(); else signal?.addEventListener('abort', abort, { once: true });
@@ -28,6 +29,7 @@ export async function translateScene(request: TranslationRequest, mode: RuntimeM
     if (!object(value) || Object.keys(value).some(key => !['text', 'title'].includes(key)) || !text(value.text, 4000)
       || (request.title === undefined ? value.title !== undefined : !text(value.title, 240))
       || response.headers.get('X-Provider') !== provider || response.headers.get('X-Model') !== model || response.headers.get('X-Operation-Id') !== operationId || !['mock', 'local', 'sarvam'].includes(mode)) throw invalid();
+    if (request.title !== undefined && !nativeTitle(value.title as string, request.targetLanguage, request.preserveNames)) throw invalid();
     const occurrences = (passage: string, name: string) => passage.split(name).length - 1;
     for (const name of request.preserveNames ?? []) if (occurrences(request.text, name) !== occurrences(value.text, name)
       || (request.title !== undefined && occurrences(request.title, name) !== occurrences(value.title as string, name))) throw invalid();

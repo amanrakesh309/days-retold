@@ -1,0 +1,23 @@
+{
+  "changedExistingPublicFiles": 9,
+  "newApplicationAndBrowserTestFiles": 2,
+  "newReportAndEvidenceFiles": 58,
+  "unrelatedExistingPublicFilesPreserved": 6206,
+  "retainedPrivateFilesPreserved": 67,
+  "sharedBuildPreserved": true,
+  "existingPinnedLiveBundlesAndLaunchersPreserved": true,
+  "apiKeysRead": 0,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "reservationsReleased": 0,
+  "creditCapChanged": false,
+  "existingProcessesSignalled": 0,
+  "oldTabsChanged": 0,
+  "visualPreviewPort": 19367,
+  "visualPreviewMode": "mock \u2014 fictional services only",
+  "visualPreviewArtifactSha256": "6be04464e8723bdeacea9228945325e0886fc96bf67ef899a476962eced70f1b",
+  "existingLiveServerReplaced": false,
+  "sourceMatchesVerifiedBuild": true,
+  "browserTestsPassed": 105,
+  "fictionalVisualCaptures": 49
+}

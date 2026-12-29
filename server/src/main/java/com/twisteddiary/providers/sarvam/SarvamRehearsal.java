@@ -80,18 +80,18 @@ public final class SarvamRehearsal {
             throw SarvamTransport.invalid();
         try { return new StoryPayloadValidator().response(message.get("content").stringValue().getBytes(StandardCharsets.UTF_8), request); }
         catch (StoryFailure failure) {
-            if (Set.of("STORY_REQUIREMENT_UNMET", "STORY_RECAP_UNCHANGED", "STORY_CUE_TEXT_UNEXPECTED", "STORY_UNREVIEWED_DETAIL", "STORY_LANGUAGE_MISMATCH").contains(failure.code())) throw failure;
+            if (Set.of("STORY_REQUIREMENT_UNMET", "STORY_RECAP_UNCHANGED", "STORY_CUE_TEXT_UNEXPECTED", "STORY_UNREVIEWED_DETAIL", "STORY_LANGUAGE_MISMATCH", "STORY_MEANING_CHANGED").contains(failure.code())) throw failure;
             throw SarvamTransport.invalid();
         }
     }
     static Transcriber.Response transcribe(SarvamTransport transport, Transcriber.Request request) {
-        if (request == null || request.wav() == null || request.mode() == null) throw invalidInput("INVALID_TRANSCRIPTION_REQUEST");
+        if (request == null || request.wav() == null || request.mode() == null || !com.twisteddiary.language.LanguageSupport.inputSpeech(request.languageCode())) throw invalidInput("INVALID_TRANSCRIPTION_REQUEST");
         WavValidator.validate(request.wav());
         String boundary = "daysretold" + UUID.randomUUID().toString().replace("-", "");
         var body = new ByteArrayOutputStream();
         append(body, "--" + boundary + "\r\nContent-Disposition: form-data; name=\"file\"; filename=\"recording.wav\"\r\nContent-Type: audio/wav\r\n\r\n");
         body.writeBytes(request.wav());
-        for (var field : Map.of("model", "saaras:v4", "mode", request.mode() == Transcriber.Mode.CODEMIX ? "codemix" : "transcribe", "language_code", "unknown").entrySet()) {
+        for (var field : Map.of("model", "saaras:v4", "mode", request.mode() == Transcriber.Mode.CODEMIX ? "codemix" : "transcribe", "language_code", request.languageCode()).entrySet()) {
             append(body, "\r\n--" + boundary + "\r\nContent-Disposition: form-data; name=\"" + field.getKey() + "\"\r\n\r\n" + field.getValue());
         }
         append(body, "\r\n--" + boundary + "--\r\n");
@@ -101,7 +101,7 @@ public final class SarvamRehearsal {
         if (transcript == null || !transcript.isString() || !PlainText.valid(transcript.stringValue(), 8000)
                 || language == null || !(language.isNull() || language.isString())) throw SarvamTransport.invalid();
         String detected = language.isNull() ? null : language.stringValue();
-        if (detected != null && !detected.matches("[a-z]{2,3}-[A-Z]{2}")) throw SarvamTransport.invalid();
+        if (detected != null && !com.twisteddiary.language.LanguageSupport.speech(detected)) throw SarvamTransport.invalid();
         return new Transcriber.Response(transcript.stringValue(), detected);
     }
     static Translator.Response translate(SarvamTransport transport, Translator.Request request) {
@@ -116,11 +116,11 @@ public final class SarvamRehearsal {
     private static String translatePart(SarvamTransport transport, Translator.Request request, String input) {
         var fields = new java.util.LinkedHashMap<String, Object>();
         fields.put("model", "mayura:v1"); fields.put("input", input);
-        fields.put("mode", request.targetLanguage() == StoryContracts.Language.HI_IN ? "modern-colloquial" : "classic-colloquial");
+        fields.put("mode", request.targetLanguage() == StoryContracts.Language.EN_IN ? "classic-colloquial" : "modern-colloquial");
         fields.put("numerals_format", "international");
         fields.put("source_language_code", SarvamPrompt.language(request.sourceLanguage()));
         fields.put("target_language_code", SarvamPrompt.language(request.targetLanguage()));
-        if (request.targetLanguage() == StoryContracts.Language.HI_IN) fields.put("output_script", "fully-native");
+        if (request.targetLanguage() != StoryContracts.Language.EN_IN) fields.put("output_script", "fully-native");
         byte[] payload = JsonMapper.builder().build().writeValueAsBytes(fields);
         var result = transport.post("/translate", payload, "application/json", 65536);
         try { return TranslationValidator.clean(result.get("translated_text"), 4000, true); }

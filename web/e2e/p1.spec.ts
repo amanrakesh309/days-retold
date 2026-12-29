@@ -98,8 +98,8 @@ function editor(page: Page) {
 }
 
 async function startDiary(page: Page, setting: string | null = WORLD) {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Start my diary', exact: true }).click();
+  // The legacy direct route still supports an explicit world setup. The landing-to-writer journey is covered in journal-workspace.
+  await page.goto('/today');
   await expect(page.getByRole('textbox', { name: 'World setting', exact: true })).toBeVisible();
   if (setting === null) {
     await page.getByRole('button', { name: 'Skip and start writing', exact: true }).click();
@@ -176,6 +176,8 @@ test('T22 remembers a chosen world, resumes writing, and leaves the book empty',
   expect(own.latestChapterNumber).toBe(0);
   expect(own.bookRevision).toBe(0);
   await page.goto('/');
+  await page.getByRole('link', { name: 'Open my diary', exact: true }).click();
+  await page.getByRole('link', { name: 'Open today’s diary', exact: true }).click();
   await expect(editor(page)).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'World setting', exact: true })).toHaveCount(0);
   expect(personal(await storedRows(page)).diaryId).toBe(own.diaryId);
@@ -275,6 +277,7 @@ test('T17 sample writing and reset never change personal data or a clean browser
   const sample = before.diaries.find((row) => row.workspaceKey === 'mock:sample')!;
   expect(sample.diaryId).not.toBe(own.diaryId);
   expect(before.entries.some((row) => row.diaryId === sample.diaryId && row.originalText?.startsWith('SAMPLE_MARKER:'))).toBe(true);
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'Reset sample', exact: true }).click();
   await page.getByRole('dialog', { name: 'Reset the sample?', exact: true })
     .getByRole('button', { name: 'Reset sample', exact: true }).click();
@@ -290,6 +293,7 @@ test('T17 sample writing and reset never change personal data or a clean browser
     .toMatchObject({ originalText: 'PERSONAL_MARKER: The fictional garden kept its rain.' });
   expect(after.entries.some((row) => row.originalText?.startsWith('SAMPLE_MARKER:'))).toBe(false);
   await page.getByRole('link', { name: 'Leave sample', exact: true }).click();
+  await page.getByRole('link', { name: 'Open my diary', exact: true }).click();
   await page.getByRole('link', { name: 'Diary', exact: true }).click();
   await expect(page.getByRole('link', { name: /PERSONAL_MARKER:/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /SAMPLE_MARKER:/ })).toHaveCount(0);
@@ -369,7 +373,7 @@ test('T18 clear rotates the personal workspace and purges all its stores while p
   await expect(page.getByRole('heading', { name: 'A Knock in Reply', exact: true })).toBeVisible();
   const sample = (await storedRows(page)).diaries.find((row) => row.workspaceKey === 'mock:sample')!;
   await page.goto('/diary');
-  await page.getByText('Diary options', { exact: true }).click();
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'Clear my diary', exact: true }).click();
   let dialog = page.getByRole('dialog', { name: 'Clear this diary?', exact: true });
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
@@ -446,6 +450,7 @@ test('denied-storage volatile text remains isolated when switching personal and 
   await expect(editor(page)).toHaveValue('');
   await editor(page).fill('SAMPLE_VOLATILE_MARKER: A fictional public paper boat.');
   await page.getByRole('link', { name: 'Leave sample', exact: true }).click();
+  await page.getByRole('link', { name: 'Start my diary', exact: true }).click();
   await expect(editor(page)).toHaveValue('PRIVATE_VOLATILE_MARKER: A fictional private garden.');
   await expect(page.getByRole('status').filter({ hasText: 'Entry saved' })).toHaveCount(0);
 });

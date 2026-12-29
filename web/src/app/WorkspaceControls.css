@@ -1,9 +1,2 @@
-.diary-privacy .diary-options { margin-left: auto; }
-.diary-options summary {
-  min-height: 44px;
-  padding-block: 10px;
-  color: var(--rust);
-  font: 16px/1.5 var(--serif);
-  cursor: pointer;
-}
-.diary-options .quiet-button { margin-top: 4px; }
+.diary-privacy > .text-link { margin-left: auto; font-size: 15px; }
+@media (max-width: 600px) { .diary-privacy > p { max-width: 180px; font-size: 11px; } .diary-privacy > .text-link { font-size: 14px; } }

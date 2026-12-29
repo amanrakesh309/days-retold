@@ -31,6 +31,7 @@ class FoundationHttpTest {
                 .andExpect(jsonPath("$.schemaVersion").value(1))
                 .andExpect(jsonPath("$.serverProfile").value("mock"))
                 .andExpect(jsonPath("$.mode").value("mock"))
+                .andExpect(jsonPath("$.access.displayName").doesNotExist())
                 .andExpect(jsonPath("$.allowedOperations[0]").value("stories"))
                 .andExpect(jsonPath("$.story.provider").value("fixture"))
                 .andExpect(jsonPath("$.story.available").value(true))
@@ -46,7 +47,7 @@ class FoundationHttpTest {
     }
 
     @Test void knownUiRoutesForwardToTheShell() throws Exception {
-        for (String route : new String[]{"/", "/today", "/diary", "/book", "/sample"}) {
+        for (String route : new String[]{"/", "/home", "/files", "/today", "/diary", "/book", "/sample", "/operator", "/settings"}) {
             mvc.perform(get(route).accept(MediaType.TEXT_HTML)).andExpect(status().isOk())
                     .andExpect(forwardedUrl("/index.html"));
         }

@@ -70,3 +70,34 @@ it.each(['before upload', 'before insertion'])('rejects another tab’s staged d
   if (phase === 'before insertion') expect(screen.getByRole('textbox', { name: 'Transcript' })).toHaveValue('Aaj Sthira ke teen tests chale. Do pass hue. Teesra abhi fix nahi hua.');
   expect(await database!.audio.count()).toBe(0);
 });
+
+it('keeps diary page turns unavailable while a temporary clip is active and requires finishing the clip before saving', async () => {
+  const { editor, uploads } = await openEditor();
+  fireEvent.change(editor, { target: { value: 'Fictional earlier page.' } });
+  fireEvent.click(screen.getByRole('button',{name:'Save entry'}));await screen.findByRole('heading',{name:'Saved entry'});
+  await waitFor(()=>expect(screen.getByRole('button',{name:'New entry'})).toBeEnabled());fireEvent.click(screen.getByRole('button',{name:'New entry'}));
+  const current=await screen.findByRole('textbox',{name:'What stayed with you today?'});
+  fireEvent.change(current,{target:{value:'Fictional words beside Blue Door.'}});
+  const previous = screen.getByRole('button', { name: 'Previous' });
+  await waitFor(() => expect(previous).toBeEnabled());
+  fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+  await screen.findByRole('button', { name: 'Stop recording' });
+  expect(previous).toBeDisabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Stop recording' }));
+  await screen.findByRole('button', { name: 'Transcribe' });
+  expect(previous).toBeDisabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Discard recording' }));
+  await waitFor(() => expect(previous).toBeEnabled());
+  fireEvent.click(screen.getByRole('button', { name: 'Record' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Stop recording' }));
+  await screen.findByRole('button', { name: 'Transcribe' });
+  expect(screen.getByRole('button', { name: 'Save entry' })).toBeDisabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Discard recording' }));
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Save entry' })).toBeEnabled());
+  fireEvent.click(screen.getByRole('button', { name: 'Save entry' }));
+  await screen.findByRole('heading', { name: 'Saved entry' });
+  expect(screen.getByRole('button',{name:'Next'})).toBeDisabled();
+  await waitFor(()=>expect(screen.getByRole('button',{name:'New entry'})).toBeEnabled());fireEvent.click(screen.getByRole('button',{name:'New entry'}));
+  expect(await screen.findByRole('textbox', { name: 'What stayed with you today?' })).toHaveValue('');
+  expect(uploads()).toBe(0);
+});

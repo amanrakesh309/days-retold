@@ -48,7 +48,7 @@ public final class OllamaStoryGenerator implements StoryGenerator {
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("excerpt", request.excerpt());
         data.put("style", request.style() == Style.FANTASY ? "fantasy" : "comedy");
-        data.put("language", request.language() == Language.HI_IN ? "hi-IN" : "en-IN");
+        data.put("language", request.language().code());
         if (request.style() == Style.FANTASY) data.put("context", context(request.context()));
         var payload = Map.of("model", settings.model(), "stream", false, "temperature", 0.2,
                 "max_completion_tokens", 768, "reasoning_effort", "none",
@@ -115,8 +115,8 @@ public final class OllamaStoryGenerator implements StoryGenerator {
                 + (request.style()==Style.FANTASY ? com.twisteddiary.story.MemoryProposalInstructions.TEXT : "")
                 + StoryResponseSchema.requirementInstructions(request)
                 + " Output only the shared JSON schema, with no markdown or tags in title, scene or memory. "
-                + "Use " + (request.language() == Language.HI_IN ? "Hindi in native Devanagari script" : "Indian English")
-                + ". Aim for 300–450 characters of clean prose; maximum 800. Do not invent events for missing days. "
+                + "Use " + (request.language().instruction())
+                + ". Aim for 450–700 characters of clean prose; maximum 800. Use a complete scene, not a one-line summary. Do not invent events for missing days. "
                 + com.twisteddiary.story.StoryGenerationInstructions.CUES
                 + "An omitted cue field is valid. /no_think";
     }

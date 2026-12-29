@@ -1,0 +1,31 @@
+{
+  "recordedAtUtc": "2026-12-28T11:47:50.661589+00:00",
+  "status": "NEGATION_FINISH_READY",
+  "baselineSequence": 47,
+  "baselineReservedSubunits": 13135747,
+  "baselineOperations": 21,
+  "ledgerStopped": false,
+  "ledgerReason": "NONE",
+  "anchorBeforeAndAfterSha256": "96bf7262c608f963cf872f42c126455428aeec03be461995d0a97eda3f621030",
+  "retainedPrivateFilesUnchanged": true,
+  "candidateSha256": "86163cb349dadb9e725f2d2286d7a853fc7054b3935445469280122f282b99ff",
+  "effectiveFreshCapSubunits": 2000000,
+  "ownerAuthorisedMaximumSubunits": 5000000,
+  "quoteSubunits": 1783080,
+  "absoluteReservedCeilingSubunits": 15135747,
+  "absoluteOperationCeiling": 23,
+  "maximumProviderRequests": 3,
+  "executionOrder": [
+    "TRANSLATION",
+    "STORY"
+  ],
+  "launcherCheck": "PASS_EXISTING_LEDGER_ONLY",
+  "postTransferLauncherTests": 17,
+  "postTransferCaptureSyntax": "PASS",
+  "sourceTransferMatchesVerifiedCandidate": true,
+  "keyRead": false,
+  "grantIssued": false,
+  "paidRequests": 0,
+  "oldScopesRestarted": 0,
+  "budgetReviewReapplied": false
+}

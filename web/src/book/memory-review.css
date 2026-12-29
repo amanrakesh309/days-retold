@@ -1,0 +1,55 @@
+/* A review sheet with one scrolling body and a reachable confirmation row. */
+.memory-backdrop { background: #201b1880; }
+.memory-backdrop .memory-review-dialog { display: flex; flex-direction: column; width: min(100%, 720px); max-height: min(900px, calc(100dvh - 48px)); padding: 0; overflow: hidden; }
+.memory-review-heading { display: flex; flex: none; align-items: center; gap: 16px; margin-inline: 32px; padding-block: 24px 20px; border-bottom: 1px solid var(--brass); }
+.memory-review-heading > div:first-child { flex: 1; min-width: 0; }
+.memory-review-dialog .memory-review-heading h2 { margin: 0 0 8px; font-size: 30px; }
+.memory-review-heading p { font: italic 17px/1.5 var(--serif); color: var(--muted); }
+.memory-review-art { flex: 0 0 64px; height: 76px; mask-image: radial-gradient(ellipse, #000 30%, transparent 72%); }
+.memory-review-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 32px 24px; scrollbar-gutter: stable; }
+.memory-review-fields { margin-block: 20px 0; }
+.memory-review-fields > label, .proposed-detail > label:not(.memory-option) { margin-top: 16px; }
+.memory-review-fields > label:first-of-type { margin-top: 0; }
+.memory-identity-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
+.memory-identity-fields > label { display: block; font: var(--weight-control) 15px/1.6 var(--sans); }
+.memory-identity-fields > p { grid-column: 1 / -1; margin: 0; }
+.memory-review-fields textarea { line-height: 1.55; }
+.memory-review-fields input:not([type='checkbox']), .memory-review-fields textarea, .memory-review-fields select { padding: 10px 12px; margin-top: 6px; }
+.memory-review-dialog .established-identity { margin-block: 0 20px; font: 18px/1.6 var(--serif); overflow-wrap: anywhere; }
+.established-identity strong { font-weight: var(--weight-text); color: var(--rust); }
+.memory-review-dialog .current-approved-details h3 { margin: 0 0 12px; color: var(--rust); font-size: 21px; }
+.current-approved-details ul { padding: 0; margin: 0; list-style: none; }
+.current-approved-details li { display: flex; align-items: baseline; gap: 12px; padding-block: 12px; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.current-approved-details li > div { min-width: 0; }
+.current-approved-details li p { margin-top: 4px; color: var(--muted); font: 16px/1.6 var(--serif); }
+.memory-tag { display: inline-block; flex: none; padding: 3px 8px; border-radius: 3px; background: #293d2c12; color: var(--forest); font: var(--weight-control) 12px/1.5 var(--sans); }
+.memory-tag--proposed { background: #ab6a2e1a; color: var(--rust); }
+.memory-fact-name { font: 19px/1.5 var(--serif); }
+.memory-review-fields .proposed-detail { margin-block: 16px 20px; padding-block: 16px; }
+.memory-review-fields .proposed-detail h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 21px; }
+.proposed-detail > p:not(.field-help) { font: 17px/1.6 var(--serif); }
+.proposed-detail .memory-option { font: var(--weight-control) 16px/1.5 var(--sans); }
+.memory-review-body .approved-memory-preview { padding: 16px 20px; margin-top: 24px; border: 0; border-radius: var(--radius); background: #eadcc54d; }
+.approved-memory-preview h3 { margin: 0 0 8px; font-size: 21px; color: var(--rust); }
+.approved-memory-preview > p { font: 18px/1.6 var(--serif); }
+.approved-memory-preview summary { padding-block: 12px 4px; min-height: 44px; font: var(--weight-control) 16px/1.5 var(--sans); cursor: pointer; }
+.approved-memory-preview dl { margin: 0; }
+.approved-memory-preview dt:first-child { margin-top: 12px; }
+.approved-memory-preview dd { font-size: 17px; }
+.memory-review-footer { flex: none; margin-inline: 32px; padding-block: 16px 20px; border-top: 1px solid var(--rule); }
+.memory-review-footer .memory-review-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; margin: 0; }
+.memory-review-footer > p { margin-top: 10px; text-align: center; color: var(--muted); font: 12px/1.5 var(--sans); }
+@media (max-width: 600px) {
+  .dialog-backdrop.memory-backdrop { padding: 0; align-items: stretch; }
+  .memory-backdrop .memory-review-dialog { width: 100%; max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
+  .memory-review-heading { margin-inline: 24px; padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: 16px; }
+  .memory-review-dialog .memory-review-heading h2 { font-size: 28px; }
+  .memory-review-heading p { font-size: 16px; }
+  .memory-review-art { flex-basis: 48px; height: 64px; }
+  .memory-review-body { padding-inline: 24px; }
+  .memory-identity-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .memory-review-footer { margin-inline: 24px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .memory-review-footer .memory-review-actions { gap: 12px; }
+  .memory-review-actions .button { padding-inline: 12px; }
+}
+@media (max-width: 350px) { .memory-review-heading, .memory-review-footer { margin-inline: 20px; } .memory-review-body { padding-inline: 20px; } .memory-review-art { display: none; } .memory-review-dialog .memory-review-heading h2 { font-size: 26px; } }

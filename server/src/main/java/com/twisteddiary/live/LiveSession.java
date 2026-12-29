@@ -4,6 +4,9 @@ import com.twisteddiary.budget.Allowance;
 import com.twisteddiary.budget.PriceBounds;
 import com.twisteddiary.budget.Service;
 import com.twisteddiary.budget.SpendingLedger;
+import com.twisteddiary.providers.sarvam.SarvamRehearsal.VoicePair;
+import com.twisteddiary.providers.sarvam.VerifiedFlashVoices;
+import com.twisteddiary.story.StoryContracts.Language;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
@@ -25,8 +28,8 @@ import tools.jackson.databind.json.JsonMapper;
 /** Owner-created private session metadata. Loading it never reads a key or makes a network request. */
 public final class LiveSession {
     private static final Set<String> FIELDS = Set.of("schemaVersion", "approved", "sessionId", "issuedAt", "expiresAt", "allowance",
-        "databaseBase", "anchor", "ledgerId", "baselineReservedSubunits", "sessionLimitSubunits", "baselineOperationCount", "operationLimit", "services", "pricesConfirmed", "priceReview", "rates");
-    private static final Set<Service> SUPPORTED = Set.of(Service.STORY, Service.TRANSCRIPTION, Service.TRANSLATION);
+        "databaseBase", "anchor", "ledgerId", "baselineReservedSubunits", "sessionLimitSubunits", "baselineOperationCount", "operationLimit", "services", "pricesConfirmed", "priceReview", "rates", "narration");
+    private static final Set<Service> SUPPORTED = Set.of(Service.STORY, Service.TRANSCRIPTION, Service.TRANSLATION, Service.NARRATION);
     private static final int MAX_BYTES = 16_384;
     private final Path file, databaseBase, anchor;
     private final byte[] fingerprint;
@@ -36,6 +39,8 @@ public final class LiveSession {
     private final long baseline, ceiling;
     private final long baselineOperations, operationCeiling;
     private final Set<Service> services;
+    private final String narrationModel;
+    private final Set<VoicePair> narrationVoices;
     private final PriceBounds prices;
     private final Clock clock;
 
@@ -44,7 +49,8 @@ public final class LiveSession {
         try {
             fingerprint = MessageDigest.getInstance("SHA-256").digest(bytes);
             requireObject(node, FIELDS);
-            if (integer(node, "schemaVersion") != 1 || !node.path("approved").isBoolean() || !node.path("approved").booleanValue()) throw fail("LIVE_APPROVAL_REQUIRED");
+            long version = integer(node,"schemaVersion");
+            if (!Set.of(1L,2L).contains(version) || !node.path("approved").isBoolean() || !node.path("approved").booleanValue()) throw fail("LIVE_APPROVAL_REQUIRED");
             sessionId = UUID.fromString(text(node, "sessionId")); ledgerId = UUID.fromString(text(node, "ledgerId"));
             issuedAt = Instant.parse(text(node, "issuedAt")); expiresAt = Instant.parse(text(node, "expiresAt"));
             if (!expiresAt.isAfter(issuedAt) || Duration.between(issuedAt, expiresAt).compareTo(Duration.ofHours(2)) > 0) throw fail("LIVE_SESSION_INVALID");
@@ -66,16 +72,38 @@ public final class LiveSession {
             for (JsonNode value : selected) {
                 if (!value.isString()) throw fail("LIVE_SERVICES_INVALID");
                 Service service = Service.valueOf(value.stringValue());
-                if (!SUPPORTED.contains(service)) throw fail("NARRATION_NOT_VERIFIED");
+                if (!SUPPORTED.contains(service) || service==Service.NARRATION && version!=2) throw fail("NARRATION_NOT_VERIFIED");
                 if (!allowed.add(service)) throw fail("LIVE_SERVICES_INVALID");
             }
             services = Set.copyOf(allowed);
+            if(services.contains(Service.NARRATION)) {
+                JsonNode narration=node.get("narration");requireObject(narration,Set.of("model","catalogueRevision","voices"));
+                if(!VerifiedFlashVoices.MODEL.equals(text(narration,"model")) || !VerifiedFlashVoices.REVISION.equals(text(narration,"catalogueRevision"))) throw fail("NARRATION_NOT_VERIFIED");
+                JsonNode voices=narration.get("voices");
+                if(voices==null || !voices.isArray() || voices.isEmpty() || voices.size()>VerifiedFlashVoices.voices().size()) throw fail("NARRATION_NOT_VERIFIED");
+                Set<VoicePair> verified=new HashSet<>();
+                for(JsonNode voice:voices) {
+                    requireObject(voice,Set.of("speaker","language"));
+                    Language language;
+                    try {language=com.twisteddiary.language.LanguageSupport.language(text(voice,"language"));}
+                    catch(IllegalArgumentException ignored){throw fail("NARRATION_NOT_VERIFIED");}
+                    var pair=new VoicePair(VerifiedFlashVoices.MODEL,text(voice,"speaker"),language);
+                    if(!VerifiedFlashVoices.supports(pair) || !verified.add(pair)) throw fail("NARRATION_NOT_VERIFIED");
+                }
+                narrationModel=VerifiedFlashVoices.MODEL;narrationVoices=Set.copyOf(verified);
+            } else {
+                if(node.has("narration")) throw fail("NARRATION_NOT_VERIFIED");
+                narrationModel="bulbul:v4-pro";narrationVoices=Set.of();
+            }
             if (!node.path("pricesConfirmed").isBoolean() || !node.path("pricesConfirmed").booleanValue()
                     || text(node, "priceReview").length() > 240) throw fail("LIVE_PRICES_NOT_CONFIRMED");
-            JsonNode rates = node.get("rates"); requireObject(rates, Set.of("storyInput", "storyOutput", "transcription", "translation"));
+            JsonNode rates = node.get("rates"); requireObject(rates, services.contains(Service.NARRATION)
+                ? Set.of("storyInput","storyOutput","transcription","translation","narrationFlash")
+                : Set.of("storyInput", "storyOutput", "transcription", "translation"));
             var byService = new EnumMap<Service, PriceBounds.Rate>(Service.class);
             if (services.contains(Service.TRANSCRIPTION)) byService.put(Service.TRANSCRIPTION, rate(rates, "transcription"));
             if (services.contains(Service.TRANSLATION)) byService.put(Service.TRANSLATION, rate(rates, "translation"));
+            if (services.contains(Service.NARRATION)) byService.put(Service.NARRATION,rate(rates,"narrationFlash"));
             prices = new PriceBounds(byService, services.contains(Service.STORY) ? rate(rates, "storyInput") : null,
                 services.contains(Service.STORY) ? rate(rates, "storyOutput") : null);
             if (!activeTime()) throw fail("LIVE_SESSION_EXPIRED");
@@ -115,6 +143,8 @@ public final class LiveSession {
                 || status.operationCount()<baselineOperations || status.operationCount()>=operationCeiling) throw fail("LIVE_LEDGER_UNAVAILABLE");
     }
     public Set<Service> services() { return services; }
+    public String narrationModel() { return narrationModel; }
+    public Set<VoicePair> narrationVoices() { return narrationVoices; }
     public PriceBounds prices() { return prices; }
     public Allowance allowance() { return allowance; }
     public long absoluteCeiling() { return ceiling; }

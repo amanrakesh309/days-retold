@@ -1,0 +1,32 @@
+/* Confirmations share the journal's type, ornament and action hierarchy. */
+.dialog-backdrop.confirmation-backdrop { padding: 24px; background: #201b1880; }
+.confirmation-backdrop > .confirm-dialog { display: flex; flex-direction: column; width: min(100%, 640px); max-height: calc(100dvh - 48px); padding: 0; overflow: hidden; }
+.confirmation-heading { flex: none; padding: 28px 32px 0; text-align: center; }
+.confirm-dialog .confirmation-heading h2 { margin: 0; font: var(--weight-text) 32px/1.2 var(--serif); }
+.confirmation-rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin-block: 20px; color: var(--brass); font-size: 10px; }
+.confirmation-rule > span { width: 88px; height: 1px; background: var(--brass); }
+.confirmation-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 32px 24px; scrollbar-gutter: stable; }
+.confirm-dialog .confirmation-body p { font: 18px/1.65 var(--serif); }
+.confirmation-body .correction-impact > .confirmation-summary { font-size: 20px; }
+.confirmation-summary time { white-space: normal; }
+.confirmation-body .chapter-removal { margin-block: 16px 12px; color: var(--rust); font-size: 21px; }
+.confirmation-effects { margin: 16px 0; padding: 0; list-style: none; }
+.confirmation-effects li { position: relative; margin-top: 12px; padding-left: 24px; font: 18px/1.65 var(--serif); overflow-wrap: anywhere; }
+.confirmation-effects li::before { content: '◆'; position: absolute; left: 0; top: 5px; color: var(--brass); font-size: 10px; }
+.confirmation-kept { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius); background: #293d2c09; overflow-wrap: anywhere; }
+.confirmation-kept h3 { margin: 0 0 6px; font: var(--weight-control) 14px/1.5 var(--sans); color: var(--forest); }
+.confirm-dialog .confirmation-kept p { font-size: 17px; }
+.confirm-dialog .confirmation-body .confirmation-note { margin-top: 16px; color: var(--muted); font: 13px/1.7 var(--sans); }
+.confirm-dialog > .dialog-actions { display: grid; flex: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); align-items: stretch; gap: 16px; margin: 0 32px; padding-block: 20px 24px; border-top: 1px solid var(--rule); }
+.confirm-dialog .dialog-actions .button { padding-inline: 16px; }
+@media (max-width: 600px) {
+  .dialog-backdrop.confirmation-backdrop { align-items: flex-end; padding: 12px 0 0; }
+  .confirmation-backdrop > .confirm-dialog { width: 100%; max-height: calc(100dvh - max(12px, env(safe-area-inset-top))); border-radius: 16px 16px 0 0; border-bottom: 0; }
+  .confirmation-heading { padding: 24px 24px 0; }
+  .confirm-dialog .confirmation-heading h2 { font-size: 29px; }
+  .confirmation-rule { margin-block: 16px; }
+  .confirmation-body { padding: 0 24px 20px; }
+  .confirm-dialog > .dialog-actions { margin-inline: 24px; padding-block: 16px max(20px, env(safe-area-inset-bottom)); gap: 12px; }
+  .confirm-dialog .dialog-actions .button { padding-inline: 12px; }
+}
+@media (max-width: 350px) { .confirmation-heading { padding-inline: 20px; } .confirmation-body { padding-inline: 20px; } .confirm-dialog > .dialog-actions { margin-inline: 20px; } .confirm-dialog .confirmation-heading h2 { font-size: 27px; } }

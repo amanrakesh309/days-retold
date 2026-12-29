@@ -1,3 +1,5 @@
+import { isLanguage } from '../../../contracts/languages';
+import { DIARY_TEXT_LIMIT, WORLD_SETTING_LIMIT } from '../domain/input-limits';
 import type { Fact, RuntimeMode, StoryRequest, StoryResponse, StoryStyle } from '../../../contracts/api';
 import { ApiRequestError, csrfHeaders, sessionReviewError } from './client';
 import { validateCues } from '../domain/narration/planner';
@@ -41,6 +43,7 @@ export function validateStoryForRequest(value: unknown, request: StoryRequest): 
     const message = issue === 'STORY_RECAP_UNCHANGED' ? 'The story repeated the previous chapter’s recap.'
       : issue === 'STORY_CUE_TEXT_UNEXPECTED' ? 'Voice directions appeared in the story text.'
       : issue === 'STORY_LANGUAGE_MISMATCH' ? 'The story title did not use the Hindi you selected.'
+      : issue === 'STORY_MEANING_CHANGED' ? 'The story did not preserve the past-tense meaning of your excerpt.'
       : 'The comedy added a duration outside your reviewed excerpt.';
     throw new ApiRequestError(502, { code: issue, message: `${message} Your saved entry and earlier retelling are still here.`, retryable: false, operationId: '' });
   }
@@ -49,12 +52,12 @@ export function validateStoryForRequest(value: unknown, request: StoryRequest): 
 export function validateStoryRequest(request: StoryRequest): void {
   const value = request as unknown as Record<string, unknown>;
   let message = 'Review the excerpt and visible story details before creating the story.';
-  let valid = object(value) && keys(value, ['excerpt', 'style', 'language', 'context']) && text(value.excerpt, 2000, true)
-    && ['fantasy', 'comedy'].includes(value.style as string) && ['en-IN', 'hi-IN'].includes(value.language as string);
+  let valid = object(value) && keys(value, ['excerpt', 'style', 'language', 'context']) && text(value.excerpt, DIARY_TEXT_LIMIT, true)
+    && ['fantasy', 'comedy'].includes(value.style as string) && isLanguage(value.language);
   if (value.style === 'comedy') valid = valid && !Object.hasOwn(value, 'context');
   else {
     const context = value.context;
-    valid = valid && object(context) && keys(context, ['setting', 'alias', 'facts', 'recap', 'thread', 'nameHint', 'requiredDetail']) && text(context.setting, 240, true)
+    valid = valid && object(context) && keys(context, ['setting', 'alias', 'facts', 'recap', 'thread', 'nameHint', 'requiredDetail']) && text(context.setting, WORLD_SETTING_LIMIT, true)
       && ['alias', 'nameHint'].every(key => !Object.hasOwn(context, key) || text(context[key], 80, true))
       && (!Object.hasOwn(context, 'recap') || text(context.recap, 240)) && (!Object.hasOwn(context, 'thread') || text(context.thread, 160))
       && (!Object.hasOwn(context, 'facts') || (Array.isArray(context.facts) && context.facts.length <= 3 && context.facts.every(item => object(item) && keys(item, ['kind', 'name', 'fact']) && ['person', 'place', 'object'].includes(item.kind as string) && text(item.name, 80, true) && text(item.fact, 160, true))));

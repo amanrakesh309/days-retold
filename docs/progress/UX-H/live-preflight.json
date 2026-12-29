@@ -1,0 +1,20 @@
+{
+  "status": "LIVE_SCOPE_VERIFIED_BEFORE_CHECKS",
+  "baselineSequence": 45,
+  "baselineReservedSubunits": 12917987,
+  "baselineOperations": 20,
+  "freshCapSubunits": 1847460,
+  "operationLimit": 2,
+  "maximumProviderRequests": 3,
+  "candidateSha256": "ffab9bfe697d67ac1058e923de240139143dab7a5e177649699260c9a35afe6a",
+  "grantIssuedAt": "2026-12-28T11:20:23.091683+00:00",
+  "grantExpiresAt": "2026-12-28T12:20:24.091683+00:00",
+  "activeServices": [
+    "STORY",
+    "TRANSLATION"
+  ],
+  "retainedAllReservations": true,
+  "earlierScopesUnchanged": true,
+  "keyRead": false,
+  "paidRequestsThisTurn": 0
+}

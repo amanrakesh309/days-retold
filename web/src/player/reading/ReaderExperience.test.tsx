@@ -60,7 +60,7 @@ describe('reader control and translation', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Save local changes' }));
     expect(await screen.findByText('Translation changes saved in this browser. No credits used.')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Edit saved translation' })).toHaveFocus();
-    await userEvent.click(screen.getByText('Sarvam · translation · edited locally'));
+    await userEvent.click(screen.getByText('About this translation · edited locally'));
     expect(screen.getByText(/Translated with Sarvam.*Edited locally/)).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Show original story' }));
     expect(screen.getByText(take.scene)).toBeVisible();
@@ -106,7 +106,7 @@ describe('reader control and translation', () => {
     vi.stubGlobal('Audio', class { src = ''; currentTime = 0; preload = ''; onended = null; onerror = null; async play() {} pause() {} load() {} removeAttribute() { this.src = ''; } });
     const OriginalURL = URL; vi.stubGlobal('URL', class extends OriginalURL { static createObjectURL() { return 'blob:synthetic-live-test'; } static revokeObjectURL() {} });
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=story&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
-    await userEvent.click(await screen.findByText('Sarvam · story'));
+    await userEvent.click(await screen.findByText('About this story'));
     expect(screen.getByText(/Generated with Sarvam/)).toBeVisible();
     expect(await screen.findByText(/Listen sends.*Sarvam/)).toBeVisible();
     const listen = await screen.findByRole('button', { name: 'Listen' });
@@ -118,7 +118,7 @@ describe('reader control and translation', () => {
     const { repository, entry } = await setup('sarvam'); let posts = 0;
     vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => { if (init?.method === 'POST') posts++; return new Response(JSON.stringify({ ...caps, serverProfile: 'sarvam', mode: 'sarvam', csrfToken: 'fictional-session', access: { operatorLoginAvailable: true, authenticated: true }, story: { provider: 'sarvam', model: 'sarvam-105b', available: true } })); });
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=review&style=fantasy`]}><App repository={repository} initialProfile="sarvam"/></MemoryRouter>);
-    expect(await screen.findByText(/Sarvam.*sarvam-105b.*app server/i)).toBeVisible(); expect(screen.getByRole('region', { name: 'Sharing review' })).toHaveTextContent('may use paid credits'); expect(posts).toBe(0);
+    expect(await screen.findByText(/Sarvam.*app server/i)).toBeVisible(); expect(screen.getByRole('region', { name: 'Sharing review' })).toHaveTextContent('may use paid credits'); expect(posts).toBe(0);
   });
   it('switches the title with its translated scene and restores both originals without another request', async () => {
     const {db,repository,entry,take} = await setup(); const sent: unknown[] = [];

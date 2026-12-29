@@ -1,0 +1,35 @@
+{
+  "artifactSha256": "3219be23ec50cb3704035112738ea7dbba43359485ea90d0e1634af8f7ff5fc2",
+  "junit": {
+    "tests": 239,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontendTypecheck": "pass",
+  "vitest": {
+    "tests": 355,
+    "files": 40,
+    "failures": 0
+  },
+  "productionFrontend": "pass",
+  "combinedBuild": "pass",
+  "servedHtmlMatchesPinnedJar": true,
+  "mode": "mock",
+  "dependenciesChanged": false,
+  "paidRequests": 0,
+  "sarvamCredits": 0,
+  "versions": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "reactRouter": "7.18.8",
+    "playwright": "1.66.1"
+  }
+}

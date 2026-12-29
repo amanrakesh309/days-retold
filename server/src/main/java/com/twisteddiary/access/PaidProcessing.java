@@ -59,11 +59,11 @@ public final class PaidProcessing implements AutoCloseable {
     }
     public static PaidProcessing authorised(LiveSession session, SpendingLedger ledger, String credential) {
         session.checkLedger(ledger);
-        return new PaidProcessing(SarvamLive.create(session,credential),ledger,session.prices(),session.allowance(),"bulbul:v4-pro",Set.of(),session);
+        return new PaidProcessing(SarvamLive.create(session,credential),ledger,session.prices(),session.allowance(),session.narrationModel(),session.narrationVoices(),session);
     }
     /** Package-only fixture seam: exercises the same session gate without constructing any paid client. */
     static PaidProcessing authorisedFixture(LiveSession session, SpendingLedger ledger, SarvamRehearsal.Adapters adapters) {
-        session.checkLedger(ledger);return new PaidProcessing(adapters,ledger,session.prices(),session.allowance(),"bulbul:v4-pro",Set.of(),session);
+        session.checkLedger(ledger);return new PaidProcessing(adapters,ledger,session.prices(),session.allowance(),session.narrationModel(),session.narrationVoices(),session);
     }
     /** This factory accepts no real host, external credential source or environment-based enablement. */
     public static PaidProcessing rehearse(URI endpoint, String fictionalKey, Set<SarvamRehearsal.VoicePair> voices,
@@ -98,9 +98,9 @@ public final class PaidProcessing implements AutoCloseable {
     }
     public Transcriber.Response transcribe(UUID operation, Transcriber.Request request) {
         requireConfigured(Service.TRANSCRIPTION);
-        if (request == null || request.wav() == null || request.mode() == null) throw new StoryFailure(422, "INVALID_AUDIO", false);
+        if (request == null || request.wav() == null || request.mode() == null || !com.twisteddiary.language.LanguageSupport.inputSpeech(request.languageCode())) throw new StoryFailure(422, "INVALID_AUDIO", false);
         // Own this bounded in-memory copy so validation, billing duration and forwarded bytes cannot diverge.
-        Transcriber.Request validated = new Transcriber.Request(request.wav().clone(), request.mode());
+        Transcriber.Request validated = new Transcriber.Request(request.wav().clone(), request.mode(), request.languageCode());
         WavValidator.validate(validated.wav());
         long samples = (validated.wav().length - 44L) / 2;
         long milliseconds = (samples * 1000 + 15_999) / 16_000;
@@ -111,7 +111,7 @@ public final class PaidProcessing implements AutoCloseable {
         return dispatch(operation, Service.TRANSCRIPTION, bound, () -> {
             var result = adapters.transcription().transcribe(validated);
             if (result == null || !PlainText.valid(result.transcript(), 8000)
-                    || (result.detectedLanguage() != null && !Set.of("en-IN", "hi-IN").contains(result.detectedLanguage()))) throw invalid();
+                    || (result.detectedLanguage() != null && !com.twisteddiary.language.LanguageSupport.speech(result.detectedLanguage()))) throw invalid();
             return result;
         });
     }

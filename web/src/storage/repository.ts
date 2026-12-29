@@ -1,3 +1,6 @@
+import { DIARY_TEXT_LIMIT, WORLD_SETTING_LIMIT, textLength } from '../domain/input-limits';
+import { isLanguage } from '../../../contracts/languages';
+import { validArtwork, validRecordingPreferences, type BookArtworkId, type RecordingPreferences } from '../domain/preferences';
 import type { FantasyContext, Language, ServerProfile, StoryStyle } from '../../../contracts/api';
 import Dexie, { type Transaction } from 'dexie';
 import { DiaryDatabase } from './database';
@@ -12,7 +15,7 @@ export type { MemoryDecision } from '../domain/book/memory';
 export { proposeMemory, previewMemory, MemoryReviewError } from '../domain/book/memory';
 
 export const DEFAULT_WORLD_SETTING = 'A city where hidden doors appear at dusk.';
-export type StorageErrorCode = 'STORAGE_UNAVAILABLE' | 'CONFLICT' | 'WORKSPACE_CHANGED' | 'NOT_FOUND' | 'CHAPTER_LOCKED' | 'INVALID_SETTING' | 'EMPTY_ENTRY';
+export type StorageErrorCode = 'STORAGE_UNAVAILABLE' | 'CONFLICT' | 'WORKSPACE_CHANGED' | 'NOT_FOUND' | 'CHAPTER_LOCKED' | 'INVALID_SETTING' | 'EMPTY_ENTRY' | 'ENTRY_TOO_LONG';
 export class StorageError extends Error {
   constructor(public readonly code: StorageErrorCode) { super(code); this.name = 'StorageError'; }
 }
@@ -36,6 +39,7 @@ export interface AcceptanceSnapshot {
   diary: Diary; entry: Entry; take: Take; memory: MemorySnapshot | null; guard: AcceptanceGuard; chapter: Chapter | null;
 }
 export interface BookSnapshot { diary: Diary; chapters: { chapter: Chapter; take: Take }[]; memory: MemorySnapshot | null }
+export interface LibrarySnapshot { diary: Diary; entries: Entry[]; takes: Take[]; chapters: Chapter[] }
 export interface CorrectionGuard {
   diaryId: string; entryId: string; sourceRevision: number; draftRevision: number; bookRevision: number;
   firstRemovedNumber: number | null; count: number;
@@ -43,6 +47,40 @@ export interface CorrectionGuard {
 
 export class DiaryRepository {
   constructor(public readonly db = new DiaryDatabase()) {}
+  async getLibrarySnapshot(diaryId: string): Promise<LibrarySnapshot> {
+    return this.storage(() => this.db.transaction('r', this.db.diaries, this.db.entries, this.db.takes, this.db.chapters, async () => {
+      const diary = await this.activeDiary(diaryId);
+      const entries = await this.db.entries.where('diaryId').equals(diaryId).filter(entry => entry.originalText !== null).toArray();
+      entries.sort((a,b) => b.localDate.localeCompare(a.localDate) || (b.savedAt ?? '').localeCompare(a.savedAt ?? ''));
+      const sources = new Map(entries.map(entry => [entry.entryId, entry]));
+      const takes = (await this.db.takes.where('diaryId').equals(diaryId).toArray()).filter(take => sources.get(take.entryId)?.revision === take.sourceRevision);
+      const chapters = await this.db.chapters.where('diaryId').equals(diaryId).sortBy('number');
+      if (chapters.length !== diary.latestChapterNumber || chapters.some((chapter, index) => chapter.number !== index + 1 || !takes.some(take => take.takeId === chapter.takeId && take.entryId === chapter.entryId && take.style === 'fantasy'))) throw new StorageError('CONFLICT');
+      return { diary, entries, takes, chapters };
+    }));
+  }
+  /** Diary navigation includes staged pages; archive/calendar counts still use committed originals only. */
+  async getDiaryPages(diaryId: string): Promise<Entry[]> {
+    return this.storage(() => this.db.transaction('r', this.db.diaries, this.db.entries, async () => {
+      await this.activeDiary(diaryId);
+      const pages = await this.db.entries.where('diaryId').equals(diaryId).toArray();
+      return pages.sort((a, b) => a.localDate.localeCompare(b.localDate)
+        || a.createdAt.localeCompare(b.createdAt)
+        || Number(a.originalText === null) - Number(b.originalText === null)
+        || (a.savedAt ?? '').localeCompare(b.savedAt ?? '') || a.entryId.localeCompare(b.entryId));
+    }));
+  }
+  async setWorldSetting(diaryId: string, answer: string, expectedBookRevision: number): Promise<Diary> {
+    const setting = answer.trim() || DEFAULT_WORLD_SETTING;
+    if (textLength(setting) > WORLD_SETTING_LIMIT) throw new StorageError('INVALID_SETTING');
+    return this.storage(() => this.db.transaction('rw', this.db.diaries, async () => {
+      const diary = await this.activeDiary(diaryId);
+      if (diary.bookRevision !== expectedBookRevision) throw new StorageError('CONFLICT');
+      if (diary.setting === setting && diary.setupComplete) return diary;
+      const updated = { ...diary, setting, setupComplete: true, bookRevision: diary.bookRevision + 1, updatedAt: new Date().toISOString() };
+      await this.db.diaries.put(updated); return updated;
+    }));
+  }
   async getBookSnapshot(diaryId: string): Promise<BookSnapshot> {
     return this.storage(() => this.db.transaction('r', this.db.tables, async () => {
       const diary = await this.activeDiary(diaryId);
@@ -143,7 +181,7 @@ export class DiaryRepository {
   }
   async completeSetup(diaryId: string, answer: string): Promise<Diary> {
     const setting = answer.trim() || DEFAULT_WORLD_SETTING;
-    if (Array.from(setting).length > 240) throw new StorageError('INVALID_SETTING');
+    if (textLength(setting) > WORLD_SETTING_LIMIT) throw new StorageError('INVALID_SETTING');
     return this.storage(() => this.db.transaction('rw', this.db.diaries, async () => {
       const diary = await this.activeDiary(diaryId);
       if (diary.setupComplete) {
@@ -156,6 +194,17 @@ export class DiaryRepository {
     }));
   }
   async getDiary(diaryId: string): Promise<Diary | undefined> { return this.storage(() => this.db.diaries.get(diaryId)); }
+  async setPreferences(diaryId: string, patch: { recordingPreferences?: RecordingPreferences; bookArtwork?: BookArtworkId; interfaceLanguage?: 'en' | 'hi' }): Promise<Diary> {
+    if (!patch || !Object.keys(patch).length || Object.keys(patch).some(key => !['recordingPreferences','bookArtwork','interfaceLanguage'].includes(key))
+      || patch.recordingPreferences !== undefined && !validRecordingPreferences(patch.recordingPreferences)
+      || patch.bookArtwork !== undefined && !validArtwork(patch.bookArtwork)
+      || patch.interfaceLanguage !== undefined && !['en','hi'].includes(patch.interfaceLanguage)) throw new StorageError('CONFLICT');
+    return this.storage(() => this.db.transaction('rw', this.db.diaries, async () => {
+      const diary = await this.activeDiary(diaryId);
+      const updated = { ...diary, ...patch, updatedAt: new Date().toISOString() };
+      await this.db.diaries.put(updated); return updated;
+    }));
+  }
   async listEntries(diaryId: string): Promise<Entry[]> {
     return this.storage(async () => {
       const entries = await this.db.entries.where('diaryId').equals(diaryId).filter(entry => entry.originalText !== null).toArray();
@@ -208,7 +257,7 @@ export class DiaryRepository {
     return this.storage(() => this.cancellableWrite(signal, async () => {
       const take = await this.checkedTake(guard);
       if ((take.translationRevision ?? 0) !== guard.translationRevision || value.language === take.language
-        || !['en-IN', 'hi-IN'].includes(value.language)) throw new StorageError('CONFLICT');
+        || !isLanguage(value.language)) throw new StorageError('CONFLICT');
       const updated: Take = { ...take, translation: { ...value }, translationRevision: guard.translationRevision + 1 };
       await this.db.audio.where('[diaryId+takeId]').equals([guard.diaryId, guard.takeId])
         .filter(clip => clip.language !== take.language).delete();
@@ -228,7 +277,7 @@ export class DiaryRepository {
     return this.storage(async () => (await this.activeDiary(diaryId)).narratorPreferences?.[style]?.[language] ?? null);
   }
   async setNarratorPreference(diaryId: string, style: StoryStyle, language: Language, voiceId: string): Promise<void> {
-    if (!voiceId || voiceId.length > 128 || !['fantasy', 'comedy'].includes(style) || !['en-IN', 'hi-IN'].includes(language)) throw new StorageError('CONFLICT');
+    if (!voiceId || voiceId.length > 128 || !['fantasy', 'comedy'].includes(style) || !isLanguage(language)) throw new StorageError('CONFLICT');
     return this.storage(() => this.db.transaction('rw', this.db.diaries, async () => {
       const diary = await this.activeDiary(diaryId);
       await this.db.diaries.put({ ...diary, narratorPreferences: { ...diary.narratorPreferences,
@@ -449,6 +498,7 @@ export class DiaryRepository {
     return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
       const checked = await this.checkedEntry(diaryId, entryId, revision, draftRevision);
       const entry = checked.entry;
+      if (textLength(text) > DIARY_TEXT_LIMIT && entry.originalText !== text) throw new StorageError('ENTRY_TOO_LONG');
       const now = new Date().toISOString();
       const changed = entry.originalText !== text;
       const diary = changed ? await this.applyCorrection(checked.diary, entry, correction) : checked.diary;

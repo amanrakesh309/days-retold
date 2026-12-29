@@ -1,0 +1,15 @@
+{
+  "pid": 55507,
+  "port": 19367,
+  "mode": "mock",
+  "artifact": "/private/tmp/days-retold-binder-01a2b834/release-final/app.jar",
+  "artifactSha256": "291605336637d6d9362e0929927d09ed3fc7c6a0b7891cc1d9fe0ce7eec8b14c",
+  "previousMockPid": 47177,
+  "livePidRetained": 30784,
+  "livePortRetained": 18657,
+  "health": "UP",
+  "paidRequests": 0,
+  "origin": "http://binder-review-01a2b834.localhost:19367",
+  "reviewUrl": "http://binder-review-01a2b834.localhost:19367/today?entry=b1341a4c-5f59-4275-9451-ac3c7495d005",
+  "handoffObserved": "Fresh in-app tab opened, fictional words saved locally, saved original reopened by entry URL, Previous/Next visible, marked deliverable. Existing user tabs were not read or changed."
+}

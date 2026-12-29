@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "mode": "generate",
+  "transparentBackground": true,
+  "referenceUse": "Supplied inspiration guided medium and composition; no third-party art was copied.",
+  "privateDiaryTextUsed": false,
+  "sarvamCredits": 0,
+  "prompts": {
+    "web/src/assets/ink/garden-doors.png": "Create an original minimal monochrome editorial pen-and-ink illustration for a literary diary app. Wide horizontal composition, a quiet old stone arch doorway slightly open, a short winding path and one modest tree beside a low garden wall. Delicate fine warm dark-brown ink lines, sparse crosshatching, hand-etched architectural sketch, elegant and airy like an old printed botanical/landscape book. Objects are drawn as line art, not filled painted shapes. Transparent background with lots of open breathing room, no rectangular backing or paper texture, no photograph, no Polaroid frame, no tape, no shadows, no typography, no lettering, no logo, no people, no dramatic fantasy effects. A single small connected scene, not a collage. Artwork only. Wide aspect ratio about 3:1, subject occupies most of the width but has generous clear margins.",
+    "web/src/assets/ink/open-journal.png": "Original minimal monochrome fine pen-and-ink editorial illustration for a quiet writing app. A small open journal resting lightly on a desk beside a single slender leafy stem, a pen laid across the page; blank pages, no lettering. Restrained hand-etched line work with very sparse crosshatching in warm dark brown ink. Elegant vintage bookplate drawing, not a photograph, not a realistic product render, not a painted gouache image. Transparent background, no solid paper backing, no border or frame, no tape, no Polaroid presentation, no cast shadows or gradients, no text or watermark. One airy unified scene with ample clear margin. Horizontal composition about 2:1.",
+    "web/src/assets/ink/city-of-kites-ink.png": "Original minimal monochrome editorial pen-and-ink landscape drawing for a literary story app. A quiet small courtyard of old stone terraces and two simple rooflines, a winding path with one leafy tree, and one tiny kite in the clear sky. Fine warm dark-brown ink contours, sparse hatching and blank open areas, old architectural sketchbook aesthetic. Keep it very simple and understated, not a large detailed fantasy city. Transparent background, no paper texture, no rectangular panel, no colour wash, no photography, no Polaroid border, no tape, no gradients or shadows. No people, text, logo or lettering. Single connected wide landscape vignette about 3:1."
+  }
+}

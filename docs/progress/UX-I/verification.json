@@ -1,0 +1,132 @@
+{
+  "recordedAtUtc": "2026-12-28T11:46:20.402998+00:00",
+  "status": "STOPPED_ON_TRANSLATION_QUALITY_FAILURE",
+  "candidateSha256": "86163cb349dadb9e725f2d2286d7a853fc7054b3935445469280122f282b99ff",
+  "junit": {
+    "passed": 238,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 341,
+    "files": 36
+  },
+  "typecheck": "PASS",
+  "productionFrontend": "PASS",
+  "combinedBuild": "PASS",
+  "browser": {
+    "passed": 84,
+    "skipped": 0,
+    "flaky": 0,
+    "unexpected": 0
+  },
+  "packagedChecks": 13,
+  "admissionChecks": 6,
+  "launcherTests": 17,
+  "sharedNewMeaningCases": 19,
+  "captures": 18,
+  "nativeZoomPercent": 200,
+  "visuallyInspected": [
+    "320-hindi-title.png",
+    "zoom-200-refresh-review.png"
+  ],
+  "physicalDevices": false,
+  "audiblePlayback": false,
+  "liveHindiMeaning": "NOT_RUN_STOP_RULE",
+  "liveTitleSceneTranslation": "NAMES_AND_LOCAL_REUSE_PASS; TITLE_MEANING_AND_SCENE_QUALITY_FAIL",
+  "paidRequestsThisTask": 2,
+  "providerClientsForOfflineWork": 0,
+  "tdd": {
+    "initialServerTests": 16,
+    "initialExpectedFailures": 8,
+    "browserSharedCases": 41,
+    "browserExpectedFailures": 9,
+    "launcherRedFailures": 17,
+    "allResolved": true
+  },
+  "resolvedVerificationFailures": [
+    "Initial isolated build omitted contracts; copied unchanged before running the red tests.",
+    "SarvamRehearsalTest.rejectedStoryQualityKeepsItsSafeCategoryWithoutARepairCall exposed the missing safe-category allowlist entry; corrected and full suite passed.",
+    "Adapted launcher fixture had its old cap-plus-one literal; corrected the independent expected boundary and all 17 passed."
+  ],
+  "knownBuildWarnings": [
+    "Existing optional fsevents install-script warning; no install-script approval changed.",
+    "Existing frontend chunk size warning.",
+    "Existing JVM bootstrap classpath sharing warning."
+  ],
+  "budget": {
+    "ownerAuthorisedMaximumFreshCapSubunits": 5000000,
+    "enforcedFreshCapSubunits": 2000000,
+    "quoteSubunits": 1783080,
+    "headroomSubunits": 216920,
+    "baselineSequence": 47,
+    "baselineReservedSubunits": 13135747,
+    "baselineOperations": 21,
+    "absoluteReservedCeilingSubunits": 15135747,
+    "absoluteOperationCeiling": 23,
+    "allReservationsRetained": true,
+    "maximumProviderRequests": 3,
+    "executionOrder": [
+      "TRANSLATION",
+      "STORY"
+    ],
+    "finalSequence": 49,
+    "finalReservedSubunits": 14683747,
+    "finalOperations": 22,
+    "newReservedSubunits": 1548000,
+    "unusedFreshAllowanceSubunits": 452000
+  },
+  "commands": [
+    {
+      "command": "./gradlew --offline --no-daemon check bootJar --console=plain",
+      "result": "PASS: 238 JUnit/MockMvc, 341 Vitest, typecheck, frontend production build, provider stub and combined JAR."
+    },
+    {
+      "command": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:18467 PLAYWRIGHT_BROWSERS_PATH=/private/tmp/days-retold-p9-01a2b834/browsers node node_modules/playwright/cli.js test --reporter=json",
+      "cwd": "web",
+      "result": "PASS: 84 expected, zero skipped, flaky or unexpected."
+    },
+    {
+      "command": "python3 tools/verify-packaged.py --java /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin/java --port 18468 --report docs/progress/UX-I/packaged-verification.json",
+      "result": "PASS: 13 cases."
+    },
+    {
+      "command": "python3 tools/verify-p7-admission.py --java /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin/java --port 18469 --report docs/progress/UX-I/admission-verification.json",
+      "result": "PASS: 6 cases."
+    },
+    {
+      "command": "python3 tools/run-negation-finish.test.py",
+      "result": "PASS: 17 fixture tests."
+    },
+    {
+      "command": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/days-retold-p9-01a2b834/browsers node tools/capture-negation-finish.mjs",
+      "result": "PASS: 18 captures, required viewports and native 200% zoom."
+    }
+  ],
+  "environment": "All child commands used env -i, isolated HOME/Gradle/npm caches, Java 21, offline dependencies and separate empty user/global npm configuration files. Browser commands used disposable profiles and loopback mock only.",
+  "versions": {
+    "Java": "21.0.13.0.3",
+    "SpringBoot": "4.2.1",
+    "Gradle": "9.8.2",
+    "Node": "26.12.1",
+    "npm": "11.20.0",
+    "React": "19.3.1",
+    "TypeScript": "7.1.2",
+    "Vite": "8.4.6",
+    "Vitest": "5.1.2",
+    "Dexie": "4.4.7",
+    "Playwright": "1.66.1",
+    "Chromium": "161.0.8219.4 (revision 1260)"
+  },
+  "logDigests": {
+    "red-negation-tests.log": "7e1fa0bf3c67855d70e860df96812c74160f1b6cb1b255aada7eda3cd9b8ce66",
+    "red-browser-negation-tests.log": "34cc72f63cc5c05ec93fb6420837036479bb2adf335a724d4aa4b796a29eb076",
+    "red-launcher-tests.log": "0ec4921157e93f2f2df0afa3a5db991bef99d102c81e0fac21a8495aee42df00",
+    "green-launcher-tests.log": "1e40316a5668dc3d14ead87d86b09ca3c7724fc3e8bf943c9e2682a3c543a6fb",
+    "combined-verification.log": "2a2fcae2af154a7770112b96895d4bff7592391de5a01cfc1ad0344801c59813",
+    "browser-tests.json": "87604928ef383783443dcf022d2df37ab26084b21ed708a709f81225257dc78f",
+    "browser-capture.log": "8393bbf85060929b903d23fd1a525ea8e739d34ae530e7246f37b07921ab218d"
+  },
+  "latestLiveEvidence": "live-result.json"
+}

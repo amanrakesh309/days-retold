@@ -1,0 +1,79 @@
+{
+  "project": "Days Retold",
+  "verifiedAtUtc": "2026-12-29T14:46:56.837176+00:00",
+  "scope": "Existing work transferred to main; fresh offline verification; no application code edited in this Git transfer",
+  "sourceFilesCopied": 2285,
+  "originalChangedFilesHashChecked": 1282,
+  "originalChangedFilesPreserved": true,
+  "initialFeatureHead": "e01f02ca4adaa31e3c8c5f74129d08ce9cc6c749",
+  "previousMain": "4dad1664995f88de87719c284ce0e9b6a5d852a4",
+  "existingCommitsCarriedToMain": 5,
+  "artifactSha256": "7c2081ab1de1a62c40fa2da7e7199d2c421fed4c59cf60ad65acb5e812b4fec1",
+  "artifactBytes": 42213021,
+  "junit": {
+    "tests": 247,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 412,
+    "files": 55
+  },
+  "providerStubTests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "launcherTests": {
+    "run-days-retold": 12,
+    "run-journal-flow": 17,
+    "run-negation-finish": 17
+  },
+  "browser": {
+    "startTime": "2026-12-29T14:45:34.630Z",
+    "duration": 37149.282,
+    "expected": 142,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "initialBrowserAttempt": "Chromium launch aborted in execution sandbox; full suite rerun successfully with launch permission",
+  "typecheck": "passed",
+  "productionFrontendBuild": "passed",
+  "combinedBuild": "passed",
+  "packagedChecksPassed": 13,
+  "admissionChecksPassed": 6,
+  "screenshotsVisuallyInspected": [
+    "mobile-welcome.png",
+    "mobile-sample.png",
+    "desktop-welcome.png",
+    "desktop-sample.png"
+  ],
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "realApiKeysRead": false,
+  "realModelVerified": false,
+  "physicalDeviceVerified": false,
+  "physicalMicrophoneVerified": false,
+  "audibleLiveNarrationVerified": false,
+  "deploymentVerified": false,
+  "versions": {
+    "java": "21.0.13.0.3",
+    "gradle": "9.8.2",
+    "springBoot": "4.2.1",
+    "node": "26.12.1",
+    "npm": "11.20.0",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "stagedWhitespace": {
+    "projectChanges": "passed",
+    "vendorLicenceWarnings": 4,
+    "vendorLicenceTextPreserved": true
+  }
+}

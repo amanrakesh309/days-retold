@@ -1,0 +1,53 @@
+{
+  "project": "Days Retold",
+  "artifactSha256": "87ef83a8fe5047c8683c674047c6cbbf9f681adc8899cbd773ea8db5985c2a3e",
+  "junit": {
+    "tests": 244,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 358,
+    "files": 41
+  },
+  "browser": {
+    "startTime": "2026-12-28T18:33:30.050Z",
+    "duration": 24352.045,
+    "expected": 99,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "launcherTestsPassed": 12,
+  "packagedChecksPassed": 13,
+  "admissionChecksPassed": 6,
+  "typecheck": "passed",
+  "productionFrontendBuild": "passed",
+  "combinedBuild": "passed",
+  "actualKeylessLedgerPreflight": "passed",
+  "providerRequests": 0,
+  "realKeyRead": false,
+  "liveGrantCreated": false,
+  "physicalMicrophoneTested": false,
+  "audibleLiveNarrationTested": false,
+  "sarvamCredits": 0,
+  "newSharedCreditCap": 5,
+  "narrationModel": "bulbul:v4-flash",
+  "voiceVerification": "published catalogue only; no account request or audition",
+  "otherThreadPreserved": true,
+  "versions": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "reactRouter": "7.18.8",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  }
+}

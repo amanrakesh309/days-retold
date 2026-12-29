@@ -6,7 +6,7 @@ async function preview(page: Page, style = 'fantasy') {
   await page.getByRole('textbox', { name: 'What stayed with you today?', exact: true }).fill('Fictional diary: I had three ideas. I chose one and called it the Blue Door.');
   await page.getByRole('button', { name: 'Save entry', exact: true }).click();
   await page.getByRole('link', { name: 'Twist this', exact: true }).click();
-  await page.getByRole('combobox', { name: 'Story style', exact: true }).selectOption(style);
+  await page.getByRole('radio', { name: style === 'fantasy' ? 'Epic fantasy' : 'Dry comedy', exact: true }).check();
   await page.getByRole('button', { name: 'Create story', exact: true }).click();
   await expect(page.locator('.story-prose')).toBeVisible();
 }
@@ -42,10 +42,10 @@ test('comedy has no book action and compact source/audio disclosures explain ava
   let posts = 0; page.on('request', request => { if (request.method() === 'POST') posts++; });
   await preview(page, 'comedy');
   await expect(page.getByRole('button', { name: 'Add to my book', exact: true })).toHaveCount(0);
-  await expect(page.getByText('Demo · fixed example', { exact: true })).toBeVisible();
+  await expect(page.getByText('Fictional example', { exact: true })).toBeVisible();
   await expect(page.getByText(/Fictional fixture · fixed example, independent/)).toBeHidden();
   await page.locator('.story-source > summary').focus(); await page.keyboard.press('Enter');
-  await expect(page.getByText(/Fictional fixture · fixed example, independent/)).toBeVisible();
+  await expect(page.getByText(/Fictional example, independent/)).toBeVisible();
   const audio = page.getByRole('region', { name: 'Narration', exact: true });
   await expect(audio.locator('summary')).toHaveText(/Audio unavailable/);
   await expect(audio.getByRole('button')).toHaveCount(0);

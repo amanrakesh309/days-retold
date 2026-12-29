@@ -1,0 +1,9 @@
+{
+  "transferredFiles": 108,
+  "existingSourceAndTestChanges": 47,
+  "newFiles": 61,
+  "unrelatedPublicFilesUnchanged": 6304,
+  "privateGuardsUnchanged": 67,
+  "sharedBuildUnchanged": true,
+  "allTransferredHashesMatch": true
+}

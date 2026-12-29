@@ -1,0 +1,219 @@
+{
+  "artifactSha256": "9e59f4fa8690874b556faff029b4e22536b133956ad57035ab557743a0d82a40",
+  "implementationBuildAndVerification": "Task-specific isolated copy; targeted transfer only",
+  "existingFilesUpdated": [
+    "web/src/styles.css",
+    "web/src/diary/EntryRetellings.tsx",
+    "web/src/diary/StoryFlow.tsx",
+    "web/src/diary/saved-entry.css",
+    "web/src/diary/Diary.tsx"
+  ],
+  "newFilesAdded": [
+    "web/src/diary/diary.css",
+    "web/e2e/diary-desktop.spec.ts",
+    "tools/capture-desktop-diary.mjs",
+    "tools/check-desktop-diary-host.mjs",
+    "docs/progress/Desktop-diary.md",
+    "docs/progress/Desktop-diary/preview-host-proof.json",
+    "docs/progress/Desktop-diary/packaged-verification.json",
+    "docs/progress/Desktop-diary/index.html",
+    "docs/progress/Desktop-diary/browser-tests.json",
+    "docs/progress/Desktop-diary/build-verification.json",
+    "docs/progress/Desktop-diary/admission-verification.json",
+    "docs/progress/Desktop-diary/browser-capture.json",
+    "docs/progress/Desktop-diary/screenshots/320-saved.png",
+    "docs/progress/Desktop-diary/screenshots/768-diary.png",
+    "docs/progress/Desktop-diary/screenshots/1920-diary.png",
+    "docs/progress/Desktop-diary/screenshots/430-writing.png",
+    "docs/progress/Desktop-diary/screenshots/320-writing.png",
+    "docs/progress/Desktop-diary/screenshots/1440-images-unavailable.png",
+    "docs/progress/Desktop-diary/screenshots/390-diary.png",
+    "docs/progress/Desktop-diary/screenshots/430-saved.png",
+    "docs/progress/Desktop-diary/screenshots/1280-saved.png",
+    "docs/progress/Desktop-diary/screenshots/1440-settings.png",
+    "docs/progress/Desktop-diary/screenshots/390-empty-diary.png",
+    "docs/progress/Desktop-diary/screenshots/1024-writing.png",
+    "docs/progress/Desktop-diary/screenshots/1024-saved.png",
+    "docs/progress/Desktop-diary/screenshots/1440-diary.png",
+    "docs/progress/Desktop-diary/screenshots/768-writing.png",
+    "docs/progress/Desktop-diary/screenshots/1440-empty-diary.png",
+    "docs/progress/Desktop-diary/screenshots/390-writing.png",
+    "docs/progress/Desktop-diary/screenshots/1280-writing.png",
+    "docs/progress/Desktop-diary/screenshots/1920-writing.png",
+    "docs/progress/Desktop-diary/screenshots/1280-diary.png",
+    "docs/progress/Desktop-diary/screenshots/430-diary.png",
+    "docs/progress/Desktop-diary/screenshots/1024-diary.png",
+    "docs/progress/Desktop-diary/screenshots/1440-empty-book.png",
+    "docs/progress/Desktop-diary/screenshots/zoom-200-diary-focus.png",
+    "docs/progress/Desktop-diary/screenshots/1440-saved.png",
+    "docs/progress/Desktop-diary/screenshots/zoom-200-saved.png",
+    "docs/progress/Desktop-diary/screenshots/1440-world.png",
+    "docs/progress/Desktop-diary/screenshots/1440-sample-reader.png",
+    "docs/progress/Desktop-diary/screenshots/390-saved.png",
+    "docs/progress/Desktop-diary/screenshots/1440-writing.png",
+    "docs/progress/Desktop-diary/screenshots/1440-welcome.png",
+    "docs/progress/Desktop-diary/screenshots/320-diary.png",
+    "docs/progress/Desktop-diary/screenshots/1920-saved.png",
+    "docs/progress/Desktop-diary/screenshots/768-saved.png",
+    "docs/progress/Desktop-diary/before/1440-today-before.png",
+    "docs/progress/Desktop-diary/before/1024-diary-before.png",
+    "docs/progress/Desktop-diary/before/1440-diary-before.png",
+    "docs/progress/Desktop-diary/before/manifest.json",
+    "docs/progress/Desktop-diary/before/1024-today-before.png",
+    "docs/progress/Desktop-diary/before/390-diary-before.png"
+  ],
+  "unrelatedBaselinePublicFilesPreserved": 1493,
+  "unrelatedBaselinePublicFilesUnchanged": true,
+  "retainedPrivateGuards": [
+    {
+      "path": "runtime/p7-anchor/state",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/setup.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/attempted",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/closed-session.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/stop-requested",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-language-final-live/closed-session.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-title-translation-live/cancelled.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-title-translation-review/budget-review-receipt.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p8-demo/twisted-diary.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p9-release/Days-Retold-P9-review.zip",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/ui-overhaul-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/ui-overhaul-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/type-settings-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/type-settings-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/entry-limits-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/entry-limits-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-spending/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-translation-retry/before-reviewed-continuation/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-hindi-key-retry/before-reviewed-continuation/spending.mv.db",
+      "unchanged": true
+    }
+  ],
+  "retainedLedgerFilesPreserved": 3,
+  "sharedBuildSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "sharedBuildUnchanged": true,
+  "approvedIllustrationAndDesignFilesUnchanged": true,
+  "previousPreviewArtifactsUnchanged": true,
+  "frozenArtifactsUnchanged": true,
+  "otherThreadProcessesSignalled": 0,
+  "otherThreadTabsOperated": 0,
+  "reservationsReleasedOrReopened": 0,
+  "realKeysRead": 0,
+  "paidRequests": 0,
+  "sarvamCredits": 0,
+  "pinnedPreview": "runtime/desktop-diary-preview",
+  "previewHost": "diary-desktop-01a2b834.localhost",
+  "previewPort": 18537,
+  "transferredFileHashes": {
+    "web/src/styles.css": "cc581e9b27bb15f9b3efb22771a54a8372911b8b3da93b8fbdd9e6475205c3d7",
+    "web/src/diary/EntryRetellings.tsx": "a5c03eb8aadecf73a030dfadd63108413a366006dde636bb5f8ab00c228067cf",
+    "web/src/diary/StoryFlow.tsx": "b8be76cda172e8f86987c1967660a4f6c38dcc43912e3f5841f3ae1db602c37a",
+    "web/src/diary/saved-entry.css": "db51778c157233dfd09701a3c050ca1ff9a56c3447c646e831b27bf4e725283e",
+    "web/src/diary/Diary.tsx": "cc79b9c03acf980b1e1a2fee1cd3f0933ed8ad9efa9bfcd943455f70dd534e3b",
+    "web/src/diary/diary.css": "07de6a100d7b9d3639369dbc5ebc5409464d87b806529ff7a8ce795161cc9cbd",
+    "web/e2e/diary-desktop.spec.ts": "9ed65abd3863848d72209fa0c4802b4e0418cc4f781ebe6ea56263370843ba47",
+    "tools/capture-desktop-diary.mjs": "2c56b670dea8f6859a97815f333fc7ffae3a67385d40c44be137f01842843d71",
+    "tools/check-desktop-diary-host.mjs": "89a044fcc0d87b6b8a99b7b6025300946f75f528342d0c0e0cf83fac680a83d8",
+    "docs/progress/Desktop-diary.md": "d7695ce3affea0a7da4ca300e644e5c9adaaaaf60a8906a3fb2881a318c2759e",
+    "docs/progress/Desktop-diary/preview-host-proof.json": "3770365e7e4ee3969bc64ddd3782e3725c52ab225c2a8b7dbc4d60fb81c3b2d1",
+    "docs/progress/Desktop-diary/packaged-verification.json": "7fee25a72ae9d6d5a8dd51c592bcae7e7143becbe4810ccb711341ac53e124c9",
+    "docs/progress/Desktop-diary/index.html": "8e89a36a333b1d133b53d6782268f2b726e3ffa0915e10c713d68ef40ac84415",
+    "docs/progress/Desktop-diary/browser-tests.json": "f7954595ba7ceae575fdd400fa54b0cd07c7029025b38200f62e838c6dec1235",
+    "docs/progress/Desktop-diary/build-verification.json": "bfb0031e3e95bb864a8d9b28b525a0773e34de82ba7c035e00c3e6fb5594fa2c",
+    "docs/progress/Desktop-diary/admission-verification.json": "e87801f3718d84e3c167f57177ffbf41825f6f842d2f4102b6a763912b19f488",
+    "docs/progress/Desktop-diary/browser-capture.json": "6d08b660f735954b11dca1054212969dec64f112d26fdb7490e7878d732d4d63",
+    "docs/progress/Desktop-diary/screenshots/320-saved.png": "f3979d648ab71064f520fb4902b6832fe8f68e29c08fa21a74dbdaf9c9b3b5aa",
+    "docs/progress/Desktop-diary/screenshots/768-diary.png": "b6dfa78e1127e65f5d820e7953ba45cb9681778dbdad6ba5630544153699dd15",
+    "docs/progress/Desktop-diary/screenshots/1920-diary.png": "bf93931b29041daf48d82cea83735234b447acb84a7a66645b4c55e121190014",
+    "docs/progress/Desktop-diary/screenshots/430-writing.png": "448167068a734d9a2538e5a4b1adfafc88450672cea71087b8e40de5015244a6",
+    "docs/progress/Desktop-diary/screenshots/320-writing.png": "9bb86054fd80577bc4d2867a1dd4c6e668983619ff5762077cd09ac5f35a15ba",
+    "docs/progress/Desktop-diary/screenshots/1440-images-unavailable.png": "78794f69a6ea1cb4b8e9b9bc01a9790195a559e4303a602af1b89eef219156fe",
+    "docs/progress/Desktop-diary/screenshots/390-diary.png": "63229a3dc18a34913cb040c1d1b016b830109131b360df4069cc9233e9301371",
+    "docs/progress/Desktop-diary/screenshots/430-saved.png": "7d5e1e69687bf0716d5bd827a5586658dabfc2ceafd8562ada812ed6ec5af5c1",
+    "docs/progress/Desktop-diary/screenshots/1280-saved.png": "20db1d82eda67b97023ded4aa47155899119e158c9cc76d33ac03498242b0e58",
+    "docs/progress/Desktop-diary/screenshots/1440-settings.png": "38d4a31102cb9f89e69f37b67678c10871745e0a52abab07e51fcbb8453c75bb",
+    "docs/progress/Desktop-diary/screenshots/390-empty-diary.png": "1183510d3a7a88aa9da09556c18f07a2cb6feb783547db093b84f83deeac73e6",
+    "docs/progress/Desktop-diary/screenshots/1024-writing.png": "df523d1ae9cdc5ce9dacb0d2084dd99d63416b7c07b76503325182300e33cdb2",
+    "docs/progress/Desktop-diary/screenshots/1024-saved.png": "97fa976d6772c287658650a314fbcd3cc52890b9b646cca2dd2d587135735dde",
+    "docs/progress/Desktop-diary/screenshots/1440-diary.png": "803bc11e76ea2b87409c4bf437158c44d80bd9e9db510c4da5dcd2d95e8ce3b7",
+    "docs/progress/Desktop-diary/screenshots/768-writing.png": "ae7a2c32f9e48ec76f55466b0e0c9e0ccffc6a6482ad64f2bd77ec7287b2f86b",
+    "docs/progress/Desktop-diary/screenshots/1440-empty-diary.png": "3e4db692bac43cabec56b547fa2161f26d9bfa9e5e48371516ffcf7c6d198613",
+    "docs/progress/Desktop-diary/screenshots/390-writing.png": "aca2e8ed3533f662c4c2ad85d3d10466d7bb9dd1952bde5cd1d640802f4237e5",
+    "docs/progress/Desktop-diary/screenshots/1280-writing.png": "4144ac94f6e95ce309488691cb4804fba8d13e65ada35153d61d76bc33e5169f",
+    "docs/progress/Desktop-diary/screenshots/1920-writing.png": "49df23b9cb18e967be5838a0638c8a98bf0aec26f212752efeee33bb7b1d7809",
+    "docs/progress/Desktop-diary/screenshots/1280-diary.png": "075695c59407deb5b2b73b59fd25f24a557fc5a6183aff9fcba1ad44af7ae1d2",
+    "docs/progress/Desktop-diary/screenshots/430-diary.png": "ead0006cf4d9071f6b6e032347f58b673448132cf5b0afd9b424303b15498298",
+    "docs/progress/Desktop-diary/screenshots/1024-diary.png": "1134d3a4f46509fef5ba776c21547944ff0787641fc5a8f90121a3d2c32379f3",
+    "docs/progress/Desktop-diary/screenshots/1440-empty-book.png": "daece28b232c4aeef093f7c7fca8ab7877cbc244e978b2f8376315467ef64938",
+    "docs/progress/Desktop-diary/screenshots/zoom-200-diary-focus.png": "43b099263c15e58c4eedbc6c15d300249c1515aafb24435c82f50f8f76b7e616",
+    "docs/progress/Desktop-diary/screenshots/1440-saved.png": "31ce57acec05a54bf9e36d79162b027f990e9f190dbe808a20b4548112b7490e",
+    "docs/progress/Desktop-diary/screenshots/zoom-200-saved.png": "0810f6598a774c0c54ff2c9f5ee690138fedf6efcc5250ca0533279e53b28331",
+    "docs/progress/Desktop-diary/screenshots/1440-world.png": "19109def680f07b419d87cd541d4c68af2158d56e1a208aa43cd388348e4f476",
+    "docs/progress/Desktop-diary/screenshots/1440-sample-reader.png": "943aa9c2e7594d9f83315624876220f3d04805fd8a35bdcf59ae58a78893d0a2",
+    "docs/progress/Desktop-diary/screenshots/390-saved.png": "5228bd036ec55e1ff4f291483e99e0c83e0bac748c04162c29967e030615c626",
+    "docs/progress/Desktop-diary/screenshots/1440-writing.png": "5e9f20ae6afd82ec82714e454655e3b4634816a399ab6dc920ae671f6d2491ae",
+    "docs/progress/Desktop-diary/screenshots/1440-welcome.png": "4d037aae35acf90576e1240197f2548696e0ee3e1135b2249963a575a4129b8a",
+    "docs/progress/Desktop-diary/screenshots/320-diary.png": "b674e0bf24fbf9473677fb42d2510baced1954e2e2c406e47fe18cbf0f03a5af",
+    "docs/progress/Desktop-diary/screenshots/1920-saved.png": "a5cd5a890f57ba89f26582b5136b7ed1947abb2824a9ce1345a16a445728db83",
+    "docs/progress/Desktop-diary/screenshots/768-saved.png": "46261c448b97e67d96eb0179dd2d2844a03d8edc1a6590c9bfc571eb4cd37d0f",
+    "docs/progress/Desktop-diary/before/1440-today-before.png": "e196c085a1c37ad1d1d1cb30d5631fb55d2eb8c7c72a4812106ab68a9939a6a2",
+    "docs/progress/Desktop-diary/before/1024-diary-before.png": "32a61a11f4766829d3fa2426d55c1bce2c4b4466bac0866b8e9df166af3a81cb",
+    "docs/progress/Desktop-diary/before/1440-diary-before.png": "adaa87dd8017ea3e9cae76b79007673bbcdff5589836f7efa5a4c6f34c3ff008",
+    "docs/progress/Desktop-diary/before/manifest.json": "4e0541c469df90a871ba8f3d09feab34d3429a361e8bd35d1db8d65768a9fdcd",
+    "docs/progress/Desktop-diary/before/1024-today-before.png": "04c4f7af7b4cb5e4d8163e8c421b445730d6afe5917808a61a1dc2b51b7dc1bd",
+    "docs/progress/Desktop-diary/before/390-diary-before.png": "43f1e421565c1908d9c96475225e80ff8cbb2a3758a8b85d41fcf9d8ed008960"
+  }
+}

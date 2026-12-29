@@ -57,9 +57,9 @@ describe('local world setup', () => {
 
   it('counts Unicode code points at the world-setting boundary and preserves an invalid setup as incomplete', async () => {
     const diary = await repository.openWorkspace('mock', 'personal');
-    await expect(repository.completeSetup(diary.diaryId, '🌿'.repeat(241))).rejects.toMatchObject({ code: 'INVALID_SETTING' });
+    await expect(repository.completeSetup(diary.diaryId, '🌿'.repeat(501))).rejects.toMatchObject({ code: 'INVALID_SETTING' });
     expect((await repository.getDiary(diary.diaryId))?.setupComplete).toBe(false);
-    expect((await repository.completeSetup(diary.diaryId, '🌿'.repeat(240))).setting).toBe('🌿'.repeat(240));
+    expect((await repository.completeSetup(diary.diaryId, '🌿'.repeat(500))).setting).toBe('🌿'.repeat(500));
   });
 });
 
@@ -82,10 +82,12 @@ describe('recoverable drafts and explicit originals', () => {
     expect(await repository.listEntries(diary.diaryId)).toEqual([]);
   });
 
-  it('preserves literal control-like text, whitespace and a long original exactly on explicit save', async () => {
+  it('preserves literal control-like text, whitespace and a maximum-length original exactly on explicit save', async () => {
     const diary = await readyDiary();
     const draft = await repository.createDraft(diary.diaryId, '2026-12-25');
-    const original = '  <whisper>मैंने प्रस्ताव नहीं भेजा। [SIGH]\n' + 'Fictional long local diary text. '.repeat(120) + '\n  ';
+    const prefix = '  <whisper>मैंने प्रस्ताव नहीं भेजा। [SIGH]\n';
+    const original = prefix + 'Fictional long local diary text. '.repeat(120).slice(0, 2000 - Array.from(prefix).length - 3) + '\n  ';
+    expect(Array.from(original)).toHaveLength(2000);
     const saved = await repository.saveEntry(diary.diaryId, draft.entryId, original, 0, 0);
     expect(saved).toMatchObject({ originalText: original, draftText: null, revision: 1, draftRevision: 1, localDate: '2026-12-25' });
     expect((await repository.getEntry(diary.diaryId, draft.entryId))?.originalText).toBe(original);

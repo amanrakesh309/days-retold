@@ -9,6 +9,8 @@ The original entry belongs to the writer. The writer chooses whether it becomes 
 
 **Target** — A mobile-friendly web app that one person can use from a phone or laptop. Start at kickoff on December 25. Aim to freeze features on December 28, test and submit on December 29. The event lists December 30 as closing day. Confirm the exact cutoff, beta access and submission instructions on Discord. All times below are planning targets in IST.
 
+**Showcase and leaderboard** — Follow the [Days Retold hackathon checklist](Hackathon-Checklist.md) for the revised uncapped scoring, daily public evidence, social drafts and submission gaps. The FAQ checked on December 25 confirms a cutoff of 00:00 IST on December 30; retain the internal 18:00 IST December 29 submission target. This checklist changes neither phase order nor spending/publication authorisation.
+
 **Working assumptions** — One developer, about eight focused hours per day, familiar Spring Boot and React tooling, one deployment, one browser profile per diary. No sign-up or cross-device sync. Use fictional or explicitly approved material in public demos and feedback.
 
 **Sarvam budget** — Keep the initial hackathon budget at 100 credits. Keep account balances private and outside the repository. Use Ollama and mocks on Days 1–3 for zero Sarvam spend. Start live integration checks on Day 4 before the freeze.

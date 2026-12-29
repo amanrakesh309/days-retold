@@ -1,0 +1,39 @@
+{
+  "existingFilesUpdated": [
+    "server/src/main/java/com/twisteddiary/live/LiveSession.java",
+    "server/src/main/java/com/twisteddiary/access/PaidProcessing.java",
+    "server/src/main/java/com/twisteddiary/api/FoundationController.java",
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamLive.java",
+    "server/src/test/java/com/twisteddiary/live/LiveSessionTest.java"
+  ],
+  "newFilesAdded": [
+    "server/src/main/java/com/twisteddiary/providers/sarvam/VerifiedFlashVoices.java",
+    "server/src/test/java/com/twisteddiary/access/LiveFlashTest.java",
+    "tools/run-days-retold.py",
+    "tools/run-days-retold.test.py",
+    "web/e2e/live-app.spec.ts",
+    "tools/check-live-app-host.mjs",
+    "docs/progress/Live-App.md"
+  ],
+  "retainedPrivateGuardCount": 43,
+  "retainedPrivateFilesUnchanged": true,
+  "unrelatedPublicFilesPreserved": 1749,
+  "sharedBuildUnchanged": true,
+  "otherProcessesStopped": 0,
+  "otherOwnerTabsOperated": 0,
+  "existingLedgersOpened": 0,
+  "liveGrantCreated": false,
+  "providerKeyRead": false,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "retainedPrivateFilesUnchangedAfterActualPreflight": true,
+  "unrelatedPublicFilesUnchanged": true,
+  "originalLedgerOpened": false,
+  "disposableLedgerCopyChecked": true,
+  "newSessionCreditCap": 5,
+  "newAbsoluteReservedCeilingCredits": "19.683747",
+  "originalReservedCredits": "14.683747",
+  "originalOperationCount": 22,
+  "originalAnchorSequence": 49,
+  "ownedKeylessTestServersStopped": 2
+}

@@ -68,7 +68,7 @@ test('T06/T07 creates separate styles using only the reviewed excerpt and preser
   expect(fantasy).toMatchObject({ reviewedExcerpt: EXCERPT, provider: 'fixture', model: 'fixture-v1' });
   await review(page, entry.entryId, 'comedy');
   await page.getByRole('textbox', { name: 'Words to retell', exact: true }).fill(EXCERPT);
-  await page.getByRole('combobox', { name: 'Story language', exact: true }).selectOption('hi-IN');
+  await page.getByRole('radio', { name: 'Hindi', exact: true }).check();
   await create(page);
   await expect.poll(async () => (await rows(page)).takes.length).toBe(2);
   expect(bodies[1]).toEqual({ excerpt: EXCERPT, style: 'comedy', language: 'hi-IN' });
@@ -184,13 +184,15 @@ test('T24 returns from a Hindi fantasy preview to the original, focus and scroll
   const original = `${ORIGINAL}\n\n`.repeat(18);
   const entry = await savedEntry(page, original);
   await page.goto(`/diary?entry=${entry.entryId}`);
-  const opener = page.getByRole('link', { name: 'Twist this', exact: true });
+  // The chapter action remains below the prose; Twist this is now in the heading.
+  // Its stable opener ID survives the label changing to Add to my book after generation.
+  const opener = page.locator('#book-opener');
   await opener.scrollIntoViewIfNeeded();
   const originalScroll = await page.evaluate(() => window.scrollY);
   expect(originalScroll).toBeGreaterThan(300);
   await opener.click();
   await page.getByRole('textbox', { name: 'Words to retell', exact: true }).fill(EXCERPT);
-  await page.getByRole('combobox', { name: 'Story language', exact: true }).selectOption('hi-IN');
+  await page.getByRole('radio', { name: 'Hindi', exact: true }).check();
   await create(page);
   await expect.poll(async () => (await rows(page)).takes.length).toBe(1);
   const take = (await rows(page)).takes[0];

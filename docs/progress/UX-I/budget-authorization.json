@@ -1,0 +1,25 @@
+{
+  "ownerAuthorization": "you are allowed till 5 credits",
+  "ownerAuthorisedMaximumFreshCapSubunits": 5000000,
+  "effectiveFreshCapSubunits": 2000000,
+  "quotedReservationSubunits": 1783080,
+  "quoteHeadroomSubunits": 216920,
+  "baselineSequence": 47,
+  "baselineReservedSubunits": 13135747,
+  "baselineOperations": 21,
+  "allReservationsRetained": true,
+  "absoluteReservedCeilingSubunits": 15135747,
+  "absoluteOperationCeiling": 23,
+  "operations": 2,
+  "maximumProviderRequests": 3,
+  "executionOrder": [
+    "TRANSLATION",
+    "STORY"
+  ],
+  "automaticRetries": 0,
+  "repairCalls": 0,
+  "narrationCalls": 0,
+  "keyRead": false,
+  "grantIssued": false,
+  "paidRequests": 0
+}

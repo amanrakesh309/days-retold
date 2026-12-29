@@ -1,0 +1,103 @@
+{
+  "product": "Days Retold",
+  "scope": "Calendar home, diary workspace, file archive and EN/HI interface",
+  "finalJarSha256": "a8cff1cb808985254421fc959124d48caa6f31dfcbf512d441b16a956b6b8aa6",
+  "combinedBuild": "PASS",
+  "typecheck": "PASS",
+  "frontendProductionBuild": "PASS",
+  "providerStubTests": {
+    "passed": 1,
+    "failed": 0
+  },
+  "junit": {
+    "suites": 40,
+    "passed": 247,
+    "failed": 0
+  },
+  "vitest": {
+    "suites": 48,
+    "passed": 380,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-12-28T22:13:52.053Z",
+    "duration": 34573.166,
+    "expected": 111,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedProfileScenarios": 13,
+  "paidAdmissionChecks": 6,
+  "paidProviderRequests": 0,
+  "responsiveWidths": [
+    320,
+    390,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "landscape": "844x390 and existing confirmation layouts",
+  "cssZoom": "200%",
+  "observed": "Fresh fictional Chromium contexts and loopback packaged JAR; native app tab handoff recorded separately",
+  "simulated": [
+    "storage denial and races",
+    "operator identity",
+    "service responses",
+    "recording and audio paths"
+  ],
+  "notObserved": [
+    "physical devices or real microphone",
+    "new real Sarvam processing",
+    "production deployment",
+    "human Hindi-language review"
+  ],
+  "isolationBeforeTransfer": {
+    "protectedFiles": {
+      "checked": 6351,
+      "unchanged": true
+    },
+    "retainedPrivateFiles": {
+      "checked": 67,
+      "unchanged": true
+    }
+  },
+  "sharedBuildUnchanged": true,
+  "notes": [
+    "No real credentials read. Every prior reservation and private session guard retained.",
+    "Existing Vite large-chunk advisory remains; no warning limit or dependency changed.",
+    "Service/provider diagnostics without a UI dictionary match keep their original wording."
+  ],
+  "isolationAfterTransfer": {
+    "transferredFiles": 108,
+    "existingSourceAndTestChanges": 47,
+    "newFiles": 61,
+    "unrelatedPublicFilesUnchanged": 6304,
+    "privateGuardsUnchanged": 67,
+    "sharedBuildUnchanged": true,
+    "allTransferredHashesMatch": true
+  },
+  "nativeBrowserHandoff": {
+    "stoppedOwnedEditorialPreview": 36753,
+    "previewPort": 19367,
+    "previousImmutableJarPreserved": true,
+    "liveServerPidRetained": 30784,
+    "finalJarSha256": "a8cff1cb808985254421fc959124d48caa6f31dfcbf512d441b16a956b6b8aa6",
+    "newDeliverableUrl": "http://workspace-review-01a2b834.localhost:19367/",
+    "health": {
+      "status": "UP"
+    },
+    "mode": "mock",
+    "newTabOnly": 21,
+    "nativeObserved": [
+      "saved calendar date opens correct original",
+      "Hindi labels preserve English original",
+      "Hindi archive filters and saved book/story links",
+      "public landing ready for writing"
+    ],
+    "existingUserTabsReadOrReloaded": false,
+    "transientTestServerStopped": 40335
+  }
+}

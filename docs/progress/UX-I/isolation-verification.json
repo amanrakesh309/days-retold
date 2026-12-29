@@ -1,0 +1,29 @@
+{
+  "status": "TRANSFERRED_WITH_TARGET_HASH_GUARDS",
+  "protectedFileCount": 1189,
+  "existingFilesChanged": [
+    "server/src/main/java/com/twisteddiary/story/StoryQuality.java",
+    "server/src/main/java/com/twisteddiary/story/StoryGenerationInstructions.java",
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamPrompt.java",
+    "server/src/main/java/com/twisteddiary/providers/sarvam/SarvamRehearsal.java",
+    "server/src/main/java/com/twisteddiary/api/ApiExceptionHandler.java",
+    "web/src/domain/story/quality.ts",
+    "web/src/api/stories.ts",
+    "fixtures/story-quality-v1.json"
+  ],
+  "newFiles": [
+    "server/src/test/java/com/twisteddiary/api/StoryMeaningErrorTest.java",
+    "tools/run-negation-finish.py",
+    "tools/run-negation-finish.test.py",
+    "tools/capture-negation-finish.mjs",
+    "docs/progress/UX-I-negation-finish.md"
+  ],
+  "newEvidenceDirectory": "docs/progress/UX-I",
+  "unrelatedChangesDuringTransfer": [],
+  "externalDriftPreserved": [],
+  "sharedBuildBeforeSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "sharedBuildAfterSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "retainedPrivateFilesUnchanged": true,
+  "gitIndexOrReferencesWritten": false,
+  "otherThreadProcessesStopped": false
+}

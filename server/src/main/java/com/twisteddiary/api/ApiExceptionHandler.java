@@ -37,6 +37,7 @@ public final class ApiExceptionHandler {
             case "INVALID_PROVIDER_RESPONSE" -> "The provider response could not be used. Your saved entry is unchanged.";
             case "STORY_REQUIREMENT_UNMET" -> "The story did not include the detail you required. Your saved entry and previous take are unchanged. Review before another attempt.";
             case "STORY_RECAP_UNCHANGED" -> "The story repeated the previous chapter's recap. Your saved entry and previous take are unchanged.";
+            case "STORY_MEANING_CHANGED" -> "The story did not preserve the past-tense meaning of your excerpt. Your saved entry and previous take are unchanged.";
             case "STORY_LANGUAGE_MISMATCH" -> failure.hindiTitleField() == StoryFailure.HindiTitleField.BOOK_TITLE
                 ? "The proposed book title did not use the Hindi you selected. Your saved entry and previous take are unchanged."
                 : "The story title did not use the Hindi you selected. Your saved entry and previous take are unchanged.";

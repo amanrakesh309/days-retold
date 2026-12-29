@@ -1,0 +1,13 @@
+{
+  "pid": 83206,
+  "port": 19367,
+  "profile": "mock",
+  "jar": "/private/tmp/days-retold-chapter-info-01a2b834/release/app.jar",
+  "sha256": "02e09f1a700fa79489e1356fae7cc222c2b87f5046f3c8a6a6cbfb99e5caf9dc",
+  "livePidPreserved": 30784,
+  "replacedMockPid": 81992,
+  "url": "http://diary-actions-review-01a2b834.localhost:19367/diary",
+  "existingBrowserTabsUntouched": true,
+  "requiresPageRefresh": true,
+  "health": "UP"
+}

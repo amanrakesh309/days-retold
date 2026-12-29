@@ -39,11 +39,13 @@ test.beforeEach(async ({ page, baseURL }) => {
   });
 });
 
-test('the saved original has a primary retelling action and an explicit cancellable edit', async ({ page }) => {
+test('Save opens the saved original directly with an explicit cancellable edit', async ({ page }) => {
   await save(page);
   await expect(input(page)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Saved entry', exact: true })).toBeFocused();
-  await expect(page.getByRole('link', { name: 'Twist this', exact: true })).toHaveCSS('background-color', 'rgb(41, 61, 44)');
+  await expect(page.getByRole('link', { name: 'Done', exact: true })).toHaveCount(0);
+  await expect(page).toHaveURL(/\/today\?.*entry=/u);
+  await expect(page.getByRole('link', { name: 'Twist this', exact: true })).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(page.getByRole('button', { name: 'New entry', exact: true })).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await expect(input(page)).toBeFocused();
@@ -60,7 +62,7 @@ test('the saved original has a primary retelling action and an explicit cancella
   await page.getByRole('button', { name: 'Save changes', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Saved entry', exact: true })).toBeVisible();
   expect((await entries(page)).filter(entry => entry.originalText !== null).map(entry => entry.originalText)).toEqual(['A corrected fictional lantern.']);
-  await page.getByRole('link', { name: 'Done', exact: true }).click();
+  await page.getByRole('link', { name: 'Diary', exact: true }).click();
   await expect(page.getByRole('article', { name: 'Saved original' })).toContainText('A corrected fictional lantern.');
 });
 
@@ -97,7 +99,7 @@ test('a failed save after opening Edit keeps the editor and the saved original',
   expect((await entries(page)).find(entry => entry.originalText === ORIGINAL)).toBeDefined();
 });
 
-test('New entry starts a separate blank draft while Done opens that saved original', async ({ page }) => {
+test('New entry starts a separate blank draft and each Save preserves the corresponding original', async ({ page }) => {
   await save(page);
   await page.getByRole('button', { name: 'New entry', exact: true }).click();
   await expect(input(page)).toHaveValue('');
@@ -105,16 +107,16 @@ test('New entry starts a separate blank draft while Done opens that saved origin
   await input(page).fill('A second fictional memory.');
   await page.getByRole('button', { name: 'Save entry', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Saved entry', exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Done', exact: true }).click();
+  await page.getByRole('link', { name: 'Diary', exact: true }).click();
   await expect(page.getByRole('article', { name: 'Saved original' })).toContainText('A second fictional memory.');
   expect((await entries(page)).filter(entry => entry.originalText !== null).map(entry => entry.originalText).sort()).toEqual([ORIGINAL, 'A second fictional memory.'].sort());
 });
 
-test('diary options keep clear out of the task row and preserve keyboard confirmation', async ({ page }) => {
+test('settings keep clear out of the task row and preserve keyboard confirmation', async ({ page }) => {
   await save(page);
   const before = await entries(page);
   await expect(page.getByRole('button', { name: 'Clear my diary', exact: true })).toBeHidden();
-  const options = page.getByText('Diary options', { exact: true });
+  const options = page.getByRole('link', { name: 'Settings', exact: true });
   await options.focus();
   await page.keyboard.press('Enter');
   const clear = page.getByRole('button', { name: 'Clear my diary', exact: true });
@@ -134,8 +136,8 @@ for (const width of [320, 390, 430, 768, 1440]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await save(page, `${ORIGINAL}\n${'A long fictional name '.repeat(15)}\n${'Lantern'.repeat(24)}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    for (const name of ['Twist this', 'New entry', 'Done', 'Edit']) {
-      const control = name === 'Twist this' || name === 'Done' ? page.getByRole('link', { name, exact: true }) : page.getByRole('button', { name, exact: true });
+    for (const name of ['Twist this', 'New entry', 'Edit']) {
+      const control = name === 'Twist this' ? page.getByRole('link', { name, exact: true }) : page.getByRole('button', { name, exact: true });
       const box = await control.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(44);
       expect(box?.width).toBeGreaterThanOrEqual(44);
@@ -146,7 +148,7 @@ for (const width of [320, 390, 430, 768, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`editing-${width}.png`), fullPage: true });
     await page.getByRole('button', { name: 'Cancel edit', exact: true }).click();
-    await page.getByRole('link', { name: 'Done', exact: true }).click();
+    await page.getByRole('link', { name: 'Diary', exact: true }).click();
     await expect(page.getByRole('article', { name: 'Saved original' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`diary-${width}.png`), fullPage: true });

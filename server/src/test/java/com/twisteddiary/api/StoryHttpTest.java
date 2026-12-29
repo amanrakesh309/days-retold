@@ -59,7 +59,7 @@ class StoryHttpTest {
         for (String body : new String[]{FANTASY.replace("\"language\":\"en-IN\"", "\"language\":\"en-US\""),
                 FANTASY.replace("\"excerpt\":", "\"provider\":\"SYNTHETIC_PRIVATE_MARKER\",\"excerpt\":"),
                 FANTASY.replace("A fictional writer chose an idea.", "x".repeat(2001)),
-                FANTASY.replace("A floating city of letters.", "x".repeat(241)),
+                FANTASY.replace("A floating city of letters.", "x".repeat(501)),
                 FANTASY.replace("\"setting\":", "\"unknown\":true,\"setting\":"),
                 FANTASY.replace("\"A fictional writer chose an idea.\"", "12")}) {
             mvc.perform(reviewed(body)).andExpect(status().isUnprocessableContent())

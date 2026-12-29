@@ -20,9 +20,9 @@ describe('canonical transient recording WAV', () => {
     expect(result.sampleCount).toBe(2);
     expect([view.getInt16(44, true), view.getInt16(46, true)]).toEqual([0, 0]);
   });
-  it('bounds the prepared recording to thirty seconds and reports the limit', () => {
-    const result = encodeWav([new Float32Array(480001)], 16000);
-    expect(result.sampleCount).toBe(480000); expect(result.bytes.byteLength).toBe(960044); expect(result.limited).toBe(true);
+  it('bounds the prepared recording to two minutes and reports the limit', () => {
+    const result = encodeWav([new Float32Array(1920001)], 16000);
+    expect(result.sampleCount).toBe(1920000); expect(result.bytes.byteLength).toBe(3840044); expect(result.limited).toBe(true);
   });
   it.each([[], [new Float32Array()], [new Float32Array([Number.NaN])], [new Float32Array([1]), new Float32Array([1, 2])]].map(channels => ({ channels })))('rejects unusable sample buffers', ({ channels }) => {
     expect(() => encodeWav(channels, 16000)).toThrow();

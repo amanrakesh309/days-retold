@@ -1,0 +1,23 @@
+{
+  "browser": "161.0.8219.4",
+  "observations": [
+    {
+      "label": "mobile",
+      "width": 390,
+      "height": 844,
+      "sampleOverflow": false,
+      "blockedRequests": 0,
+      "pageErrors": 0,
+      "fictionalSample": true
+    },
+    {
+      "label": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "sampleOverflow": false,
+      "blockedRequests": 0,
+      "pageErrors": 0,
+      "fictionalSample": true
+    }
+  ]
+}

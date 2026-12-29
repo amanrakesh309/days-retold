@@ -1,0 +1,20 @@
+{
+  "product": "Days Retold",
+  "requestedHost": "Vercel",
+  "deploymentAuthorisedByOwner": true,
+  "publicScope": "Restricted fictional sample and browser-local diary; no new paid operations",
+  "jarSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "jarBytes": 36322296,
+  "source": "P8/P9 pinned candidate; no application source change",
+  "separateBuildContext": true,
+  "providerKeysIncluded": false,
+  "operatorConfigurationIncluded": false,
+  "ledgerIncluded": false,
+  "personalDiariesIncluded": false,
+  "expectedServerProfile": "sarvam",
+  "expectedMode": "restricted",
+  "expectedAllowedOperations": [],
+  "localDockerAvailable": false,
+  "publicUrl": null,
+  "hostedVerificationComplete": false
+}

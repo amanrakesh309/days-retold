@@ -1,0 +1,51 @@
+{
+  "garden-doors.png": {
+    "sha256": "401d5bd207f4668f9b388f060f8c6961c0a2094a4f0df6ad18f4d8f8af0987f3",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "source": "exec-5aa7f83c-8302-40d6-af7f-1bf116dbcf82.png"
+  },
+  "open-journal.png": {
+    "sha256": "9ef7cef3eccb29f490495049bfc9bc8245aa105cd79271d40bf5edcefc2d2848",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "source": "exec-40aa919b-4e40-4e1c-9999-1638490d0839.png"
+  },
+  "city-of-kites-ink.png": {
+    "sha256": "f06626c7bc106e072f3502c1bdea9f619c01d0e897790aa89c0160739eba6714",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "source": "exec-8c410ed0-e00f-4e12-a4cf-20b9c0e0bb19.png"
+  },
+  "instrument-serif-regular.ttf": {
+    "sha256": "498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/InstrumentSerif-Regular.ttf",
+    "bytes": 70012
+  },
+  "instrument-serif-italic.ttf": {
+    "sha256": "08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/InstrumentSerif-Italic.ttf",
+    "bytes": 71592
+  },
+  "dm-sans-variable.ttf": {
+    "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DMSans%5Bopsz,wght%5D.ttf",
+    "bytes": 240164
+  },
+  "instrument-serif-OFL.txt": {
+    "sha256": "129ed7618959716959f2941fdd5b49e0ad6e6c1d78726761786a00253d865521",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt",
+    "bytes": 4405
+  },
+  "dm-sans-OFL.txt": {
+    "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/OFL.txt",
+    "bytes": 4482
+  }
+}

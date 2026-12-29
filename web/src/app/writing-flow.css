@@ -1,0 +1,82 @@
+/* One stable notebook frame, a full-height binding and real date-index tabs. */
+.journal--product > main > .writing-page { padding-right: 18px; }
+.writing-page .writing-workspace { --notebook-height: clamp(660px, calc(100svh - 170px), 820px); display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: start; gap: 0; }
+.writing-page .writing-spread { height: var(--notebook-height); min-height: 0; grid-template-rows: minmax(0, 1fr) auto; isolation: isolate; }
+.writing-spread::before { content: ''; pointer-events: none; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(46% - 26px); width: 52px; background: linear-gradient(90deg, transparent, #89754c16 28%, #71634136 49%, #fffdf35c 52%, #a2916b1a 67%, transparent); }
+.writing-page .writing-left { min-height: 0; padding: 30px 42px 28px 28px; overflow-y: auto; }
+.writing-page .writing-page-illustration { flex: 1; min-height: 100px; max-height: 280px; margin-block: auto; }
+.writing-page .writing-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 30px 30px 24px 56px; scrollbar-width: thin; }
+.writing-page .writing-binding { z-index: 3; top: 5px; bottom: 5px; left: calc(46% - 24px); }
+.writing-page .writing-spread .diary-pagination { position: relative; min-height: 60px; padding: 10px 28px 12px; }
+.writing-page .diary-page-number { position: absolute; left: calc(46% + 48px); }
+.writing-page .date-tabs { display: flex; flex-direction: column; align-items: stretch; width: 44px; max-height: var(--notebook-height); gap: 5px; padding: 16px 0 10px; overflow-y: auto; overflow-x: hidden; margin-left: -1px; scrollbar-width: thin; }
+.writing-page .date-tabs > a { flex: none; min-width: 44px; min-height: 72px; padding: 10px 3px; border: 1px solid #d9d0bb; border-left: 0; border-radius: 0 7px 7px 0; background: #efeadc; color: var(--muted); box-shadow: 1px 1px 2px #6454340d; }
+.writing-page .date-tabs > a[aria-current='date'] { background: #faf5e9; color: var(--ink); border-right-color: #a79b6b; }
+.date-tabs time { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.writing-page .date-tabs strong { margin: 0; font: 400 23px/1 var(--serif); }
+.date-tabs sup { margin-left: 1px; font: 400 9px/1 var(--sans); vertical-align: super; }
+.date-tabs time > span { font: 400 9px/1.5 var(--sans); }
+.date-tabs a[aria-disabled='true'] { opacity: .5; cursor: default; }
+.date-tab-space { width: 44px; }
+.entry-progress { min-height: 54px; margin: 0 0 18px; }
+.entry-progress ol { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; }
+.entry-progress li { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; padding-top: 9px; color: var(--muted); font: 400 10px/1.5 var(--sans); }
+.entry-progress li > span { position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 2px; background: #dcd6c5; }
+.entry-progress li[data-complete='true'] > span { background: #8b8456; }
+.entry-progress li[aria-current='step'] { color: var(--ink); }
+.entry-progress small { color: var(--muted); font: 400 8px/1.5 var(--sans); }
+.entry-progress > p { margin: 6px 0 0; color: var(--muted); font: 400 10px/1.5 var(--sans); }
+.writing-spread .entry-editor > h1 { margin-bottom: 18px; }
+.writing-spread .saved-entry-heading { margin-bottom: 20px; }
+.writing-spread .saved-entry-controls { gap: 4px 14px; }
+.writing-spread .saved-entry-controls > :is(.quiet-button, .text-link) { padding-inline: 0; }
+.writing-spread .diary-composer .diary-writing, .writing-spread .diary-composer .diary-writing:is(:focus, :focus-visible) { border: 0; border-radius: 0; outline: none; box-shadow: none; resize: none; }
+.writing-spread .entry-editor:has(.diary-writing:focus-visible) > h1 { text-decoration: underline; text-decoration-color: #9d936d; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.writing-spread .diary-composer { border: 0; outline: 0; box-shadow: none; }
+.writing-spread .diary-composer .recording-panel { border: 0; padding-top: 14px; }
+.recording-split { display: inline-flex; flex: none; align-items: stretch; min-height: 44px; border: 1px solid #d4cbb5; border-radius: 999px; background: #fffdf22e; box-shadow: inset 0 1px #fffdf5a6; }
+.journal .recording-split .recording-start { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; border: 0; border-radius: 999px 0 0 999px; padding: 7px 12px; background: transparent; color: var(--ink); font: 400 12px/1.5 var(--sans); text-decoration: none; }
+.recording-options-toggle { display: inline-grid; place-items: center; flex: none; min-width: 44px; min-height: 44px; padding: 8px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.recording-split .recording-options-toggle { border-left: 1px solid #d7ceba; border-radius: 0 999px 999px 0; }
+.recording-options-toggle .icon { width: 17px; height: 17px; stroke-width: 1.2; }
+.recording-options-toggle:focus-visible { outline: 2px solid #7b774d; outline-offset: 3px; }
+.recording-auto-badge { padding: 1px 4px; border-radius: 3px; color: #6d633b; background: #e5dfc5; font: 400 8px/1.5 var(--sans); }
+.recording-options-backdrop { position: fixed; z-index: 110; inset: 0; background: transparent; }
+.recording-options-popover { position: fixed; overflow-y: auto; overscroll-behavior: contain; padding: 18px; border: 1px solid #dcd5c4; border-radius: 18px; background: #f8f7ee; color: var(--ink); box-shadow: 0 12px 40px #3d34252b; }
+.recording-options-popover > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.recording-options-popover h2 { margin: 0; font: 400 23px/1.2 var(--serif); }
+.journal .recording-options-popover > header .quiet-button { display: grid; place-items: center; padding: 8px; }
+.recording-options-popover > header .icon { width: 17px; height: 17px; }
+.recording-options-popover .recording-preferences { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+.recording-options-popover .recording-language { display: flex; flex: none; width: 100%; min-width: 0; flex-direction: column; align-items: stretch; gap: 7px; margin: 0; color: var(--muted); font: 400 10px/1.5 var(--sans); }
+.recording-options-popover .recording-language select { width: 100%; max-width: none; min-height: 44px; padding: 9px 10px; border: 1px solid var(--rule); border-radius: 5px; background: #fcfbf5; color: var(--ink); font: 400 13px/1.6 var(--sans); }
+.recording-options-popover .recording-auto { display: flex; flex: none; align-items: center; gap: 10px; margin: 0; font: 400 12px/1.6 var(--sans); }
+.recording-options-popover .recording-auto input { flex: none; width: 17px; height: 17px; accent-color: #8b8456; }
+.recording-options-help { margin: 14px 0 0; color: var(--muted); font: 400 11px/1.6 var(--sans); }
+@media (max-width: 700px) {
+  .journal--product > main > .writing-page { padding: 16px 12px 28px; }
+  .writing-page .writing-workspace { --notebook-height: clamp(680px, calc(100svh - 180px), 820px); grid-template-columns: minmax(0, 1fr) 44px; }
+  .writing-page .writing-spread { grid-template-columns: minmax(0, 1fr); grid-template-rows: 138px minmax(0, 1fr) auto; }
+  .writing-spread::before { left: 2px; width: 28px; background: linear-gradient(90deg, #b7a47824, transparent); }
+  .writing-page .writing-left { min-height: 0; padding: 20px 18px 8px 43px; overflow: hidden; }
+  .writing-page .writing-content { padding: 12px 18px 18px 43px; }
+  .writing-page .writing-binding { left: -6px; width: 25px; top: 5px; bottom: 5px; }
+  .writing-page .writing-page-illustration { right: 8px; width: 42%; top: 22px; min-height: 0; height: 96px; }
+  .writing-page .writing-left-date { max-width: 57%; }
+  .writing-spread .entry-editor:not(.entry-editor--saved) > h1 { font-size: 27px; }
+  .writing-spread .saved-entry-controls { gap: 4px 10px; width: 100%; }
+  .writing-spread .saved-entry-controls > :is(.quiet-button, .text-link) { font-size: 11px; }
+  .writing-page .writing-spread .diary-pagination { padding: 8px 16px 10px 32px; gap: 8px; }
+  .writing-page .diary-page-number { position: static; }
+  .writing-page .date-tabs { flex-direction: column; gap: 5px; padding: 14px 0 10px; }
+  .writing-page .date-tabs > a { min-width: 44px; min-height: 70px; padding: 8px 2px; }
+  .entry-progress ol { gap: 10px; }
+  .recording-options-popover .recording-language select { font-size: 16px; }
+}
+@media (forced-colors: active) {
+  .writing-spread::before { display: none; }
+  .entry-progress li > span { background: GrayText; }
+  .entry-progress li[data-complete='true'] > span { background: Highlight; }
+  .recording-split, .recording-options-popover { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
+  .date-tabs a[aria-current='date'] { outline: 2px solid Highlight; }
+}

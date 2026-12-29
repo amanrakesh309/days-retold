@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "origin": "http://days-retold-01a2b834.localhost:18656",
+  "chromiumLocalhostResolutionObserved": true,
+  "fictionalOperatorLoginReloadLogoutObserved": true,
+  "secureHttpOnlyStrictHostOnlyCookieObserved": true,
+  "protectedSyntheticHostCookiesPreserved": 9,
+  "ownerCookiesInspectedOrChanged": false,
+  "liveGrant": false,
+  "realKeyRead": false,
+  "processingPosts": 0,
+  "sessionPosts": 2,
+  "externalRequests": 0,
+  "paidRequests": 0
+}

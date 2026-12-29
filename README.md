@@ -59,6 +59,8 @@ The application keeps 30 integration, 20 evaluation and 40 demonstration credits
 
 ## Verify and rehearse
 
+Generated screenshots, design galleries, raw browser reports and event drafts stay local and are ignored by Git. Application source, required artwork and sample audio, fixtures, source documents and compact verification summaries remain versioned. See [the evidence policy](docs/progress/README.md).
+
 ```sh
 ./gradlew check bootJar
 python3 tools/package-p8.test.py

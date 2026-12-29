@@ -34,6 +34,7 @@ class OperatorSessionHttpTest {
                 .andExpect(header().doesNotExist("Location"));
         assertThat(session.getId()).isNotEqualTo(oldSessionId);
         var caps=mvc.perform(get("/api/v1/capabilities").session(session)).andExpect(jsonPath("$.access.authenticated").value(true))
+                .andExpect(jsonPath("$.access.displayName").value("fictional-operator"))
                 .andExpect(jsonPath("$.mode").value("restricted")).andExpect(jsonPath("$.allowedOperations").isEmpty()).andReturn();
         String fresh=JSON.readTree(caps.getResponse().getContentAsString()).get("csrfToken").stringValue();
         assertThat(fresh).isNotEqualTo(initial);
@@ -43,7 +44,7 @@ class OperatorSessionHttpTest {
         mvc.perform(post("/session/logout").session(session).header("X-CSRF-TOKEN",fresh))
                 .andExpect(status().isOk()).andExpect(content().json("{\"authenticated\":false}"));
         assertThat(session.isInvalid()).isTrue();
-        var loggedOut=mvc.perform(get("/api/v1/capabilities")).andExpect(jsonPath("$.access.authenticated").value(false)).andReturn();
+        var loggedOut=mvc.perform(get("/api/v1/capabilities")).andExpect(jsonPath("$.access.authenticated").value(false)).andExpect(jsonPath("$.access.displayName").doesNotExist()).andReturn();
         assertThat(JSON.readTree(loggedOut.getResponse().getContentAsString()).get("csrfToken").stringValue()).isNotEqualTo(fresh);
     }
     @Test void expiredSessionCannotReuseItsTokenAndApiNeverRedirects() throws Exception {

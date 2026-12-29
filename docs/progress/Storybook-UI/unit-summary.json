@@ -1,0 +1,17 @@
+{
+  "junitSuites": 40,
+  "junit": {
+    "tests": 247,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "files": 43,
+    "tests": 369,
+    "failures": 0
+  },
+  "sarvamRequests": 0,
+  "apiKeysRead": 0,
+  "liveProviderQualityVerified": false
+}

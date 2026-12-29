@@ -37,18 +37,19 @@ test.beforeEach(async ({ page, baseURL }) => {
   expect((await response.json()).mode).toBe('mock');
 });
 
-test('the compact composer contains Record and Save, grows for long writing and saves every word locally', async ({ page }) => {
+test('the compact composer contains Record and Save, grows for 2000-character writing and saves every word locally', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const processing: string[] = [];
   page.on('request', request => { if (request.method() === 'POST') processing.push(request.url()); });
   await start(page);
   const composer = page.locator('.diary-composer');
-  await expect(composer.getByRole('button', { name: 'Record', exact: true })).toHaveAccessibleDescription(/Demo: fixed transcript.*speech is not transcribed/);
+  await expect(composer.getByRole('button', { name: 'Record', exact: true })).toHaveAccessibleDescription(/Record up to 2 minutes.*before choosing Transcribe/);
   await expect(composer.getByRole('button', { name: 'Save entry', exact: true })).toBeVisible();
   const initial = (await words(page).boundingBox())!;
   expect(initial.height).toBeLessThan(220);
-  await expect(words(page)).toHaveCSS('resize', 'vertical');
-  const long = `${ORIGINAL}\n${'A fictional lantern kept its exact name.\n'.repeat(70)}`;
+  await expect(words(page)).toHaveCSS('resize', 'none');
+  const long = Array.from(`${ORIGINAL}\n${'A fictional lantern kept its exact name.\n'.repeat(70)}`).slice(0, 2000).join('');
+  expect(Array.from(long)).toHaveLength(2000);
   await words(page).fill(long);
   await expect(words(page)).toHaveValue(long);
   expect((await words(page).boundingBox())!.height).toBeGreaterThan(initial.height);
@@ -70,10 +71,10 @@ test('native review choices preserve the edited copy and send comedy without fan
   await expect(excerpt(page)).toHaveAccessibleDescription(/Edit or shorten this copy.*saved entry will not change/);
   await expect(page.getByLabel('Outgoing story fields', { exact: true })).toBeHidden();
   await excerpt(page).fill('A fictional paper lantern.');
-  await page.getByRole('combobox', { name: 'Story language', exact: true }).selectOption('hi-IN');
-  await page.getByRole('combobox', { name: 'Story style', exact: true }).selectOption('comedy');
+  await page.getByRole('radio', { name: 'Hindi', exact: true }).check();
+  await page.getByRole('radio', { name: 'Dry comedy', exact: true }).check();
   await expect(excerpt(page)).toHaveValue('A fictional paper lantern.');
-  await expect(page.getByRole('combobox', { name: 'Story language', exact: true })).toHaveValue('hi-IN');
+  await expect(page.getByRole('radio', { name: 'Hindi', exact: true })).toBeChecked();
   await expect(page.getByRole('region', { name: 'Sharing review' })).toContainText('Your world and book memory stay here.');
   expect(sent).toEqual([]);
   await page.getByText('Sharing details', { exact: true }).click();
@@ -96,9 +97,9 @@ test('closed advanced choices stay visible in the sharing summary and survive st
   const sharing = page.getByRole('region', { name: 'Sharing review' });
   await expect(sharing).toContainText('Keep place: Blue Door.');
   await expect(sharing).toContainText('Name correction: Blue Door.');
-  await page.getByRole('combobox', { name: 'Story style', exact: true }).selectOption('comedy');
-  expect(JSON.parse(await page.getByLabel('Outgoing story fields', { exact: true }).textContent() ?? '{}')).not.toHaveProperty('context');
-  await page.getByRole('combobox', { name: 'Story style', exact: true }).selectOption('fantasy');
+  await page.getByRole('radio', { name: 'Dry comedy', exact: true }).check();
+  await expect.poll(async () => JSON.parse(await page.getByLabel('Outgoing story fields', { exact: true }).textContent() ?? '{}')).not.toHaveProperty('context');
+  await page.getByRole('radio', { name: 'Epic fantasy', exact: true }).check();
   await expect(sharing).toContainText('Keep place: Blue Door.');
   const expected = { excerpt: ORIGINAL, style: 'fantasy', language: 'en-IN', context: { setting: 'A city where hidden doors appear at dusk.', nameHint: 'Blue Door', requiredDetail: { kind: 'place', name: 'Blue Door' } } };
   expect(JSON.parse(await page.getByLabel('Outgoing story fields', { exact: true }).textContent() ?? '{}')).toEqual(expected);

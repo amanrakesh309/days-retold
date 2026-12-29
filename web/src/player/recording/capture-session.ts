@@ -1,3 +1,4 @@
+import { RECORDING_SECONDS } from './limits';
 import { prepareWav, type PreparedRecording } from './wav';
 export interface CaptureSnapshot { phase: 'idle' | 'requesting' | 'recording' | 'preparing' | 'ready' | 'error'; elapsed: number; prepared: PreparedRecording | null; error: string | null }
 export class CaptureSession {
@@ -40,7 +41,7 @@ export class CaptureSession {
       recorder.onerror = () => { if (generation === this.generation) this.fail(); };
       recorder.onstop = () => {
         if (generation !== this.generation) return;
-        if (this.snapshot.phase === 'recording') { this.clearTimer(); this.stopTracks(); this.update({ phase: 'preparing', elapsed: Math.min(30, Math.floor((performance.now() - this.startedAt) / 1000)) }); }
+        if (this.snapshot.phase === 'recording') { this.clearTimer(); this.stopTracks(); this.update({ phase: 'preparing', elapsed: Math.min(RECORDING_SECONDS, Math.floor((performance.now() - this.startedAt) / 1000)) }); }
         if (this.snapshot.phase !== 'preparing') return;
         const recording = new Blob(this.chunks, { type: recorder.mimeType }); this.chunks = [];
         recorder.ondataavailable = null; recorder.onstop = null; recorder.onerror = null; this.recorder = null;
@@ -53,14 +54,14 @@ export class CaptureSession {
       recorder.start(); this.startedAt = performance.now(); this.update({ phase: 'recording' });
       this.timer = setInterval(() => {
         if (generation !== this.generation) return;
-        const elapsed = Math.min(30, Math.floor((performance.now() - this.startedAt) / 1000)); this.update({ elapsed });
-        if (performance.now() - this.startedAt >= 30000) this.stop();
+        const elapsed = Math.min(RECORDING_SECONDS, Math.floor((performance.now() - this.startedAt) / 1000)); this.update({ elapsed });
+        if (performance.now() - this.startedAt >= RECORDING_SECONDS * 1000) this.stop();
       }, 100);
     } catch { if (generation === this.generation) this.fail(); }
   }
   stop() {
     if (this.snapshot.phase !== 'recording' || !this.recorder) return;
-    this.clearTimer(); this.update({ phase: 'preparing', elapsed: Math.min(30, Math.floor((performance.now() - this.startedAt) / 1000)) });
+    this.clearTimer(); this.update({ phase: 'preparing', elapsed: Math.min(RECORDING_SECONDS, Math.floor((performance.now() - this.startedAt) / 1000)) });
     try { this.recorder.stop(); } catch { this.fail(); }
     this.stopTracks();
   }

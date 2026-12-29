@@ -25,6 +25,8 @@ export class DraftSession {
     if (['CONFLICT', 'WORKSPACE_CHANGED', 'NOT_FOUND', 'CHAPTER_LOCKED'].includes(code)) {
       this.blocked = true;
       this.error = 'This entry changed in another tab. Your words are still here. Copy them before reopening the diary.';
+    } else if (code === 'ENTRY_TOO_LONG') {
+      this.error = 'Keep the entry within 2,000 characters before saving. Your words remain here.';
     } else {
       this.error = "This entry hasn’t been saved. Your words are still here. You can retry or copy them.";
     }
@@ -42,6 +44,12 @@ export class DraftSession {
       } catch (error) { this.failed(error); }
       finally { this.pending -= 1; this.notify(); }
     });
+  }
+  /** Wait for every staged write before leaving a page, without committing an original. */
+  async flushDraft(): Promise<boolean> {
+    let pending: Promise<void>;
+    do { pending = this.queue; await pending; } while (pending !== this.queue);
+    return !this.blocked && !this.needsProtection && !this.saving;
   }
   async previewCorrection(): Promise<CorrectionGuard> {
     if (this.saving || this.blocked) throw new StorageError('CONFLICT');

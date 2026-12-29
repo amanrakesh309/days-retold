@@ -42,7 +42,7 @@ public final class TranslationValidator {
         String text = clean(value.text(), 4000, true);
         String title = request.title() == null ? null : clean(value.title(), 240, true);
         if (request.title() == null && value.title() != null) throw failure(true);
-        if (title != null && request.targetLanguage() == Language.HI_IN && !com.twisteddiary.text.HindiText.title(title, request.preserveNames() == null ? List.of() : request.preserveNames())) throw failure(true);
+        if (title != null && !com.twisteddiary.language.LanguageSupport.title(title,request.targetLanguage(),request.preserveNames() == null ? List.of() : request.preserveNames())) throw failure(true);
         for (String name : request.preserveNames() == null ? List.<String>of() : request.preserveNames()) {
             if (occurrences(request.text(), name) != occurrences(text, name)
                     || title != null && occurrences(request.title(), name) != occurrences(title, name)) throw failure(true);
@@ -62,7 +62,8 @@ public final class TranslationValidator {
     }
     private static Language language(JsonNode value) {
         if (value == null || !value.isString()) throw invalid();
-        return switch (value.stringValue()) { case "en-IN" -> Language.EN_IN; case "hi-IN" -> Language.HI_IN; default -> throw invalid(); };
+        try {return com.twisteddiary.language.LanguageSupport.language(value.stringValue());}
+        catch(IllegalArgumentException ignored){throw invalid();}
     }
     private static StoryFailure invalid() { return failure(false); }
     private static StoryFailure failure(boolean upstream) { return new StoryFailure(upstream ? 502 : 422, upstream ? "INVALID_PROVIDER_RESPONSE" : "INVALID_TRANSLATION_REQUEST", false); }

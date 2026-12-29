@@ -1,0 +1,15 @@
+{
+  "browserPreviewUrl": "http://settings-confirm-01a2b834.localhost:18567",
+  "loopbackOnly": true,
+  "chromiumLocalhostSubdomainResolution": "observed",
+  "simulatedOtherHostSessionCookiesPreserved": true,
+  "protectedHostCount": 8,
+  "previewCookieHostOnly": true,
+  "settingsGuideSampleScopeObserved": true,
+  "confirmationsCancelled": true,
+  "ownerCookiesInspectedOrChanged": false,
+  "processingPosts": 0,
+  "externalRequests": 0,
+  "paidRequests": 0,
+  "sarvamCredits": 0
+}

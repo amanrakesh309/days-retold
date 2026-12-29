@@ -32,6 +32,7 @@ public final class StoryController {
         UUID operation=ReviewedOperation.action(request, mode.current());
         if (!request.getParameterMap().isEmpty()) throw new StoryFailure(400,"INVALID_REQUEST",false);
         var body=validator.request(ReviewedOperation.body(request,MAX_REQUEST_BYTES));
+        if (!runtime.profile().equals("sarvam") && !com.twisteddiary.language.LanguageSupport.FIXTURES.contains(body.language().code())) throw new StoryFailure(422,"INVALID_STORY_REQUEST",false);
         var result = runtime.profile().equals("sarvam") ? paid.story(operation,body) : service.generate(operation,body);
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).header("Cache-Control", "no-store")
                 .header("X-Provider", runtime.profile().equals("sarvam") ? "sarvam" : runtime.profile().equals("mock") ? "fixture" : "ollama")

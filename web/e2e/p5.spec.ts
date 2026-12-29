@@ -271,8 +271,8 @@ test('T18 clearing an accepted personal book rotates only that workspace and pre
   let posts = 0; page.on('request', request => { if (request.method() === 'POST') posts++; });
   const entry = await save(page); await generate(page, entry.entryId); await accept(page); const personal = (await rows(page)).diaries.find(diary => diary.purpose === 'personal');
   await page.goto('/sample'); await page.getByRole('heading', { name: 'A Knock in Reply', exact: true }).waitFor(); const sampleBefore = (await rows(page)).diaries.find(diary => diary.purpose === 'sample');
-  await page.goto('/book'); await page.getByText('Diary options', { exact: true }).click(); await page.getByRole('button', { name: 'Clear my diary', exact: true }).click(); await page.getByRole('dialog', { name: 'Clear this diary?', exact: true }).getByRole('button', { name: 'Clear diary', exact: true }).click();
-  await page.getByRole('link', { name: 'Start my diary', exact: true }).click(); await expect(page.getByRole('textbox', { name: 'World setting', exact: true })).toBeVisible(); const data = await rows(page); const replacement = data.diaries.find(diary => diary.purpose === 'personal');
+  await page.goto('/book'); await page.getByRole('link', { name: 'Settings', exact: true }).click(); await page.getByRole('button', { name: 'Clear my diary', exact: true }).click(); await page.getByRole('dialog', { name: 'Clear this diary?', exact: true }).getByRole('button', { name: 'Clear diary', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Start my diary', exact: true })).toBeVisible(); const data = await rows(page); const replacement = data.diaries.find(diary => diary.purpose === 'personal');
   expect(replacement.diaryId).not.toBe(personal.diaryId); expect(replacement.setting).toBeNull(); expect(replacement.setupComplete).toBe(false); expect(data.diaries.find(diary => diary.purpose === 'sample')).toEqual(sampleBefore);
   for (const records of [data.entries, data.takes, data.chapters, data.audio]) expect(records.filter(item => item.diaryId === personal.diaryId)).toEqual([]); expect(posts).toBe(1);
 });

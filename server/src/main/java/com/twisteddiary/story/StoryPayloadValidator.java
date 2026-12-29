@@ -26,15 +26,15 @@ public final class StoryPayloadValidator {
         Style style = switch (text(n.get("style"), 20, false, false)) {
             case "fantasy" -> Style.FANTASY; case "comedy" -> Style.COMEDY; default -> throw failure(false, false);
         };
-        Language language = switch (text(n.get("language"), 20, false, false)) {
-            case "en-IN" -> Language.EN_IN; case "hi-IN" -> Language.HI_IN; default -> throw failure(false, false);
-        };
+        Language language;
+        try { language=com.twisteddiary.language.LanguageSupport.language(text(n.get("language"),20,false,false)); }
+        catch(IllegalArgumentException ignored) {throw failure(false,false);}
         if (style == Style.COMEDY && n.has("context")) throw failure(false, false);
         Context context = null;
         if (style == Style.FANTASY) {
             JsonNode c = n.get("context");
             object(c, Set.of("setting", "alias", "facts", "recap", "thread", "nameHint", "requiredDetail"), false);
-            String setting = text(c.get("setting"), 240, false, false);
+            String setting = text(c.get("setting"), 500, false, false);
             List<Fact> facts = new ArrayList<>();
             if (c.has("facts")) {
                 JsonNode f = c.get("facts");

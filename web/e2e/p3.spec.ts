@@ -105,11 +105,13 @@ test.describe('virtual recording device, not a physical microphone', () => {
     expect(posts).toBe(0); expect((await savedRows(page)).audio).toEqual([]);
   });
 
-  test('the recording cap stops the virtual device under a simulated thirty-second clock', async ({ page }) => {
+  test('the recording cap permits thirty seconds and stops the virtual device at two minutes', async ({ page }) => {
     let posts = 0; page.on('request', request => { if (request.method() === 'POST') posts++; });
     await start(page); await page.clock.install();
     await page.getByRole('button', { name: 'Record', exact: true }).click(); await page.getByRole('button', { name: 'Stop recording', exact: true }).waitFor();
     await page.waitForTimeout(300); await page.clock.fastForward(30100);
+    await expect(page.getByRole('button', { name: 'Stop recording', exact: true })).toBeVisible();
+    await page.clock.fastForward(90000);
     await expect(page.getByRole('button', { name: 'Stop recording', exact: true })).toHaveCount(0);
     await expect(page.getByText(/Recording ready/)).toBeVisible(); expect(posts).toBe(0);
   });

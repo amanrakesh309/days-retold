@@ -1,0 +1,15 @@
+{
+  "pid": 86236,
+  "port": 19367,
+  "jar": "/private/tmp/days-retold-notebook-actions-01a2b834/release/app.jar",
+  "sha256": "7c2081ab1de1a62c40fa2da7e7199d2c421fed4c59cf60ad65acb5e812b4fec1",
+  "mode": "mock",
+  "health": {
+    "status": "UP"
+  },
+  "otherThreadPid": 30784,
+  "otherThreadPort": 18657,
+  "otherThreadStillRunning": true,
+  "samePreviewOriginRetained": true,
+  "paidTraffic": 0
+}

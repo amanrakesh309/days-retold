@@ -1,0 +1,300 @@
+{
+  "artifactSha256": "64691c166b6d5d407b595be994754dcdaa561ea912e673ddc2946387ae829443",
+  "implementationBuildAndVerification": "Isolated source, HOME and offline caches; guarded targeted transfer only",
+  "existingFilesUpdated": [
+    "web/e2e/composer-review.spec.ts",
+    "web/e2e/p7-local-translation.spec.ts",
+    "web/e2e/settings.spec.ts",
+    "web/e2e/reader-polish.spec.ts",
+    "web/src/app/Settings.tsx",
+    "web/src/app/Settings.test.tsx",
+    "web/src/app/settings.css",
+    "web/src/app/WorkspaceControls.tsx",
+    "web/src/components/ConfirmDialog.tsx",
+    "web/src/diary/StoryFlow.tsx",
+    "web/src/diary/CorrectionImpact.tsx",
+    "web/src/diary/EntryEditor.tsx",
+    "web/src/player/reading/ReaderExperience.tsx",
+    "web/src/player/reading/ReaderExperience.test.tsx",
+    "web/src/player/recording/RecordingPanel.tsx",
+    "web/src/player/recording/RecordingPanel.test.tsx"
+  ],
+  "newFilesAdded": [
+    "web/src/app/guide-link.tsx",
+    "web/src/app/HowToUse.tsx",
+    "web/src/components/confirmation.css",
+    "web/src/components/ConfirmDialog.test.tsx",
+    "web/e2e/settings-confirm-polish.spec.ts",
+    "tools/capture-settings-confirm.mjs",
+    "tools/verify-settings-confirm-zoom.mjs",
+    "tools/check-settings-confirm-host.mjs",
+    "docs/progress/Settings-confirm.md",
+    "docs/progress/Settings-confirm/preview-host-proof.json",
+    "docs/progress/Settings-confirm/packaged-verification.json",
+    "docs/progress/Settings-confirm/index.html",
+    "docs/progress/Settings-confirm/browser-tests.json",
+    "docs/progress/Settings-confirm/build-verification.json",
+    "docs/progress/Settings-confirm/admission-verification.json",
+    "docs/progress/Settings-confirm/before/captures.json",
+    "docs/progress/Settings-confirm/before/1440-edit-confirmation.png",
+    "docs/progress/Settings-confirm/before/1440-settings.png",
+    "docs/progress/Settings-confirm/before/1440-clear-confirmation.png",
+    "docs/progress/Settings-confirm/before/390-delete-confirmation.png",
+    "docs/progress/Settings-confirm/before/1440-delete-confirmation.png",
+    "docs/progress/Settings-confirm/before/390-clear-confirmation.png",
+    "docs/progress/Settings-confirm/before/390-settings.png",
+    "docs/progress/Settings-confirm/before/390-edit-confirmation.png",
+    "docs/progress/Settings-confirm/zoom/200-delete.png",
+    "docs/progress/Settings-confirm/zoom/verification.json",
+    "docs/progress/Settings-confirm/zoom/200-guide.png",
+    "docs/progress/Settings-confirm/zoom/200-edit.png",
+    "docs/progress/Settings-confirm/after/1024-settings.png",
+    "docs/progress/Settings-confirm/after/320-delete-confirmation.png",
+    "docs/progress/Settings-confirm/after/captures.json",
+    "docs/progress/Settings-confirm/after/1920-delete-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-reader-copy.png",
+    "docs/progress/Settings-confirm/after/1024-edit-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-service-details.png",
+    "docs/progress/Settings-confirm/after/390-reader-copy.png",
+    "docs/progress/Settings-confirm/after/1440-edit-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-story-review-copy.png",
+    "docs/progress/Settings-confirm/after/1440-settings.png",
+    "docs/progress/Settings-confirm/after/390-service-unavailable-settings.png",
+    "docs/progress/Settings-confirm/after/320-settings.png",
+    "docs/progress/Settings-confirm/after/430-delete-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-clear-confirmation.png",
+    "docs/progress/Settings-confirm/after/390-sample-settings.png",
+    "docs/progress/Settings-confirm/after/1440-reset-confirmation.png",
+    "docs/progress/Settings-confirm/after/390-delete-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-how-to-use.png",
+    "docs/progress/Settings-confirm/after/390-how-to-use.png",
+    "docs/progress/Settings-confirm/after/768-settings.png",
+    "docs/progress/Settings-confirm/after/768-edit-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-delete-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-sample-settings.png",
+    "docs/progress/Settings-confirm/after/1920-edit-confirmation.png",
+    "docs/progress/Settings-confirm/after/320-edit-confirmation.png",
+    "docs/progress/Settings-confirm/after/1440-writing-copy.png",
+    "docs/progress/Settings-confirm/after/1440-service-unavailable-guide.png",
+    "docs/progress/Settings-confirm/after/430-settings.png",
+    "docs/progress/Settings-confirm/after/430-edit-confirmation.png",
+    "docs/progress/Settings-confirm/after/390-clear-confirmation.png",
+    "docs/progress/Settings-confirm/after/390-reset-confirmation.png",
+    "docs/progress/Settings-confirm/after/390-writing-copy.png",
+    "docs/progress/Settings-confirm/after/390-service-details.png",
+    "docs/progress/Settings-confirm/after/390-delete-what-stays.png",
+    "docs/progress/Settings-confirm/after/390-settings.png",
+    "docs/progress/Settings-confirm/after/390-story-review-copy.png",
+    "docs/progress/Settings-confirm/after/390-edit-confirmation.png",
+    "docs/progress/Settings-confirm/after/1024-delete-confirmation.png",
+    "docs/progress/Settings-confirm/after/768-delete-confirmation.png",
+    "docs/progress/Settings-confirm/after/1920-settings.png"
+  ],
+  "unrelatedPublicFilesPreserved": 1666,
+  "unrelatedPublicFilesUnchangedDuringTransfer": true,
+  "concurrentBaselineChangesRetained": [],
+  "retainedPrivateGuards": [
+    {
+      "path": "runtime/p7-anchor/state",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/setup.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/attempted",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/closed-session.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-negation-finish-live/stop-requested",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-language-final-live/closed-session.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-title-translation-live/cancelled.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-title-translation-review/budget-review-receipt.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p8-demo/twisted-diary.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p9-release/Days-Retold-P9-review.zip",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/ui-overhaul-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/ui-overhaul-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/type-settings-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/type-settings-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/entry-limits-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/entry-limits-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-spending/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-translation-retry/before-reviewed-continuation/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/p7-hindi-key-retry/before-reviewed-continuation/spending.mv.db",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/desktop-diary-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/desktop-diary-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/book-reader-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/book-reader-preview/preview.json",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/review-shell-preview/twisted-diary-ui.jar",
+      "unchanged": true
+    },
+    {
+      "path": "runtime/review-shell-preview/preview.json",
+      "unchanged": true
+    }
+  ],
+  "retainedLedgerFilesPreserved": 3,
+  "sharedBuildSha256": "287738837ac9118ec6168e1821fcf66a95196cfe56e28e7cc450e45a8053d2bc",
+  "sharedBuildUnchanged": true,
+  "approvedIllustrationsAndDesignFilesUnchanged": true,
+  "previousPreviewArtifactsUnchanged": true,
+  "frozenArtifactsUnchanged": true,
+  "otherThreadProcessesSignalled": 0,
+  "otherThreadOwnerTabsOperated": 0,
+  "reservationsReleasedOrReopened": 0,
+  "realKeysRead": 0,
+  "paidRequests": 0,
+  "sarvamCredits": 0,
+  "preview": "runtime/settings-confirm-preview",
+  "previewHost": "settings-confirm-01a2b834.localhost",
+  "previewPort": 18567,
+  "transferredFileHashes": {
+    "web/e2e/composer-review.spec.ts": "2afe54d3666ef854dfe09806388d3bfbc6de381b94a4a9722a0a653a8e47aef3",
+    "web/e2e/p7-local-translation.spec.ts": "1f28116201434d254dca854657a3d79d1469e5d7df56a450cd97039a32d6c167",
+    "web/e2e/settings.spec.ts": "898f23c56af958df63ad6b60739d0f45f9fe425317ed29a6932f9cfee5ddbe01",
+    "web/e2e/reader-polish.spec.ts": "2297aaa80b88865a9fefc70c65d333d041fa58b188bcda9733e1a7c5c16697ec",
+    "web/src/app/Settings.tsx": "38a34e4b92f49d152b77a2b3710bc35458691c25273970acc99a620de90b0e12",
+    "web/src/app/Settings.test.tsx": "6f55255e06b49ce65b3bd0da9517085d3f194f5c96ec6672ff9162748e682188",
+    "web/src/app/settings.css": "d47ba6801377809252f1b03cff984bf4e9c504d0e85ec488939c532571eebcca",
+    "web/src/app/WorkspaceControls.tsx": "5839f2a410177d1a28c630d8bf1c0f3217d51a05f0755ae8dafa5900665b575b",
+    "web/src/components/ConfirmDialog.tsx": "3b1835d72be606e7cd1a48ee28437c433386369db05f5068739e88b89e59f28c",
+    "web/src/diary/StoryFlow.tsx": "76cc9375a7b524bb90f7084c63e95a7890e8b405a7e35c2eb53b770770c452de",
+    "web/src/diary/CorrectionImpact.tsx": "f046972d6073005ece8f8944c754ba65c881e817615a7d930681c414842270b8",
+    "web/src/diary/EntryEditor.tsx": "11993c2c1e4f29a6e9a634369ca86e7f5e9d637fd914d9c78b2aabb6fbd41586",
+    "web/src/player/reading/ReaderExperience.tsx": "38af922b54a783b61cb28a13ca11ce9259f2af703850ea59455f2b90e61584cc",
+    "web/src/player/reading/ReaderExperience.test.tsx": "6989180e6e466f08de6592b32513a3fc1db49196357a64210b97aacf85bb81e1",
+    "web/src/player/recording/RecordingPanel.tsx": "4c0e3ca82005603e74208ca5bc6b13b49919db59d495287e27fcacba6edc7beb",
+    "web/src/player/recording/RecordingPanel.test.tsx": "f89c377db9a4f847bd60346c0181eda8d1fa1935376b5f1f69aa6b1715d45dd5",
+    "web/src/app/guide-link.tsx": "0fa0930f4fc4731088507a201cba609cd2f18b21950ff933a2c96ede05b33ef9",
+    "web/src/app/HowToUse.tsx": "b5f1ba08b5ce925ee4ef7bd2a1ecdbe09ae28752dd180e4f6ebf6bc290e3d698",
+    "web/src/components/confirmation.css": "236005edfb8325e564a56624d582ea7791c4ebea10f7ada696390818f9a5e952",
+    "web/src/components/ConfirmDialog.test.tsx": "656e74ddccd5f71bc874e7f70e508bafac48f426c641d99475e1556199b11f1f",
+    "web/e2e/settings-confirm-polish.spec.ts": "706a8a1074cd7c401cfe2733725f1ad8f3e7b3330d94a37ebb4607ee7c5d2252",
+    "tools/capture-settings-confirm.mjs": "e66c7169b81a78a450d0c69835c009881a2d4f12c76677f79776746e467a374a",
+    "tools/verify-settings-confirm-zoom.mjs": "6ac139dd381ca902f27c425cd9c6377d5f90825a114849313ad543e5857ae4fc",
+    "tools/check-settings-confirm-host.mjs": "a3e0b67ce2bbcf1f191368f89490ea52cb1bcbea377c6f4c426b6596d8ac9b6c",
+    "docs/progress/Settings-confirm.md": "6274789f069e74d0cb748b0b97b87c25fe5106e71ebd7c8ba7b26728e59bef5b",
+    "docs/progress/Settings-confirm/preview-host-proof.json": "56aae6a76967e7621a06cc37b6a71d9e54118179d3e28ca92763af53abd40d8c",
+    "docs/progress/Settings-confirm/packaged-verification.json": "65901f65098f3f754042fb84317d0cca0bd96fca421a5beca0481d15116a8d09",
+    "docs/progress/Settings-confirm/index.html": "69c5d4255d1e88ac3c65980d7558874541c24fa4dc3265cc9cc5e11e71c9cecf",
+    "docs/progress/Settings-confirm/browser-tests.json": "4d1840f3494a48fbad61b7f650fef9f0bf5d7c3ca0e6901ba255ab03235a9c49",
+    "docs/progress/Settings-confirm/build-verification.json": "91ce89dc98101d932fb2fe9961e509383e759843027d9415bb1d67f917aa76b7",
+    "docs/progress/Settings-confirm/admission-verification.json": "a8149808b594370223030aa36231644bcc691f65594d1beb0f175e07fb4e7b3e",
+    "docs/progress/Settings-confirm/before/captures.json": "67f435a7a3228e73364e94bde6f790e9faae1e049a533029c2f1bd379199fb96",
+    "docs/progress/Settings-confirm/before/1440-edit-confirmation.png": "4d7028c07522ec69db01df41a8ad05b340ed1e5c21676a37b38f3e5e4c6de4a5",
+    "docs/progress/Settings-confirm/before/1440-settings.png": "12427351795385b20c67820e8430fa2056673cc7f4c6e1a75f8f977dcde51682",
+    "docs/progress/Settings-confirm/before/1440-clear-confirmation.png": "4b422292b3ca17e0d13b23925ebebef14a45c7dc606d96a48cad281cdbec04cc",
+    "docs/progress/Settings-confirm/before/390-delete-confirmation.png": "f85257af4ff592786a3a766d957b7883624db65776809eb49cbbc8261b7a9995",
+    "docs/progress/Settings-confirm/before/1440-delete-confirmation.png": "5a2288c8380c1f792327f63f980a6f20893883a0463856236a73b4e68b2bd9d8",
+    "docs/progress/Settings-confirm/before/390-clear-confirmation.png": "ec07952d7927d4796cdab2d962bdf5f8e41a9698b941cb5c1b8eb39b6c8c30d5",
+    "docs/progress/Settings-confirm/before/390-settings.png": "a301576bd84eb2c3f21937b9a444db12cbe3ddd249408d94aa53eaaa59f9fa31",
+    "docs/progress/Settings-confirm/before/390-edit-confirmation.png": "9a02148dc5ea1100ef5235f50702a42e55b915658928461fdf98e6ae6a09f95a",
+    "docs/progress/Settings-confirm/zoom/200-delete.png": "e75c5ace7a2a649253cd92982f3992e0fe16226f068828d7220c678bcb64de14",
+    "docs/progress/Settings-confirm/zoom/verification.json": "745d43020ec9219a355b46ddc38dffe99c8f199ab3b14dd1c3a2830e86ec799c",
+    "docs/progress/Settings-confirm/zoom/200-guide.png": "d2cc68daec528d475afa6b6e276ea4884ce6023f270ff874a9560e18b761a6c4",
+    "docs/progress/Settings-confirm/zoom/200-edit.png": "7ac843af2d8903b3fdf6744804370f39965236c42fb16d5e1720b6a02fc37b50",
+    "docs/progress/Settings-confirm/after/1024-settings.png": "1793126e0cc48fc9bd3fa113872ffac9890939411d3f603f168c51c8453dfac2",
+    "docs/progress/Settings-confirm/after/320-delete-confirmation.png": "a6c4946cda3fcd69a1f7d4b46546092656395ef086defd6b20cb1df64ee886a9",
+    "docs/progress/Settings-confirm/after/captures.json": "a9988a9f7cde0cdf763266104f5d9283944a57f3022a7cf8501c3eef6d677a18",
+    "docs/progress/Settings-confirm/after/1920-delete-confirmation.png": "8ef5beeb1e1ccb16f63fbbccc147692cd70de3659e0f74c44bbb99a4c1458ed6",
+    "docs/progress/Settings-confirm/after/1440-reader-copy.png": "0e6306cc6e339f92eb94b433df9d61d60e69ce52224ca18b205e3b1e878f6a47",
+    "docs/progress/Settings-confirm/after/1024-edit-confirmation.png": "54f5f198bfdb456b8182c50798220463a602fad8caeda682ca9b7479534975eb",
+    "docs/progress/Settings-confirm/after/1440-service-details.png": "cd0a031dc8a788a46a6c5f1d3901d303f5a3152751e0e3cb25acdd195b1d13a9",
+    "docs/progress/Settings-confirm/after/390-reader-copy.png": "83ef344119c19e400dd9d42f7b51530e1ebcdb770a4600d5af5cae3298ed4369",
+    "docs/progress/Settings-confirm/after/1440-edit-confirmation.png": "8330efdfdac55dbf37c13aa5041b7203ccb344de0521d8cf0ed67615aeb3f151",
+    "docs/progress/Settings-confirm/after/1440-story-review-copy.png": "18f8d798c7b153b6743d01a3e16ae91eeca327001d0e7fd3efaab3dc81b82aa7",
+    "docs/progress/Settings-confirm/after/1440-settings.png": "a8b68542b9f021b60399ddc9b2ddf2a3890f59869b3c2e2d5eec2ef85a2ae3f3",
+    "docs/progress/Settings-confirm/after/390-service-unavailable-settings.png": "bd8e879794b14cfd704f2f279a40ea953d35c6630dee441db193062eb2dbdfc0",
+    "docs/progress/Settings-confirm/after/320-settings.png": "10c9409e4746fdf8c0f8e87e739173a162fdd6306dc8e2db0480e2531186f38f",
+    "docs/progress/Settings-confirm/after/430-delete-confirmation.png": "f2685527bea8704910a0eb4cff9cbb4e3c3aec205d5df8dad5c18fb0c0b03b12",
+    "docs/progress/Settings-confirm/after/1440-clear-confirmation.png": "a87aee08b82bc037d581460219f68a064604698cd6bf77e821d1a18fb93d5144",
+    "docs/progress/Settings-confirm/after/390-sample-settings.png": "d42c9c9737198abfc89ba86bbe9566a7b3c1e06119107c01b7096c73388361ef",
+    "docs/progress/Settings-confirm/after/1440-reset-confirmation.png": "16872304cfde9a469d0dcad413290c59eba9d51f3192e7631475da21fc61fba5",
+    "docs/progress/Settings-confirm/after/390-delete-confirmation.png": "52d977c17d6152aaf6fd88ebed455b5579fd6937f90b6ce1cb372344dd83c11f",
+    "docs/progress/Settings-confirm/after/1440-how-to-use.png": "97292f295787ad497f188c743ca6389dba47a95adf4a1394d0688963b014891d",
+    "docs/progress/Settings-confirm/after/390-how-to-use.png": "853731465ae51938f7103a1153b77b656986316bc7b02cbf1509b0dfe7ece2f2",
+    "docs/progress/Settings-confirm/after/768-settings.png": "f6c67fc67c4934118c127b34da12555df114a2c5934bdec8b37e65fe75780b2d",
+    "docs/progress/Settings-confirm/after/768-edit-confirmation.png": "c073a191611ac475ea4f441e150eba86adb537632ad1afc568562c0ccf6f8e75",
+    "docs/progress/Settings-confirm/after/1440-delete-confirmation.png": "a1d0c9567b4dbae654826e475ca90ba762db579100df682c0db7893e36b2360e",
+    "docs/progress/Settings-confirm/after/1440-sample-settings.png": "fd42bcc8b11a6a42b679870b87a4af05c48b592bf4be2600e3a41b9ff4e8cd2a",
+    "docs/progress/Settings-confirm/after/1920-edit-confirmation.png": "aea0d0f3353ad0f2da102b07d08b983e64824773df17c4b51dff7729bd668da4",
+    "docs/progress/Settings-confirm/after/320-edit-confirmation.png": "56798ec1ced53de947bb27a39ad052313a98cffb405e9f6ec17562cb0cdb97f6",
+    "docs/progress/Settings-confirm/after/1440-writing-copy.png": "12a2177353d9f938ffb0cc0ab4aa39445fd5a6f5cfd2cf03dd696e0ffecbf942",
+    "docs/progress/Settings-confirm/after/1440-service-unavailable-guide.png": "77f6dad52183eddd7631b53de58ddc26fbf8c93fbafda16d1727f03dbd2bf737",
+    "docs/progress/Settings-confirm/after/430-settings.png": "50536447a391c465a8604e17c83621ed2c11579a19000739b73bdf9a287e9310",
+    "docs/progress/Settings-confirm/after/430-edit-confirmation.png": "1e75d0c80a9f766c995a259b34b483ededcfae5e31e00541aee9718ef57363dd",
+    "docs/progress/Settings-confirm/after/390-clear-confirmation.png": "1b3853edadacedd178305f34cbf172488c9da51583fe90343c928c34772db241",
+    "docs/progress/Settings-confirm/after/390-reset-confirmation.png": "2209baf2c1330b6c52fecf4428444fcd6396e7d541ae0f18c5a9e37e4201edb1",
+    "docs/progress/Settings-confirm/after/390-writing-copy.png": "4779e7b8ec3768014e10c530801846ce7fb053f1b6f7d69e94479ee5925b7792",
+    "docs/progress/Settings-confirm/after/390-service-details.png": "b4ec259d36622961ede5dd05c30f0b604080521a582f35b44d34db8dd21e19c3",
+    "docs/progress/Settings-confirm/after/390-delete-what-stays.png": "d57645a7f2f402a1a97063b5840d418629d39b604a0cf12837d1a00d29af6648",
+    "docs/progress/Settings-confirm/after/390-settings.png": "bd8e879794b14cfd704f2f279a40ea953d35c6630dee441db193062eb2dbdfc0",
+    "docs/progress/Settings-confirm/after/390-story-review-copy.png": "27bfeddc3a015db17b6c5bfe980f865a9b2c1f0744808832d208e35f18938a97",
+    "docs/progress/Settings-confirm/after/390-edit-confirmation.png": "0590711546254642574e64bb1a3e7fef2e7acc2bb674972290cc09d9f361c4be",
+    "docs/progress/Settings-confirm/after/1024-delete-confirmation.png": "6aab85d0a49d4bbb3cf6611d17fbeb20abfc2bcb17d2aaa3e707f84d55484a5f",
+    "docs/progress/Settings-confirm/after/768-delete-confirmation.png": "66481ecd99c3ac3bd1d1597023d0f2fed7bf786d49be10461a3a2010724ad302",
+    "docs/progress/Settings-confirm/after/1920-settings.png": "01e1634151ee3395d3974d737534f0d4bca630d144403e598a464bdda3dc2969"
+  }
+}

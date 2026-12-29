@@ -45,9 +45,7 @@ for (const [name, width, height] of [['small phone', 320, 844], ['mobile', 390, 
     }
     await page.goto('/');
     await page.getByRole('link', { name: 'Start my diary', exact: true }).click();
-    await expect(page.getByRole('textbox', { name: 'World setting', exact: true })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.getByRole('button', { name: 'Skip and start writing', exact: true }).click();
+    await expect(page.getByRole('textbox', { name: 'World setting', exact: true })).toHaveCount(0);
     await expect(page.getByRole('textbox', { name: 'What stayed with you today?', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });

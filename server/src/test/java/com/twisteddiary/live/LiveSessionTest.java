@@ -28,6 +28,29 @@ class LiveSessionTest {
         Path path=temporary.resolve("session.json");Files.write(path,JsonMapper.builder().build().writeValueAsBytes(fields));
         Files.setPosixFilePermissions(path,PosixFilePermissions.fromString("rw-------"));return path;
     }
+    private Map<String,Object> flashDraft() throws Exception {
+        var fields=draft();fields.put("schemaVersion",2);fields.put("services",List.of("STORY","TRANSCRIPTION","TRANSLATION","NARRATION"));
+        fields.put("narration",Map.of("model","bulbul:v4-flash","catalogueRevision","sarvam-catalogue-2026-12-28","voices",List.of(Map.of("speaker","anand_hi_documentary","language","hi-IN"))));
+        var rates=new LinkedHashMap<String,Object>((Map<String,Object>)fields.get("rates"));rates.put("narrationFlash",Map.of("numeratorSubunits",4000000,"denominatorUnits",1000,"minimumSubunits",0));fields.put("rates",rates);return fields;
+    }
+    @Test void flashRequiresAnExplicitNewSchemaCataloguePairAndRate() throws Exception {
+        var fields=flashDraft();var session=LiveSession.load(write(fields),clock);
+        assertTrue(session.services().contains(Service.NARRATION));assertEquals("bulbul:v4-flash",session.narrationModel());
+        assertEquals(1,session.narrationVoices().size());assertEquals(400000,session.prices().charge(Service.NARRATION,100));
+        fields.put("schemaVersion",1);assertEquals("NARRATION_NOT_VERIFIED",assertThrows(LiveSessionFailure.class,()->LiveSession.load(write(fields),clock)).code());
+        var missingRate=flashDraft();((Map<String,Object>)missingRate.get("rates")).remove("narrationFlash");
+        assertThrows(LiveSessionFailure.class,()->LiveSession.load(write(missingRate),clock));
+    }
+    @Test void proUnknownVoicesWrongLanguageAndUnreviewedCatalogueStayDisabled() throws Exception {
+        for(var narration:List.of(
+                Map.of("model","bulbul:v4-pro","catalogueRevision","sarvam-catalogue-2026-12-28","voices",List.of(Map.of("speaker","anand_hi_documentary","language","hi-IN"))),
+                Map.of("model","bulbul:v4-flash","catalogueRevision","unknown","voices",List.of(Map.of("speaker","anand_hi_documentary","language","hi-IN"))),
+                Map.of("model","bulbul:v4-flash","catalogueRevision","sarvam-catalogue-2026-12-28","voices",List.of(Map.of("speaker","invented_voice","language","hi-IN"))),
+                Map.of("model","bulbul:v4-flash","catalogueRevision","sarvam-catalogue-2026-12-28","voices",List.of(Map.of("speaker","anand_hi_documentary","language","en-IN"))))) {
+            var fields=flashDraft();fields.put("narration",narration);
+            assertEquals("NARRATION_NOT_VERIFIED",assertThrows(LiveSessionFailure.class,()->LiveSession.load(write(fields),clock)).code());
+        }
+    }
     @Test void approvedPrivateFileHasOnlyExplicitServicesAndAnAbsoluteCeiling() throws Exception {
         var fields=draft();var session=LiveSession.load(write(fields),clock);
         assertTrue(session.active());assertEquals(10000,session.absoluteCeiling());

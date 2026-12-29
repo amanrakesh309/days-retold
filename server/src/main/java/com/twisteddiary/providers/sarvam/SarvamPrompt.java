@@ -38,15 +38,17 @@ final class SarvamPrompt {
                 + (checked.style()==Style.COMEDY ? com.twisteddiary.story.StoryGenerationInstructions.COMEDY : "")
                 + (checked.style()==Style.FANTASY ? com.twisteddiary.story.MemoryProposalInstructions.TEXT : "")
                 + StoryResponseSchema.requirementInstructions(checked)
-                + " Use " + (checked.language() == Language.HI_IN ? "Hindi in native Devanagari" : "Indian English")
-                + ". Aim for 300–450 characters of prose; maximum800. Do not invent events for missing days. "
+                + " Use " + (checked.language().instruction())
+                + ". Aim for 450–700 characters of prose; maximum 800. Use a complete scene, not a one-line summary. Do not invent events for missing days. "
                 + "Return only the shared JSON schema, no Markdown or tags in title, scene or proposal. "
                 + com.twisteddiary.story.StoryGenerationInstructions.CUES
                 + (checked.language() == Language.HI_IN
                     ? " अनिवार्य भाषा: title और proposal.bookTitle (जब null न हो) छोटे, स्वाभाविक हिंदी शीर्षक हों और देवनागरी में लिखे जाएँ। "
-                        + "scene तथा नए स्मृति-विवरण भी हिंदी में लिखें। स्वीकृत नामों की मूल वर्तनी न बदलें। JSON की अंग्रेज़ी कुंजियों का मतलब अंग्रेज़ी शीर्षक नहीं है।"
+                        + "scene तथा नए स्मृति-विवरण भी हिंदी में लिखें। स्वीकृत नामों की मूल वर्तनी न बदलें। JSON की अंग्रेज़ी कुंजियों का मतलब अंग्रेज़ी शीर्षक नहीं है। "
+                        + "समीक्षित पाठ में भूतकाल में न हुई बात को दृश्य और प्रस्तावित recap दोनों में बीते हुए तथ्य की तरह लिखें। "
+                        + "‘नहीं भेजा’ को ‘नहीं भेजेगी’, सोच, इरादे या वादे में न बदलें। तीसरे व्यक्ति में वही बीता हुआ नकारात्मक तथ्य रखें; उसे recap से न हटाएँ।"
                     : "");
-        return MAPPER.writeValueAsBytes(Map.of("model", "sarvam-105b", "stream", false, "temperature", 0.2,
+        return MAPPER.writeValueAsBytes(Map.of("model", "sarvam-105b", "stream", false, "temperature", checked.style()==Style.COMEDY ? 0.65 : 0.45,
                 "max_tokens", 768, "reasoning_effort", "low", "n", 1,
                 "response_format", Map.of("type", "json_schema", "json_schema", Map.of("name", "days_retold_story", "strict", true, "schema", responseSchema(checked))),
                 "messages", List.of(Map.of("role", "system", "content", prompt),
@@ -68,7 +70,7 @@ final class SarvamPrompt {
         }
         return schema;
     }
-    static String language(Language language) { return language == Language.HI_IN ? "hi-IN" : "en-IN"; }
+    static String language(Language language) { return language.code(); }
     private static Map<String, Object> context(Context context) {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("setting", context.setting());

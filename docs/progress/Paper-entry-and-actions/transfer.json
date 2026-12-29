@@ -1,0 +1,9 @@
+{
+  "filesTransferred": 42,
+  "existingFilesChanged": 11,
+  "newFiles": 31,
+  "unrelatedPublicFilesUnchanged": 6403,
+  "retainedPrivateGuardsUnchanged": 67,
+  "sharedJarUnchanged": true,
+  "transferredHashesMatch": true
+}

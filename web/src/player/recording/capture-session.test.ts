@@ -44,10 +44,11 @@ describe('microphone lifetime and complete-clip preparation', () => {
     expect(session.snapshot.phase).toBe('requesting'); session.cancel(); granted(fakeStream()); await opening;
     expect(stoppedTracks).toBe(1); expect(session.snapshot.phase).toBe('idle'); expect(session.snapshot.prepared).toBeNull();
   });
-  it('enforces the thirty-second stop and releases microphone tracks', async () => {
+  it('enforces the two-minute stop and releases microphone tracks', async () => {
     vi.useFakeTimers(); const session = new CaptureSession(); await session.start();
-    await vi.advanceTimersByTimeAsync(30000); await prepared(session);
-    expect(stoppedTracks).toBe(1); expect(stoppedRecorders).toBe(1); expect(session.snapshot.elapsed).toBe(30); expect(session.snapshot.phase).toBe('ready');
+    await vi.advanceTimersByTimeAsync(30000); expect(session.snapshot.phase).toBe('recording'); expect(stoppedTracks).toBe(0);
+    await vi.advanceTimersByTimeAsync(90000); await prepared(session);
+    expect(stoppedTracks).toBe(1); expect(stoppedRecorders).toBe(1); expect(session.snapshot.elapsed).toBe(120); expect(session.snapshot.phase).toBe('ready');
     session.dispose(); expect(session.snapshot.prepared).toBeNull();
   });
   it('keeps typing available after denied permission or unsupported capture', async () => {

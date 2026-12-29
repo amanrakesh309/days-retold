@@ -1,0 +1,141 @@
+/* Paper material and ruled originals; existing type, ink and illustrations remain. */
+.writing-spread {
+  --paper-line: 32px;
+  --paper-grain: url('../assets/paper-grain.svg');
+  background-color: #faf5e9;
+  background-image: var(--paper-grain), linear-gradient(100deg, #cbbd9914, #fffdf438 25%, #d4c7a614 48%, #fffdf44d 75%);
+  background-size: 180px 180px, 100% 100%;
+  border-color: #ddd3bd;
+  border-radius: 3px 6px 5px 3px;
+  box-shadow: 0 2px 0 #eee7d9, 1px 4px 0 #d9cfba, 2px 7px 0 #eee7d8, 0 12px 28px #55462d12;
+}
+.writing-left { background-image: linear-gradient(90deg, #fffdf426, transparent 88%, #99856319); }
+.writing-spread .writing-content { min-width: 0; background-image: linear-gradient(90deg, #9f8c5f17, transparent 28px); }
+.writing-spread .saved-entry-heading { flex-wrap: wrap; align-items: center; margin: 0 0 26px; gap: 8px 16px; }
+.writing-spread .entry-editor--saved .saved-entry-heading h1 { font: 400 30px/1.2 var(--serif); letter-spacing: -.025em; }
+.saved-entry-heading h1:focus { outline: none; }
+.journal .saved-entry-controls .entry-done { min-width: 92px; width: fit-content; margin: 0; }
+.writing-spread .saved-original-panel { padding: 0; }
+.writing-spread .saved-original-panel > .note-label { margin: 0 0 12px; font-size: 9px; }
+.writing-spread .saved-original-panel .ruled-entry,
+.writing-spread .diary-composer .diary-writing {
+  min-height: 256px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, transparent calc(var(--paper-line) - 1px), #b1aa934d calc(var(--paper-line) - 1px));
+  background-size: 100% var(--paper-line);
+  background-position: 0 -6px;
+  background-attachment: local;
+  font: 400 16px/var(--paper-line) var(--sans);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.writing-spread .diary-writing::placeholder { font: 400 14px/var(--paper-line) var(--sans); }
+.writing-spread .diary-composer .diary-writing:focus-visible { outline: 1px solid #9f966e; outline-offset: 6px; }
+.writing-spread .entry-retellings .saved-entry-actions { margin-top: 18px; gap: 8px 26px; }
+
+/* Secondary actions use underlined words throughout the product. */
+.journal .button.button--secondary,
+.journal .quiet-button,
+.journal .text-link {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font: 400 12px/1.6 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.journal .quiet-button.danger-link { color: #8c493b; }
+.journal .button.button--secondary { width: fit-content; padding: 8px 4px; }
+.journal .button.button--secondary::after { display: none; }
+.journal .retelling-links > .text-link { text-decoration: none; }
+.journal .retelling-links .retelling-style { text-decoration: underline; text-underline-offset: 5px; }
+/* A translucent olive finish keeps primary actions distinct from text links. */
+.journal .button:not(.button--secondary):not(.button--danger) {
+  background-color: #ada163d9;
+  background-image: linear-gradient(165deg, #ffffff47, #ffffff08 52%, #7c704614);
+  border-color: #c1b884;
+  box-shadow: inset 0 1px 0 #fffdfba6, inset 0 -1px 0 #73653c1a, 0 3px 9px #5b4c2512;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .journal .button:not(.button--secondary):not(.button--danger):not(:disabled):hover {
+    background-color: #b9ae7ddd;
+    background-image: linear-gradient(165deg, #ffffff70, #ffffff0d 56%, #7c70460d);
+    border-color: #a99c62;
+    box-shadow: inset 0 1px 0 #fffdfbd9, inset 0 -1px 0 #73653c14, 0 4px 12px #5b4c251a;
+  }
+  .journal .button.button--secondary:not(:disabled):hover,
+  .journal .quiet-button:not(:disabled):hover,
+  .journal .text-link:hover { background: transparent; box-shadow: none; color: var(--ink); text-decoration-thickness: 2px; }
+  .journal .quiet-button.danger-link:not(:disabled):hover,
+  .journal .button--danger:not(:disabled):hover { color: #713b2c; }
+  .journal .button.button--secondary:hover { border-color: transparent; }
+}
+.journal .button:focus-visible, .journal .quiet-button:focus-visible, .journal .text-link:focus-visible { outline: 2px solid #7b774d; outline-offset: 4px; }
+.action-hint { position: fixed; z-index: 1200; width: max-content; padding: 12px 14px; border: 1px solid #e0ddce; border-radius: 18px; background: #fffdf7; color: #332f27; box-shadow: 0 6px 20px #51482c1a; font: 400 12px/1.6 var(--sans); overflow-wrap: anywhere; }
+.action-hint-label { display: block; margin-bottom: 4px; color: #716e61; font: 400 9px/1.5 var(--sans); letter-spacing: .04em; }
+.action-hint p { margin: 0; font: inherit; }
+@media (max-width: 700px) {
+  .writing-spread .saved-entry-heading { margin-bottom: 22px; }
+  .writing-spread .entry-editor--saved .saved-entry-heading h1 { font-size: 27px; }
+  .writing-spread .saved-original-panel .ruled-entry, .writing-spread .diary-composer .diary-writing { min-height: 192px; }
+}
+@media (max-width: 350px) {
+  .writing-spread .saved-entry-heading { align-items: flex-start; }
+  .saved-entry-controls { gap: 8px 12px; }
+}
+@media (forced-colors: active) {
+  .writing-spread, .writing-spread .saved-original-panel .ruled-entry, .writing-spread .diary-composer .diary-writing { background-image: none; }
+  .action-hint { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+}
+
+/* A raised binder spine and six rings, arranged as two groups of three. */
+.writing-workspace--single { grid-template-columns: minmax(0, 1fr); }
+.writing-binding { position: absolute; z-index: 2; left: calc(46% - 24px); top: 50px; bottom: 76px; width: 48px; pointer-events: none; }
+.binding-spine { position: absolute; inset: 0 19px; border: 1px solid #736a58; border-radius: 10px; background: linear-gradient(90deg, #655e4e, #b8b19c 25%, #e2ddc7 48%, #928976 70%, #625a49); box-shadow: 1px 1px 3px #40372766, -2px 0 6px #c5b69266; }
+.binding-spine::before, .binding-spine::after { content: ''; position: absolute; left: -4px; right: -4px; height: 9px; border: 1px solid #847b65; border-radius: 50%; background: linear-gradient(#d7d2bc, #8c826b); }
+.binding-spine::before { top: -3px; }
+.binding-spine::after { bottom: -3px; }
+.binding-ring { position: absolute; left: 0; width: 48px; height: 20px; transform: translateY(-50%); }
+.binding-ring:nth-child(2) { top: 10%; }
+.binding-ring:nth-child(3) { top: 18%; }
+.binding-ring:nth-child(4) { top: 26%; }
+.binding-ring:nth-child(5) { top: 74%; }
+.binding-ring:nth-child(6) { top: 82%; }
+.binding-ring:nth-child(7) { top: 90%; }
+.binding-ring::before, .binding-ring::after { content: ''; position: absolute; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #494536; box-shadow: inset 0 2px 2px #211d17b3, 0 1px 1px #fffdf1; }
+.binding-ring::before { left: 1px; }
+.binding-ring::after { right: 1px; }
+.binding-ring i { position: absolute; inset: 0; border: 4px solid #a49b81; border-top-color: #e1dcc3; border-left-color: #928971; border-bottom-color: #69604a; border-radius: 50%; box-shadow: 0 2px 2px #463b2a4d, inset 0 1px 1px #4f493d33; transform: rotate(-4deg); }
+.diary-pagination { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 12px 28px 14px; }
+.diary-pagination .quiet-button { display: inline-flex; align-items: center; gap: 8px; padding-inline: 4px; }
+.diary-pagination .quiet-button:disabled { opacity: .38; cursor: default; }
+.diary-page-number { color: var(--muted); font: 400 10px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.diary-page-note { grid-column: 1 / -1; margin: 0; padding: 0 28px 18px; color: var(--muted); font: 400 11px/1.6 var(--sans); }
+.diary-page-error { grid-column: 1 / -1; margin: 0; padding: 0 28px 18px; font-size: 12px; }
+@media (max-width: 700px) {
+  .writing-binding { left: -9px; top: 156px; bottom: 74px; width: 25px; }
+  .binding-spine { left: 10px; right: 9px; }
+  .binding-spine::before, .binding-spine::after { left: -2px; right: -2px; height: 6px; }
+  .binding-ring { width: 25px; height: 13px; }
+  .binding-ring i { border-width: 2.5px; }
+  .binding-ring::before, .binding-ring::after { top: 4px; width: 6px; height: 6px; }
+  .diary-pagination { padding: 6px 22px 12px 28px; }
+}
+@media (forced-colors: active) {
+  .writing-binding { display: none; }
+  .journal .button:not(.button--secondary):not(.button--danger) { background: ButtonFace; color: ButtonText; border-color: ButtonText; box-shadow: none; backdrop-filter: none; }
+}

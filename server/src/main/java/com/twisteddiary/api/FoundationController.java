@@ -41,15 +41,17 @@ public final class FoundationController {
         String provider = storyActive?"sarvam":switch (runtime.profile()) { case "mock" -> "fixture"; case "local" -> "ollama"; default -> "disabled"; };
         String model = switch (runtime.profile()) { case "mock" -> "fixture-v1"; case "local" -> "qwen3:8b"; default -> "sarvam-105b"; };
         var voices=narrationActive?paid.voices().stream().sorted(java.util.Comparator.comparing(v->v.speaker()+v.language().name()))
-                .map(v->new Capabilities.Voice(v.speaker(),v.speaker(),v.language()==com.twisteddiary.story.StoryContracts.Language.EN_IN?"en-IN":"hi-IN")).toList():List.<Capabilities.Voice>of();
+                .map(v->new Capabilities.Voice(v.speaker(),com.twisteddiary.providers.sarvam.VerifiedFlashVoices.label(v.speaker()),v.language().code())).toList():List.<Capabilities.Voice>of();
         String defaultVoice=voices.isEmpty()?null:voices.getFirst().id();
         var operations=new java.util.ArrayList<String>();
         if(active) {if(storyActive)operations.add("stories");if(paid.supports(Service.TRANSCRIPTION))operations.add("transcriptions");if(paid.supports(Service.TRANSLATION))operations.add("translations");if(narrationActive)operations.add("narrations");}
-        return new Capabilities(1, runtime.profile(), processingMode.current(), runtime.profile().equals("sarvam") ? List.copyOf(operations) : List.of("stories", "transcriptions", "translations"), List.of("en-IN", "hi-IN"),
+        var supported=runtime.profile().equals("sarvam")?com.twisteddiary.language.LanguageSupport.STORIES:com.twisteddiary.language.LanguageSupport.FIXTURES;
+        var speech=runtime.profile().equals("sarvam")?com.twisteddiary.language.LanguageSupport.SPEECH:com.twisteddiary.language.LanguageSupport.FIXTURES;
+        return new Capabilities(1, runtime.profile(), processingMode.current(), runtime.profile().equals("sarvam") ? List.copyOf(operations) : List.of("stories", "transcriptions", "translations"), supported,
                 csrf.getToken(), new Capabilities.Story(provider, model, storyActive || !runtime.profile().equals("sarvam")),
                 new Capabilities.Narration(bulbul.capabilitiesVersion(), narrationActive?paid.narrationModel():bulbul.model(), narrationActive, true,
                         narrationActive && paid.directionEnabled(), bulbul.rulesVersion(), narrationActive?(paid.codec().equals("audio/wav")?"wav":"mp3"):null, bulbul.maxPartCharacters(), bulbul.maxParts(),
                         voices, new Capabilities.Defaults(defaultVoice, defaultVoice), narrationActive?"sarvam":"disabled", false),
-                new Capabilities.Access(operator.available(), OperatorAccess.authenticated(authentication)));
+                new Capabilities.Access(operator.available(), OperatorAccess.authenticated(authentication), OperatorAccess.authenticated(authentication) ? authentication.getName() : null),new Capabilities.LanguageSupport(supported,speech,supported,runtime.profile().equals("sarvam")?supported:List.of()));
     }
 }

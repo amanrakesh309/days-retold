@@ -1,3 +1,4 @@
+import { isLanguage } from '../../../contracts/languages';
 import type { NarrationRequest, RuntimeMode } from '../../../contracts/api';
 import type { PreparedClip } from '../player/reading/controller';
 import { ApiRequestError, csrfHeaders, sessionReviewError } from './client';
@@ -8,7 +9,7 @@ function unavailable() { return new ApiRequestError(503, { code: 'NARRATION_UNAV
 export async function requestNarration(request: NarrationRequest, mode: RuntimeMode, operationId: string, expected: NarrationExpectation, signal?: AbortSignal): Promise<PreparedClip> {
   if (!(mode === 'sarvam' ? expected.provider === 'sarvam' : ['mock', 'local'].includes(mode) && expected.provider === 'fixture')) throw unavailable();
   const script = (request.emotion ? `<${request.emotion}>` : '') + request.text + (request.soundAfter ? ` [${request.soundAfter}]` : '');
-  if (request.rulesVersion !== 1 || !Number.isInteger(request.partIndex) || !Number.isInteger(request.partCount) || request.partIndex < 0 || request.partIndex >= request.partCount || request.partCount > 8 || !request.text.trim() || /[<>]|\[[A-Za-z_]+\]/u.test(request.text) || script.length > 500 || [...script].length > 500 || !['en-IN', 'hi-IN'].includes(request.language) || !['plain', 'directed'].includes(request.delivery) || (request.emotion !== null && !['happy', 'sad', 'angry', 'fear', 'confused', 'lust', 'whisper', 'shout'].includes(request.emotion)) || (request.soundAfter !== null && !['LAUGH', 'CRY', 'SIGH', 'COUGH'].includes(request.soundAfter)) || (request.delivery === 'plain' && (request.emotion !== null || request.soundAfter !== null))) throw unavailable();
+  if (request.rulesVersion !== 1 || !Number.isInteger(request.partIndex) || !Number.isInteger(request.partCount) || request.partIndex < 0 || request.partIndex >= request.partCount || request.partCount > 8 || !request.text.trim() || /[<>]|\[[A-Za-z_]+\]/u.test(request.text) || script.length > 500 || [...script].length > 500 || !isLanguage(request.language) || !['plain', 'directed'].includes(request.delivery) || (request.emotion !== null && !['happy', 'sad', 'angry', 'fear', 'confused', 'lust', 'whisper', 'shout'].includes(request.emotion)) || (request.soundAfter !== null && !['LAUGH', 'CRY', 'SIGH', 'COUGH'].includes(request.soundAfter)) || (request.delivery === 'plain' && (request.emotion !== null || request.soundAfter !== null))) throw unavailable();
   const controller = new AbortController(); let timedOut = false;
   const abort = () => controller.abort(); if (signal?.aborted) controller.abort(); else signal?.addEventListener('abort', abort, { once: true });
   const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 115_000);

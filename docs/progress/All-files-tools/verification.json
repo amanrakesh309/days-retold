@@ -1,0 +1,95 @@
+{
+  "artifactSha256": "e26460a5aef705bb334e696e26bfeee49171129751cff97d0c44a8bcb3f1869f",
+  "mode": "mock and loopback stubs",
+  "junit": {
+    "suites": 40,
+    "passed": 247,
+    "failed": 0
+  },
+  "vitest": {
+    "suites": 52,
+    "passed": 397,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-12-29T09:01:52.482Z",
+    "duration": 35667.119999999995,
+    "expected": 121,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedScenariosPassed": 13,
+  "admissionScenariosPassed": 6,
+  "paidProviderRequests": 0,
+  "creditsUsed": 0,
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440,
+    1920
+  ],
+  "screenshots": [
+    "compact-files-1440.png",
+    "compact-files-1920.png",
+    "compact-files-320.png",
+    "compact-files-390.png",
+    "compact-files-430.png",
+    "compact-files-768.png",
+    "file-filters-1440.png",
+    "file-filters-1920.png",
+    "file-filters-320.png",
+    "file-filters-390.png",
+    "file-filters-430.png",
+    "file-filters-768.png",
+    "file-search-1440.png",
+    "file-search-1920.png",
+    "file-search-320.png",
+    "file-search-390.png",
+    "file-search-430.png",
+    "file-search-768.png",
+    "file-sort-1440.png",
+    "file-sort-1920.png",
+    "file-sort-320.png",
+    "file-sort-390.png",
+    "file-sort-430.png",
+    "file-sort-768.png",
+    "hindi-file-filters-zoom.png",
+    "hindi-file-search-390.png"
+  ],
+  "versions": {
+    "React": "19.3.1",
+    "TypeScript": "7.1.2",
+    "Vite": "8.4.6",
+    "Vitest": "5.1.2",
+    "Dexie": "4.4.7",
+    "React Router": "7.18.8",
+    "Playwright": "1.66.1",
+    "Java": "21.0.13.0.3",
+    "Spring Boot": "4.2.1",
+    "Gradle": "9.8.2",
+    "Node": "26.12.1"
+  },
+  "notes": [
+    "All current application code is in the verified immutable JAR. Only browser-test navigation waits changed after the build; final TypeScript passed.",
+    "Search, filtering and sorting use existing browser-only data and history state; fictional browser checks allow same-origin GET/HEAD requests only.",
+    "A draft page-turn guard now resolves the current session at click time and fails closed while staged writes fail. An existing reset test waits for its page control to finish loading.",
+    "Screenshots use one compositor frame at unchanged CSS width; compact long pages expand capture height after 900px viewport checks."
+  ],
+  "untested": [
+    "Physical phones and Safari",
+    "Real microphone and acoustic transcription",
+    "Live provider quality and Flash narration",
+    "Public deployment and hosted HTTPS"
+  ],
+  "finalIsolationCheck": {
+    "unrelatedPublicFilesUnchanged": 6487,
+    "retainedPrivateFilesUnchanged": 67,
+    "sharedJarUnchanged": true,
+    "sourceTransferMatches": true,
+    "liveReservationsTouched": false
+  },
+  "reviewUrl": "http://archive-review-01a2b834.localhost:19367/files"
+}

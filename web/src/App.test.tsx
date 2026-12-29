@@ -35,11 +35,14 @@ async function failSave() {
 }
 
 describe('the local diary journey', () => {
-  it('starts a personal diary by asking for an optional world before writing', async () => {
+  it('starts writing directly from the public landing and keeps the optional world in Settings', async () => {
     openApp();
     await userEvent.click(await screen.findByRole('link', { name: 'Start my diary' }));
+    expect(await screen.findByRole('textbox', { name: 'What stayed with you today?' })).toBeVisible();
+    expect(screen.queryByRole('textbox', { name: 'World setting' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('link', { name: 'Settings' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Change world' }));
     expect(await screen.findByRole('textbox', { name: 'World setting' })).toBeVisible();
-    expect(screen.queryByRole('textbox', { name: 'What stayed with you today?' })).not.toBeInTheDocument();
   });
   it('opens a separate labelled fictional sample without provider requests', async () => {
     const request = vi.spyOn(globalThis, 'fetch');
@@ -62,7 +65,7 @@ describe('the local diary journey', () => {
     expect(await screen.findByRole('article', { name: 'Saved original' })).toHaveTextContent('I finally let someone hear the story I wrote.');
   });
 
-  it('provides the three destinations with the active page identified', async () => {
+  it('provides the five destinations with the active page identified', async () => {
     openApp('/today');
     const nav = await screen.findByRole('navigation', { name: 'Your diary' });
     expect(nav).toBeVisible();
@@ -180,7 +183,6 @@ describe('the local diary journey', () => {
     await screen.findByText('Draft saved');
     await userEvent.click(screen.getByRole('button', { name: 'Save entry' }));
     await screen.findByText('Entry saved');
-    await userEvent.click(screen.getByRole('link', { name: 'Done' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Edit' }));
     const editor = await screen.findByRole('textbox', { name: 'What stayed with you today?' });
     expect(editor).toHaveValue('A fictional original, saved on Today.');
@@ -191,8 +193,6 @@ describe('the local diary journey', () => {
     expect(await screen.findByRole('textbox', { name: 'What stayed with you today?' })).toHaveValue('The unfinished fictional edit.');
     expect((await database.entries.toArray())[0].originalText).toBe('A fictional original, saved on Today.');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
-    expect(await screen.findByText('Entry saved')).toBeVisible();
-    await userEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(await screen.findByRole('article', { name: 'Saved original' })).toHaveTextContent('The unfinished fictional edit.');
   });
 });

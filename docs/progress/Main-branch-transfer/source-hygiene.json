@@ -1,0 +1,7 @@
+{
+  "scope": "current tracked and nonignored untracked public files; no ignored credential files read; pattern matches only, not a complete security audit",
+  "files": 2285,
+  "textFiles": 1042,
+  "binaryFiles": 1243,
+  "findings": []
+}

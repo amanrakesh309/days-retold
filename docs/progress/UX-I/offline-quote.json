@@ -1,0 +1,19 @@
+{
+  "storyInputBound" : 9834,
+  "billedOutputCap" : 768,
+  "storyReservationSubunits" : 235080,
+  "translationTitleCharacters" : 20,
+  "translationSceneCharacters" : 362,
+  "maskedTranslationBillingUnits" : 387,
+  "translationReservationSubunits" : 1548000,
+  "combinedReservationSubunits" : 1783080,
+  "retainedRemainderSubunits" : 1629700,
+  "shortfallAgainstUnchangedRemainderSubunits" : 153380,
+  "proposedFreshCapSubunits" : 2000000,
+  "proposedCapHeadroomSubunits" : 216920,
+  "budgetTopUpApproved" : true,
+  "ownerAuthorisedMaximumFreshCapSubunits" : 5000000,
+  "providerClientsCreated" : 0,
+  "providerRequestsMade" : 0,
+  "ledgerOpened" : false
+}

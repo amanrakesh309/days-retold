@@ -1,0 +1,121 @@
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "UP"
+    }
+  },
+  "capabilities": {
+    "status": 200,
+    "body": {
+      "schemaVersion": 1,
+      "serverProfile": "sarvam",
+      "mode": "restricted",
+      "allowedOperations": [],
+      "languages": [
+        "en-IN",
+        "hi-IN"
+      ],
+      "story": {
+        "provider": "disabled",
+        "model": "sarvam-105b",
+        "available": false
+      },
+      "narration": {
+        "capabilitiesVersion": 1,
+        "model": "bulbul:v4-pro",
+        "paidAvailable": false,
+        "cachedReplayAvailable": true,
+        "directionEnabled": false,
+        "rulesVersion": 1,
+        "codec": null,
+        "maxPartCharacters": 500,
+        "maxParts": 8,
+        "voices": [],
+        "defaults": {
+          "fantasy": null,
+          "comedy": null
+        },
+        "provider": "disabled",
+        "fixtureAvailable": false
+      },
+      "access": {
+        "operatorLoginAvailable": false,
+        "authenticated": false
+      }
+    }
+  },
+  "forwardedHttpsSimulation": {
+    "Secure": true,
+    "HttpOnly": true,
+    "SameSite=Strict": true
+  },
+  "/": {
+    "status": 200,
+    "html": true,
+    "contentType": "text/html;charset=UTF-8"
+  },
+  "/today": {
+    "status": 200,
+    "html": true,
+    "contentType": "text/html;charset=UTF-8"
+  },
+  "/diary": {
+    "status": 200,
+    "html": true,
+    "contentType": "text/html;charset=UTF-8"
+  },
+  "/book": {
+    "status": 200,
+    "html": true,
+    "contentType": "text/html;charset=UTF-8"
+  },
+  "/sample": {
+    "status": 200,
+    "html": true,
+    "contentType": "text/html;charset=UTF-8"
+  },
+  "/operator": {
+    "status": 200,
+    "html": true,
+    "contentType": "text/html;charset=UTF-8"
+  },
+  "/api/v1/not-a-real-api": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "code": "NOT_FOUND",
+      "message": "This resource was not found.",
+      "retryable": false,
+      "operationId": "f1ee5522-9fa6-4ca3-8803-ac5801668d85"
+    }
+  },
+  "/not-a-real-page": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "code": "NOT_FOUND",
+      "message": "This resource was not found.",
+      "retryable": false,
+      "operationId": "e713ce14-cafa-46ab-9fa9-af10c93fa631"
+    }
+  },
+  "disabledProcessing": {
+    "status": 401,
+    "body": {
+      "code": "UNAUTHENTICATED",
+      "message": "The operator session is unavailable. Refresh and review this action.",
+      "retryable": false,
+      "operationId": "77603f8b-21fe-4c78-b240-e8ded76c36cf"
+    }
+  },
+  "jarSha256": "1390aaba1abe59e666a698058f5797c010c5058130d227db36077bf9dc0221a7",
+  "deploymentFiles": [
+    ".dockerignore",
+    ".vercelignore",
+    "Dockerfile",
+    "twisted-diary.jar",
+    "vercel.json"
+  ],
+  "ledgerFilesCreated": []
+}

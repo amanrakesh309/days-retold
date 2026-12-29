@@ -1,0 +1,100 @@
+{
+  "artifactSha256": "5e679a23c7660032b874b0640d8c1ed30568fafbda465a15377978af7361d7c8",
+  "mode": "mock and loopback fixtures",
+  "junit": {
+    "suites": 40,
+    "passed": 247,
+    "failed": 0
+  },
+  "vitest": {
+    "suites": 54,
+    "passed": 405,
+    "failed": 0
+  },
+  "browser": {
+    "startTime": "2026-12-29T09:29:24.888Z",
+    "duration": 40377.719,
+    "expected": 125,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedScenariosPassed": 13,
+  "admissionScenariosPassed": 6,
+  "paidProviderRequests": 0,
+  "creditsUsed": 0,
+  "screenshots": [
+    "hindi-gallery-320.png",
+    "hindi-preview-zoom.png",
+    "illustrated-gallery-1440.png",
+    "illustrated-gallery-1920.png",
+    "illustrated-gallery-320.png",
+    "illustrated-gallery-390.png",
+    "illustrated-gallery-430.png",
+    "illustrated-gallery-768.png",
+    "illustrated-list-1440.png",
+    "illustrated-list-1920.png",
+    "illustrated-list-320.png",
+    "illustrated-list-390.png",
+    "illustrated-list-430.png",
+    "illustrated-list-768.png",
+    "preview-over-search-1440.png",
+    "quick-file-preview-1440.png",
+    "quick-file-preview-1920.png",
+    "quick-file-preview-320.png",
+    "quick-file-preview-390.png",
+    "quick-file-preview-430.png",
+    "quick-file-preview-768.png"
+  ],
+  "widths": [
+    320,
+    390,
+    430,
+    768,
+    1440,
+    1920
+  ],
+  "versions": {
+    "React": "19.3.1",
+    "TypeScript": "7.1.2",
+    "Vite": "8.4.6",
+    "Vitest": "5.1.2",
+    "Dexie": "4.4.7",
+    "React Router": "7.18.8",
+    "Playwright": "1.66.1",
+    "Java": "21.0.13.0.3",
+    "Spring Boot": "4.2.1",
+    "Gradle": "9.8.2",
+    "Node": "26.12.1"
+  },
+  "notes": [
+    "Existing approved monochrome ink assets; no new image generation or content processing.",
+    "Gallery/list selection stays in workspace-scoped browser history state, including back/reload.",
+    "Excerpts are presentation-only; full original text remains searchable and unchanged.",
+    "Quick previews read current library snapshots, including approved chapter links for books.",
+    "Full browser suite and immutable application artifact match; no runtime source changes after the verified build.",
+    "The gallery/list screenshot helper waits for image decoding and two paint frames after resizing; focused evidence rerun passed on the same immutable JAR."
+  ],
+  "untested": [
+    "Physical phones and Safari",
+    "Real microphone and acoustic transcription",
+    "Live provider language/narration quality",
+    "Hosted HTTPS and public deployment"
+  ],
+  "captureRerun": {
+    "startTime": "2026-12-29T09:31:49.209Z",
+    "duration": 2105.081,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalIsolationCheck": {
+    "unrelatedPublicFilesUnchanged": 6530,
+    "retainedPrivateFilesUnchanged": 67,
+    "sharedJarUnchanged": true,
+    "sourceTransferMatches": true,
+    "liveReservationsTouched": false
+  },
+  "reviewUrl": "http://cards-review-01a2b834.localhost:19367/files?workspace=sample"
+}

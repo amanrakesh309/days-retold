@@ -1,0 +1,47 @@
+{
+  "artifactSha256": "add3c21f527f9e3af37848972539d36d7c7c58f3726f013579e263b95a099f64",
+  "junit": {
+    "tests": 239,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontendTypecheck": "pass",
+  "vitest": {
+    "tests": 355,
+    "files": 40,
+    "failures": 0
+  },
+  "productionFrontend": "pass",
+  "combinedBuild": "pass",
+  "servedHtmlMatchesPinnedJar": true,
+  "mode": "mock",
+  "dependenciesChanged": false,
+  "paidRequests": 0,
+  "sarvamCredits": 0,
+  "versions": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "reactRouter": "7.18.8",
+    "playwright": "1.66.1"
+  },
+  "browserTests": {
+    "startTime": "2026-12-28T16:19:09.075Z",
+    "duration": 27224.262000000002,
+    "expected": 93,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalCaptures": 44,
+  "beforeCaptures": 8,
+  "physicalDevicesVerified": false,
+  "liveLanguageQualityVerified": false
+}

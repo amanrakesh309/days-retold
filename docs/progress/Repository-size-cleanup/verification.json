@@ -1,0 +1,97 @@
+{
+  "project": "Days Retold",
+  "verifiedAtUtc": "2026-12-29T15:12:00.492569+00:00",
+  "scope": "Reduce public source/upload; excluded artifacts retained locally",
+  "removedFromGit": {
+    "filesToRemoveFromGit": 1340,
+    "bytesToRemoveFromTree": 307270015,
+    "groups": {
+      "evidenceAndEventNotes": {
+        "files": 1296,
+        "bytes": 226616781
+      },
+      "designExports": {
+        "files": 41,
+        "bytes": 72884584
+      },
+      "unusedIllustrations": {
+        "files": 3,
+        "bytes": 7768650
+      }
+    },
+    "allLocalCopiesRetained": true
+  },
+  "sourceSnapshot": {
+    "sourceFiles": 958,
+    "sourceBytes": 18169239,
+    "sourceMiB": 17.33,
+    "removedFromGitBytes": 307270015,
+    "reductionPercent": 94.42,
+    "allInitialFilesStillPresent": true,
+    "onlyIntentionalDocumentationEdits": [
+      ".gitignore",
+      "README.md",
+      "docs/design/Days-Retold-References.md",
+      "docs/progress/Main-branch-transfer.md"
+    ],
+    "requiredSampleWavClips": 23,
+    "requiredRuntimeIllustrations": 3,
+    "originalConceptPreserved": true,
+    "localBackupBranch": "backup/main-before-asset-cleanup"
+  },
+  "junit": {
+    "tests": 247,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "vitest": {
+    "passed": 412,
+    "files": 55
+  },
+  "providerStubTestsPassed": 1,
+  "packagingFixtureTestsPassed": 10,
+  "browser": {
+    "startTime": "2026-12-29T15:09:19.019Z",
+    "duration": 43806.737,
+    "expected": 142,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "packagedChecksPassed": 13,
+  "admissionChecksPassed": 6,
+  "combinedBuild": "passed",
+  "typecheck": "passed",
+  "productionFrontendBuild": "passed",
+  "initialBuildFailure": "Deletion test checked URL before asynchronous navigation finished. Both final-state assertions now wait together; targeted 5 tests and full 412 tests passed.",
+  "artifactBytes": 42213021,
+  "artifactSha256": "7c2081ab1de1a62c40fa2da7e7199d2c421fed4c59cf60ad65acb5e812b4fec1",
+  "runtimeArtifactByteIdenticalToPreCleanupCandidate": true,
+  "initialFilesChecked": 2300,
+  "initialFilesMissing": [],
+  "intentionalEdits": [
+    ".gitignore",
+    "README.md",
+    "docs/design/Days-Retold-References.md",
+    "docs/progress/Main-branch-transfer.md",
+    "web/src/diary/DiaryWeek.test.tsx"
+  ],
+  "concurrentLocalOnlyEditsPreserved": [
+    "docs/Hackathon-Checklist.md",
+    "docs/Hackathon-Posts.md"
+  ],
+  "visuallyInspectedCaptures": [
+    "mobile-sample.png",
+    "desktop-welcome.png"
+  ],
+  "sarvamCredits": 0,
+  "paidProviderRequests": 0,
+  "realProviderKeyRead": false,
+  "physicalDeviceVerified": false,
+  "liveModelVerified": false,
+  "audibleLiveNarrationVerified": false,
+  "deploymentVerified": false,
+  "localBackupBranch": "backup/main-before-asset-cleanup",
+  "publishedHistoryRewriteRequired": false
+}

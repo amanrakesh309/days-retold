@@ -32,15 +32,19 @@ public final class FixtureServicesController {
         UUID operation = ReviewedOperation.action(request, mode.current());
         var parameters = request.getParameterMap();
         String[] modeValues = parameters.get("mode");
-        if (parameters.size() != 1 || modeValues == null || modeValues.length != 1) throw new StoryFailure(400, "INVALID_REQUEST", false);
+        if (!java.util.Set.of("mode","language").containsAll(parameters.keySet()) || modeValues == null || modeValues.length != 1
+                || parameters.containsKey("language") && parameters.get("language").length != 1) throw new StoryFailure(400, "INVALID_REQUEST", false);
         var mode = switch (modeValues[0]) {
             case "transcribe" -> Transcriber.Mode.TRANSCRIBE;
             case "codemix" -> Transcriber.Mode.CODEMIX;
             default -> throw new StoryFailure(400, "INVALID_REQUEST", false);
         };
+        String languageCode=parameters.containsKey("language")?parameters.get("language")[0]:"unknown";
+        if (!com.twisteddiary.language.LanguageSupport.inputSpeech(languageCode)
+                || !runtime.profile().equals("sarvam") && !languageCode.equals("unknown") && !com.twisteddiary.language.LanguageSupport.FIXTURES.contains(languageCode)) throw new StoryFailure(400,"INVALID_REQUEST",false);
         byte[] wav = ReviewedOperation.body(request, WavValidator.MAX_BYTES);
         WavValidator.validate(wav);
-        var body=new Transcriber.Request(wav,mode);
+        var body=new Transcriber.Request(wav,mode,languageCode);
         return result(operation,"saaras:v4", runtime.profile().equals("sarvam") ? paid.transcribe(operation,body) : service.transcribe(operation,body));
     }
     @PostMapping(value="/api/v1/translations", consumes=MediaType.APPLICATION_JSON_VALUE)
@@ -48,6 +52,7 @@ public final class FixtureServicesController {
         UUID operation = ReviewedOperation.action(request, mode.current());
         if (!request.getParameterMap().isEmpty()) throw new StoryFailure(400, "INVALID_REQUEST", false);
         var body = TranslationValidator.request(ReviewedOperation.body(request, 32768));
+        if (!runtime.profile().equals("sarvam") && (!com.twisteddiary.language.LanguageSupport.FIXTURES.contains(body.sourceLanguage().code()) || !com.twisteddiary.language.LanguageSupport.FIXTURES.contains(body.targetLanguage().code()))) throw new StoryFailure(422,"INVALID_TRANSLATION_REQUEST",false);
         return result(operation,"mayura:v1", runtime.profile().equals("sarvam") ? paid.translate(operation,body) : service.translate(operation,body));
     }
     private <T> ResponseEntity<T> result(UUID operation, String model, T body) {

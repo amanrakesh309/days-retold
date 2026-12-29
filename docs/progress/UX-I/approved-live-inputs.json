@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "approved": true,
+  "budgetTopUpApproved": true,
+  "fictional": true,
+  "purpose": "Fix and retest completed-past Hindi negation in scene and memory, then refresh the unchanged complete first accepted fictional chapter title and scene; retain every reservation.",
+  "retainedRemainderSubunits": 1629700,
+  "requestedTopUpSubunits": 370300,
+  "maximumNewReservedSubunits": 2000000,
+  "absoluteReservedCeilingSubunits": 15135747,
+  "originalAbsoluteReservedCeilingSubunits": 19694840,
+  "operationLimit": 2,
+  "absoluteOperationCeiling": 23,
+  "maximumProviderRequests": 3,
+  "automaticRetries": 0,
+  "repairCalls": 0,
+  "narrationCalls": 0,
+  "candidateSha256": "86163cb349dadb9e725f2d2286d7a853fc7054b3935445469280122f282b99ff",
+  "quotedReservationSubunits": 1783080,
+  "paidCalls": [
+    {
+      "service": "STORY",
+      "excerpt": "मैंने प्रस्ताव नहीं भेजा।",
+      "style": "fantasy",
+      "language": "hi-IN",
+      "context": {
+        "setting": "A city of lanterns at dusk, with doors that open onto unexpected streets."
+      },
+      "acceptIntoBook": false,
+      "review": "Native Hindi scene and proposed book titles; preserve completed-past non-sending in scene AND recap. Replace only the existing unaccepted preview after confirmation. Do not accept into the book."
+    },
+    {
+      "service": "TRANSLATION",
+      "source": "Existing first accepted fictional English chapter; whole source unchanged, not shortened.",
+      "sourceTitleCharacters": 20,
+      "sourceSceneCharacters": 362,
+      "maximumCharacters": 800,
+      "maximumTitleCharacters": 80,
+      "sourceLanguage": "en-IN",
+      "targetLanguage": "hi-IN",
+      "translateTitle": true,
+      "preserveNames": [
+        "Kaelen",
+        "Blue Door"
+      ],
+      "providerRequests": 2,
+      "review": "Refresh both title and scene once. Review natural wording and exact names. Keep the previous translation as reference, then toggle/reload without a new operation."
+    }
+  ],
+  "stop": "Stop on provider, validation, budget or required-content failure. No automatic retries, repairs, narration, acceptance, refunds, resets or old-scope restart.",
+  "budgetStatus": "Owner authorised up to 5 credits for this continuation. Enforce a tighter 2-credit scope for the two checks; preserve the full source and all existing reservations.",
+  "authorization": "you are allowed till 5 credits",
+  "ownerAuthorisedMaximumFreshCapSubunits": 5000000,
+  "executionOrder": [
+    "TRANSLATION",
+    "STORY"
+  ],
+  "executionOrderReason": "Check the independent full saved-chapter title/scene translation, then the Hindi scene and memory. Stop on any required failure."
+}

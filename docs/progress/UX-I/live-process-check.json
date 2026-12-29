@@ -1,0 +1,9 @@
+{
+  "ownedChildStopped": true,
+  "liveTestPort18157Free": true,
+  "otherExistingServer18357StillListening": true,
+  "activeGrantExists": false,
+  "closedGrantExists": true,
+  "restartAllowed": false,
+  "processEnvironmentsInspected": false
+}

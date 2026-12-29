@@ -1,0 +1,15 @@
+{
+  "pid": 63412,
+  "port": 19367,
+  "mode": "mock",
+  "artifact": "/private/tmp/days-retold-files-01a2b834/release-final/app.jar",
+  "artifactSha256": "e26460a5aef705bb334e696e26bfeee49171129751cff97d0c44a8bcb3f1869f",
+  "previousMockPid": 55507,
+  "livePidRetained": 30784,
+  "livePortRetained": 18657,
+  "health": "UP",
+  "paidRequests": 0,
+  "origin": "http://archive-review-01a2b834.localhost:19367",
+  "reviewUrl": "http://archive-review-01a2b834.localhost:19367/files",
+  "handoffObserved": "Opened a new in-app browser tab on a fresh origin, saved one fictional local original and opened All files. The compact toolbar and Search/Filter/Sort controls are visible. Existing user tabs were not read or modified."
+}

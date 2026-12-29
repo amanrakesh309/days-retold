@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-29",
+  "product": "Days Retold",
+  "task": "Saved notebook action grouping and bounded page navigation",
+  "artifactSha256": "7c2081ab1de1a62c40fa2da7e7199d2c421fed4c59cf60ad65acb5e812b4fec1",
+  "versions": {
+    "dexie": "4.4.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.8",
+    "@playwright/test": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1"
+  },
+  "frontend": {
+    "typecheck": "passed",
+    "tests": 412,
+    "suites": 55,
+    "productionBuild": "passed"
+  },
+  "junit": {
+    "tests": 247,
+    "suites": 40,
+    "failures": 0,
+    "errors": 0
+  },
+  "combinedBuild": "passed",
+  "focusedBrowser": {
+    "stats": {
+      "startTime": "2026-12-29T14:38:26.637Z",
+      "duration": 7496.417,
+      "expected": 13,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "scope": [
+      "diary-pages.spec.ts",
+      "saved-entry.spec.ts"
+    ],
+    "fullBrowserSuiteRerun": false,
+    "fictionalScreenshots": 20,
+    "externalOrProcessingRequests": 0
+  },
+  "packagedCases": 13,
+  "admissionCases": 6,
+  "sarvamCredits": 0,
+  "recordingChecks": "simulated MediaRecorder; navigation and explicit-save guard only",
+  "physicalDevicesOrLiveAudioTested": false,
+  "workspace": "/private/tmp/days-retold-notebook-actions-01a2b834/source",
+  "previewPort": 19367,
+  "otherThreadPortUnchanged": 18657,
+  "retainedPrivateFileCount": 67,
+  "protectedPublicFileCount": 6689,
+  "sharedRootJarRebuilt": false
+}

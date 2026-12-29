@@ -1,0 +1,16 @@
+{
+  "pid": 80776,
+  "port": 19367,
+  "profile": "mock",
+  "jar": "/private/tmp/days-retold-writing-flow-01a2b834/release-final/app.jar",
+  "sha256": "68abbeef790b02e3f743f98f9b07d849ca824c210957fc536f3c9a2dd991449e",
+  "livePidPreserved": 30784,
+  "origin": "http://writing-review-01a2b834.localhost:19367",
+  "oldMockPid": 71637,
+  "url": "http://writing-review-01a2b834.localhost:19367/today?entry=92ceffa4-f1e7-4984-8655-274ba03f94d2",
+  "tabId": "8",
+  "fictionalContentOnly": true,
+  "observedHealth": "UP",
+  "observedSavedReload": true,
+  "existingUserTabsUntouched": true
+}
