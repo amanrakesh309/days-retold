@@ -34,7 +34,7 @@ describe('workspace settings', () => {
     expect(screen.getByText('fixture-v1')).not.toBeVisible();
     await userEvent.click(screen.getByText('Service details', { exact: true }));
     expect(screen.getByText('fixture-v1')).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Manage processing access' })).toHaveAttribute('href', '/operator');
+    expect(screen.queryByRole('link', { name: 'Manage processing access' })).not.toBeInTheDocument();
     expect(requests).toEqual([{ url: '/api/v1/capabilities', method: 'GET' }]);
     expect((await db.entries.toArray()).find(entry => entry.diaryId === personal.diaryId)?.originalText).toBe('A fictional paper boat waited by the window.');
   });
@@ -69,7 +69,7 @@ describe('workspace settings', () => {
     await setup('/settings?workspace=sample&tab=guide#processing-details');
     await waitFor(() => expect(screen.getByText('fixture-v1')).toBeVisible());
     expect(screen.getByRole('link', { name: 'Diary settings' })).toHaveAttribute('href', '/settings?workspace=sample');
-    expect(screen.getByRole('link', { name: 'Manage processing access' })).toHaveAttribute('href', '/operator?workspace=sample');
+    expect(screen.queryByRole('link', { name: 'Manage processing access' })).not.toBeInTheDocument();
     expect(posts).toBe(0);
   });
 });

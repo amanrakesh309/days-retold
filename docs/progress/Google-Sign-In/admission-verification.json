@@ -1,0 +1,62 @@
+{
+  "artifactSha256": "692ab2f33fc417ec7130be124de74e0478639cab7078457797a9e0a8005831aa",
+  "checks": [
+    {
+      "case": "mock ignores CLI session",
+      "profile": "mock",
+      "expectedAdmission": "OFFLINE_PROFILE",
+      "pass": true,
+      "paidOperationsAvailable": false,
+      "providerPosts": 0,
+      "ledgerProvisioned": false
+    },
+    {
+      "case": "local ignores CLI session",
+      "profile": "local",
+      "expectedAdmission": "OFFLINE_PROFILE",
+      "pass": true,
+      "paidOperationsAvailable": false,
+      "providerPosts": 0,
+      "ledgerProvisioned": false
+    },
+    {
+      "case": "environment session is not CLI approval",
+      "profile": "sarvam",
+      "expectedAdmission": "LIVE_SESSION_REQUIRED",
+      "pass": true,
+      "paidOperationsAvailable": false,
+      "providerPosts": 0,
+      "ledgerProvisioned": false
+    },
+    {
+      "case": "unapproved private session",
+      "profile": "sarvam",
+      "expectedAdmission": "LIVE_APPROVAL_REQUIRED",
+      "pass": true,
+      "paidOperationsAvailable": false,
+      "providerPosts": 0,
+      "ledgerProvisioned": false
+    },
+    {
+      "case": "public session permissions rejected",
+      "profile": "sarvam",
+      "expectedAdmission": "LIVE_SESSION_NOT_PRIVATE",
+      "pass": true,
+      "paidOperationsAvailable": false,
+      "providerPosts": 0,
+      "ledgerProvisioned": false
+    },
+    {
+      "case": "operator missing before key access",
+      "profile": "sarvam",
+      "expectedAdmission": "LIVE_OPERATOR_REQUIRED",
+      "pass": true,
+      "paidOperationsAvailable": false,
+      "providerPosts": 0,
+      "ledgerProvisioned": false
+    }
+  ],
+  "scope": "Packaged startup admission only; no processing POSTs, real keys or paid clients. Profile and key-read/factory counters are also verified by JUnit with injected loopback factories.",
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0
+}

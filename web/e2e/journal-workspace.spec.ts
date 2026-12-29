@@ -95,7 +95,8 @@ test('the account menu keeps writer identity separate from paid operator capabil
   await page.getByRole('button', { name: 'Account', exact: true }).click();
   const session = await (await page.request.get('/auth/session')).json();
   await expect(page.locator('.account-display-name')).toHaveText(session.account.displayName);
-  await expect(link(page, 'Operator access')).toBeVisible();
+  await expect(link(page, 'Operator access')).toHaveCount(0);
+  await expect(link(page, 'Manage processing access')).toBeVisible();
   await expect(link(page, 'Account settings')).toBeVisible();
   await link(page, 'Account settings').click(); await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
 });

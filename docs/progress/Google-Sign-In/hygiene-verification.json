@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "scope": "Recognisable credential patterns in the selected source candidate, all main-reachable UTF-8 text blobs and first-party packaged classes/resources. Unrelated deployment work and ignored private credentials, account databases, logs and browser state were excluded. Binary media and nested third-party JARs are outside this scan; this is not a complete security certification.",
+  "historyThroughCommit": "cfbb9fcb1b76029a99bebf857693db6d21b69ebe",
+  "candidateSourceTextFiles": 978,
+  "mainHistoryBlobs": 1760,
+  "mainHistoryTextBlobs": 1360,
+  "packagedFirstPartyEntries": 164,
+  "credentialPatternCategories": [
+    "private-key",
+    "github-token",
+    "aws-access-key",
+    "openai-token",
+    "google-api-key",
+    "google-oauth-secret",
+    "slack-token",
+    "jwt"
+  ],
+  "findings": []
+}

@@ -131,4 +131,6 @@ Add warm-paper `/login` and `/register` pages using the existing Days Retold mas
 
 Personal Home/Today/Diary/All files/My Book/Settings require writer sign-in. Preserve a safe relative return route; keep the fictional sample public and labelled. The account menu identifies the writer and offers sign-out; operator processing access is a separately labelled action. Signing in never starts a waiting AI operation.
 
+Owner clarification after live Google testing: ordinary writer sign-in must not show a second operator sign-in in the account menu or guide. Show **Manage processing access** only when the server already confirms an operator session. Keep `/operator` as the owner's direct setup route and retain all server spending/access controls; writer registration or Google sign-in never grants that role.
+
 Retain earlier local diaries. Any transfer to a new account needs explicit confirmation and an empty target; never merge or overwrite another account's book. Explain that accounts identify the writer while writing remains on this browser/device, without claiming sync or an encrypted vault. Verify sign-in, validation, unavailable Google, loading/failure, account switch and sign-out at 320, 390, 430, 768 and 1440 CSS pixels and 200% zoom using fictional accounts only.

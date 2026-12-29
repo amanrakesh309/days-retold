@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-29",
+  "origin": "http://127.0.0.1:8087",
+  "observed": {
+    "realGoogleCallback": true,
+    "authenticatedProviderGoogle": true,
+    "googleSignOut": true,
+    "repeatGoogleSignIn": true,
+    "stableGoogleWriterId": true,
+    "normalUsernamePasswordRegistration": true,
+    "normalPasswordLoginWithGoogleEnabled": true,
+    "incorrectPasswordRejected": true,
+    "normalPasswordLogout": true,
+    "nativeRegistrationRemainsEnabled": true,
+    "writerOperatorRole": false,
+    "googleAudienceTesting": true,
+    "configuredTestUsers": 1,
+    "googleSignInOnFinalBuild": true,
+    "googleLogoutOnFinalBuild": true,
+    "repeatGoogleSignInOnFinalBuild": true,
+    "stableGoogleIdentityOnFinalBuild": true,
+    "normalPasswordLoginOnFinalBuild": true,
+    "regularMenuOperatorLinks": 0,
+    "regularGuideOperatorPrompts": 0,
+    "newNativeRegistrationWithGoogleConfigured": true
+  },
+  "limits": [
+    "Local mock AI-processing profile; no Sarvam API requests or credits.",
+    "Google device verification and initial consent completed by owner.",
+    "No hosted deployment, physical device, diary transfer or final video verification."
+  ],
+  "privateCredentialsInReport": false,
+  "artifactSha256": "692ab2f33fc417ec7130be124de74e0478639cab7078457797a9e0a8005831aa"
+}

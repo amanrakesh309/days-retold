@@ -10,16 +10,16 @@ Built for the **Sarvam Year-End Hackathon 2026**. **Open Initiative** is the rec
 
 ## Current status
 
-**Writer accounts are implemented; Google configuration, the final video and submission receipt still need owner follow-through.** This README describes the current app, rather than the older P8 demonstration snapshot.
+**Writer accounts and local Google sign-in are verified; the final video and submission receipt still need finishing.** This README describes the current app, rather than the older P8 demonstration snapshot.
 
-- Personal diaries require sign-in. Username/password registration and Google OAuth support use separate writer identities and local workspaces; the fictional sample remains public. Google needs an owner-supplied Web application client.
+- Personal diaries require sign-in. Username/password registration and Google OAuth support use separate writer identities and local workspaces; the fictional sample remains public. Fresh installations need a privately configured Web application client; the owner’s local installation is configured and tested.
 - The implemented journey covers writing, recoverable drafts, explicit saves, reviewed story creation, chapter acceptance, approved continuity, translation controls and matching saved audio.
 - Recorded live work used **Sarvam 105B**, **Saaras v4** and **Mayura v1**. Their quality limitations are described below; a successful request is not a blanket quality claim.
 - **Bulbul v4 Flash** controls, catalogue checks and audio caching are implemented and verified offline. Live account access and audible voice quality remain unverified. **Bulbul v4 Pro stays disabled.**
 - A final public demo-video URL and verified public application URL have not been supplied. Older checkpoint recordings are historical evidence, not a final demonstration of this build.
 - No Checkpoint 5 or final-submission acknowledgement is recorded. The final form must be completed separately; a Git push or leaderboard update does not submit the project.
 
-The writer-account candidate passed **268 backend tests, 426 frontend tests and 150 Chromium cases**, plus the production build, packaged security/profile checks and account persistence across restart. [Current verification and limits](docs/progress/Writer-Accounts.md). Google callback tests use fictional loopback responses; live Google still needs the owner's OAuth client.
+The writer-account candidate passed **268 backend tests, 426 frontend tests and 150 Chromium cases**, plus the production build, packaged security/profile checks and account persistence across restart. [Current verification and limits](docs/progress/Writer-Accounts.md). Real Google sign-in, sign-out and repeat sign-in have also passed on the owner’s configured local installation. [Google and account-menu follow-up](docs/progress/Google-Sign-In.md).
 
 ## Quick start
 
@@ -94,7 +94,7 @@ Writer accounts keep sign-in metadata in a **separate H2 accounts file**. Origin
 
 **Google setup is required before its button becomes available.** Create a Google **Web application** OAuth client with the exact callback, then supply its client ID, secret and public origin privately to the server. For the default packaged app, the callback is `http://127.0.0.1:8087/login/oauth2/code/google`. The client secret never belongs in browser code or Git. [Complete setup, HTTPS/Vite callbacks, storage, account limits and troubleshooting](docs/Writer-Accounts.md).
 
-Google accounts use verified issuer/subject IDs. They are separate from password accounts, even when the same person uses both; there is no automatic email linking or account merge. The application requests only `openid` and `profile`, and retains no Google access/refresh token after the callback. Live Google consent/sign-in has not been verified because no OAuth client has been supplied; loopback callback verification is recorded separately.
+Google accounts use verified issuer/subject IDs. They are separate from password accounts, even when the same person uses both; there is no automatic email linking or account merge. The application requests only `openid` and `profile`, and retains no Google access/refresh token after the callback. Real Google consent/callback, logout and repeat sign-in were verified locally after the owner completed Google’s device verification. Password registration/login remains enabled and was retested with Google configured. New installations still need their own private client settings; hosted Google sign-in remains untested.
 
 Earlier unowned local diaries are preserved. **Home** and **Settings** offer an explicit local transfer into an empty account after the writer confirms ownership. No old diary is silently assigned to the first account. The move rotates the diary ID to reject late writes from old tabs and preserves the other workspaces.
 
@@ -128,7 +128,7 @@ For a fictional first check, use: “I had three ideas. I chose one and called i
 | Diary | Monday–Sunday browsing, multiple entries per date, original and saved retellings, Edit, Twist/Retwist and chapter actions |
 | My Book | Accepted fantasy chapters, approved memory, chapter navigation and the selected included artwork |
 | Settings | World, English/Hindi interface choice, recording/transcription preferences, artwork and separate local-data/reset controls |
-| Operator | Access to explicitly authorised live processing; this is not a cloud diary account |
+| Owner processing controls | Direct `/operator` setup for authorised paid processing. Regular writers see no operator sign-in; **Manage processing access** appears only for an already-authorised operator. |
 
 Previous/Next browse existing pages; **New entry** creates a blank one. Changing a world or artwork does not generate a story or rewrite accepted chapters. A saved retelling can be read without another model call.
 
@@ -244,7 +244,7 @@ A complete original can leave the browser if the writer leaves all of it in the 
 - **Local privacy limits:** there is no encrypted vault, cross-device diary sync, diary backup or password recovery service. Anyone sharing the browser profile may see its saved diary; clearing site data or eviction may remove it. Personal pages require a confirmed server session; losing or expiring that session locks the pages. Unsaved buffers remain in memory for that writer until the page closes. Cold-start offline loading is outside this release.
 - **Logs/errors:** request-detail, wire/header and access logging are disabled in the application configuration. Safe errors avoid diary text, raw provider bodies and credentials. Hosting/proxy logging must follow the same boundary.
 
-Writer sign-in controls personal pages; the separate operator account gates authorised paid processing. Operator sign-out preserves the writer session; writer sign-out closes both. Neither changes ownership of a saved original or authorises an automatic processing request.
+Writer sign-in controls personal pages; the separate operator account gates authorised paid processing. Regular writer menus/guides do not ask for a second operator sign-in. The owner can open `/operator` directly; only an authenticated operator sees **Manage processing access**. Operator sign-out preserves the writer session; writer sign-out closes both. Neither changes ownership of a saved original or authorises an automatic processing request.
 
 ## Architecture and API
 
@@ -334,7 +334,7 @@ Current writer-account verification, **29 December 2026**:
 | Packaged account checks | **2 passed**; identity persisted across restart, cookie configuration observed |
 | Production frontend and combined JAR | Passed; **43.01 MiB** |
 
-[Current evidence](docs/progress/Writer-Accounts.md) records the artifact, exact scope, native and loopback-OAuth tests, layouts and untested live Google setup. Older published verification, before writer accounts:
+[The account implementation evidence](docs/progress/Writer-Accounts.md) records its initial native/loopback tests. [Current Google verification](docs/progress/Google-Sign-In.md) adds real local sign-in/logout/repeat observations and the owner-only menu cleanup; hosted Google sign-in remains untested. Older published verification, before writer accounts:
 
 | Check | Result |
 | --- | --- |

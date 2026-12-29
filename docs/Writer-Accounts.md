@@ -17,11 +17,11 @@ Usernames are case-insensitive, 3–32 ASCII characters, starting with a letter;
 
 ## Google setup
 
-The installation owner must create a confidential **Web application** OAuth client. No client has been supplied for this installation, and no live Google sign-in is claimed. Google's [OpenID Connect setup](https://developers.google.com/identity/openid-connect/openid-connect#settingup) and [web-server credential instructions](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred) describe the console workflow and redirect requirements.
+The owner's local installation now has a confidential **Web application** OAuth client in Testing mode. Real Google sign-in, logout and repeat sign-in passed after the owner completed Google's device verification; normal username/password login remains enabled and tested. See the [local verification record](progress/Google-Sign-In.md). Other installations still need their own private client configuration. Google's [OpenID Connect setup](https://developers.google.com/identity/openid-connect/openid-connect#settingup) and [web-server credential instructions](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred) describe the console workflow and redirect requirements.
 
 1. Select or create a Google Cloud project. Configure the Google Auth Platform branding/consent screen for **Days Retold**, including the owner/support information requested by Google. Choose an audience appropriate to your users and add the intended testers if using a restricted testing setup.
 2. In **Clients**, create a **Web application** client. Add the exact authorised redirect URI below. Scheme, hostname and port must match the URL used to open the app.
-3. Save the client ID and client secret privately outside the repository. The server uses only `openid` and `profile`; it does not request Gmail, Drive, email access or offline refresh tokens. No browser SDK or JavaScript client secret is needed for this server flow.
+3. Copy/download the client ID and secret into private storage before closing the creation dialog; Google warns that the secret cannot be viewed/downloaded again afterward. Keep the configuration outside source control. The server uses only `openid` and `profile`; it does not request Gmail, Drive, email access or offline refresh tokens. No browser SDK or JavaScript client secret is needed for this server flow.
 4. Put the settings below in a private Spring properties file with permissions limited to the application owner. Do not paste a real client secret into chat, a command argument, a screenshot or source control.
 5. Start the application with that private file and open the matching origin. Choose **Continue with Google**. Complete consent and confirm that the account name appears. Test logout, another login and the fictional diary journey before using it for a demonstration.
 
@@ -47,6 +47,8 @@ java -jar server/build/libs/twisted-diary.jar \
 ```
 
 Use an actual private path. Spring does **not** auto-load `.env`. `.env.example` is documentation only. Starting Google sign-in requires the explicit enabled flag and all three valid settings; partial/missing configuration leaves the Google button disabled. Native registration/sign-in remains available.
+
+For this owner's local run, the private settings are in the ignored `runtime/writer-login/google-oauth.properties` file with mode 0600. Real client credentials are absent from the public source, JAR and verification reports. The accounts database remains separate and persistent across app restarts.
 
 For Vite development, use `http://127.0.0.1:5177`, register `http://127.0.0.1:5177/login/oauth2/code/google`, and set `public-base-url` to that origin. Vite proxies `/api`, `/session`, `/auth`, `/oauth2` and `/login/oauth2` to the loopback backend on 8087. Keep the same hostname in the frontend URL and callback. The Vite and packaged origins have separate local diaries.
 
@@ -88,6 +90,8 @@ Session cookies are HttpOnly and SameSite=Lax so Google's top-level callback can
 
 Writer and operator contexts have separate session keys. Writer authentication clears an existing operator context; an operator sign-in does not create a writer account. Operator sign-out preserves a writer session. Writer sign-out closes both. Neither login nor logout sends a waiting excerpt, recording or story.
 
+Regular writer menus and guides do not show an operator sign-in. An already-authenticated operator can see **Manage processing access**; the owner can reach `/operator` directly for setup. These controls remain necessary for paid processing and do not grant writer accounts spending permission.
+
 ## Endpoints and checks
 
 | Endpoint | Contract |
@@ -99,4 +103,4 @@ Writer and operator contexts have separate session keys. Writer authentication c
 | `GET /oauth2/authorization/google` | Configured standard OAuth entry; no client secret in the browser |
 | `GET /login/oauth2/code/google` | Spring callback, fixed `/home` success or safe `/login?error=google` failure |
 
-Account errors are safe JSON; pages `/login` and `/register` receive the React shell. No diary CRUD or diary-upload endpoints were added. See the [implementation and verification report](progress/Writer-Accounts.md) for observed tests, artifact details and remaining live Google verification.
+Account errors are safe JSON; pages `/login` and `/register` receive the React shell. No diary CRUD or diary-upload endpoints were added. See the [initial implementation report](progress/Writer-Accounts.md) and [real local Google verification](progress/Google-Sign-In.md) for tests, artifact details and the remaining hosted/device limits.

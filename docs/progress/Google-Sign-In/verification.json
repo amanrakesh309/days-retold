@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-29",
+  "baseCommit": "cfbb9fcb1b76029a99bebf857693db6d21b69ebe",
+  "scope": "Real local Google authentication and normal password login, with owner-only processing controls in the writer interface. Unrelated concurrent deployment work excluded from this isolated candidate.",
+  "backend": {
+    "tests": 268,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "tests": 426,
+    "files": 57,
+    "typecheck": true,
+    "failures": 0
+  },
+  "browser": {
+    "startTime": "2026-12-29T17:13:34.522Z",
+    "duration": 37087.826,
+    "expected": 150,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "combinedBuild": true,
+  "packagedProfileScenarios": 13,
+  "paidAdmissionNegatives": 6,
+  "packagedAccountScenarios": 2,
+  "artifact": {
+    "bytes": 45100698,
+    "miB": 43.01,
+    "sha256": "692ab2f33fc417ec7130be124de74e0478639cab7078457797a9e0a8005831aa"
+  },
+  "runtimeArtifactMatches": true,
+  "liveGoogle": {
+    "initialDeviceVerification": "completed by owner",
+    "successfulCallback": true,
+    "logout": true,
+    "repeatLogin": true,
+    "stableWriterIdentity": true,
+    "provider": "google",
+    "operatorAuthenticated": false,
+    "audience": "Testing",
+    "listedTestUsers": 1,
+    "publicHostedGoogleSignInVerified": false
+  },
+  "normalPassword": {
+    "pass": true,
+    "registrationAvailable": true,
+    "newRegistrationVerified": false,
+    "passwordLoginVerified": true,
+    "incorrectPasswordRejected": true,
+    "stableAccountId": true,
+    "logoutVerified": true,
+    "operatorAccess": false,
+    "googleAvailable": true,
+    "credentialValuesPrinted": false
+  },
+  "privacy": {
+    "realCredentialsInSourceOrArtifact": false,
+    "realDiaryContentInspected": false,
+    "legacyDiaryTransferred": false,
+    "privateLocalConfigMode": "0600",
+    "sarvamRequests": 0,
+    "sarvamCredits": 0
+  },
+  "limits": [
+    "Google was verified on the configured local installation only; other installations need private credentials and matching callbacks.",
+    "No hosted sign-in/deployment, physical device/microphone, live Sarvam quality, paid processing, final video or submission verification.",
+    "Owner processing controls and all backend role/spending gates remain in place."
+  ],
+  "freshRegistrationWithGoogleEnabled": {
+    "pass": true,
+    "registrationAvailable": true,
+    "newRegistrationVerified": true,
+    "passwordLoginVerified": true,
+    "incorrectPasswordRejected": true,
+    "stableAccountId": true,
+    "logoutVerified": true,
+    "operatorAccess": false,
+    "googleAvailable": true,
+    "credentialValuesPrinted": false
+  },
+  "documentation": {
+    "localLinksResolved": 49,
+    "shellExamplesParsed": 12
+  },
+  "hygiene": {
+    "pass": true,
+    "report": "hygiene-verification.json",
+    "privateRuntimeFilesIgnored": true
+  }
+}

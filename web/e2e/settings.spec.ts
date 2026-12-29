@@ -13,13 +13,13 @@ test('Settings is a real deep link and opening it preserves a local draft withou
   await expect(page.getByText('Demo · fixed examples', { exact: true })).toHaveCount(0);
   await page.getByRole('link', { name: 'How to use', exact: true }).click();
   await page.getByText('Service details', { exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Manage processing access', exact: true })).toHaveAttribute('href', '/operator');
+  await expect(page.getByRole('link', { name: 'Manage processing access', exact: true })).toHaveCount(0);
   await page.reload(); await page.getByRole('link', { name: 'Back to writing', exact: true }).click();
   await expect(page.getByRole('textbox', { name: 'What stayed with you today?', exact: true })).toHaveValue(text);
   expect(writes).toEqual([]);
 });
 
-test('sample settings retains sample scope through reload and access navigation', async ({ page }) => {
+test('sample settings retains sample scope through reload and writing navigation', async ({ page }) => {
   const writes: string[] = []; page.on('request', req => { if (!['GET', 'HEAD'].includes(req.method())) writes.push(req.url()); });
   await page.goto('/sample'); await page.getByRole('heading', { name: 'A Knock in Reply', exact: true }).waitFor();
   await page.getByRole('link', { name: 'Settings', exact: true }).click();
@@ -30,8 +30,7 @@ test('sample settings retains sample scope through reload and access navigation'
   await expect(page).toHaveURL(/\/settings\?workspace=sample&tab=guide$/);
   await page.reload();
   await page.getByText('Service details', { exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Manage processing access', exact: true })).toHaveAttribute('href', '/operator?workspace=sample');
-  await page.getByRole('link', { name: 'Manage processing access', exact: true }).click();
-  await page.getByRole('link', { name: 'Return to writing', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Manage processing access', exact: true })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Back to writing', exact: true }).click();
   await expect(page).toHaveURL(/\/today\?workspace=sample$/); expect(writes).toEqual([]);
 });
