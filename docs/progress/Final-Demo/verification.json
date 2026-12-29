@@ -1,0 +1,74 @@
+{
+  "pass": true,
+  "sourceCommit": "2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52",
+  "appArtifactSha256": "692ab2f33fc417ec7130be124de74e0478639cab7078457797a9e0a8005831aa",
+  "video": {
+    "filename": "Days-Retold-Final-Demo.mp4",
+    "bytes": 4482883,
+    "sha256": "7f0626409a3c05f38c26950483adba66fdcec870e3f259572042ad987942951e",
+    "seconds": 120,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "decodedFrames": 3600,
+    "videoCodec": "H.264",
+    "audioCodec": "AAC",
+    "audioSampleRate": 48000,
+    "audioChannels": 2,
+    "fullDecodePassed": true
+  },
+  "captions": {
+    "burnedIn": true,
+    "sidecar": "Days-Retold-Final-Demo.srt",
+    "cues": 20,
+    "allWithinDuration": true
+  },
+  "voiceover": {
+    "source": "Installed macOS Samantha system speech",
+    "language": "English",
+    "music": false,
+    "all12SegmentsFitTheirScenes": true,
+    "meanVolumeDb": -20.1,
+    "peakVolumeDb": -4.5,
+    "audiblePronunciationReview": "Not observed: this assistant session does not support audio input; decoding, duration and levels checked."
+  },
+  "visualReview": {
+    "sampledFrames": 15,
+    "allRequiredStagesVisible": true,
+    "credentialsMasked": true,
+    "fictionalDataOnly": true,
+    "recordingStyle": "Edited actual browser UI frames, not continuous realtime footage"
+  },
+  "journey": {
+    "fictionalOnly": true,
+    "nativeLoginObserved": true,
+    "googleOptionAvailable": true,
+    "savedOriginalCharacters": 59,
+    "savedSarvamSceneCharacters": 362,
+    "savedSarvamTextMatched": true,
+    "acceptanceClicks": 1,
+    "oneChapterObservedAfterReload": true,
+    "originalUnchangedAfterAcceptanceAndReload": true,
+    "captureMethod": "Edited walkthrough from actual browser UI frames; no fabricated screens",
+    "privateOwnerDiaryOrGoogleProfileCaptured": false
+  },
+  "sarvam": {
+    "savedStoryReplays": 1,
+    "paidRequests": 0,
+    "blockedProcessingRequests": 0,
+    "originalResultProvider": "sarvam",
+    "originalResultModel": "sarvam-105b",
+    "transportDuringCapture": "fixture",
+    "sourceSceneCharacters": 362,
+    "sourceLabel": "Saved Sarvam 105B result \u2014 offline replay",
+    "rawProviderResponseReused": false,
+    "approvedMemoryReused": true,
+    "optionalThreadOmitted": true,
+    "newSarvamCredits": 0
+  },
+  "publication": {
+    "publicVideoUrl": null,
+    "publicUploadPerformed": false,
+    "generatedMediaIgnoredByGit": true
+  }
+}

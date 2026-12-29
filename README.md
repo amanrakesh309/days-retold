@@ -6,20 +6,30 @@ Days Retold is a browser-owned diary that turns a writer-reviewed memory into a 
 
 Built for the **Sarvam Year-End Hackathon 2026**. **Open Initiative** is the recommended final track and the track used for Checkpoints 2–4. The current application source is on [`main`](https://github.com/amanrakesh309/days-retold/tree/main).
 
-[Quick start](#quick-start) · [Product journey](#the-product-journey) · [Sarvam integrations](#sarvam-integrations-and-evidence) · [Writer accounts](#writer-accounts-and-google-sign-in) · [Privacy](#data-privacy-and-sharing) · [Verification](#verification) · [Submission status](#checkpoint-5-and-final-submission-status)
+[Final demo](#final-demo) · [Quick start](#quick-start) · [Product journey](#the-product-journey) · [Sarvam integrations](#sarvam-integrations-and-evidence) · [Writer accounts](#writer-accounts-and-google-sign-in) · [Privacy](#data-privacy-and-sharing) · [Verification](#verification) · [Submission status](#checkpoint-5-and-final-submission-status)
 
 ## Current status
 
-**Writer accounts and local Google sign-in are verified; the final video and submission receipt still need finishing.** This README describes the current app, rather than the older P8 demonstration snapshot.
+**Writer accounts and local Google sign-in are verified, and the final two-minute demo is published. Checkpoint 5 and the final-submission receipt remain unconfirmed.** This README describes the current app, rather than the older P8 demonstration snapshot.
 
 - Personal diaries require sign-in. Username/password registration and Google OAuth support use separate writer identities and local workspaces; the fictional sample remains public. Fresh installations need a privately configured Web application client; the owner’s local installation is configured and tested.
 - The implemented journey covers writing, recoverable drafts, explicit saves, reviewed story creation, chapter acceptance, approved continuity, translation controls and matching saved audio.
 - Recorded live work used **Sarvam 105B**, **Saaras v4** and **Mayura v1**. Their quality limitations are described below; a successful request is not a blanket quality claim.
 - **Bulbul v4 Flash** controls, catalogue checks and audio caching are implemented and verified offline. Live account access and audible voice quality remain unverified. **Bulbul v4 Pro stays disabled.**
-- A final public demo-video URL and verified public application URL have not been supplied. Older checkpoint recordings are historical evidence, not a final demonstration of this build.
+- The [final two-minute demo](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29) is public, with English AI narration and captions. Its Sarvam story is clearly labelled as a saved replay. A verified public application URL has not been recorded.
 - No Checkpoint 5 or final-submission acknowledgement is recorded. The final form must be completed separately; a Git push or leaderboard update does not submit the project.
 
 The writer-account candidate passed **268 backend tests, 426 frontend tests and 150 Chromium cases**, plus the production build, packaged security/profile checks and account persistence across restart. [Current verification and limits](docs/progress/Writer-Accounts.md). Real Google sign-in, sign-out and repeat sign-in have also passed on the owner’s configured local installation. [Google and account-menu follow-up](docs/progress/Google-Sign-In.md).
+
+## Final demo
+
+[**Final two-minute demo (MP4)**](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4) · [Public release](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29) · [English captions (SRT)](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.srt)
+
+**2:00 · 1080p · English AI narration and captions.** The walkthrough shows username/password login, saving a fictional memory, reviewing the story excerpt, accepting a fantasy chapter and returning to the unchanged original.
+
+The Sarvam 105B scene is a **saved result from an earlier live fictional test**, replayed offline through the fixture contract for this recording. The separate conversational voiceover was created with **Sound**. No new Sarvam request was made for the demo. The video includes burned-in captions; the SRT is available separately.
+
+Filmed application source: [2f6f6bd](https://github.com/amanrakesh309/days-retold/tree/2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52). [Recording and public-access verification](docs/progress/Final-Demo-Publication.md). Video files are hosted as release assets, keeping them outside Git history.
 
 ## Quick start
 
@@ -351,11 +361,11 @@ Current writer-account verification, **29 December 2026**:
 
 Current writer-account verification is recorded in [Writer Accounts](docs/progress/Writer-Accounts.md), including native registration/login, account isolation, loopback OAuth callbacks and responsive sign-in pages. Its artifact differs from the earlier JAR above.
 
-This is not a claim of physical-phone, microphone fidelity, live voice quality, current model fluency, hosted HTTPS or final published-video verification. Legacy P8 ZIP/rehearsal tooling is tied to its frozen manifest and private/local release inputs; it must not be presented as a newly verified package of current main.
+Physical-phone behaviour, microphone fidelity, live Sarvam voice quality, current model fluency and hosted HTTPS remain unverified. [Public demo availability](docs/progress/Final-Demo-Publication.md) was checked separately using signed-out access and anonymous asset downloads. Legacy P8 ZIP/rehearsal tooling is tied to its frozen manifest and private/local release inputs; it must not be presented as a newly verified package of current main.
 
 ## Checkpoint 5 and final submission status
 
-**Status as of 29 December 2026.** Source publication is complete on `main`. Final video, Checkpoint 5 acknowledgement and final-submission receipt remain unconfirmed.
+**Status as of 29 December 2026.** Source publication is complete on `main` and the [final demo is public](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29). Checkpoint 5 acknowledgement and the final-submission receipt remain unconfirmed.
 
 The event's Checkpoint 5 is separate from development phase **P5**, whose book-memory and chapter-acceptance work is implemented and documented in the [P5 report](docs/progress/P5-report.md).
 
@@ -364,7 +374,7 @@ The event's Checkpoint 5 is separate from development phase **P5**, whose book-m
 | Product and repository | Current source is on [public main](https://github.com/amanrakesh309/days-retold/tree/main); use this branch rather than the historical P6 snapshot. |
 | Track | **Open Initiative** is recommended, matching Checkpoints 2–4. Final selection belongs in the actual submission. |
 | Sarvam evidence | Historical live 105B, Saaras and Mayura use is recorded; demonstrate the particular working path and disclose the quality limits above. |
-| Final demo video | **Pending.** No final local video or final public video URL has been supplied. |
+| Final demo video | [Published two-minute demo](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29) · [MP4](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4) · [English captions](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.srt). Saved Sarvam replay with separate Sound AI narration. |
 | Hosted app | **Optional; no verified public application URL recorded.** The app can be built and run locally. |
 | Team | Confirm Solo/Team and registered details privately in the form. They are not published in this repository. |
 | Checkpoint 5 | No link, completed record or receipt has been supplied or found. Do not infer completion from earlier checkpoints. |
@@ -386,9 +396,9 @@ These are historical acknowledgement records, not claims of organiser scoring, b
 
 ### Finish the submission package
 
-1. Record roughly two minutes using fictional material: explain the problem → save a memory → review the outgoing excerpt → show an accurately labelled Sarvam story → accept a chapter → show the original unchanged and approved continuity.
-2. Label fresh live generation, saved real output, mock examples and local speech correctly. Keep Hindi quality failures, unverified Flash audio and disabled Pro explicit.
-3. Publish the reviewed final video, add its actual URL here and submit the matching source/version. Never use a placeholder or localhost URL as a public demo link.
+1. Use the [published two-minute demo](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29) and its identified source version. It shows fictional writing, review, a saved Sarvam scene, chapter acceptance and the unchanged original.
+2. Retain the saved-result, fixture and separate AI-voiceover disclosures when sharing the demo. Keep Hindi quality failures, unverified Flash audio and disabled Pro explicit.
+3. Enter the public demo URL and matching `main` source/version in the final form. Publishing the release and source does not submit the form.
 4. Open every submitted link without the owner's sign-in and watch the complete published video. If a hosted app requires access, supply an appropriate test account through the form.
 5. Confirm the final track/team details, submit once through the official final form and retain the receipt. Checkpoint, wall and leaderboard forms remain separate unless the organiser explicitly states otherwise.
 
@@ -396,7 +406,7 @@ See [the updated readiness checklist](docs/progress/Final-Submission-Readiness.m
 
 ## Repository size and included assets
 
-The tracked source is about **17.4 MiB**, reduced from **310.36 MiB** by excluding generated screenshots/video, design galleries, raw browser output, event drafts and unused illustrations. Required runtime artwork, fonts/licences, matching sample speech and fictional test fixtures remain versioned. The packaged app never included the documentation galleries.
+The tracked source is about **17.6 MiB**, reduced from **310.36 MiB** by excluding generated screenshots/video, design galleries, raw browser output, event drafts and unused illustrations. Required runtime artwork, fonts/licences, matching sample speech and fictional test fixtures remain versioned. The packaged app never included the documentation galleries.
 
 Excluded copies remain local and ignored; they are not required to build or run a clean checkout. Published Git history can still contain older artifacts. See [the cleanup report](docs/progress/Repository-size-cleanup.md) and [evidence policy](docs/progress/README.md). This README and compact reports add only text, not another media bundle.
 

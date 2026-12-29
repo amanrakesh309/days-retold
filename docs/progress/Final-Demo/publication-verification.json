@@ -1,0 +1,71 @@
+{
+  "releaseUrl": "https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29",
+  "tag": "demo-2026-12-29",
+  "publishedAt": "2026-12-29T18:15:45Z",
+  "sourceCommit": "2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52",
+  "assets": [
+    {
+      "name": "Days-Retold-Final-Demo-Natural-Voice.mp4",
+      "url": "https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4",
+      "httpStatus": 200,
+      "anonymous": true,
+      "bytes": 5235221,
+      "sha256": "b961025cc7c7f6d776878b2b6a0738ec90c7f43a83c870a0217ffc2ca3300247",
+      "matchesLocal": true
+    },
+    {
+      "name": "Days-Retold-Final-Demo-Natural-Voice.srt",
+      "url": "https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.srt",
+      "httpStatus": 200,
+      "anonymous": true,
+      "bytes": 2099,
+      "sha256": "ed541b8b75ba9d2a1f42c6495129507db38ec89fd1f635ec16922f5c4955acd9",
+      "matchesLocal": true
+    }
+  ],
+  "onlyVideoAndCaptionsUploaded": true,
+  "browser": {
+    "releasePageOpened": true,
+    "githubSignedOut": true,
+    "releaseTitleVisible": true,
+    "videoLink": "https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4",
+    "captionsLink": "https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.srt",
+    "savedReplayDisclosureVisible": true,
+    "sourceVersionVisible": "2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52"
+  },
+  "scope": {
+    "applicationCodeChanged": false,
+    "filmedJarSha256": "692ab2f33fc417ec7130be124de74e0478639cab7078457797a9e0a8005831aa",
+    "hygiene": "Recognisable credential patterns in selected public text, main-reachable text history and unchanged first-party JAR entries; excludes ignored private/runtime data, unrelated deployment drafts, binary media and nested third-party JARs."
+  },
+  "hygiene": {
+    "pass": true,
+    "scope": "Recognisable credential patterns in the selected source candidate, all main-reachable UTF-8 text blobs and first-party packaged classes/resources. Unrelated deployment work and ignored private credentials, account databases, logs and browser state were excluded. Binary media and nested third-party JARs are outside this scan; this is not a complete security certification.",
+    "historyThroughCommit": "2f6f6bd545c1e3da870c68b12cbd16c4ddb5da52",
+    "candidateSourceTextFiles": 984,
+    "mainHistoryBlobs": 1778,
+    "mainHistoryTextBlobs": 1378,
+    "packagedFirstPartyEntries": 164,
+    "credentialPatternCategories": [
+      "private-key",
+      "github-token",
+      "aws-access-key",
+      "openai-token",
+      "google-api-key",
+      "google-oauth-secret",
+      "slack-token",
+      "jwt"
+    ],
+    "findings": []
+  },
+  "documentation": {
+    "localLinksResolved": 56,
+    "shellExamplesParsed": 12,
+    "jarHashMatchesFilmedBuild": true
+  },
+  "tooling": {
+    "githubCli": "2.106.1",
+    "git": "2.54.0 (Apple Git-157)",
+    "curl": "8.7.1"
+  }
+}
