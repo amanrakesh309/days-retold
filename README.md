@@ -332,6 +332,8 @@ Pinned versions include Spring Boot **4.2.1**, React **19.3.1**, React Router **
 
 ## Verification
 
+**Illustrated interface, 30 December 2026:** the [live app](https://days-retold.vercel.app/login) now includes the supplied faded artwork and refreshed sign-in/registration pages. The matching release passed **433 frontend tests**, **276 backend tests**, packaged checks and public asset/password-login verification. [Release notes and deployment evidence](docs/progress/Illustration-Polish.md).
+
 Run the application checks from the repository root:
 
 ```sh

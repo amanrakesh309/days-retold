@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "selectedStagedFiles": 15,
+  "selectedSourceCredentialPatternMatches": [],
+  "firstPartyJarEntries": 198,
+  "packagedCredentialPatternMatches": [],
+  "packagedPrivateFiles": [],
+  "artifactSha256": "1ded518f6380f7379db8aa6b41d7afd3c2b009108780651a2728a104bbc34201",
+  "scope": "Reviewed illustration/sign-in commit and final first-party packaged resources. Recognizable private-key, Google client-secret, GitHub-token and Google API-key patterns only; not an exhaustive secret audit, not an inspection of actual credentials or binary/text history."
+}

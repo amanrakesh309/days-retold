@@ -69,8 +69,22 @@ The initial preview read an obsolete Vite stylesheet until its process was refre
 
 ## Limits and delivery status
 
-This change is implemented and verified locally. No new commit, push, production deployment or public submission was performed. Existing unrelated README and deployment work was preserved.
+The initial review was local. The owner subsequently explicitly authorised committing, pushing to `main` and updating the existing live site; that publication is recorded below. Existing unrelated README and deployment work was preserved.
 
 The Google button was rendered with fictional local configuration; no real OAuth flow or provider request was opened in this visual follow-up. Native registration was exercised by the packaged checks; no real user account was created. Physical devices, assistive-technology output and OS forced-colour mode were not tested. Browser zoom shortcuts did not change the connected viewport, so **actual 200% text/browser zoom remains unverified**; responsive checks are not presented as a substitute.
 
-The existing Vite large-JavaScript-chunk warning remains. This task adds image assets but no JavaScript dependency. The local package is ready for a separately authorised publication/deployment step; real hosted sign-in and cache refresh should be checked after that release.
+The existing Vite large-JavaScript-chunk warning remains. This task adds image assets but no JavaScript dependency.
+
+## Published release · 30 December 2026 IST
+
+The illustration/account-page source was committed and pushed to `main` as [51b8f4c](https://github.com/amanrakesh309/days-retold/commit/51b8f4c6bda3018e5e5850b08269e8fc03e87787). A fresh `check bootJar` before publication again passed **433 frontend tests**, **276 backend tests**, type checking and the provider-stub check. The JAR checksum remained exactly the final artifact recorded above. A subsequent documentation commit records the deployment; it does not change application code or the deployed artifact.
+
+The matching JAR was uploaded to the existing Oracle host and installed as `/opt/days-retold/releases/illustrations-1ded518f6380`. A consistent, private server-side backup of account/ledger/anchor state was taken while the app was stopped. The release symlink was switched and the app restarted, with the earlier release retained for rollback. Vercel continues routing the same public origin to this host; no separate frontend release or routing change was needed.
+
+- [Deployment result](Illustration-Polish/deployment.json): application and proxy active; exact Google/private service configuration, permissions and transcription grant retained; the same account database and budget anchor retained. The ledger operation count was **34 before and 34 after** installation. No firewall, Google-client, paid allowance or hosting-plan change was made.
+- [Public HTTPS checks](Illustration-Polish/public-release.json): **13 frontend/error routes**, health, registration/Google availability and **five exact matching static assets** (JS, CSS and all three illustrations). Certificate verification remained enabled.
+- [Public authentication checks](Illustration-Polish/public-auth.json): the existing fictional native identity survived the restart; password login/logout, wrong-password rejection, CSRF/Origin protections and Secure/HttpOnly/Lax cookies passed. The writer retained only its existing transcription allowance and no operator role. Google entry redirected to the exact approved callback with basic scopes and state/nonce/PKCE; its redirect was not followed, and an invalid state was rejected.
+- [Actual public browser observations](Illustration-Polish/public-browser.json): the redesigned sign-in page, enabled registration form and Google action were visible. The public fictional reviewer signed in to Home, reached Settings with the new botanical background, and signed out to the illustrated login page. The capture `live-sign-in.jpg` remains local under the generated-media exclusion policy. No personal diary was read or edited. Real Google consent was not repeated in this presentation-only deployment.
+- [Final host state](Illustration-Polish/final-host.json): matching JAR, both services active, operation count **34**, and no automatic application restart. [Scoped publication hygiene](Illustration-Polish/publication-hygiene.json) found no recognizable credential patterns or packaged private configuration/database files in the selected source and first-party resources; its stated scope is not an exhaustive secret audit.
+
+The existing live Google setup was preserved and its entry/configuration checked. All publication verification made **zero AI processing requests**. No public submission or message was sent, and no additional demo account was created.

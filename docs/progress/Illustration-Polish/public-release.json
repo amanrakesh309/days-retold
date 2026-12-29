@@ -1,0 +1,112 @@
+{
+  "pass": true,
+  "verifiedAtUtc": "2026-12-29T22:37:43.018344+00:00",
+  "publicOrigin": "https://days-retold.vercel.app",
+  "sourceCommit": "51b8f4c6bda3018e5e5850b08269e8fc03e87787",
+  "artifactSha256": "1ded518f6380f7379db8aa6b41d7afd3c2b009108780651a2728a104bbc34201",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/home",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/today",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/diary",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/files",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/book",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/settings",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/sample",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/privacy",
+      "status": 200,
+      "frontendShell": true
+    },
+    {
+      "route": "/api/v1/unknown",
+      "status": 404,
+      "safeJson": true
+    },
+    {
+      "route": "/auth/unknown",
+      "status": 404,
+      "safeJson": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/index-BhFIDRRX.js",
+      "status": 200,
+      "bytes": 796989,
+      "matchesPackagedBytes": true
+    },
+    {
+      "path": "/assets/index-PAt5I8oS.css",
+      "status": 200,
+      "bytes": 158193,
+      "matchesPackagedBytes": true
+    },
+    {
+      "path": "/assets/botanical-vases-D4HQwATK.png",
+      "status": 200,
+      "bytes": 287189,
+      "matchesPackagedBytes": true
+    },
+    {
+      "path": "/assets/lakeside-tree-CpgE96t1.png",
+      "status": 200,
+      "bytes": 792882,
+      "matchesPackagedBytes": true
+    },
+    {
+      "path": "/assets/misty-hills-idR6wJws.png",
+      "status": 200,
+      "bytes": 346484,
+      "matchesPackagedBytes": true
+    }
+  ],
+  "health": "UP",
+  "googleAvailable": true,
+  "nativeRegistrationAvailable": true,
+  "sessionNoStore": true,
+  "aiProcessingRequests": 0,
+  "scope": "Public HTTPS with certificate verification; frontend deep links, safe errors and exact CSS/JS/illustration bytes. Browser layout and authentication are verified separately."
+}

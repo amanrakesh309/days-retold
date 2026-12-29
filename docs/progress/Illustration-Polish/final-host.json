@@ -1,0 +1,7 @@
+{
+  "artifactSha256": "1ded518f6380f7379db8aa6b41d7afd3c2b009108780651a2728a104bbc34201",
+  "service": "active",
+  "proxy": "active",
+  "operationCount": 34,
+  "automaticRestartCount": 0
+}
