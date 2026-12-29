@@ -45,7 +45,7 @@
 .recording-options-popover { position: fixed; overflow-y: auto; overscroll-behavior: contain; padding: 18px; border: 1px solid #dcd5c4; border-radius: 18px; background: #f8f7ee; color: var(--ink); box-shadow: 0 12px 40px #3d34252b; }
 .recording-options-popover > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .recording-options-popover h2 { margin: 0; font: 400 23px/1.2 var(--serif); }
-.journal .recording-options-popover > header .quiet-button { display: grid; place-items: center; padding: 8px; }
+.recording-options-popover > header .quiet-button { display: grid; place-items: center; padding: 8px; }
 .recording-options-popover > header .icon { width: 17px; height: 17px; }
 .recording-options-popover .recording-preferences { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
 .recording-options-popover .recording-language { display: flex; flex: none; width: 100%; min-width: 0; flex-direction: column; align-items: stretch; gap: 7px; margin: 0; color: var(--muted); font: 400 10px/1.5 var(--sans); }

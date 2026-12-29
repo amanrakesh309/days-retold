@@ -5,15 +5,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { DiaryApp as App } from '../App';
 import { DiaryDatabase, DiaryRepository } from '../storage';
+import type { RecordingPreferences } from '../domain/preferences';
 
 const databases: DiaryDatabase[] = [];
 const caps = { schemaVersion: 1, serverProfile: 'mock', mode: 'mock', allowedOperations: ['stories', 'translations'], languages: ['en-IN', 'hi-IN'], csrfToken: null,
   story: { provider: 'fixture', model: 'fixture-v1', available: true }, access: { operatorLoginAvailable: false, authenticated: false },
   narration: { capabilitiesVersion: 1, model: 'bulbul:v4-pro', paidAvailable: false, cachedReplayAvailable: true, directionEnabled: false, rulesVersion: 1, codec: null, maxPartCharacters: 500, maxParts: 8, voices: [], defaults: { fantasy: null, comedy: null } } };
 afterEach(async () => { vi.unstubAllGlobals(); await Promise.all(databases.splice(0).map(db => db.delete())); });
-async function setup(route = '/settings') {
+async function setup(route = '/settings', recordingPreferences?: RecordingPreferences) {
   const db = new DiaryDatabase(`settings-${crypto.randomUUID()}`); databases.push(db); const repository = new DiaryRepository(db);
   const personal = await repository.openWorkspace('mock', 'personal'); await repository.completeSetup(personal.diaryId, 'A fictional city of paper lanterns.');
+  if (recordingPreferences) await repository.setPreferences(personal.diaryId, { recordingPreferences });
   const draft = await repository.createDraft(personal.diaryId, '2026-12-26');
   await repository.saveEntry(personal.diaryId, draft.entryId, 'A fictional paper boat waited by the window.', 0, 0);
   const sample = await repository.openWorkspace('mock', 'sample');
@@ -21,6 +23,23 @@ async function setup(route = '/settings') {
   await screen.findByRole('heading', { name: route.includes('tab=guide') ? 'How to use Days Retold' : 'Settings' }); return { db, personal, sample };
 }
 describe('workspace settings', () => {
+  it('keeps duplicate recording dropdowns out of Settings and preserves recording choices when artwork changes', async () => {
+    let posts = 0;
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => { if (init?.method === 'POST') posts++; return new Response(JSON.stringify(caps)); });
+    const recordingPreferences: RecordingPreferences = { languageCode: 'hi-IN', mode: 'transcribe', autoTranscribe: true };
+    const { db, personal } = await setup('/settings', recordingPreferences);
+    expect(screen.queryByRole('combobox', { name: 'Default speech language' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Transcript format' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('checkbox', { name: 'Transcribe automatically after stopping' })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: 'Quiet pages' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save preferences' }));
+    await screen.findByText('Preferences saved in this browser.');
+    const saved = await db.diaries.get(personal.diaryId);
+    expect(saved?.bookArtwork).toBe('quiet');
+    expect(saved?.recordingPreferences).toEqual(recordingPreferences);
+    expect((await db.entries.toArray()).find(entry => entry.diaryId === personal.diaryId)?.originalText).toBe('A fictional paper boat waited by the window.');
+    expect(posts).toBe(0);
+  });
   it('shows the active world and real access state without sending diary content', async () => {
     const requests: { url: string; method: string }[] = [];
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => { requests.push({ url, method: init?.method ?? 'GET' }); return new Response(JSON.stringify(caps)); });

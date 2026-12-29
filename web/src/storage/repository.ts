@@ -202,20 +202,35 @@ export class DiaryRepository {
   async findLegacyWorkspace(profile: ServerProfile): Promise<Diary | undefined> {
     return this.storage(() => this.db.diaries.where('workspaceKey').equals(this.workspaceKey(profile, 'personal')).first());
   }
+  async findPreviewWorkspace(ownerId: string): Promise<Diary | undefined> {
+    return this.storage(() => this.db.transaction('r', this.db.diaries, this.db.entries, async () => {
+      const source = await this.db.diaries.where('workspaceKey').equals(this.workspaceKey('mock', 'personal', ownerId)).first();
+      return source && (source.setupComplete || await this.db.entries.where('diaryId').equals(source.diaryId).count()) ? source : undefined;
+    }));
+  }
+  /** Explicit account-owned demo-to-live move. Other writers and sample workspaces are never merged. */
+  async movePreviewWorkspace(ownerId: string, expectedPreviewId: string, expectedTargetId: string): Promise<Diary> {
+    return this.movePersonalWorkspace('mock', 'sarvam', ownerId, ownerId, expectedPreviewId, expectedTargetId);
+  }
   /** Explicit local ownership change. Never merges into a diary that has already been used. */
   async claimLegacyWorkspace(profile: ServerProfile, ownerId: string, expectedLegacyId: string, expectedTargetId: string): Promise<Diary> {
+    return this.movePersonalWorkspace(profile, profile, undefined, ownerId, expectedLegacyId, expectedTargetId);
+  }
+  private async movePersonalWorkspace(sourceProfile: ServerProfile, targetProfile: ServerProfile, sourceOwner: string | undefined,
+    ownerId: string, expectedLegacyId: string, expectedTargetId: string): Promise<Diary> {
     return this.storage(() => this.db.transaction('rw', this.db.tables, async () => {
       const source = await this.activeDiary(expectedLegacyId);
       const target = await this.activeDiary(expectedTargetId);
-      if (source.workspaceKey !== this.workspaceKey(profile, 'personal') || source.ownerId
-        || target.workspaceKey !== this.workspaceKey(profile, 'personal', ownerId) || target.ownerId !== ownerId) throw new StorageError('WORKSPACE_CHANGED');
+      if (source.workspaceKey !== this.workspaceKey(sourceProfile, 'personal', sourceOwner) || source.ownerId !== sourceOwner
+        || target.workspaceKey !== this.workspaceKey(targetProfile, 'personal', ownerId) || target.ownerId !== ownerId) throw new StorageError('WORKSPACE_CHANGED');
       if (target.setupComplete || target.setting !== null || target.activeDraftId !== null || target.bookRevision !== 0 || target.latestChapterNumber !== 0
         || await this.db.entries.where('diaryId').equals(target.diaryId).count()
         || await this.db.takes.where('diaryId').equals(target.diaryId).count()
         || await this.db.chapters.where('diaryId').equals(target.diaryId).count()
         || await this.db.audio.where('diaryId').equals(target.diaryId).count()) throw new StorageError('CONFLICT');
       await this.db.diaries.delete(target.diaryId);
-      const transferred = { ...source, diaryId: crypto.randomUUID(), ownerId, workspaceKey: target.workspaceKey, updatedAt: new Date().toISOString() };
+      const transferred = { ...source, profile: target.profile, diaryId: crypto.randomUUID(), ownerId, workspaceKey: target.workspaceKey, updatedAt: new Date().toISOString(),
+        ...(sourceProfile !== targetProfile && source.recordingPreferences ? { recordingPreferences: { ...source.recordingPreferences, autoTranscribe: false } } : {}) };
       async function move<T extends { diaryId: string }, K>(table: Table<T, K>) {
         const rows = await table.where('diaryId').equals(source.diaryId).toArray();
         await table.where('diaryId').equals(source.diaryId).delete();

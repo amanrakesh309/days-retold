@@ -1,5 +1,7 @@
 # Twisted Diary · Interface design
 
+**Hosted repair · 30 December 2026 IST.** Keep speech language, transcript format and after-stop controls in the recording-options panel beside Record; omit their duplicates from Settings. Mount the panel outside the animated notebook so its viewport positioning and focus remain reliable. Give the desktop Diary week at least 308px inside its padding so all seven 44px day targets fit. Show recording unavailability visibly. Before a live-profile update can open a fresh personal page, offer an explicit local move of that same writer's earlier demo diary or a separate new diary; no content is automatically sent or merged.
+
 **Bulbul v4 Pro revision · Mobile first · 24 December 2026**
 
 The same moment has two spaces. The writer sees their own sentence in a quiet paper diary. Opening fantasy reveals a full-width twilight illustration and a typeset story. Going back always brings the writer home to the same entry.

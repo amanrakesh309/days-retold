@@ -21,6 +21,16 @@ Built for the **Sarvam Year-End Hackathon 2026**. **Solo · Open Initiative** wa
 
 The writer-account candidate passed **268 backend tests, 426 frontend tests and 150 Chromium cases**, plus the production build, packaged security/profile checks and account persistence across restart. [Current verification and limits](docs/progress/Writer-Accounts.md). Real Google sign-in, sign-out and repeat sign-in have also passed on the owner’s configured local installation. [Google and account-menu follow-up](docs/progress/Google-Sign-In.md).
 
+## Hosted app
+
+[**Open Days Retold**](https://days-retold.vercel.app) · [Public fictional sample](https://days-retold.vercel.app/sample)
+
+The public installation supports username/password accounts and **real Saaras v4 transcription** for signed-in writers under a **shared 10-credit total allowance**. Usage survives restarts; the allowance closes on exhaustion or expiry. This approval covers transcription only. Fresh story generation, translation and narration are not enabled by it; the saved fictional sample remains available. Production Google OAuth still needs its own configuration.
+
+Speech language, transcript format and the after-stop option are beside **Record**. Settings keeps world, artwork and local-data controls without repeating those recording dropdowns. Review every transcript before inserting it. Public tests used short fictional English/Hindi speech with explicit languages and Original-language format; they do not establish arbitrary recording or physical-microphone accuracy.
+
+If you used the earlier demo, sign in and choose **Move my demo diary here** when offered to keep that same account's writing in the live version. This is a local, guarded move into an empty diary; nothing is sent to Sarvam. Automatic transcription is off until chosen again. [Deployment repair, verification and limits](docs/progress/Hosted-repair.md).
+
 ## Final demo
 
 [**Final two-minute demo (MP4)**](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.mp4) · [Public release](https://github.com/amanrakesh309/days-retold/releases/tag/demo-2026-12-29) · [English captions (SRT)](https://github.com/amanrakesh309/days-retold/releases/download/demo-2026-12-29/Days-Retold-Final-Demo-Natural-Voice.srt)

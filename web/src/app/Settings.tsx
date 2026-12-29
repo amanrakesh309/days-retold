@@ -47,7 +47,7 @@ export function Settings() {
     {guide ? <HowToUse capabilities={capabilities} unavailable={unavailable} accessPath={path('/operator')}/> : <div className="settings-layout"><div className="settings-main">
     <LegacyDiaryNotice/>
     <WorldSettings key={`world:${diary?.diaryId}`}/>
-    <JournalPreferences key={`preferences:${diary?.diaryId}`} capabilities={capabilities}/>
+    <JournalPreferences key={`preferences:${diary?.diaryId}`}/>
     <WorkspaceControls placement="settings"/>
     </div><aside className="settings-help"><JourneyArtwork kind="kites" className="settings-help-art"/><h2>{t("Using Days Retold")}</h2><p>{t("A short guide to writing, recording, retelling and keeping a chapter.")}</p><Link className="button button--secondary" to={guidePath(path('/settings'))}>{t("Open the guide")}</Link></aside></div>}
   </section>;

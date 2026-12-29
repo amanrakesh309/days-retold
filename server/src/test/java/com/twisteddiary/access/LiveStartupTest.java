@@ -36,6 +36,28 @@ class LiveStartupTest {
         return LiveStartup.configure(profile,args,operator,()->{keyReads.incrementAndGet();throw new AssertionError("A key must not be read here.");},
             (session,ledger,key)->{factories.incrementAndGet();throw new AssertionError("No paid client may be constructed here.");},clock);
     }
+    @Test void writerGrantRequiresHostedSarvamAndNeverEnablesOtherOfflineProfiles() throws Exception {
+        Path file = session(true); var json = JsonMapper.builder().build();
+        var fields = (tools.jackson.databind.node.ObjectNode) json.readTree(Files.readAllBytes(file));
+        fields.put("schemaVersion", 3).put("writerTranscription", true).put("baselineOperationCount", 0).put("operationLimit", 8);
+        fields.set("services", json.valueToTree(List.of("TRANSCRIPTION")));
+        fields.set("rates", json.valueToTree(Map.of("transcription", Map.of("numeratorSubunits", 1, "denominatorUnits", 1, "minimumSubunits", 0))));
+        Files.write(file, json.writeValueAsBytes(fields));
+        assertEquals("LIVE_HOST_REQUIRED", configure("sarvam", new String[]{"--live-session=" + file}, true).code());
+        for (String profile : List.of("mock", "local")) {
+            assertEquals("OFFLINE_PROFILE", LiveStartup.configure(profile, new String[]{"--live-session=" + file}, false, true,
+                    () -> { throw new AssertionError("Offline configuration must not read a key."); },
+                    (grant, ledger, key) -> { throw new AssertionError("Offline configuration must not create a paid client."); }, clock).code());
+        }
+        var result = LiveStartup.configure("sarvam", new String[]{"--live-session=" + file}, false, true, () -> "fictional-hosted-key",
+                (grant, ledger, key) -> PaidProcessing.authorisedFixture(grant, ledger, SarvamRehearsal.create(
+                        URI.create("http://127.0.0.1:9"), key, Set.of(), Duration.ofSeconds(1))), clock);
+        try (var processing = result.processing()) {
+            assertEquals("LIVE_SESSION_READY", result.code());
+            assertTrue(processing.writerTranscriptionAvailable());
+            assertFalse(processing.supports(Service.STORY)); assertFalse(processing.supports(Service.TRANSLATION));
+        }
+    }
     @Test void titleAndMaskedSceneAreReservedTogetherBeforeEitherCallAndFinishAfterGrantCloses() throws Exception {
         Path file=session(true); var ledgerRef=new java.util.concurrent.atomic.AtomicReference<SpendingLedger>();
         var reserved=new ArrayList<Long>(); var calls=new AtomicInteger(); var json=JsonMapper.builder().build();

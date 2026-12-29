@@ -33,6 +33,33 @@ class LiveSessionTest {
         fields.put("narration",Map.of("model","bulbul:v4-flash","catalogueRevision","sarvam-catalogue-2026-12-28","voices",List.of(Map.of("speaker","anand_hi_documentary","language","hi-IN"))));
         var rates=new LinkedHashMap<String,Object>((Map<String,Object>)fields.get("rates"));rates.put("narrationFlash",Map.of("numeratorSubunits",4000000,"denominatorUnits",1000,"minimumSubunits",0));fields.put("rates",rates);return fields;
     }
+    private Map<String,Object> writerDraft() throws Exception {
+        var fields = draft();
+        fields.put("schemaVersion", 3); fields.put("writerTranscription", true);
+        fields.put("services", List.of("TRANSCRIPTION"));
+        fields.put("sessionLimitSubunits", 10_000_000);
+        fields.put("baselineOperationCount", 0); fields.put("operationLimit", 128);
+        fields.put("expiresAt", NOW.plus(Duration.ofDays(30)).toString());
+        return fields;
+    }
+    @Test void hostedWriterGrantIsTranscriptionOnlyAndBoundedToTenCreditsAndThirtyDays() throws Exception {
+        var fields = writerDraft(); var session = LiveSession.load(write(fields), clock);
+        assertTrue(session.writerTranscription()); assertEquals(Set.of(Service.TRANSCRIPTION), session.services());
+        assertEquals(10_000_000, session.absoluteCeiling()); assertEquals(128, session.operationCeiling());
+        fields.put("sessionLimitSubunits", 10_000_001); assertThrows(LiveSessionFailure.class, () -> LiveSession.load(write(fields), clock));
+        var tooLong = writerDraft(); tooLong.put("expiresAt", NOW.plus(Duration.ofDays(30)).plusSeconds(1).toString());
+        assertThrows(LiveSessionFailure.class, () -> LiveSession.load(write(tooLong), clock));
+    }
+    @Test void writerGrantCannotEnableAnotherServiceOrChangeAnOlderApproval() throws Exception {
+        for (var services : List.of(List.of("STORY"), List.of("TRANSLATION"), List.of("TRANSCRIPTION", "TRANSLATION"))) {
+            var fields = writerDraft(); fields.put("services", services);
+            assertThrows(LiveSessionFailure.class, () -> LiveSession.load(write(fields), clock));
+        }
+        var fields = writerDraft(); fields.put("schemaVersion", 1);
+        assertThrows(LiveSessionFailure.class, () -> LiveSession.load(write(fields), clock));
+        fields.put("schemaVersion", 3); fields.put("writerTranscription", false);
+        assertThrows(LiveSessionFailure.class, () -> LiveSession.load(write(fields), clock));
+    }
     @Test void flashRequiresAnExplicitNewSchemaCataloguePairAndRate() throws Exception {
         var fields=flashDraft();var session=LiveSession.load(write(fields),clock);
         assertTrue(session.services().contains(Service.NARRATION));assertEquals("bulbul:v4-flash",session.narrationModel());

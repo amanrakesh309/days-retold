@@ -35,8 +35,10 @@ public final class FoundationController {
     public Health health() { return new Health("UP"); }
 
     @GetMapping("/capabilities")
-    public Capabilities capabilities(CsrfToken csrf, Authentication authentication) {
+    public Capabilities capabilities(CsrfToken csrf, Authentication authentication, jakarta.servlet.http.HttpServletRequest request) {
         boolean active=runtime.profile().equals("sarvam") && OperatorAccess.authenticated(authentication) && paid.available();
+        boolean writerTranscription = runtime.profile().equals("sarvam") && paid.writerTranscriptionAvailable()
+                && com.twisteddiary.accounts.WriterSessions.account(request) != null;
         boolean storyActive=active && paid.supports(Service.STORY), narrationActive=active && paid.supports(Service.NARRATION) && !paid.voices().isEmpty();
         String provider = storyActive?"sarvam":switch (runtime.profile()) { case "mock" -> "fixture"; case "local" -> "ollama"; default -> "disabled"; };
         String model = switch (runtime.profile()) { case "mock" -> "fixture-v1"; case "local" -> "qwen3:8b"; default -> "sarvam-105b"; };
@@ -45,6 +47,7 @@ public final class FoundationController {
         String defaultVoice=voices.isEmpty()?null:voices.getFirst().id();
         var operations=new java.util.ArrayList<String>();
         if(active) {if(storyActive)operations.add("stories");if(paid.supports(Service.TRANSCRIPTION))operations.add("transcriptions");if(paid.supports(Service.TRANSLATION))operations.add("translations");if(narrationActive)operations.add("narrations");}
+        if (writerTranscription && !operations.contains("transcriptions")) operations.add("transcriptions");
         var supported=runtime.profile().equals("sarvam")?com.twisteddiary.language.LanguageSupport.STORIES:com.twisteddiary.language.LanguageSupport.FIXTURES;
         var speech=runtime.profile().equals("sarvam")?com.twisteddiary.language.LanguageSupport.SPEECH:com.twisteddiary.language.LanguageSupport.FIXTURES;
         return new Capabilities(1, runtime.profile(), processingMode.current(), runtime.profile().equals("sarvam") ? List.copyOf(operations) : List.of("stories", "transcriptions", "translations"), supported,

@@ -50,7 +50,9 @@ function isCapabilities(value: unknown): value is Capabilities {
     && (value.csrfToken === null || (typeof value.csrfToken === 'string' && value.csrfToken.length > 0 && value.csrfToken.length <= 4096 && !/[^\x21-\x7E]/u.test(value.csrfToken)))
     && (value.access === undefined || (isObject(value.access) && typeof value.access.operatorLoginAvailable === 'boolean' && typeof value.access.authenticated === 'boolean'
       && (value.access.displayName === undefined || value.access.displayName === null || (typeof value.access.displayName === 'string' && value.access.displayName.length <= 200))))
-    && (value.mode !== 'sarvam' || (value.serverProfile === 'sarvam' && isObject(value.access) && value.access.authenticated === true))
+    && (value.mode !== 'sarvam' || (value.serverProfile === 'sarvam' && isObject(value.access)
+      && (value.access.authenticated === true || (value.allowedOperations.length === 1 && value.allowedOperations[0] === 'transcriptions'
+        && story.provider === 'disabled' && story.available === false && narration.paidAvailable === false))))
     && typeof story.provider === 'string' && ['fixture', 'ollama', 'sarvam', 'disabled'].includes(story.provider)
     && typeof story.model === 'string' && typeof story.available === 'boolean'
     && narration.capabilitiesVersion === 1 && typeof narration.model === 'string' && narration.model.length > 0 && narration.model.length <= 100

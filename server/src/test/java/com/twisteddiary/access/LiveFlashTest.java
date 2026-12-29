@@ -76,16 +76,16 @@ class LiveFlashTest {
             var env=new MockEnvironment();env.setActiveProfiles("sarvam");var runtime=new RuntimeMode(env);
             var controller=new FoundationController(runtime,new BulbulFoundation(),new OperatorAccess(runtime,env),processing,new ProcessingMode(runtime,processing));
             var csrf=new DefaultCsrfToken("X-CSRF-TOKEN","_csrf","fictional-csrf");
-            assertTrue(controller.capabilities(csrf,null).allowedOperations().isEmpty());
-            assertTrue(controller.capabilities(csrf,null).narration().voices().isEmpty());
+            assertTrue(controller.capabilities(csrf,null,new org.springframework.mock.web.MockHttpServletRequest()).allowedOperations().isEmpty());
+            assertTrue(controller.capabilities(csrf,null,new org.springframework.mock.web.MockHttpServletRequest()).narration().voices().isEmpty());
             var operator=UsernamePasswordAuthenticationToken.authenticated("fictional-operator",null,List.of(new SimpleGrantedAuthority("ROLE_OPERATOR")));
             SecurityContextHolder.getContext().setAuthentication(operator);
-            var caps=controller.capabilities(csrf,operator);
+            var caps=controller.capabilities(csrf,operator,new org.springframework.mock.web.MockHttpServletRequest());
             assertEquals("sarvam",caps.mode());assertEquals(List.of("narrations"),caps.allowedOperations());
             assertEquals("bulbul:v4-flash",caps.narration().model());assertEquals("mp3",caps.narration().codec());
             assertTrue(caps.narration().paidAvailable());assertFalse(caps.narration().directionEnabled());
             assertEquals("Sanchita",caps.narration().voices().getFirst().label());assertEquals("en-IN",caps.narration().voices().getFirst().language());
-            Files.delete(file);caps=controller.capabilities(csrf,operator);
+            Files.delete(file);caps=controller.capabilities(csrf,operator,new org.springframework.mock.web.MockHttpServletRequest());
             assertEquals("restricted",caps.mode());assertFalse(caps.narration().paidAvailable());assertTrue(caps.narration().voices().isEmpty());
         } finally {SecurityContextHolder.clearContext();}
     }

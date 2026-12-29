@@ -153,6 +153,7 @@ export function RecordingPanel({ profile, sourceKey, disabled = false, children,
     </RecordingOptions>}
     {!active && autoTranscribe && <p id={`${transcriptId}-auto`} className="sr-only">{runtime === 'sarvam' ? t("Auto-transcribe sends new clips after Stop. Charges may apply.") : t("Auto-transcribe is on for new clips. This preview returns sample text.")}{t(" Review before inserting.")}</p>}
     {!active && <p id={`${transcriptId}-notice`} className="sr-only">{checking ? t("Checking transcription availability.") : available ? t("Record up to 2 minutes. Play back the clip before choosing Transcribe.") : t("Recording is unavailable. You can still write your entry.")}</p>}
+    {!active && !checking && !available && <p className="recording-caption" role="status">{t("Recording is unavailable. You can still write your entry.")}</p>}
     {reviewing ? <div className="recording-review">
       <p className="recording-caption">{liveTranscript ? t("Transcript ready. Review before inserting.") : t("Fictional transcript, independent of your recording.")}</p>
       <label className="field-label" htmlFor={transcriptId}>{t("Transcript")}</label>

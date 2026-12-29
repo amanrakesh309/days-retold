@@ -19,6 +19,17 @@ const narration = { playbackId: action, partIndex: 0, partCount: 1, language: 'e
 afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe('prepared live application contract using synthetic transports only', () => {
+  it('accepts a transcription-only writer allowance without implying operator access', async () => {
+    const writer = { ...capabilities, allowedOperations: ['transcriptions'], access: { operatorLoginAvailable: false, authenticated: false },
+      story: { provider: 'disabled', model: 'sarvam-105b', available: false }, narration: { ...capabilities.narration, paidAvailable: false } };
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify(writer)));
+    const result = await getCapabilities();
+    expect(result.mode).toBe('sarvam'); expect(result.allowedOperations).toEqual(['transcriptions']); expect(result.access?.authenticated).toBe(false);
+    for (const allowedOperations of [['stories'], ['transcriptions', 'stories'], ['translations']]) {
+      vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ ...writer, allowedOperations })));
+      await expect(getCapabilities()).rejects.toMatchObject({ response: { code: 'INVALID_RESPONSE' } });
+    }
+  });
   it('accepts explicitly live session capabilities without enabling from the profile alone', async () => {
     vi.stubGlobal('fetch', async () => new Response(JSON.stringify(capabilities)));
     expect((await getCapabilities()).mode).toBe('sarvam');

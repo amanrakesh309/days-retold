@@ -1,0 +1,52 @@
+{
+  "pass": true,
+  "publicOrigin": "https://days-retold.vercel.app",
+  "fictionalAudioOnly": true,
+  "source": "Local macOS Samantha and Lekha speech; no physical microphone",
+  "clips": [
+    {
+      "fictionalClip": "english",
+      "seconds": 4.71,
+      "status": 200,
+      "provider": "sarvam",
+      "model": "saaras:v4",
+      "contentMatchedExpectedFixture": true,
+      "negationPreserved": true,
+      "fixedSthiraFixtureAbsent": true,
+      "latencySeconds": 1.25
+    },
+    {
+      "fictionalClip": "hindi",
+      "seconds": 6.23,
+      "status": 200,
+      "provider": "sarvam",
+      "model": "saaras:v4",
+      "contentMatchedExpectedFixture": true,
+      "negationPreserved": true,
+      "fixedSthiraFixtureAbsent": true,
+      "latencySeconds": 1.29
+    }
+  ],
+  "successfulPaidOperations": 2,
+  "negativeChecks": {
+    "missingCsrf": 403,
+    "forgedOrigin": 403,
+    "staleMode": 409,
+    "duplicateOperation": 409
+  },
+  "writerOperatorAccess": false,
+  "storyOrNarrationEnabled": false,
+  "rawResponsesStored": false,
+  "credentialsIncluded": false,
+  "scope": "Explicit en-IN/hi-IN with Original-language format, using fictional local speech. Initial auto/codemix requests also succeeded at transport level, but the Hindi native-script assertion did not pass; it is not counted as a verified automatic-detection result.",
+  "totalSuccessfulPaidTestOperations": 4,
+  "postUpdateSpendingCheck": {
+    "counterRetainedAfterUpdate": true,
+    "newOperations": 4,
+    "reservedAdditionalSubunits": 392002,
+    "approvedAdditionalSubunits": 10000000,
+    "stopped": false,
+    "stopReason": "NONE",
+    "subunitsPerCredit": 1000000
+  }
+}

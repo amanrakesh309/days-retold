@@ -1,0 +1,96 @@
+{
+  "publicOrigin": "https://days-retold.vercel.app",
+  "normalPasswordSignin": true,
+  "explicitFictionalDiaryMove": true,
+  "originalIntactAfterMoveReloadAndCancelEdit": true,
+  "recordingOptionsFocusRestored": true,
+  "recordingOptionsPhoneBounds": {
+    "bottom": 866.09375,
+    "left": 12,
+    "right": 372,
+    "top": 558.09375,
+    "viewportHeight": 900,
+    "viewportWidth": 390
+  },
+  "automaticTranscriptionOff": true,
+  "physicalMicrophoneTested": false,
+  "privateUserDiariesOpened": false,
+  "layoutChecks": [
+    {
+      "screen": "settings",
+      "documentWidth": 1425,
+      "mainDropdowns": 0,
+      "width": 1440
+    },
+    {
+      "screen": "settings",
+      "documentWidth": 753,
+      "mainDropdowns": 0,
+      "width": 768
+    },
+    {
+      "screen": "settings",
+      "documentWidth": 415,
+      "mainDropdowns": 0,
+      "width": 430
+    },
+    {
+      "screen": "settings",
+      "documentWidth": 375,
+      "mainDropdowns": 0,
+      "width": 390
+    },
+    {
+      "screen": "settings",
+      "documentWidth": 305,
+      "mainDropdowns": 0,
+      "width": 320
+    },
+    {
+      "screen": "diary",
+      "dayTargets": 7,
+      "documentWidth": 1425,
+      "minDayWidth": 47.421875,
+      "weekScrollWidth": 332,
+      "weekWidth": 332,
+      "width": 1440
+    },
+    {
+      "screen": "diary",
+      "dayTargets": 7,
+      "documentWidth": 753,
+      "minDayWidth": 92.140625,
+      "weekScrollWidth": 645,
+      "weekWidth": 645,
+      "width": 768
+    },
+    {
+      "screen": "diary",
+      "dayTargets": 7,
+      "documentWidth": 415,
+      "minDayWidth": 50.703125,
+      "weekScrollWidth": 355,
+      "weekWidth": 355,
+      "width": 430
+    },
+    {
+      "screen": "diary",
+      "dayTargets": 7,
+      "documentWidth": 375,
+      "minDayWidth": 45,
+      "weekScrollWidth": 315,
+      "weekWidth": 315,
+      "width": 390
+    },
+    {
+      "screen": "diary",
+      "dayTargets": 7,
+      "documentWidth": 305,
+      "minDayWidth": 44,
+      "weekScrollWidth": 308,
+      "weekWidth": 245,
+      "width": 320
+    }
+  ],
+  "fictionalAccountSignedOut": true
+}

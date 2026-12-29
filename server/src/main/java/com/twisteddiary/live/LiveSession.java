@@ -28,7 +28,7 @@ import tools.jackson.databind.json.JsonMapper;
 /** Owner-created private session metadata. Loading it never reads a key or makes a network request. */
 public final class LiveSession {
     private static final Set<String> FIELDS = Set.of("schemaVersion", "approved", "sessionId", "issuedAt", "expiresAt", "allowance",
-        "databaseBase", "anchor", "ledgerId", "baselineReservedSubunits", "sessionLimitSubunits", "baselineOperationCount", "operationLimit", "services", "pricesConfirmed", "priceReview", "rates", "narration");
+        "databaseBase", "anchor", "ledgerId", "baselineReservedSubunits", "sessionLimitSubunits", "baselineOperationCount", "operationLimit", "services", "pricesConfirmed", "priceReview", "rates", "narration", "writerTranscription");
     private static final Set<Service> SUPPORTED = Set.of(Service.STORY, Service.TRANSCRIPTION, Service.TRANSLATION, Service.NARRATION);
     private static final int MAX_BYTES = 16_384;
     private final Path file, databaseBase, anchor;
@@ -42,6 +42,7 @@ public final class LiveSession {
     private final String narrationModel;
     private final Set<VoicePair> narrationVoices;
     private final PriceBounds prices;
+    private final boolean writerTranscription;
     private final Clock clock;
 
     private LiveSession(Path file, byte[] bytes, JsonNode node, Clock clock) {
@@ -50,10 +51,12 @@ public final class LiveSession {
             fingerprint = MessageDigest.getInstance("SHA-256").digest(bytes);
             requireObject(node, FIELDS);
             long version = integer(node,"schemaVersion");
-            if (!Set.of(1L,2L).contains(version) || !node.path("approved").isBoolean() || !node.path("approved").booleanValue()) throw fail("LIVE_APPROVAL_REQUIRED");
+            if (!Set.of(1L,2L,3L).contains(version) || !node.path("approved").isBoolean() || !node.path("approved").booleanValue()) throw fail("LIVE_APPROVAL_REQUIRED");
+            writerTranscription = version == 3 && node.path("writerTranscription").isBoolean() && node.path("writerTranscription").booleanValue();
+            if (version == 3 && !writerTranscription || version != 3 && node.has("writerTranscription")) throw fail("LIVE_SESSION_INVALID");
             sessionId = UUID.fromString(text(node, "sessionId")); ledgerId = UUID.fromString(text(node, "ledgerId"));
             issuedAt = Instant.parse(text(node, "issuedAt")); expiresAt = Instant.parse(text(node, "expiresAt"));
-            if (!expiresAt.isAfter(issuedAt) || Duration.between(issuedAt, expiresAt).compareTo(Duration.ofHours(2)) > 0) throw fail("LIVE_SESSION_INVALID");
+            if (!expiresAt.isAfter(issuedAt) || Duration.between(issuedAt, expiresAt).compareTo(writerTranscription ? Duration.ofDays(30) : Duration.ofHours(2)) > 0) throw fail("LIVE_SESSION_INVALID");
             allowance = Allowance.valueOf(text(node, "allowance"));
             // P7 preparation cannot turn the demonstration reserve into an integration allowance.
             if (allowance != Allowance.INTEGRATION) throw fail("LIVE_ALLOWANCE_NOT_APPROVED");
@@ -61,6 +64,7 @@ public final class LiveSession {
             baseline = integer(node, "baselineReservedSubunits"); long limit = integer(node, "sessionLimitSubunits");
             ceiling = Math.addExact(baseline, limit);
             if (baseline < 0 || limit <= 0 || ceiling > allowance.ceiling()) throw fail("LIVE_SESSION_INVALID");
+            if (writerTranscription && (limit > 10_000_000 || !node.has("baselineOperationCount") || !node.has("operationLimit"))) throw fail("LIVE_SESSION_INVALID");
             if (node.has("baselineOperationCount") != node.has("operationLimit")) throw fail("LIVE_SESSION_INVALID");
             baselineOperations=node.has("baselineOperationCount")?integer(node,"baselineOperationCount"):0;
             long operations=node.has("operationLimit")?integer(node,"operationLimit"):Long.MAX_VALUE;
@@ -76,6 +80,7 @@ public final class LiveSession {
                 if (!allowed.add(service)) throw fail("LIVE_SERVICES_INVALID");
             }
             services = Set.copyOf(allowed);
+            if (writerTranscription && (!services.equals(Set.of(Service.TRANSCRIPTION)) || operations > 1_000)) throw fail("LIVE_SERVICES_INVALID");
             if(services.contains(Service.NARRATION)) {
                 JsonNode narration=node.get("narration");requireObject(narration,Set.of("model","catalogueRevision","voices"));
                 if(!VerifiedFlashVoices.MODEL.equals(text(narration,"model")) || !VerifiedFlashVoices.REVISION.equals(text(narration,"catalogueRevision"))) throw fail("NARRATION_NOT_VERIFIED");
@@ -143,6 +148,7 @@ public final class LiveSession {
                 || status.operationCount()<baselineOperations || status.operationCount()>=operationCeiling) throw fail("LIVE_LEDGER_UNAVAILABLE");
     }
     public Set<Service> services() { return services; }
+    public boolean writerTranscription() { return writerTranscription; }
     public String narrationModel() { return narrationModel; }
     public Set<VoicePair> narrationVoices() { return narrationVoices; }
     public PriceBounds prices() { return prices; }

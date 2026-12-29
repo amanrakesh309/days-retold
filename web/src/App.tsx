@@ -22,6 +22,7 @@ import { Files } from './files/Files';
 import { ActionHints } from './components/ActionHints';
 import { WriterProvider, useWriter, useOptionalWriter, type WorkspaceMemory } from './accounts/WriterContext';
 import { AuthPage, safeReturn } from './accounts/AuthPage';
+import { PreviewDiaryGate } from './accounts/PreviewDiaryGate';
 
 export function App({ repository, initialProfile }: { repository?: DiaryRepository; initialProfile?: ServerProfile } = {}) {
   return <WriterProvider><WriterGate repository={repository} initialProfile={initialProfile}/></WriterProvider>;
@@ -84,7 +85,7 @@ function DiaryShell() {
       <main id="main" ref={content} tabIndex={-1}>
         <RecoveredWordsNotice/>
         {connectionNotice && <p className="connection-note">{t("Service details are unavailable. Your diary stays local; no processing will be sent.")}</p>}
-        {loading ? <div className="page-content opening-page"><p role="status">{t("Opening your diary…")}</p></div> : <Routes>
+        {loading ? <div className="page-content opening-page"><p role="status">{t("Opening your diary…")}</p></div> : <PreviewDiaryGate enabled={!publicPage && pathname !== '/operator'}><Routes>
           <Route path="/" element={<Welcome/>}/>
           <Route path="/home" element={<Home/>}/>
           <Route path="/files" element={<Files key={diary?.diaryId ?? 'unavailable'}/>}/>
@@ -95,7 +96,7 @@ function DiaryShell() {
           <Route path="/settings" element={<Settings/>}/>
           <Route path="/operator" element={<OperatorAccess/>}/>
           <Route path="*" element={<div className="page-content empty-page"><p className="eyebrow">{t("A PAGE OUT OF PLACE")}</p><h1>{t("This page wandered off.")}</h1><Link className="button" to="/">{t("Return to the diary")}</Link></div>}/>
-        </Routes>}
+        </Routes></PreviewDiaryGate>}
       </main>
       <WorkspaceControls/>
     </div>

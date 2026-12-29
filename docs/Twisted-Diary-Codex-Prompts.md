@@ -1,5 +1,7 @@
 # Twisted Diary · Phase-by-phase Codex prompts
 
+**Owner-authorised hosted repair · 30 December 2026 IST.** Diagnose the deployed mock transcript, simplify Diary/Settings and add only the explicitly approved shared 10-credit writer transcription allowance. Preserve operator separation, durable reservations, accounts and browser writing. Verify the complete packaged build and the actual public origin with fictional material; distinguish loopback security checks, synthetic live speech and physical microphone observations. Keep the submitted demo/source tag identifiable while recording this later repair separately.
+
 **Execution pack · 24 December 2026 · For use after kickoff**
 
 These prompts are a build sequence for one developer. No application work has been run by this document. Begin after 12:00 AM IST on 25 December. Aim to submit by 6 PM IST on 29 December. The [event FAQ](https://www.sarvam.ai/year-end-hackathon/faq) places the closing time at the midnight between the 29th and 30th.

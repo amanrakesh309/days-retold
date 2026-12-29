@@ -5,6 +5,45 @@ import { DiaryDatabase, DiaryRepository } from './index';
 const databases: DiaryDatabase[] = [];
 afterEach(async () => { await Promise.all(databases.splice(0).map(database => database.delete())); });
 
+it('moves only an explicitly selected owned demo diary into the empty live workspace', async () => {
+  const database = new DiaryDatabase(`fictional-demo-live-${crypto.randomUUID()}`); databases.push(database);
+  const repository = new DiaryRepository(database);
+  const owner = '11111111-1111-4111-8111-111111111111';
+  const preview = await repository.openWorkspace('mock', 'personal', owner);
+  await repository.completeSetup(preview.diaryId, 'A fictional paper city.');
+  await repository.setPreferences(preview.diaryId, { bookArtwork: 'quiet', recordingPreferences: { languageCode: 'hi-IN', mode: 'codemix', autoTranscribe: true } });
+  const draft = await repository.createDraft(preview.diaryId, '2026-12-30');
+  await repository.saveEntry(preview.diaryId, draft.entryId, 'A fictional kite waited by the window.', 0, 0);
+  const sample = await repository.openWorkspace('mock', 'sample');
+  const sampleBefore = await repository.getLibrarySnapshot(sample.diaryId);
+  const target = await repository.openWorkspace('sarvam', 'personal', owner);
+  expect((await repository.findPreviewWorkspace(owner))?.diaryId).toBe(preview.diaryId);
+  expect((await repository.getLibrarySnapshot(target.diaryId)).entries).toEqual([]);
+  const moved = await repository.movePreviewWorkspace(owner, preview.diaryId, target.diaryId);
+  expect(moved.profile).toBe('sarvam'); expect(moved.ownerId).toBe(owner); expect(moved.bookArtwork).toBe('quiet');
+  expect(moved.recordingPreferences).toEqual({ languageCode: 'hi-IN', mode: 'codemix', autoTranscribe: false });
+  expect((await repository.getLibrarySnapshot(moved.diaryId)).entries[0].originalText).toBe('A fictional kite waited by the window.');
+  expect((await repository.openWorkspace('sarvam', 'personal', owner)).diaryId).toBe(moved.diaryId);
+  expect(await repository.getLibrarySnapshot(sample.diaryId)).toEqual(sampleBefore);
+  await expect(repository.writeDraft(preview.diaryId, draft.entryId, 'A late old-tab write.', 1, 1)).rejects.toMatchObject({ code: 'WORKSPACE_CHANGED' });
+  await expect(repository.completeSetup(target.diaryId, '')).rejects.toMatchObject({ code: 'WORKSPACE_CHANGED' });
+});
+
+it('does not overwrite a used live diary or move another writer’s preview', async () => {
+  const database = new DiaryDatabase(`fictional-demo-live-conflict-${crypto.randomUUID()}`); databases.push(database);
+  const repository = new DiaryRepository(database);
+  const owner = '11111111-1111-4111-8111-111111111111';
+  const another = '22222222-2222-4222-8222-222222222222';
+  const source = await repository.openWorkspace('mock', 'personal', owner);
+  const target = await repository.openWorkspace('sarvam', 'personal', owner);
+  const otherTarget = await repository.openWorkspace('sarvam', 'personal', another);
+  await expect(repository.movePreviewWorkspace(another, source.diaryId, otherTarget.diaryId)).rejects.toMatchObject({ code: 'WORKSPACE_CHANGED' });
+  await repository.completeSetup(target.diaryId, 'A live diary already in use.');
+  await expect(repository.movePreviewWorkspace(owner, source.diaryId, target.diaryId)).rejects.toMatchObject({ code: 'CONFLICT' });
+  expect(await repository.getDiary(source.diaryId)).toEqual(source);
+  expect((await repository.getDiary(target.diaryId))?.setting).toBe('A live diary already in use.');
+});
+
 it('different writer identities cannot open the same personal workspace', async () => {
   const database = new DiaryDatabase(`fictional-account-isolation-${crypto.randomUUID()}`);
   databases.push(database);

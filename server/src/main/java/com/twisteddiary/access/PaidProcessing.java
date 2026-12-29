@@ -84,6 +84,8 @@ public final class PaidProcessing implements AutoCloseable {
         return status.available() && !status.stopped() && (session==null || (status.allowances().get(allowance).reserved()<session.absoluteCeiling() && status.operationCount()<session.operationCeiling()));
     }
     public boolean supports(Service service) { return available() && (session==null || session.services().contains(service)); }
+    /** A separate owner-approved hosted grant; writer login itself never creates an allowance or operator role. */
+    public boolean writerTranscriptionAvailable() { return session != null && session.writerTranscription() && supports(Service.TRANSCRIPTION); }
     public Set<SarvamRehearsal.VoicePair> voices() { return voices; }
     public String narrationModel() { return narrationModel; }
     public boolean directionEnabled() { return supports(Service.NARRATION) && !voices.isEmpty() && narrationModel.equals("bulbul:v4-pro"); }

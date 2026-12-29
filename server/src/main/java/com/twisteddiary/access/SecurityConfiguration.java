@@ -32,7 +32,13 @@ public class SecurityConfiguration {
                 .addFilterBefore(new OriginAndRateFilter(), CsrfFilter.class)
                 .addFilterAfter(new ProcessingAvailabilityFilter(runtime, paid), AuthorizationFilter.class)
                 .authorizeHttpRequests(auth -> {
-                    if (runtime.profile().equals("sarvam")) auth.requestMatchers(HttpMethod.POST, "/api/v1/**").hasRole("OPERATOR");
+                    if (runtime.profile().equals("sarvam")) {
+                        auth.requestMatchers(HttpMethod.POST, "/api/v1/transcriptions").access((authentication, context) ->
+                                new org.springframework.security.authorization.AuthorizationDecision(
+                                        OperatorAccess.authenticated(authentication.get())
+                                        || paid.writerTranscriptionAvailable() && com.twisteddiary.accounts.WriterSessions.account(context.getRequest()) != null));
+                        auth.requestMatchers(HttpMethod.POST, "/api/v1/**").hasRole("OPERATOR");
+                    }
                     auth.anyRequest().permitAll();
                 })
                 .exceptionHandling(errors -> errors
