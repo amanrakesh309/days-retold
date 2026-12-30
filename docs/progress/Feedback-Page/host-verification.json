@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "verifiedAtUtc": "2026-12-30T00:51:01.004322+00:00",
+  "sourceCommit": "16caf2c10a435b1b244b8abbe1c19666f3ee4449",
+  "artifactSha256": "ed7399bb2e62f0a19bb3b7468cbf56043b6640d6854fef118af658f7a8180062",
+  "normalBoot": true,
+  "applicationAndProxyActive": true,
+  "health": "UP",
+  "operationCount": 34,
+  "temporaryUploadRemoved": true,
+  "activeAndPreviousReleasesRetained": true,
+  "privateStateBackupsRetained": true,
+  "aiProcessingRequests": 0
+}

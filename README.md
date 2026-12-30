@@ -253,7 +253,7 @@ Reservations are committed before dispatch. Duplicate actions are deduplicated, 
 
 ## Data, privacy and sharing
 
-**Feedback:** use **Share feedback** in Settings, the account menu, the landing page or sign-in/registration. The public `/feedback` page asks what you liked, what did not work and what to improve, then opens an email draft to `amanrakesh309@gmail.com`. Only your typed feedback is included. Review and send it in your email app, or use **Copy feedback**; a selectable message is available if clipboard access fails. The app does not save a server feedback submission or automatically attach your diary/account data.
+**Feedback:** use **Share feedback** in Settings, the account menu, the landing page or sign-in/registration. The public [feedback page](https://days-retold.vercel.app/feedback) asks what you liked, what did not work and what to improve, then opens an email draft to `amanrakesh309@gmail.com`. Only your typed feedback is included. Review and send it in your email app, or use **Copy feedback**; a selectable message is available if clipboard access fails. The app does not save a server feedback submission or automatically attach your diary/account data.
 
 The [public privacy page](https://days-retold.vercel.app/privacy) explains account metadata, browser-owned writing, chosen provider requests, retained backups and the account-removal contact. It is readable without signing in.
 
@@ -333,6 +333,8 @@ The packaged app serves deep links for `/`, `/home`, `/today`, `/files`, `/diary
 Pinned versions include Spring Boot **4.2.1**, React **19.3.1**, React Router **7.18.8**, TypeScript **7.1.2**, Vite **8.4.6**, Dexie **4.4.7**, Vitest **5.1.2** and Playwright **1.66.1**. Gradle/npm lockfiles are committed. See the [dependency compatibility record](docs/progress/P0-dependency-compatibility.md) and current verification reports rather than assuming every future dependency release is compatible.
 
 ## Verification
+
+**Feedback page, 30 December 2026:** [Share feedback](https://days-retold.vercel.app/feedback) is live with an email draft and copy option. The matching release passed 441 frontend tests, 276 backend tests, packaged checks, public route/asset verification and password sign-in checks. Google sign-in configuration and entry checks remain valid; real Google consent was not repeated for this feedback release. [Release notes and public verification](docs/progress/Feedback-Page.md).
 
 **Illustrated interface, 30 December 2026:** the [live app](https://days-retold.vercel.app/login) now includes the supplied faded artwork and refreshed sign-in/registration pages. The matching release passed **433 frontend tests**, **276 backend tests**, packaged checks and public asset/password-login verification. [Release notes and deployment evidence](docs/progress/Illustration-Polish.md).
 

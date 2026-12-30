@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "deployedAtUtc": "2026-12-30T00:49:00.098463+00:00",
+  "sourceCommit": "16caf2c10a435b1b244b8abbe1c19666f3ee4449",
+  "artifactSha256": "ed7399bb2e62f0a19bb3b7468cbf56043b6640d6854fef118af658f7a8180062",
+  "previousArtifactSha256": "1ded518f6380f7379db8aa6b41d7afd3c2b009108780651a2728a104bbc34201",
+  "release": "/opt/days-retold/releases/feedback-ed7399bb2e62",
+  "consistentPrivateStateBackup": true,
+  "sameAccountDatabasePath": true,
+  "privateConfigurationAndPermissionsUnchanged": true,
+  "privateFileIdentitySizeMtimeOwnerAndModeRetained": true,
+  "providerCredentialsReadByInstaller": false,
+  "exactTranscriptionGrantRetained": true,
+  "spendingAnchorRetained": true,
+  "beforeOperationCount": 34,
+  "afterOperationCount": 34,
+  "googleAvailable": true,
+  "registrationAvailable": true,
+  "applicationAndProxyActive": true,
+  "aiProcessingRequests": 0,
+  "rollbackNeeded": false
+}

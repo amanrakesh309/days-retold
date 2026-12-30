@@ -1,6 +1,6 @@
 # Days Retold · public feedback page
 
-**30 December 2026 IST · implemented and verified locally.** The owner requested a page for what people liked, disliked and wanted improved, then selected a short form that opens an email draft to the existing public contact, **amanrakesh309@gmail.com**, without a new delivery service.
+**30 December 2026 IST · implemented, published and deployed.** The owner requested a page for what people liked, disliked and wanted improved, then selected a short form that opens an email draft to the existing public contact, **amanrakesh309@gmail.com**, without a new delivery service. The [public feedback page](https://days-retold.vercel.app/feedback) is now live.
 
 ## Behaviour
 
@@ -62,7 +62,23 @@ Auth-service failure, clipboard denial and the native email-launch invocation we
 
 ## Delivery status
 
-Implementation, builds, packaged checks and local browser review are complete. No commit, push, deployment, public submission, external message or paid request was made for this feature. The existing live site remains on its previously published illustrated release. The local candidate is ready for review and a separately authorised publication step.
+The owner explicitly authorised committing and pushing the feedback changes to `main`, then deployment to the existing public site. Application source commit **`16caf2c10a435b1b244b8abbe1c19666f3ee4449`** was pushed and independently matched against the public remote. The exact JAR above was deployed at **2026-12-30 00:49 UTC** to the existing Oracle host; Vercel continues to proxy the same public origin. No new hosting service or paid processing was introduced.
+
+SSH was initially blocked after the owner's public IP changed. With fresh explicit approval, the existing Oracle TCP/22 ingress rule and the single guest SSH accept rule were updated to only the approved current IPv4 `/32`. All other firewall rules were retained. A temporary serial console and maintenance boot restored access; normal boot, strict known-host SSH, public-key-only authentication, disabled root/password login and both services were then verified. [Recovery checks](Feedback-Page/ssh-recovery.json). The [temporary connection and ephemeral key were removed](Feedback-Page/recovery-cleanup.json) after recovery; the ordinary application SSH key remains in place.
+
+The guarded installer verified both old and new JAR hashes before switching the release symlink. It stopped the application for a consistent private backup of account and spending state, retained the same persistent paths, then restarted and checked readiness. Private configuration file identity, size, modification time, owner and mode remained unchanged; provider credentials were not read by the installer. The transcription grant's exact hash and spending-anchor identity were retained. The operation count stayed **34 → 34**, including the final host check. [Deployment record](Feedback-Page/deployment.json), [final host verification and upload cleanup](Feedback-Page/host-verification.json). The active release, previous release and private state backup remain available for recovery; only the three temporary upload files were removed.
+
+| Public check | Observed result |
+| --- | --- |
+| HTTPS routes and resources | [14 route checks passed](Feedback-Page/public-release.json): 12 frontend routes including `/feedback`, plus safe JSON for unknown API/authentication routes. Current JavaScript, CSS and all three illustration files matched the packaged bytes. Health was `UP`. |
+| Existing accounts | [Real public HTTPS checks](Feedback-Page/public-auth.json) passed for the existing fictional writer's password login/logout, retained identity, incorrect password, CSRF/origin rejection and secure session cookies. Registration remains advertised. The writer has no operator access; the existing transcription-only allowance remains separate. |
+| Google entry | The configured public callback, basic `openid/profile` scopes, state, nonce, PKCE and invalid-state rejection passed. The redirect was not followed to Google, and real Google consent was not repeated for this feedback-only release. Earlier genuine Google verification remains recorded in the hosted Google report. |
+| Actual browser | [Public signed-out `/feedback` review](Feedback-Page/public-browser.json) observed the page, fixed-recipient link with encoded fictional Hindi/ampersand feedback, and the copy-completion notice. The 1265px document had no horizontal overflow. The connected clipboard readback returned empty, so exact public clipboard contents were not independently verified; prior local observation and frontend tests cover that path. Test inputs were cleared. |
+| Publication hygiene | [Scoped publication checks](Feedback-Page/publication-hygiene.json) covered 25 selected source/doc/evidence files and 198 first-party packaged entries, with no recognized credential patterns or private packaged files. This is not a full history/third-party secret audit. |
+
+The first public health request during normal startup returned a temporary `502`; loopback and public health subsequently became ready before deployment, and final public checks passed. The source publication check reran `./gradlew check bootJar`: frontend checks passed again, backend tasks were up to date from the earlier complete passing run, and the JAR hash remained identical. No application source changed after that build.
+
+Verification opened no email client, sent no email, accessed no diary and made no AI processing request. The email draft and copy workflow still depends on the person's own email application; successful message delivery is outside this verification.
 
 Preview command forms:
 
@@ -75,4 +91,4 @@ java -jar runtime/feedback-page/preview.jar --spring.profiles.active=mock \
 node web/node_modules/vite/bin/vite.js --config runtime/feedback-page/vite.config.mts
 ```
 
-Suggested commit: **`feat: add public feedback page with email draft and copy fallback`**.
+Source commit: **`feat: add public feedback page with email draft and copy fallback`** (`16caf2c`).

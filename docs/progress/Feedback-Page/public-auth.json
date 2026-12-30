@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "publicOrigin": "https://days-retold.vercel.app",
+  "transport": "Real public HTTPS with certificate verification",
+  "fictionalNativeAccountOnly": true,
+  "googleAvailable": true,
+  "registrationAvailable": true,
+  "nativeLoginLogout": true,
+  "wrongPasswordRejected": true,
+  "missingCsrfRejected": true,
+  "forgedOriginRejected": true,
+  "nativeIdentityRetainedAfterGoogleSetup": true,
+  "secureHttpOnlyLaxCookie": true,
+  "writerOperatorAccess": false,
+  "onlyTranscriptionAllowanceRetained": true,
+  "oauthEntryChecks": {
+    "exactPublicCallback": true,
+    "onlyOpenidProfile": true,
+    "stateNonceAndPkcePresent": true,
+    "invalidStateRejected": true,
+    "redirectNotFollowed": true,
+    "realGoogleConsentTested": false
+  },
+  "aiProcessingRequests": 0,
+  "credentialsPrinted": false
+}

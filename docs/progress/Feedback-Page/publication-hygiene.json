@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "selectedStagedFiles": 25,
+  "sourceCredentialPatternMatches": [],
+  "firstPartyPackagedEntries": 198,
+  "packagedCredentialPatternMatches": [],
+  "packagedPrivateFiles": [],
+  "artifactSha256": "ed7399bb2e62f0a19bb3b7468cbf56043b6640d6854fef118af658f7a8180062",
+  "scope": "Selected feedback source/docs/evidence and first-party packaged resources; recognizable private key/OAuth/GitHub/Google API credential patterns. Actual credentials, full Git history and third-party contents were not read."
+}

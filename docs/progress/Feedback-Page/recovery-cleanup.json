@@ -1,0 +1,9 @@
+{
+  "consoleConnectionRemoved": true,
+  "consoleConnectionTableEmpty": true,
+  "vmRunningAfterRecovery": true,
+  "temporarySerialSessionClosedByOracle": true,
+  "currentIpOnlyCloudSshRuleObserved": true,
+  "ephemeralRecoveryKeyRemoved": true,
+  "normalApplicationSshKeyRetained": true
+}

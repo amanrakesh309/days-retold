@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "origin": "https://days-retold.vercel.app",
+  "route": "/feedback",
+  "observedAtUtc": "2026-12-30T00:49:55.012Z",
+  "publicSignedOutPage": true,
+  "fictionalFeedbackOnly": true,
+  "encodedHindiAndAmpersandInFixedRecipientLink": true,
+  "copySuccessNoticeObserved": true,
+  "clipboardReadbackVerified": false,
+  "clipboardReadbackNote": "Connected tab clipboard readback returned empty; copy completion notice was observed. Earlier local verification and frontend tests cover exact contents.",
+  "emptyInputsRestored": true,
+  "geometry": {
+    "scrollWidth": 1265,
+    "width": 1265
+  },
+  "nativeEmailClientOpened": false,
+  "emailSent": false,
+  "aiProcessingRequests": 0
+}
