@@ -869,5 +869,8 @@ export const hindiMessages: Record<string, string> = {
   "Open a matching saved translation, or translate this title and story. Live requests may use credits.": "मेल खाता सहेजा अनुवाद खोलें या शीर्षक और कहानी का अनुवाद करें। लाइव अनुरोध में क्रेडिट लग सकते हैं।",
   "Choose a voice for this passage. Choosing a voice keeps the story unchanged.": "इस अंश के लिए आवाज़ चुनें। आवाज़ चुनने पर कहानी नहीं बदलती।",
   "Open the saved dry comedy, or review the excerpt before creating one.": "सहेजा हुआ व्यंग्य खोलें या नया बनाने से पहले अंश जाँचें।",
-  "Open the saved fantasy, or review the excerpt before creating one.": "सहेजी फैंटेसी खोलें या नई बनाने से पहले अंश जाँचें।"
+  "Open the saved fantasy, or review the excerpt before creating one.": "सहेजी फैंटेसी खोलें या नई बनाने से पहले अंश जाँचें।",
+  "Share feedback": "अपनी राय दें",
+  "Help improve Days Retold.": "Days Retold को बेहतर बनाने में मदद करें।",
+  "Tell us what you liked, what got in the way, or what you’d like to see next.": "बताएँ कि आपको क्या पसंद आया, कहाँ परेशानी हुई या आगे क्या देखना चाहेंगे।"
 };

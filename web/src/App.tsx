@@ -24,6 +24,7 @@ import { WriterProvider, useWriter, useOptionalWriter, type WorkspaceMemory } fr
 import { AuthPage, safeReturn } from './accounts/AuthPage';
 import { PreviewDiaryGate } from './accounts/PreviewDiaryGate';
 import { PrivacyPage } from './accounts/PrivacyPage';
+import { FeedbackPage } from './feedback/FeedbackPage';
 
 export function App({ repository, initialProfile }: { repository?: DiaryRepository; initialProfile?: ServerProfile } = {}) {
   return <WriterProvider><WriterGate repository={repository} initialProfile={initialProfile}/></WriterProvider>;
@@ -36,6 +37,7 @@ function WriterGate(props: { repository?: DiaryRepository; initialProfile?: Serv
   const personal = ['/home', '/files', '/today', '/diary', '/book', '/settings'].includes(pathname) && !sample;
   const account = session?.account;
   if (pathname === '/privacy') return <PrivacyPage/>;
+  if (pathname === '/feedback') return <FeedbackPage/>;
   if (pathname === '/login' || pathname === '/register') {
     if (status === 'ready' && account) return <Navigate to={safeReturn(new URLSearchParams(search).get('returnTo'))} replace/>;
     return <AuthPage key={pathname} registration={pathname === '/register'}/>;

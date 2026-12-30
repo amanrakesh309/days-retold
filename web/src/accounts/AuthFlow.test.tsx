@@ -92,6 +92,28 @@ it('keeps privacy readable when sign-in is unavailable without opening a persona
   expect(fetcher.mock.calls.every(call => String(call[0]) === '/auth/session')).toBe(true);
 });
 
+it('keeps feedback public during a sign-in outage without opening or attaching a personal diary', async () => {
+  const fetcher = vi.fn(async (_input: RequestInfo | URL) => { throw new Error('Fictional sign-in outage'); });
+  vi.stubGlobal('fetch', fetcher);
+  const { database, repository } = open('/feedback');
+  const workspace = vi.spyOn(repository, 'openWorkspace');
+  expect(await screen.findByRole('heading', { name: 'Help improve Days Retold.' })).toBeVisible();
+  await userEvent.type(screen.getByLabelText('What did you like?'), 'Fictional feedback only.');
+  const link = screen.getByRole('link', { name: 'amanrakesh309@gmail.com' });
+  expect(new URL(link.getAttribute('href')!).searchParams.get('body')).toContain('Fictional feedback only.');
+  await waitFor(() => expect(fetcher).toHaveBeenCalled());
+  expect(await database.diaries.count()).toBe(0);
+  expect(workspace).not.toHaveBeenCalled();
+  expect(fetcher.mock.calls.every(call => String(call[0]) === '/auth/session')).toBe(true);
+});
+
+it('opens feedback from sign-in without requiring an account', async () => {
+  backend(); const { database } = open('/login');
+  await userEvent.click(await screen.findByRole('link', { name: 'Share feedback' }));
+  expect(await screen.findByRole('heading', { name: 'Help improve Days Retold.' })).toBeVisible();
+  expect(await database.diaries.count()).toBe(0);
+});
+
 it('locks an expired session and restores that writer’s unsaved buffer after signing in again', async () => {
   const state = { account: alice as typeof alice | null }; backend({ state });
   const { repository } = open('/today');

@@ -33,6 +33,10 @@ export function PrivacyPage() {
       <section><h2>Cookies and hosting</h2>
         <p>Days Retold uses an essential session cookie to keep you signed in and protect account actions. The public app is routed through Vercel to the Oracle-hosted application, where account and spending metadata are kept. Google, Sarvam and hosting providers also process connection or request information under their own policies.</p>
       </section>
+      <section><h2>Feedback you choose to send</h2>
+        <p>The <Link className="text-link" to="/feedback">feedback page</Link> prepares an email from the feedback you type. Your diary, recordings and account details are not automatically attached. The form stays in memory while this page is open; it is not saved as a server submission or a local diary entry.</p>
+        <p>You review and send the draft in your email app. If you send it, your email provider delivers the message and sender details to the maintainer’s inbox, where it may be kept for replies and product improvements. You can use the contact below to request removal of that correspondence.</p>
+      </section>
       <section><h2>Control and contact</h2>
         <p>Use Settings to remove the selected local diary workspace from this browser. You can revoke Google access in your Google Account settings; that does not automatically erase an existing Days Retold account or browser diary.</p>
         <p>Account metadata is retained until removed by the maintainer. To request account-data removal or ask about retained backups and privacy, contact <a className="text-link" href="mailto:amanrakesh309@gmail.com">amanrakesh309@gmail.com</a>.</p>

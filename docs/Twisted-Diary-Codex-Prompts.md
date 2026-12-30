@@ -1,5 +1,7 @@
 # Twisted Diary · Phase-by-phase Codex prompts
 
+**Owner-authorised feedback follow-up · 30 December 2026.** Add the public feedback page using the owner's selected email-draft delivery to the existing contact, with three optional prompts, an at-least-one-answer check and a copy/manual-copy fallback. Keep feedback in page memory only, separate from diary/account/spending data. Verify auth-outage access, safe email encoding, truthful draft/copy states, the known deep link and actual responsive layouts using fictional feedback. Sending an actual email, publishing and deployment require their own authorisation.
+
 **Owner-authorised hosted repair · 30 December 2026 IST.** Diagnose the deployed mock transcript, simplify Diary/Settings and add only the explicitly approved shared 10-credit writer transcription allowance. Preserve operator separation, durable reservations, accounts and browser writing. Verify the complete packaged build and the actual public origin with fictional material; distinguish loopback security checks, synthetic live speech and physical microphone observations. Keep the submitted demo/source tag identifiable while recording this later repair separately.
 
 **Execution pack · 24 December 2026 · For use after kickoff**

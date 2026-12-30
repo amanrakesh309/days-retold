@@ -1,5 +1,7 @@
 # Twisted Diary
 
+**Feedback follow-up · owner authorised 30 December 2026.** Add a public feedback page asking what people liked, what did not work and what to improve. The owner selected an email draft to the existing public contact, `amanrakesh309@gmail.com`, with a copy fallback and no new delivery service. The person reviews and sends in their own email app. Never attach diary/account data automatically, store a server feedback submission or claim that opening a draft sent a message. Make the page reachable from Settings/account controls and the public landing/sign-in pages; preserve the existing diary/account and spending boundaries.
+
 **Authorised hosted repair · 30 December 2026 IST.** The owner requested deployed transcription and Diary/Settings fixes, then explicitly approved a shared 10-credit Saaras allowance for all signed-in writers and private configuration transfer to the existing Oracle host. This is transcription-only; ordinary login does not create an allowance or grant operator privileges. Preserve previous spending reservations and browser-owned writing, require an explicit guarded move from the earlier mock diary, and retain review before inserting a transcript. Recording preferences live beside Record, with duplicate controls removed from Settings. [Repair evidence](progress/Hosted-repair.md).
 ## Four build days and one test day
 

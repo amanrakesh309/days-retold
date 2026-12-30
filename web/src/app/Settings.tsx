@@ -49,6 +49,6 @@ export function Settings() {
     <WorldSettings key={`world:${diary?.diaryId}`}/>
     <JournalPreferences key={`preferences:${diary?.diaryId}`}/>
     <WorkspaceControls placement="settings"/>
-    </div><aside className="settings-help"><JourneyArtwork kind="kites" className="settings-help-art"/><h2>{t("Using Days Retold")}</h2><p>{t("A short guide to writing, recording, retelling and keeping a chapter.")}</p><Link className="button button--secondary" to={guidePath(path('/settings'))}>{t("Open the guide")}</Link></aside></div>}
+    </div><aside className="settings-help"><JourneyArtwork kind="kites" className="settings-help-art"/><h2>{t("Using Days Retold")}</h2><p>{t("A short guide to writing, recording, retelling and keeping a chapter.")}</p><Link className="button button--secondary" to={guidePath(path('/settings'))}>{t("Open the guide")}</Link><section className="settings-feedback" aria-labelledby="settings-feedback-title"><h2 id="settings-feedback-title">{t('Help improve Days Retold.')}</h2><p>{t('Tell us what you liked, what got in the way, or what you’d like to see next.')}</p><Link className="button button--secondary" to="/feedback">{t('Share feedback')}</Link></section></aside></div>}
   </section>;
 }

@@ -134,6 +134,7 @@ body:has(.auth-paper) { min-width: 0; }
 .auth-entry .auth-switch > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 .auth-entry .auth-privacy { max-width: 450px; margin-top: 22px; padding: 0 8px; border: 0; font: 12px/1.75 var(--sans); text-align: center; }
 .auth-entry .auth-privacy > .text-link { margin-top: 3px; font-size: 12px; }
+.auth-entry .auth-privacy .feedback-links > .text-link { margin-top: 3px; font-size: 12px; }
 @media (max-width: 900px) {
   .auth-illustration--shore { width: 48%; opacity: .17; }
   .auth-illustration--botanical { width: 46%; opacity: .1; }

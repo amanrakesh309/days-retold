@@ -64,7 +64,7 @@ export function AuthPage({ registration = false }: { registration?: boolean }) {
         <p className="auth-switch">{registration ? 'Already have an account?' : 'New to Days Retold?'} <Link to={`${registration ? '/login' : '/register'}?returnTo=${encodeURIComponent(returnTo)}`}>{registration ? 'Sign in' : 'Create an account'}</Link></p>
         </div>
       </section>
-      <aside className="auth-privacy"><p>Your writing and recordings stay in this browser. Sign-in does not sync, back up or encrypt your diary. Use your own browser profile on shared devices.</p><Link className="text-link" to="/privacy">Privacy and account data</Link></aside>
+      <aside className="auth-privacy"><p>Your writing and recordings stay in this browser. Sign-in does not sync, back up or encrypt your diary. Use your own browser profile on shared devices.</p><div className="feedback-links"><Link className="text-link" to="/privacy">Privacy and account data</Link><Link className="text-link" to="/feedback">Share feedback</Link></div></aside>
     </main>
   </div>;
 }

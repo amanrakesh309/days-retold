@@ -1,0 +1,64 @@
+.feedback-paper { width: min(calc(100% - 40px), 1180px); margin: 20px auto; min-height: calc(100svh - 40px); border-color: var(--rule); background: var(--paper); box-shadow: 0 8px 44px #51482c08; }
+.feedback-paper .auth-masthead { padding: 20px 36px; border-bottom-color: var(--rule); }
+.feedback-layout { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 64px; align-items: start; padding: 52px 48px; }
+.feedback-illustration { position: absolute; z-index: -1; left: 0; bottom: 0; width: 45%; height: 76%; pointer-events: none; opacity: .13; background: url('../assets/ambient/lakeside-tree.png') left bottom / contain no-repeat; mix-blend-mode: multiply; mask-image: linear-gradient(to right, #000 25%, transparent), linear-gradient(to top, #000 30%, transparent 95%); mask-composite: intersect; }
+.feedback-intro { padding-top: 24px; }
+.feedback-intro > .eyebrow { margin-bottom: 18px; font: 11px/1.5 var(--sans); letter-spacing: .14em; color: var(--muted); }
+.feedback-intro h1 { max-width: 12ch; font-size: clamp(40px, 4.5vw, 56px); line-height: 1.08; }
+.feedback-intro > .intro { max-width: 31ch; font: 16px/1.8 var(--sans); }
+.feedback-contact { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.feedback-contact p { max-width: 34ch; color: var(--muted); font: 13px/1.75 var(--sans); }
+.feedback-contact > .text-link { font: 500 14px/1.6 var(--sans); overflow-wrap: anywhere; }
+.feedback-contact p:last-child { margin-top: 10px; }
+.feedback-card { min-width: 0; padding: 30px; border: 1px solid #e4e1d5; border-radius: 14px; background: #fffef9; box-shadow: 0 12px 40px #51482c08; }
+.feedback-card h2 { margin-bottom: 8px; font-size: 30px; }
+.feedback-help { margin-bottom: 24px; color: var(--muted); font: 13px/1.7 var(--sans); }
+.feedback-card label { display: block; margin-bottom: 9px; font: 500 14px/1.5 var(--sans); }
+.feedback-card textarea { display: block; width: 100%; min-width: 0; min-height: 88px; padding: 12px 14px; border: 1px solid #dcd9cd; border-radius: 7px; background: #fffefb; color: var(--ink); font: 16px/1.65 var(--sans); resize: vertical; }
+.feedback-card textarea::placeholder { color: #79786e; opacity: 1; }
+.feedback-card textarea:hover { border-color: #b7b297; }
+.feedback-card textarea:focus-visible { border-color: #767a55; }
+.feedback-card textarea + label { margin-top: 22px; }
+.feedback-sharing { margin-top: 18px; color: var(--muted); font: 12px/1.75 var(--sans); }
+.feedback-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; }
+.feedback-actions > .button { min-height: 48px; padding: 11px 18px; border-radius: 7px; font: 500 15px/1.5 var(--sans); text-transform: none; letter-spacing: 0; }
+.feedback-actions > .feedback-primary { color: #fffef5; background: var(--midnight); border-color: var(--midnight); }
+.feedback-actions > .feedback-primary::after { display: none; }
+.feedback-actions > .feedback-primary:hover { color: #fffef5; background: #50553c; border-color: #50553c; }
+.feedback-status { margin-top: 18px; padding: 12px 14px; border-left: 2px solid var(--forest); background: #e6e9d945; font: 13px/1.75 var(--sans); overflow-wrap: anywhere; }
+.feedback-manual { margin-top: 22px; }
+.feedback-privacy { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.feedback-privacy > .text-link { font: 13px/1.5 var(--sans); }
+.feedback-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 20px; }
+.settings-feedback { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+@media (max-width: 900px) {
+  .feedback-layout { gap: 36px; padding: 36px 28px; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+  .feedback-card { padding: 24px; }
+  .feedback-intro h1 { font-size: 43px; }
+}
+@media (max-width: 700px) {
+  .feedback-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 24px; }
+  .feedback-intro { padding-top: 0; }
+  .feedback-intro h1 { max-width: 18ch; font-size: 42px; }
+  .feedback-intro > .intro { max-width: 44ch; }
+  .feedback-contact { margin-top: 20px; padding-top: 16px; }
+  .feedback-contact p { max-width: 48ch; }
+  .feedback-illustration { width: 100%; height: 580px; opacity: .08; }
+}
+@media (max-width: 600px) {
+  .feedback-paper { width: 100%; min-height: 100svh; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .feedback-paper .auth-masthead { padding: 16px max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left)); gap: 8px; }
+  .feedback-paper .auth-masthead > .text-link { font-size: 12px; }
+  .feedback-layout { padding: 28px 16px max(24px, env(safe-area-inset-bottom)); }
+  .feedback-card { padding: 24px 20px; border-radius: 12px; }
+  .feedback-intro { padding-inline: 4px; }
+  .feedback-intro h1 { font-size: 39px; }
+  .feedback-actions { align-items: stretch; flex-direction: column; gap: 8px; }
+  .feedback-actions > .button { width: 100%; }
+}
+@media (forced-colors: active) {
+  .feedback-illustration { display: none; }
+  .feedback-card { background: Canvas; border-color: CanvasText; box-shadow: none; }
+  .feedback-card textarea { background: Field; color: FieldText; border-color: FieldText; }
+  .feedback-actions > .button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+}

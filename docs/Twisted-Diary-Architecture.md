@@ -1,5 +1,7 @@
 # Twisted Diary · Technical architecture
 
+**Feedback extension · owner authorised 30 December 2026.** `/feedback` is a known public shell route that bypasses personal workspace creation, including during authentication failure. React holds only the three explicitly entered feedback fields in component memory and builds a fixed-recipient, encoded `mailto:` draft. Copying provides a fallback, with selectable prepared text if clipboard access fails. No feedback API, database, mail provider, account metadata attachment or AI request is introduced. Email is delivered only when the person sends it in their email app.
+
 **Hackathon v1.1 · 24 December 2026 · Design ready for implementation**
 
 A writer saves a real memory, chooses what to share, then hears it as epic fantasy or dry comedy. Only the writer can turn a fantasy preview into part of a continuing book.

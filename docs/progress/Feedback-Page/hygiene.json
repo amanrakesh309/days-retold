@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "selectedImplementationAndTestFiles": 16,
+  "sourceCredentialPatternMatches": [],
+  "firstPartyPackagedEntries": 198,
+  "packagedCredentialPatternMatches": [],
+  "packagedPrivateFiles": [],
+  "artifactSha256": "ed7399bb2e62f0a19bb3b7468cbf56043b6640d6854fef118af658f7a8180062",
+  "scope": "Feedback-related implementation/tests and first-party packaged resources, using recognizable credential/private-file patterns. No actual credentials were read; Git history, third-party JARs and a complete secret audit are outside this scope."
+}

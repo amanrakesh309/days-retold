@@ -33,6 +33,7 @@ export function AccountMenu() {
     <details className="account-menu"><summary role="button" aria-label={t('Account')}><Icon name="user"/><span className="account-name">{label}</span><span className="account-chevron" aria-hidden="true">⌄</span></summary><div className="account-popover">
       <p className="account-status">{account ? 'Writer account' : access?.authenticated ? t('Signed in') : t('Local diary')}</p>{account ? <p className="account-display-name">{account.displayName}</p> : access?.authenticated && access.displayName && <p className="account-display-name">{access.displayName}</p>}
       <Link to={path('/settings')} aria-label={t('Account settings')}>{t('Settings')}</Link>
+      <Link to="/feedback">{t('Share feedback')}</Link>
       {writer && !account && <Link to="/login">Sign in</Link>}
       {access?.authenticated && <Link to={path('/operator')}>{t('Manage processing access')}</Link>}
       {account && <button className="quiet-button" onClick={() => void signOut()} disabled={busy}>{busy ? 'Signing out…' : 'Sign out of account'}</button>}
