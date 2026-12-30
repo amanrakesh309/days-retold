@@ -35,9 +35,18 @@ public final class StoryContracts {
     public enum Sound { LAUGH, CRY, SIGH, COUGH }
     public record Fact(@NotNull FactKind kind, @NotBlank @Size(max=80) String name, @NotBlank @Size(max=160) String fact) {}
     public record RequiredDetail(@NotNull FactKind kind, @NotBlank @Size(max=80) String name) {}
+    public record RecentChapter(String title, String opening) {}
     public record Context(@NotBlank @Size(max=500) String setting, @Size(max=80) String alias,
             @Size(max=3) List<Fact> facts, @Size(max=240) String recap, @Size(max=160) String thread,
-            @Size(max=80) String nameHint, RequiredDetail requiredDetail) {
+            @Size(max=80) String nameHint, RequiredDetail requiredDetail,
+            List<RecentChapter> recentChapters, List<String> resolvedThreads, @Size(max=160) String lastSceneEnding) {
+        public Context(String setting, String alias, List<Fact> facts, String recap, String thread, String nameHint, RequiredDetail requiredDetail,
+                List<RecentChapter> recentChapters, List<String> resolvedThreads) {
+            this(setting, alias, facts, recap, thread, nameHint, requiredDetail, recentChapters, resolvedThreads, null);
+        }
+        public Context(String setting, String alias, List<Fact> facts, String recap, String thread, String nameHint, RequiredDetail requiredDetail) {
+            this(setting, alias, facts, recap, thread, nameHint, requiredDetail, null, null);
+        }
         public Context(String setting, String alias, List<Fact> facts, String recap, String thread, String nameHint) {
             this(setting, alias, facts, recap, thread, nameHint, null);
         }
@@ -45,6 +54,10 @@ public final class StoryContracts {
     public record Request(@NotBlank @Size(max=2000) String excerpt, @NotNull Style style,
             @NotNull Language language, Context context) {}
     public record Cue(int sentence, Emotion emotion, Sound soundAfter) {}
-    public record Proposal(String bookTitle, String alias, Fact detail, String recap, String thread) {}
+    public record Proposal(String bookTitle, String alias, Fact detail, String recap, String thread, boolean resolvesPreviousThread) {
+        public Proposal(String bookTitle, String alias, Fact detail, String recap, String thread) {
+            this(bookTitle, alias, detail, recap, thread, false);
+        }
+    }
     public record Response(String title, String scene, List<Cue> cues, Proposal proposal) {}
 }

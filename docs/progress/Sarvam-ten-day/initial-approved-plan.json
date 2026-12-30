@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "approved": true,
+  "authorisation": "Owner explicitly authorised a Sarvam 105B comparison of the same ten fictional diary entries using credits in the current conversation.",
+  "fictionalOnly": true,
+  "model": "sarvam-105b",
+  "services": [
+    "STORY"
+  ],
+  "entries": 10,
+  "maximumStoryRequests": 10,
+  "automaticRetries": 0,
+  "maximumNewReservedSubunits": 5000000,
+  "budgetSelection": "Conservative assistant-selected ceiling for the authorised ten-call task; no balance top-up or allowance reset.",
+  "fixtureSha256": "d4205c3106e125c83db9132630ac33e4389deda397e793894b5c8de45ff6695b",
+  "memoryInstructionsSha256": "8ac6156563e2bbecd269b215234b32756721bcd6407518b65b022fc8f0dfc3ae",
+  "museReference": "docs/progress/Muse-continuation/run-three.json",
+  "maximumCompletionTokens": 768,
+  "temperature": 0.45,
+  "reasoningEffort": "low",
+  "samplingNote": "Production Sarvam adapter settings; Muse used temperature 0.2 and reasoning_effort none. Shared meaning/memory instructions, schema, excerpt and memory selection policy are unchanged.",
+  "rates": {
+    "storyInput": {
+      "numeratorSubunits": 20,
+      "denominatorUnits": 1,
+      "minimumSubunits": 0
+    },
+    "storyOutput": {
+      "numeratorSubunits": 50,
+      "denominatorUnits": 1,
+      "minimumSubunits": 0
+    }
+  },
+  "priceSource": "https://docs.sarvam.ai/api/getting-started/pricing",
+  "priceChecked": "2026-12-31 IST",
+  "priceReview": "Verified public INR token rates and retained account conversion; reserve twice public rates, including room for GST. Conservative reservations are not final invoiced debits.",
+  "artifactSha256": "b7694c482bbf36ea26f1e63f612ad24c28878024b7fa781f88c088609a8faa96"
+}

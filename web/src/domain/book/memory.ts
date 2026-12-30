@@ -7,6 +7,7 @@ export interface MemoryDecision {
   replaceFactId: string | null;
   recap: string;
   thread: string | null;
+  resolvePreviousThread?: boolean;
 }
 export class MemoryReviewError extends Error {
   constructor(public readonly code: 'INVALID_MEMORY' | 'FACT_LIMIT' | 'IDENTITY_REQUIRED') { super(code); this.name = 'MemoryReviewError'; }
@@ -25,9 +26,11 @@ function clean(value: unknown, max: number, empty = false): string {
   return value;
 }
 function normalized(value: string) { return value.normalize('NFKC').toLocaleLowerCase().trim(); }
+function threadKey(value: string) { return value.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase(); }
 export function proposeMemory(take: Take, memory: MemorySnapshot | null): MemoryDecision {
   return { bookTitle: memory?.bookTitle ?? take.proposal?.bookTitle ?? '', alias: memory?.alias ?? take.proposal?.alias ?? '',
-    includeDetail: Boolean(take.proposal?.detail), replaceFactId: null, recap: take.proposal?.recap ?? '', thread: take.proposal?.thread ?? null };
+    includeDetail: Boolean(take.proposal?.detail), replaceFactId: null, recap: take.proposal?.recap ?? '', thread: take.proposal?.thread ?? null,
+    resolvePreviousThread: Boolean(memory?.thread && take.reviewedContext?.thread === memory.thread && take.proposal?.resolvesPreviousThread) };
 }
 /** Preview uses a placeholder ID. Only the repository assigns an ID to a committed new detail. */
 export function previewMemory(take: Take, memory: MemorySnapshot | null, decision: MemoryDecision, newFactId = 'preview-new-detail'): MemorySnapshot {
@@ -55,5 +58,15 @@ export function previewMemory(take: Take, memory: MemorySnapshot | null, decisio
       facts.push({ id: newFactId, ...checked });
     }
   }
-  return { bookTitle, alias, facts, recap: clean(decision.recap, 240, true), thread: decision.thread === null ? null : clean(decision.thread, 160, true) };
+  const thread = decision.thread === null ? null : clean(decision.thread, 160, true);
+  const resolved = (memory?.resolvedThreads ?? []).map(value => clean(value, 160));
+  if (resolved.length > 3 || (decision.resolvePreviousThread !== undefined && typeof decision.resolvePreviousThread !== 'boolean')) return invalid();
+  if (decision.resolvePreviousThread) {
+    if (!memory?.thread || (thread && threadKey(thread) === threadKey(memory.thread))) return invalid();
+    if (!resolved.some(value => threadKey(value) === threadKey(memory.thread!))) resolved.push(clean(memory.thread, 160));
+  }
+  const resolvedThreads = resolved.slice(-3);
+  if (thread && resolvedThreads.some(value => threadKey(value) === threadKey(thread))) return invalid();
+  return { bookTitle, alias, facts, recap: clean(decision.recap, 240, true), thread,
+    ...(resolvedThreads.length ? { resolvedThreads } : {}) };
 }

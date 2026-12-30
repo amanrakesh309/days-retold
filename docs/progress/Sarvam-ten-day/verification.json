@@ -1,0 +1,66 @@
+{
+  "junit": {
+    "tests": 293,
+    "failures": 0,
+    "errors": 0
+  },
+  "frontend": {
+    "typecheck": true,
+    "vitestTests": 461,
+    "vitestSuites": 60,
+    "productionBuild": true
+  },
+  "python": {
+    "comparisonTests": 11,
+    "sharedLocalTests": 8,
+    "readerTests": 4,
+    "passed": true
+  },
+  "packaged": {
+    "scenarios": 13,
+    "passed": 13,
+    "paidRequests": 0
+  },
+  "jarSha256": "820667b3b3859bb2becc73cf2cfa3e837a3a7a506cf493b37dc3f0086465f546",
+  "browser": {
+    "widths": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "exactScenesPerWidth": 19,
+    "displayedDays": 10,
+    "modelViewControls": true,
+    "networkRequests": 0,
+    "providerRequests": 0
+  },
+  "live": {
+    "sameFictionalInputs": 10,
+    "usableSarvamResponses": 9,
+    "rejectedControlledDay": 4,
+    "totalPaidStoryDispatches": 14,
+    "reservedCredits": 4.32344,
+    "allOtherPaidServices": 0,
+    "automaticRetries": 0,
+    "grantClosed": true,
+    "invoiceDebitVerified": false
+  },
+  "sourceScope": "Local implementation and authorised fictional API comparison; no deployment, publication or personal writing changed.",
+  "commands": {
+    "combinedBuild": "JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home GRADLE_USER_HOME=\"$PWD/.gradle-user-home\" SPRING_PROFILES_ACTIVE=mock SARVAM_API_KEY=fictional-comparison-test ./gradlew --offline --no-daemon check bootJar --console=plain",
+    "nativeInitial": "python3 tools/evaluate-sarvam-book.py --run",
+    "nativeExplicitRetry": "python3 tools/evaluate-sarvam-book.py --resume --run",
+    "controlledInitial": "python3 tools/evaluate-sarvam-book.py --controlled --run",
+    "controlledRemainingDates": "python3 tools/evaluate-sarvam-book.py --controlled --after-rejection --run",
+    "offlineTests": [
+      "python3 tools/evaluate-sarvam-book.test.py",
+      "python3 tools/evaluate-long-book.test.py",
+      "python3 tools/render-book-comparison.test.py"
+    ],
+    "note": "Live commands were executed under separate immutable one-use private grants. All are closed; the launcher refuses scope reuse."
+  },
+  "sharedMemoryInstructionsMatchMuse": true,
+  "fictionalFixtureMatchesMuse": true
+}

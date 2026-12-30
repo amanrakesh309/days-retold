@@ -1,0 +1,32 @@
+{
+  "java": "openjdk 21.0.13.0.3 2026-10-24",
+  "springBoot": "4.2.1",
+  "gradle": "9.8.2",
+  "node": "v26.12.1",
+  "junit": {
+    "tests": 298,
+    "failures": 0,
+    "errors": 0
+  },
+  "frontend": {
+    "vitestTests": 465,
+    "vitestSuites": 61,
+    "typecheck": true,
+    "productionBuild": true
+  },
+  "combinedCheckAndBootJar": true,
+  "pythonTests": 29,
+  "chromiumCases": 2,
+  "layoutWidths": [
+    320,
+    390,
+    430,
+    768,
+    1000,
+    1440
+  ],
+  "packagedScenarios": 13,
+  "fixtureTestsAreModelQualityEvidence": false,
+  "independentHumanQualityReview": false,
+  "artifactSha256": "5b16d91f767b12961fc5871f8f74f68d7202b317e952b16cbbe22697416ecce2"
+}

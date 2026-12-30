@@ -11,6 +11,7 @@ import type { StoryResult } from '../api/stories';
 import { validateStoryForRequest } from '../api/stories';
 import { preparedSample } from './prepared-sample';
 import { previewMemory, MemoryReviewError, type MemoryDecision } from '../domain/book/memory';
+import { recentChapter, sceneEnding } from '../domain/story/context';
 export type { MemoryDecision } from '../domain/book/memory';
 export { proposeMemory, previewMemory, MemoryReviewError } from '../domain/book/memory';
 
@@ -26,6 +27,8 @@ export interface StoryGuard {
 export interface StorySnapshot {
   diary: Diary; entry: Entry; takes: Take[]; memory: MemorySnapshot | null;
   accepted: boolean; chapter: Chapter | null; guard: StoryGuard;
+  recentChapters: import('../../../contracts/api').RecentChapter[];
+  lastSceneEnding?: string;
 }
 export interface TakeGuard {
   diaryId: string; entryId: string; takeId: string; sourceRevision: number; draftRevision: number; translationRevision: number;
@@ -408,7 +411,16 @@ export class DiaryRepository {
       const takes = await this.db.takes.where('[diaryId+entryId]').equals([diaryId, entryId]).toArray();
       const chapter = await this.db.chapters.where('[diaryId+entryId]').equals([diaryId, entryId]).first();
       const head = diary.latestChapterNumber ? await this.db.chapters.get([diaryId, diary.latestChapterNumber]) : undefined;
-      return { diary, entry, takes, memory: head?.memory ?? null, accepted: Boolean(chapter), chapter: chapter ?? null,
+      const recentChapters: import('../../../contracts/api').RecentChapter[] = [];
+      let lastSceneEnding: string | undefined;
+      if (style === 'fantasy') for (let number = Math.max(1, diary.latestChapterNumber - 2); number <= diary.latestChapterNumber; number++) {
+        const accepted = await this.db.chapters.get([diaryId, number]);
+        const take = accepted ? await this.db.takes.get([diaryId, accepted.takeId]) : undefined;
+        if (!take) throw new StorageError('CONFLICT');
+        recentChapters.push(recentChapter(take));
+        lastSceneEnding = sceneEnding(take.scene);
+      }
+      return { diary, entry, takes, memory: head?.memory ?? null, recentChapters, lastSceneEnding, accepted: Boolean(chapter), chapter: chapter ?? null,
         guard: { diaryId, entryId, sourceRevision: entry.revision, draftRevision: entry.draftRevision, style,
           bookRevision: style === 'fantasy' ? diary.bookRevision : null,
           expectedTakeId: takes.find(take => take.style === style)?.takeId ?? null } };

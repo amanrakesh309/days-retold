@@ -1,0 +1,27 @@
+{
+  "version": {
+    "version": "0.40.26"
+  },
+  "tags": {
+    "name": "muse-glimmer-1.5:30b",
+    "model": "muse-glimmer-1.5:30b",
+    "modified_at": "2026-12-23T19:11:44.967543212+05:30",
+    "size": 19300097401,
+    "digest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+    "details": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "",
+      "families": null,
+      "parameter_size": "",
+      "quantization_level": "nvfp4",
+      "runner": "mlx"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  }
+}

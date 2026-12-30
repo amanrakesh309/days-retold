@@ -1,0 +1,19 @@
+{
+  "run": "run-three",
+  "continuityMemory": true,
+  "model": "muse-glimmer-1.5:30b",
+  "temperature": 0.2,
+  "maxCompletionTokens": 768,
+  "hashes": {
+    "runtime/muse-continuation/application-payoff.jar": "1feecc7adf9aeb25841570c25be9b7472bb07aab02cd720be38d39f36ccb6a1a",
+    "server/src/main/java/com/twisteddiary/story/MemoryProposalInstructions.java": "8ac6156563e2bbecd269b215234b32756721bcd6407518b65b022fc8f0dfc3ae",
+    "fixtures/ten-day-book.json": "d4205c3106e125c83db9132630ac33e4389deda397e793894b5c8de45ff6695b"
+  },
+  "memorySelection": "Only the fixture-selected detail is approved; other proposals are retained in the response but omitted from simulated memory. Resolution flags are simulated approvals, not writer acceptance.",
+  "changesFromRunTwo": [
+    "A fantasy question may be answered through a new on-page fictional event consistent with the current diary action; no invented real-life history.",
+    "Prefer short-term actionable obstacles and earned payoffs; repeatedly saying unknown is not progress.",
+    "Prefer a role-based alias and keep named helpers distinct from the protagonist.",
+    "Local preview thread comparisons also normalize Unicode spacing, and new error messages have Hindi translations."
+  ]
+}

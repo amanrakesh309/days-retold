@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "approved": true,
+  "authorisation": "Owner requested improved Sarvam 105B prompt and memory, the same ten fictional entries, then commit and push. Credits authorised by the preceding comparison request.",
+  "fictionalOnly": true,
+  "model": "sarvam-105b",
+  "services": [
+    "STORY"
+  ],
+  "entries": 10,
+  "maximumStoryRequests": 10,
+  "automaticRetries": 0,
+  "maximumNewReservedSubunits": 6500000,
+  "budgetSelection": "Four development runs / fifteen requests retained. Final fresh ten-entry run uses the stable shared prompt plus focused continuity priorities and last accepted ending. Task ceiling revised to 6.5 credits within the existing retained 30-credit integration allowance; no new allowance, releases or automatic retries.",
+  "fixtureSha256": "d4205c3106e125c83db9132630ac33e4389deda397e793894b5c8de45ff6695b",
+  "memoryInstructionsSha256": "8ac6156563e2bbecd269b215234b32756721bcd6407518b65b022fc8f0dfc3ae",
+  "maximumCompletionTokens": 768,
+  "temperature": 0.2,
+  "reasoningEffort": null,
+  "samplingNote": "Same controlled Sarvam sampling as the previous ten-input comparison: temperature 0.2, reasoning_effort JSON null, max_tokens 768. Prompt and accepted-ending memory are intentionally changed. No fresh Muse inference.",
+  "rates": {
+    "storyInput": {
+      "numeratorSubunits": 20,
+      "denominatorUnits": 1,
+      "minimumSubunits": 0
+    },
+    "storyOutput": {
+      "numeratorSubunits": 50,
+      "denominatorUnits": 1,
+      "minimumSubunits": 0
+    }
+  },
+  "priceSource": "https://docs.sarvam.ai/api/getting-started/pricing",
+  "priceChecked": "2026-12-31 IST",
+  "priceReview": "Verified public INR token rates and retained account conversion; reserve twice public rates, including room for GST. Conservative reservations are not final invoiced debits.",
+  "artifactSha256": "e7c39ccc0335dcca725e5b3e98d0ed70d58eed04709bb6c9cca3ead7def5a044",
+  "storyComparison": true,
+  "scope": "sarvam-continuity",
+  "continuationInstructionsSha256": "37f47de92ffcdaae97b2fabe37707e56fbd2fb59ded0827559dd4065eaf51716",
+  "contextPolicySha256": "6db65387c64c72eee5971bbe5b2805f8e5ea618776f4b76cf968f242fc4b78d0",
+  "priceSources": [
+    "https://docs.sarvam.ai/api/getting-started/pricing",
+    "https://docs.sarvam.ai/api/token-factory/chat-completions"
+  ],
+  "previousSarvamReference": "docs/progress/Sarvam-ten-day/reviewed-book.json",
+  "museReference": "docs/progress/Muse-continuation/reviewed-book.json",
+  "revision": 5,
+  "promptSha256": "cab468c96d78a08d6d278b6121a469fe20f383b37205fbe4e562a42204f3815f",
+  "previousReportSha256": "d7f045426b36319b461c93f44e2b07867427b3321d704eb0541c2a6a354bbe12",
+  "priorReservedSubunits": 3636520,
+  "remainingSessionReservedSubunits": 2863480,
+  "priorStoryRequests": 15,
+  "taskMaximumStoryRequests": 25
+}

@@ -1,0 +1,17 @@
+{
+  "newReservedSubunits": 1422020,
+  "newOperations": 6,
+  "comparisonTotalReservedSubunits": 3636520,
+  "comparisonTotalOperations": 15,
+  "capSubunits": 5000000,
+  "sessionCapSubunits": 2785500,
+  "maximumOperations": 10,
+  "withinCap": true,
+  "ledgerStopped": true,
+  "stopReason": "UNCERTAIN_DEBIT",
+  "allEarlierReservationsRetained": true,
+  "grantClosed": true,
+  "childServerStopped": true,
+  "invoiceDebitVerified": false,
+  "automaticRetries": 0
+}

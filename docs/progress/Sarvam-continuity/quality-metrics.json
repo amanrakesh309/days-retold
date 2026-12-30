@@ -1,0 +1,34 @@
+{
+  "fictionalOnly": true,
+  "testedInputs": 10,
+  "technicalAcceptedResponses": 4,
+  "rejectedInputs": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+  ],
+  "rejectionCategories": {
+    "4": "Local application returned HTTP 502 (STORY_RECAP_UNCHANGED).",
+    "5": "Local application returned HTTP 502 (INVALID_PROVIDER_RESPONSE).",
+    "7": "Local application returned HTTP 502 (STORY_RECAP_UNCHANGED).",
+    "8": "Local application returned HTTP 502 (STORY_MEMORY_UNUSABLE).",
+    "9": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET).",
+    "10": "Local application returned HTTP 502 (STORY_RECAP_UNCHANGED)."
+  },
+  "acceptedSceneTitles": [
+    "The Lantern-Keeper's Choice",
+    "The Unlit Passage",
+    "The Cartographer's Mark",
+    "The Cartographer's Mark"
+  ],
+  "uniqueAcceptedTitles": 3,
+  "aliasLedOpenings": 0,
+  "meanAcceptedSeconds": 1.22,
+  "fullBookQualityPassed": false,
+  "mixedPromptRevisions": true,
+  "allRejectedDatesVisible": true,
+  "independentHumanQualityReview": false
+}

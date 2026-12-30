@@ -1,0 +1,21 @@
+{
+  "stoppedComparisonApps": [
+    {
+      "model": "qwen38",
+      "port": 18852,
+      "pidVerified": true
+    },
+    {
+      "model": "nemotron",
+      "port": 18853,
+      "pidVerified": true
+    },
+    {
+      "model": "gptoss",
+      "port": 18854,
+      "pidVerified": true
+    }
+  ],
+  "retainedSelectedMusePort": 18851,
+  "priorPreviewProcessesPreserved": true
+}

@@ -32,9 +32,22 @@ final class StoryQuality {
 
     static void require(Response response, Request request) {
         Context context = request.context();
+        if (request.style() == Style.FANTASY && (response.proposal().recap().codePoints().noneMatch(Character::isLetterOrDigit)
+                || response.proposal().thread() != null && response.proposal().thread().codePoints().noneMatch(Character::isLetterOrDigit)))
+            throw failure("STORY_MEMORY_UNUSABLE");
         if (request.style() == Style.FANTASY && context != null && context.recap() != null && !context.recap().isBlank()
                 && normalized(response.proposal().recap()).equals(normalized(context.recap()))) {
             throw failure("STORY_RECAP_UNCHANGED");
+        }
+        if (request.style() == Style.FANTASY && context != null) {
+            String nextThread = response.proposal().thread();
+            if (nextThread != null && context.resolvedThreads() != null
+                    && context.resolvedThreads().stream().anyMatch(thread -> normalized(thread).equals(normalized(nextThread)))) throw failure("STORY_THREAD_REOPENED");
+            if (response.proposal().resolvesPreviousThread() && (context.thread() == null || context.thread().isBlank()
+                    || nextThread != null && normalized(nextThread).equals(normalized(context.thread())))) throw failure("STORY_THREAD_RESOLUTION_INVALID");
+            String key = openingKey(response.scene());
+            if (key.split(" ").length >= 5 && context.recentChapters() != null
+                    && context.recentChapters().stream().anyMatch(chapter -> openingKey(chapter.opening()).equals(key))) throw failure("STORY_OPENING_REPEATED");
         }
         StringBuilder reviewed = new StringBuilder(request.excerpt());
         if (context != null) {
@@ -42,6 +55,9 @@ final class StoryQuality {
                 .append('\n').append(context.recap()).append('\n').append(context.thread()).append('\n').append(context.nameHint());
             if (context.requiredDetail() != null) reviewed.append('\n').append(context.requiredDetail().name());
             if (context.facts() != null) for (Fact fact : context.facts()) reviewed.append('\n').append(fact.name()).append('\n').append(fact.fact());
+            if (context.recentChapters() != null) for (RecentChapter chapter : context.recentChapters()) reviewed.append('\n').append(chapter.title()).append('\n').append(chapter.opening());
+            if (context.resolvedThreads() != null) context.resolvedThreads().forEach(thread -> reviewed.append('\n').append(thread));
+            if (context.lastSceneEnding() != null) reviewed.append('\n').append(context.lastSceneEnding());
         }
         StringBuilder core = new StringBuilder(response.title()).append('\n').append(response.scene());
         Proposal proposal = response.proposal();
@@ -91,6 +107,9 @@ final class StoryQuality {
     }
     private static String normalized(String text) {
         return Normalizer.normalize(text, Normalizer.Form.NFKC).replaceAll("(?U)\\s+", " ").strip().toLowerCase(Locale.ROOT);
+    }
+    private static String openingKey(String text) {
+        return Pattern.compile("[\\p{L}\\p{M}\\p{N}]+").matcher(normalized(text)).results().limit(5).map(java.util.regex.MatchResult::group).collect(Collectors.joining(" "));
     }
     private static Set<String> soundWords(String text) {
         var result = new HashSet<String>();

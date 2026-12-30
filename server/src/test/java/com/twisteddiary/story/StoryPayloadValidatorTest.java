@@ -111,6 +111,23 @@ class StoryPayloadValidatorTest {
                 valid.replace("\"requiredDetail\":", "\"bookPhase\":\"first\",\"requiredDetail\":"))) assertInvalidRequest(invalid);
     }
     private Request request(String json) { return validator.request(json.getBytes(StandardCharsets.UTF_8)); }
+    @Test void boundedReviewedContinuityRejectsExtraHistoryAndHiddenFields() {
+        String template = "{\"excerpt\":\"A fictional page.\",\"style\":\"fantasy\",\"language\":\"en-IN\",\"context\":{\"setting\":\"A city.\",%s}}";
+        String opening = "{\"title\":\"The Gate\",\"opening\":\"A letter crossed the threshold.\"}";
+        var accepted = request(template.formatted("\"recentChapters\":[" + opening + "],\"resolvedThreads\":[\"Which gate?\"]"));
+        assertThat(accepted.context().recentChapters()).hasSize(1);
+        assertThat(accepted.context().resolvedThreads()).containsExactly("Which gate?");
+        for (String invalid : List.of(
+                "\"recentChapters\":[" + String.join(",", java.util.Collections.nCopies(4, opening)) + "]",
+                "\"recentChapters\":[" + opening.replace("The Gate", "x".repeat(81)) + "]",
+                "\"recentChapters\":[" + opening.replace("A letter crossed the threshold.", "x".repeat(161)) + "]",
+                "\"recentChapters\":[" + opening.replace("\"title\":", "\"entryId\":\"hidden\",\"title\":") + "]",
+                "\"resolvedThreads\":[\"a\",\"b\",\"c\",\"d\"]",
+                "\"resolvedThreads\":[\"" + "x".repeat(161) + "\"]",
+                "\"resolvedThreads\":[null]")) assertInvalidRequest(template.formatted(invalid));
+        String response = "{\"title\":\"A Page\",\"scene\":\"The traveller wrote.\",\"proposal\":{\"bookTitle\":null,\"alias\":null,\"detail\":null,\"recap\":\"A page was written.\",\"thread\":null,\"resolvesPreviousThread\":\"true\"}}";
+        assertThatThrownBy(() -> validator.response(response.getBytes(StandardCharsets.UTF_8), Style.FANTASY)).isInstanceOf(StoryFailure.class);
+    }
     private void assertInvalidRequest(String json) {
         assertThatThrownBy(() -> request(json)).isInstanceOfSatisfying(StoryFailure.class, failure -> {
             assertThat(failure.status()).isEqualTo(422); assertThat(failure.code()).isEqualTo("INVALID_STORY_REQUEST");

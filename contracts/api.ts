@@ -55,6 +55,9 @@ export interface Fact {
 /** An explicitly reviewed name/kind to require in this response, never approved memory. */
 export type RequiredDetail = Pick<Fact, 'kind' | 'name'>;
 
+/** Bounded excerpts from accepted chapters, never rejected takes or full diary history. */
+export interface RecentChapter { title: string; opening: string }
+
 export interface FantasyContext {
   setting: string;
   alias?: string;
@@ -63,6 +66,10 @@ export interface FantasyContext {
   thread?: string;
   nameHint?: string;
   requiredDetail?: RequiredDetail;
+  recentChapters?: RecentChapter[];
+  resolvedThreads?: string[];
+  /** At most 160 code points from the last accepted scene, visibly reviewed and removable. */
+  lastSceneEnding?: string;
 }
 
 export type StoryRequest =
@@ -85,6 +92,7 @@ export interface StoryResponse {
     detail: Fact | null;
     recap: string;
     thread: string | null;
+    resolvesPreviousThread?: boolean;
   } | null;
 }
 

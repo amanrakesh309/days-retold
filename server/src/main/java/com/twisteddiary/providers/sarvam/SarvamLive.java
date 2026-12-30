@@ -17,7 +17,7 @@ public final class SarvamLive {
         Narrator flash = session.services().contains(Service.NARRATION)
             ? new SarvamNarrator(SarvamTransport.authorised(session,credential,Duration.ofSeconds(20)),session.narrationVoices(),VerifiedFlashVoices.MODEL) : new DisabledProviders.Narration();
         return new SarvamRehearsal.Adapters(
-            story == null ? new DisabledProviders.Story() : request -> SarvamRehearsal.story(story,request),
+            story == null ? new DisabledProviders.Story() : request -> SarvamRehearsal.story(story,request,session.storyComparison()),
             session.services().contains(Service.TRANSCRIPTION) ? request -> SarvamRehearsal.transcribe(speech,request) : new DisabledProviders.Transcription(),
             session.services().contains(Service.TRANSLATION) ? request -> SarvamRehearsal.translate(speech,request) : new DisabledProviders.Translation(),
             new DisabledProviders.Narration(), flash);

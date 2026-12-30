@@ -1,0 +1,273 @@
+{
+  "method": "Mechanical descriptors plus separately recorded assistant editorial observations; these are not independent human quality ratings. Schema/prefix successes do not establish literary quality.",
+  "runs": {
+    "previousMuseBaseline": {
+      "chapters": 10,
+      "requests": 10,
+      "automaticRetries": 0,
+      "manualResumptions": 0,
+      "uniqueTitles": 10,
+      "openingFirstFiveWordReuseInLastThree": 6,
+      "openingFirstWordCounts": {
+        "as": 6,
+        "at": 4
+      },
+      "openings": [
+        {
+          "chapter": 1,
+          "opening": "As dusk settled over the city, the traveller spread three sketches on a stone ledge and studied each winding route by lantern light."
+        },
+        {
+          "chapter": 2,
+          "opening": "At dusk, the Lantern Traveller knelt before the Blue Door with a small lamp in his hands."
+        },
+        {
+          "chapter": 3,
+          "opening": "As dusk settled over the city, Mira stood beside the Lantern Traveller before the Blue Door, her finger tracing the three sketched routes on the worn map."
+        },
+        {
+          "chapter": 4,
+          "opening": "As dusk settled over the city, the Lantern Traveller unfolded the corrected map beside the Blue Door."
+        },
+        {
+          "chapter": 5,
+          "opening": "As dusk settled over the city, the Lantern Traveller stood beside the Blue Door with the small Lantern still burning steadily before it."
+        },
+        {
+          "chapter": 6,
+          "opening": "At dusk, the Lantern Traveller stood before the Blue Door, its painted panels cool against the evening air."
+        },
+        {
+          "chapter": 7,
+          "opening": "As dusk thinned over the city, the Lantern Traveller carried the repaired Lantern along the lantern-lit lane toward the marked stop beyond the Blue Door."
+        },
+        {
+          "chapter": 8,
+          "opening": "At dusk, the Lantern Traveller stood before the Blue Door with the repaired Lantern steady in one hand and a folded letter in the other."
+        },
+        {
+          "chapter": 9,
+          "opening": "As dusk thinned over the rooftops, the Lantern Traveller returned to the Bell Tower, lantern swinging low against the stone steps."
+        },
+        {
+          "chapter": 10,
+          "opening": "At dusk, the Lantern Traveller lifted the small Lantern from its place before the Blue Door and carried the corrected letter towards the Bell Tower."
+        }
+      ],
+      "resolutionFlags": [],
+      "meanSeconds": 32.14,
+      "meanSceneCharacters": 595,
+      "maxSceneCharacters": 701,
+      "maxRequestBytes": 997,
+      "finalThread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?",
+      "finalClosedQuestions": []
+    },
+    "rollingStateFirstPrompt": {
+      "chapters": 10,
+      "requests": 10,
+      "automaticRetries": 0,
+      "manualResumptions": 0,
+      "uniqueTitles": 10,
+      "openingFirstFiveWordReuseInLastThree": 0,
+      "openingFirstWordCounts": {
+        "mira": 10
+      },
+      "openings": [
+        {
+          "chapter": 1,
+          "opening": "Mira pressed her palm to the cold frame and stepped through the Blue Door, leaving two sketches folded in her satchel."
+        },
+        {
+          "chapter": 2,
+          "opening": "Mira lifted the small lamp from her satchel and set its wick straight with careful fingers."
+        },
+        {
+          "chapter": 3,
+          "opening": "Mira pressed her map flat against the landing rail and traced the difficult turn with three firm strokes of blue chalk."
+        },
+        {
+          "chapter": 4,
+          "opening": "Mira unfolded the corrected map at the last bend and saw the three blue chalk strokes exactly where she had left them."
+        },
+        {
+          "chapter": 5,
+          "opening": "Mira pressed her fingertip to the map where Bell Tower stood, then drew a firm circle around it in blue chalk."
+        },
+        {
+          "chapter": 6,
+          "opening": "Mira tapped the Blue Door once, her knuckles still raised when a knock answered from inside."
+        },
+        {
+          "chapter": 7,
+          "opening": "Mira lifted Lantern from the blue-chalked stair and carried it toward Bell Tower, its repaired flame steady against the stone."
+        },
+        {
+          "chapter": 8,
+          "opening": "Mira set the folded letter beside Lantern and did not push it toward the brass letter-slot."
+        },
+        {
+          "chapter": 9,
+          "opening": "Mira reached the stone steps of Bell Tower with Lantern steady in one hand and the corrected letter in the other."
+        },
+        {
+          "chapter": 10,
+          "opening": "Mira slid the corrected letter into the collection slot above Bell Tower and watched Lantern's flame lean toward the opening."
+        }
+      ],
+      "resolutionFlags": [
+        2
+      ],
+      "meanSeconds": 35.79,
+      "meanSceneCharacters": 441.1,
+      "maxSceneCharacters": 529,
+      "maxRequestBytes": 1639,
+      "finalThread": "Who knocked back from behind the Blue Door?",
+      "finalClosedQuestions": [
+        "What waits at the top of the blue-chalked stair beyond the Blue Door?"
+      ]
+    },
+    "openingAndGoalRefinement": {
+      "chapters": 10,
+      "requests": 10,
+      "automaticRetries": 0,
+      "manualResumptions": 0,
+      "uniqueTitles": 10,
+      "openingFirstFiveWordReuseInLastThree": 0,
+      "openingFirstWordCounts": {
+        "three": 1,
+        "the": 6,
+        "mira": 1,
+        "a": 1,
+        "lantern": 1
+      },
+      "openings": [
+        {
+          "chapter": 1,
+          "opening": "Three sketches lay fanned on the stone sill, and Lena pressed her thumb to the middle one until its ink darkened."
+        },
+        {
+          "chapter": 2,
+          "opening": "The small lamp sputtered once, then settled into a steady flame."
+        },
+        {
+          "chapter": 3,
+          "opening": "Mira pressed a silver pin into the map where the route bent sharply toward the old market steps."
+        },
+        {
+          "chapter": 4,
+          "opening": "The blue sign caught Lantern's light just as the route bent, and Lena followed the corrected map without hesitation."
+        },
+        {
+          "chapter": 5,
+          "opening": "The map unfolded beside Lantern's steady light, its edge curling toward the Blue Door Lena had just passed."
+        },
+        {
+          "chapter": 6,
+          "opening": "A knock answered Lena's tap from the other side of Blue Door."
+        },
+        {
+          "chapter": 7,
+          "opening": "Lantern's flame steadied as Lena set the repaired lamp beside the marked stop, and the sign above Bell Tower came into clear focus."
+        },
+        {
+          "chapter": 8,
+          "opening": "The unsent letter lay open beside Lantern, its last line still smudged by lamplight."
+        },
+        {
+          "chapter": 9,
+          "opening": "The corrected letter waited in Lena's hand as she stepped through the low arch at the base of Bell Tower."
+        },
+        {
+          "chapter": 10,
+          "opening": "The slot clicked shut at Bell Tower, and Lena exhaled as if a held breath had finally found its way out."
+        }
+      ],
+      "resolutionFlags": [],
+      "meanSeconds": 34.26,
+      "meanSceneCharacters": 469,
+      "maxSceneCharacters": 522,
+      "maxRequestBytes": 1451,
+      "finalThread": "Which lantern letter waits beyond the Blue Door?",
+      "finalClosedQuestions": []
+    },
+    "onPagePayoffRefinement": {
+      "chapters": 10,
+      "requests": 12,
+      "automaticRetries": 0,
+      "manualResumptions": 2,
+      "uniqueTitles": 10,
+      "openingFirstFiveWordReuseInLastThree": 0,
+      "openingFirstWordCounts": {
+        "three": 1,
+        "the": 6,
+        "mira": 1,
+        "a": 2
+      },
+      "openings": [
+        {
+          "chapter": 1,
+          "opening": "Three sketches lay fanned on the stone sill, each route curling toward a different hidden street."
+        },
+        {
+          "chapter": 2,
+          "opening": "The small lamp sputtered against the lane wall, its flame shrinking with every gust from the Blue Door."
+        },
+        {
+          "chapter": 3,
+          "opening": "Mira pressed her palm flat against the map and traced the difficult turn with white chalk."
+        },
+        {
+          "chapter": 4,
+          "opening": "The white chalk line met the lane wall, and the Blue Door stood open ahead of them."
+        },
+        {
+          "chapter": 5,
+          "opening": "A white chalk circle closed around Bell Tower on the map, and the Sketch-Chooser pressed a fingertip to the ink as if the tower itself might answer."
+        },
+        {
+          "chapter": 6,
+          "opening": "A knock answered from inside the Blue Door, firm and unhurried, as if the door itself had been waiting to be asked."
+        },
+        {
+          "chapter": 7,
+          "opening": "The repaired Lantern swung gently as the Sketch-Chooser carried it to the marked stop, its light steady against the dusk."
+        },
+        {
+          "chapter": 8,
+          "opening": "The unsent letter stayed folded in the Sketch-Chooser's hand as lantern light moved across its sealed edge."
+        },
+        {
+          "chapter": 9,
+          "opening": "The corrected letter stayed folded in the Sketch-Chooser's hand as Mira and the repaired Lantern climbed the stair inside Bell Tower."
+        },
+        {
+          "chapter": 10,
+          "opening": "The stone slot accepted the corrected letter with a soft, final click."
+        }
+      ],
+      "resolutionFlags": [
+        2,
+        3,
+        4,
+        10
+      ],
+      "meanSeconds": 33.7,
+      "meanSceneCharacters": 493.1,
+      "maxSceneCharacters": 638,
+      "maxRequestBytes": 1800,
+      "finalThread": null,
+      "finalClosedQuestions": [
+        "What waits at the bottom of the narrow stair revealed by the Lantern?",
+        "What lies beyond the difficult turn Mira marked on the map?",
+        "Will the Sketch-Chooser place the corrected letter in the Bell Tower collection slot?"
+      ]
+    }
+  },
+  "currentFollowupTotal": {
+    "completedChapters": 30,
+    "storyRequests": 32,
+    "rejectedRequests": 2,
+    "automaticRetries": 0,
+    "paidProviderRequests": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "artifactSha256": "b273c0176b9f2b8e95f4ac2565058d638ac6a63ad151faa7d007afbf9fdb5a91",
+  "sharedInputs": {
+    "server/src/main/java/com/twisteddiary/providers/OllamaStoryGenerator.java": "65ade70408031e8b823f4b4aad7489b74086f5a53b3f0e1a2d6a5b115c8fd3b5",
+    "server/src/main/java/com/twisteddiary/story/MemoryProposalInstructions.java": "72b5e8dabca19dfc12c8b3471157be6e52a67c8600bc97d614fbc713f90c540b",
+    "server/src/main/java/com/twisteddiary/story/StoryGenerationInstructions.java": "ccbb029f19a57e2547932882708767fcf915c78bbfb34321291ead312ad31b23",
+    "contracts/story-response.schema.json": "12331672f3e909ad2002b4497780acd0efc9478ce217da27441e784d91f38423",
+    "fixtures/ten-day-book.json": "d4205c3106e125c83db9132630ac33e4389deda397e793894b5c8de45ff6695b"
+  },
+  "defaultModelChanged": false,
+  "paidProviderRequests": 0
+}

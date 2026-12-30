@@ -17,7 +17,7 @@ export function FantasyReader({ take, chapterNumber, backTo, backState, backLabe
 }) {
   const { t } = useInterfaceLanguage();
   const titleId = useId();
-  const { diary } = useWorkspace();
+  const { diary, path } = useWorkspace();
   const illustration = artworkFor(diary?.bookArtwork);
   const [artwork, setArtwork] = useState(true);
   const [loadedCapabilities, setLoadedCapabilities] = useState<Capabilities | null>(null);
@@ -37,7 +37,7 @@ export function FantasyReader({ take, chapterNumber, backTo, backState, backLabe
       <div className="chapter-ornament" aria-hidden="true"><span/><Icon name="leaf"/><span/></div>
       <p className="eyebrow">{chapterNumber === undefined ? t("EPIC FANTASY") : memory?.bookTitle ?? t("EPIC FANTASY")} · {badge.toUpperCase()}</p>
       {beforeStory}
-      <ReaderExperience titleId={titleId} key={take.takeId} take={take} afterStory={afterStory} capabilities={capabilities === undefined ? loadedCapabilities : capabilities}/>
+      <ReaderExperience titleId={titleId} key={take.takeId} take={take} afterStory={<>{afterStory}{chapterNumber !== undefined && <p className="chapter-original-link"><Link className="text-link" to={path('/diary', take.entryId)} state={{ diaryEntryTurn: true }}><Icon name="diary"/>{t('View original diary entry')}</Link></p>}</>} capabilities={capabilities === undefined ? loadedCapabilities : capabilities}/>
       {memory && <BookMemory memory={memory}/>}
       {children}
     </div>

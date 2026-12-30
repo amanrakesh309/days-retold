@@ -901,6 +901,242 @@
         "cues": []
       },
       "error": "STORY_MEANING_CHANGED"
+    },
+    {
+      "id": "continuation rejects repeated opening despite Unicode punctuation",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "thread": "Who waits beyond the gate?",
+          "recentChapters": [
+            {
+              "title": "Prior gate",
+              "opening": "THE keeper, shared a story at the gate."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": null
+        },
+        "cues": []
+      },
+      "error": "STORY_OPENING_REPEATED"
+    },
+    {
+      "id": "continuation allows a new opening and reviewed resolution",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "thread": "Who waits beyond the gate?",
+          "recentChapters": [
+            {
+              "title": "Prior gate",
+              "opening": "The keeper opened the narrow gate."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": null,
+          "resolvesPreviousThread": true
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "continuation rejects reactivating a closed question",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "thread": "Who waits beyond the gate?",
+          "resolvedThreads": [
+            "What opens the gate?"
+          ]
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": "  WHAT OPENS THE GATE? "
+        },
+        "cues": []
+      },
+      "error": "STORY_THREAD_REOPENED"
+    },
+    {
+      "id": "continuation cannot resolve a thread it still asks",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "thread": "Who waits beyond the gate?"
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": "Who waits beyond the gate?",
+          "resolvesPreviousThread": true
+        },
+        "cues": []
+      },
+      "error": "STORY_THREAD_RESOLUTION_INVALID"
+    },
+    {
+      "id": "continuation cannot resolve an absent thread",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate."
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": null,
+          "resolvesPreviousThread": true
+        },
+        "cues": []
+      },
+      "error": "STORY_THREAD_RESOLUTION_INVALID"
+    },
+    {
+      "id": "continuation may update an unresolved obstacle",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "thread": "Who waits beyond the gate?"
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": "How will the listener carry the story?",
+          "resolvesPreviousThread": false
+        },
+        "cues": []
+      },
+      "error": null
+    },
+    {
+      "id": "punctuation-only unfinished question is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "thread": "Who waits beyond the gate?"
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The keeper shared a story with a listener.",
+          "thread": ":{",
+          "resolvesPreviousThread": false
+        },
+        "cues": []
+      },
+      "error": "STORY_MEMORY_UNUSABLE"
+    },
+    {
+      "id": "punctuation-only recap is rejected",
+      "request": {
+        "excerpt": "Someone heard my story.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A fictional lantern city.",
+          "alias": "Keeper",
+          "recap": "The keeper opened a gate.",
+          "thread": "Who waits beyond the gate?"
+        }
+      },
+      "response": {
+        "title": "A fictional retelling",
+        "scene": "The keeper shared a story with a listener.",
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "...",
+          "thread": null,
+          "resolvesPreviousThread": false
+        },
+        "cues": []
+      },
+      "error": "STORY_MEMORY_UNUSABLE"
     }
   ]
 }

@@ -1,0 +1,983 @@
+{
+  "status": "awaiting-human-quality-review",
+  "model": "muse-glimmer-1.5:30b",
+  "fictionalOnly": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "storyRequests": 12,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 26.47,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Chosen Sketch",
+        "scene": "Three sketches lay fanned on the stone sill, each route curling toward a different hidden street. The protagonist pressed a thumb to the middle one and folded the other two away, the choice settled before the lanterns kindled. At dusk, she followed that route through the waking city until a blue-framed doorway stood open in the wall ahead. She stepped through the Blue Door, its threshold cool beneath her feet, and found the first lantern-lit lane waiting beyond.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Lantern Routes",
+          "alias": "The Sketch-Chooser",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+          },
+          "recap": "The Sketch-Chooser chose one route from three sketches and named its entrance the Blue Door. She has passed through it into a lantern-lit lane, with the other two routes folded away.",
+          "thread": "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+          }
+        ],
+        "recap": "The Sketch-Chooser chose one route from three sketches and named its entrance the Blue Door. She has passed through it into a lantern-lit lane, with the other two routes folded away.",
+        "thread": "What lies at the end of the lantern-lit lane beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 911,
+      "seconds": 45.83,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+            }
+          ],
+          "recap": "The Sketch-Chooser chose one route from three sketches and named its entrance the Blue Door. She has passed through it into a lantern-lit lane, with the other two routes folded away.",
+          "thread": "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Chosen Sketch",
+              "opening": "Three sketches lay fanned on the stone sill, each route curling toward a different hidden street."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lamp That Stayed Lit",
+        "scene": "The small lamp sputtered against the lane wall, its flame shrinking with every gust from the Blue Door. The Sketch-Chooser knelt, steadied the wick, and mended the cracked glass with a strip of sketch paper. She called the repaired lamp Lantern, and this time it stayed lit. Its steady glow pushed back the dusk and revealed what the lane had hidden: a narrow stair descending at its end, each step marked with a faint blue line. She lifted Lantern higher, and the stair waited below, fully visible for the first time.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          "recap": "The Sketch-Chooser passed the Blue Door into the lantern-lit lane. She repaired the small Lantern, and it stayed lit. Its light revealed a narrow stair at the lane's end, still unclimbed.",
+          "thread": "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "resolvesPreviousThread": true
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          }
+        ],
+        "recap": "The Sketch-Chooser passed the Blue Door into the lantern-lit lane. She repaired the small Lantern, and it stayed lit. Its light revealed a narrow stair at the lane's end, still unclimbed.",
+        "thread": "What waits at the bottom of the narrow stair revealed by the Lantern?",
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 1293,
+      "seconds": 44.49,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            }
+          ],
+          "recap": "The Sketch-Chooser passed the Blue Door into the lantern-lit lane. She repaired the small Lantern, and it stayed lit. Its light revealed a narrow stair at the lane's end, still unclimbed.",
+          "thread": "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "recentChapters": [
+            {
+              "title": "The Chosen Sketch",
+              "opening": "Three sketches lay fanned on the stone sill, each route curling toward a different hidden street."
+            },
+            {
+              "title": "The Lamp That Stayed Lit",
+              "opening": "The small lamp sputtered against the lane wall, its flame shrinking with every gust from the Blue Door."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?"
+          ],
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Marked Turn",
+        "scene": "Mira pressed her palm flat against the map and traced the difficult turn with white chalk. 'Here,' she said. 'Not the smooth bend — this sharp one, where the stair bends away from the lantern light.' The Sketch-Chooser followed her line as they descended the narrow stair, the repaired Lantern swinging steady between them. At the bottom, the chalk mark glowed faintly against the stone, fixing the turn in place. Mira tapped it twice, satisfied, and the lane beyond opened along the route they had just chosen.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on the map with white chalk beside the narrow stair."
+          },
+          "recap": "The Sketch-Chooser descended the narrow stair with Mira. Mira marked the difficult turn on the map with white chalk, fixing the chosen route beyond the lantern-lit lane.",
+          "thread": "What lies beyond the difficult turn Mira marked on the map?",
+          "resolvesPreviousThread": true
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on the map with white chalk beside the narrow stair."
+          }
+        ],
+        "recap": "The Sketch-Chooser descended the narrow stair with Mira. Mira marked the difficult turn on the map with white chalk, fixing the chosen route beyond the lantern-lit lane.",
+        "thread": "What lies beyond the difficult turn Mira marked on the map?",
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "What waits at the bottom of the narrow stair revealed by the Lantern?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 4,
+      "sourceDate": "2026-12-13",
+      "requestBytes": 1576,
+      "seconds": 29.73,
+      "request": {
+        "excerpt": "I followed the corrected map and reached the entrance without getting lost.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira marked the difficult turn on the map with white chalk beside the narrow stair."
+            }
+          ],
+          "recap": "The Sketch-Chooser descended the narrow stair with Mira. Mira marked the difficult turn on the map with white chalk, fixing the chosen route beyond the lantern-lit lane.",
+          "thread": "What lies beyond the difficult turn Mira marked on the map?",
+          "recentChapters": [
+            {
+              "title": "The Chosen Sketch",
+              "opening": "Three sketches lay fanned on the stone sill, each route curling toward a different hidden street."
+            },
+            {
+              "title": "The Lamp That Stayed Lit",
+              "opening": "The small lamp sputtered against the lane wall, its flame shrinking with every gust from the Blue Door."
+            },
+            {
+              "title": "The Marked Turn",
+              "opening": "Mira pressed her palm flat against the map and traced the difficult turn with white chalk."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+            "What waits at the bottom of the narrow stair revealed by the Lantern?"
+          ]
+        }
+      },
+      "response": {
+        "title": "The Entrance Without Wandering",
+        "scene": "The white chalk line met the lane wall, and the Blue Door stood open ahead of them. The Sketch-Chooser followed the corrected map past the narrow stair, Lantern steady in hand, while Mira checked each turn against the chalk mark. No wrong street pulled them aside, and no hidden passage closed behind them. At the entrance, lantern light spilled across the threshold, showing the route had ended exactly where the chosen sketch promised.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Sketch-Chooser followed Mira's corrected map, using the white chalk mark at the difficult turn, and reached the Blue Door entrance without getting lost. The repaired Lantern stayed lit beyond it.",
+          "thread": null,
+          "resolvesPreviousThread": true
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on the map with white chalk beside the narrow stair."
+          }
+        ],
+        "recap": "The Sketch-Chooser followed Mira's corrected map, using the white chalk mark at the difficult turn, and reached the Blue Door entrance without getting lost. The repaired Lantern stayed lit beyond it.",
+        "thread": null,
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "What lies beyond the difficult turn Mira marked on the map?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 5,
+      "sourceDate": "2026-12-14",
+      "requestBytes": 1657,
+      "seconds": 23.46,
+      "request": {
+        "excerpt": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira marked the difficult turn on the map with white chalk beside the narrow stair."
+            }
+          ],
+          "recap": "The Sketch-Chooser followed Mira's corrected map, using the white chalk mark at the difficult turn, and reached the Blue Door entrance without getting lost. The repaired Lantern stayed lit beyond it.",
+          "recentChapters": [
+            {
+              "title": "The Lamp That Stayed Lit",
+              "opening": "The small lamp sputtered against the lane wall, its flame shrinking with every gust from the Blue Door."
+            },
+            {
+              "title": "The Marked Turn",
+              "opening": "Mira pressed her palm flat against the map and traced the difficult turn with white chalk."
+            },
+            {
+              "title": "The Entrance Without Wandering",
+              "opening": "The white chalk line met the lane wall, and the Blue Door stood open ahead of them."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+            "What waits at the bottom of the narrow stair revealed by the Lantern?",
+            "What lies beyond the difficult turn Mira marked on the map?"
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Bell Tower Mark",
+        "scene": "A white chalk circle closed around Bell Tower on the map, and the Sketch-Chooser pressed a fingertip to the ink as if the tower itself might answer. Beyond the Blue Door, the repaired Lantern threw a steady pool of light across the lane, revealing a narrow stair that climbed toward a stone tower with a bronze bell set high in its arch. Mira stood at the stair's foot, watching the lantern flame hold firm against the evening wind. The Sketch-Chooser marked Bell Tower as the next stop, then followed the light upward, one careful step at a time.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+          },
+          "recap": "The Sketch-Chooser reached the Blue Door with Mira, then marked Bell Tower as the next stop and began climbing the stair toward its bronze bell, guided by the repaired Lantern.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+          }
+        ],
+        "recap": "The Sketch-Chooser reached the Blue Door with Mira, then marked Bell Tower as the next stop and began climbing the stair toward its bronze bell, guided by the repaired Lantern.",
+        "thread": null,
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "What lies beyond the difficult turn Mira marked on the map?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 6,
+      "sourceDate": "2026-12-17",
+      "requestBytes": 1667,
+      "seconds": 31.22,
+      "request": {
+        "excerpt": "Someone knocked back when I tapped on Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door is the entrance at the end of the chosen route, selected from three sketches."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+            }
+          ],
+          "recap": "The Sketch-Chooser reached the Blue Door with Mira, then marked Bell Tower as the next stop and began climbing the stair toward its bronze bell, guided by the repaired Lantern.",
+          "recentChapters": [
+            {
+              "title": "The Marked Turn",
+              "opening": "Mira pressed her palm flat against the map and traced the difficult turn with white chalk."
+            },
+            {
+              "title": "The Entrance Without Wandering",
+              "opening": "The white chalk line met the lane wall, and the Blue Door stood open ahead of them."
+            },
+            {
+              "title": "The Bell Tower Mark",
+              "opening": "A white chalk circle closed around Bell Tower on the map, and the Sketch-Chooser pressed a fingertip to the ink as if the tower itself might answer."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+            "What waits at the bottom of the narrow stair revealed by the Lantern?",
+            "What lies beyond the difficult turn Mira marked on the map?"
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Knock That Answered",
+        "scene": "A knock answered from inside the Blue Door, firm and unhurried, as if the door itself had been waiting to be asked. The Sketch-Chooser had tapped once, lightly, and the reply came back through the wood with the same measured rhythm. Mira stepped closer, her hand hovering near the repaired Lantern, its light steady against the lane wall. Beyond the door, lantern-lit air pressed faintly outward, carrying no voice, only the promise of a passage. The Sketch-Chooser tapped again, and again the knock returned, clear as a traveller's signal. Bell Tower still waited as the marked next stop, but this answered door would not be ignored now.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+          },
+          "recap": "The Sketch-Chooser tapped on the Blue Door and someone knocked back from inside. Mira waits with the repaired Lantern, and Bell Tower remains the marked next stop.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+          }
+        ],
+        "recap": "The Sketch-Chooser tapped on the Blue Door and someone knocked back from inside. Mira waits with the repaired Lantern, and Bell Tower remains the marked next stop.",
+        "thread": null,
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "What lies beyond the difficult turn Mira marked on the map?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 7,
+      "sourceDate": "2026-12-18",
+      "requestBytes": 1654,
+      "seconds": 33.27,
+      "request": {
+        "excerpt": "I carried the repaired lamp to the marked stop and could read the sign clearly.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+            }
+          ],
+          "recap": "The Sketch-Chooser tapped on the Blue Door and someone knocked back from inside. Mira waits with the repaired Lantern, and Bell Tower remains the marked next stop.",
+          "recentChapters": [
+            {
+              "title": "The Entrance Without Wandering",
+              "opening": "The white chalk line met the lane wall, and the Blue Door stood open ahead of them."
+            },
+            {
+              "title": "The Bell Tower Mark",
+              "opening": "A white chalk circle closed around Bell Tower on the map, and the Sketch-Chooser pressed a fingertip to the ink as if the tower itself might answer."
+            },
+            {
+              "title": "The Knock That Answered",
+              "opening": "A knock answered from inside the Blue Door, firm and unhurried, as if the door itself had been waiting to be asked."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+            "What waits at the bottom of the narrow stair revealed by the Lantern?",
+            "What lies beyond the difficult turn Mira marked on the map?"
+          ]
+        }
+      },
+      "response": {
+        "title": "The Sign at the Marked Stop",
+        "scene": "The repaired Lantern swung gently as the Sketch-Chooser carried it to the marked stop, its light steady against the dusk. Mira walked beside, watching the lane narrow toward Bell Tower. At the stop, the sign stood clear in the lantern glow, and every letter could be read without guessing. The Sketch-Chooser paused, holding the Lantern still so the words would not blur. The route was settled now, and the next step lay plainly ahead.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Sketch-Chooser carried the repaired Lantern to the marked stop and read the sign clearly. Mira is with the Sketch-Chooser, and Bell Tower remains the next destination.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+          }
+        ],
+        "recap": "The Sketch-Chooser carried the repaired Lantern to the marked stop and read the sign clearly. Mira is with the Sketch-Chooser, and Bell Tower remains the next destination.",
+        "thread": null,
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "What lies beyond the difficult turn Mira marked on the map?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 8,
+      "sourceDate": "2026-12-19",
+      "requestBytes": 1679,
+      "seconds": 35.23,
+      "request": {
+        "excerpt": "I did not send the letter. I wanted to check the words first.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+            }
+          ],
+          "recap": "The Sketch-Chooser carried the repaired Lantern to the marked stop and read the sign clearly. Mira is with the Sketch-Chooser, and Bell Tower remains the next destination.",
+          "recentChapters": [
+            {
+              "title": "The Bell Tower Mark",
+              "opening": "A white chalk circle closed around Bell Tower on the map, and the Sketch-Chooser pressed a fingertip to the ink as if the tower itself might answer."
+            },
+            {
+              "title": "The Knock That Answered",
+              "opening": "A knock answered from inside the Blue Door, firm and unhurried, as if the door itself had been waiting to be asked."
+            },
+            {
+              "title": "The Sign at the Marked Stop",
+              "opening": "The repaired Lantern swung gently as the Sketch-Chooser carried it to the marked stop, its light steady against the dusk."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+            "What waits at the bottom of the narrow stair revealed by the Lantern?",
+            "What lies beyond the difficult turn Mira marked on the map?"
+          ]
+        }
+      },
+      "response": {
+        "title": "The Letter Held Back",
+        "scene": "The unsent letter stayed folded in the Sketch-Chooser's hand as lantern light moved across its sealed edge. Mira watched while the Sketch-Chooser turned it once, then set it carefully beside the repaired Lantern instead of giving it to the light. The words needed checking first, and no messenger would carry them tonight. Beyond the Blue Door, Bell Tower still waited as the marked next stop, but the letter remained unsent, held close until every line had been read again.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Sketch-Chooser did not send the letter and kept it to check the words first. Mira is with the Sketch-Chooser, the repaired Lantern is nearby, and Bell Tower remains the next destination.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+          }
+        ],
+        "recap": "The Sketch-Chooser did not send the letter and kept it to check the words first. Mira is with the Sketch-Chooser, the repaired Lantern is nearby, and Bell Tower remains the next destination.",
+        "thread": null,
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "What lies beyond the difficult turn Mira marked on the map?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 9,
+      "sourceDate": "2026-12-20",
+      "requestBytes": 1739,
+      "seconds": 39.81,
+      "request": {
+        "excerpt": "I returned to Bell Tower after correcting the letter and found the collection slot.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Sketch-Chooser marked Bell Tower as the next stop after climbing the stair toward its bronze bell."
+            }
+          ],
+          "recap": "The Sketch-Chooser did not send the letter and kept it to check the words first. Mira is with the Sketch-Chooser, the repaired Lantern is nearby, and Bell Tower remains the next destination.",
+          "recentChapters": [
+            {
+              "title": "The Knock That Answered",
+              "opening": "A knock answered from inside the Blue Door, firm and unhurried, as if the door itself had been waiting to be asked."
+            },
+            {
+              "title": "The Sign at the Marked Stop",
+              "opening": "The repaired Lantern swung gently as the Sketch-Chooser carried it to the marked stop, its light steady against the dusk."
+            },
+            {
+              "title": "The Letter Held Back",
+              "opening": "The unsent letter stayed folded in the Sketch-Chooser's hand as lantern light moved across its sealed edge."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+            "What waits at the bottom of the narrow stair revealed by the Lantern?",
+            "What lies beyond the difficult turn Mira marked on the map?"
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Slot in the Bell Tower",
+        "scene": "The corrected letter stayed folded in the Sketch-Chooser's hand as Mira and the repaired Lantern climbed the stair inside Bell Tower. At the landing beneath the bronze bell, a narrow collection slot opened in the stone beside the door. Lantern light fell across its dark mouth, and the Sketch-Chooser stood before it, checking the corrected words once more. The slot waited, but the letter did not fall into it yet.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Inside Bell Tower, the Sketch-Chooser found 1 collection slot in the stone beside the door beneath the bronze bell."
+          },
+          "recap": "The Sketch-Chooser returned to Bell Tower, corrected the letter, and found its collection slot beneath the bronze bell. The letter remains unsent in hand, with Mira and the repaired Lantern nearby.",
+          "thread": "Will the Sketch-Chooser place the corrected letter in the Bell Tower collection slot?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Inside Bell Tower, the Sketch-Chooser found 1 collection slot in the stone beside the door beneath the bronze bell."
+          }
+        ],
+        "recap": "The Sketch-Chooser returned to Bell Tower, corrected the letter, and found its collection slot beneath the bronze bell. The letter remains unsent in hand, with Mira and the repaired Lantern nearby.",
+        "thread": "Will the Sketch-Chooser place the corrected letter in the Bell Tower collection slot?",
+        "resolvedThreads": [
+          "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+          "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "What lies beyond the difficult turn Mira marked on the map?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 10,
+      "sourceDate": "2026-12-21",
+      "requestBytes": 1800,
+      "seconds": 27.44,
+      "request": {
+        "excerpt": "I sent the corrected letter and felt ready to start a new page.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Sketch-Chooser",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "Inside Bell Tower, the Sketch-Chooser found 1 collection slot in the stone beside the door beneath the bronze bell."
+            }
+          ],
+          "recap": "The Sketch-Chooser returned to Bell Tower, corrected the letter, and found its collection slot beneath the bronze bell. The letter remains unsent in hand, with Mira and the repaired Lantern nearby.",
+          "thread": "Will the Sketch-Chooser place the corrected letter in the Bell Tower collection slot?",
+          "recentChapters": [
+            {
+              "title": "The Sign at the Marked Stop",
+              "opening": "The repaired Lantern swung gently as the Sketch-Chooser carried it to the marked stop, its light steady against the dusk."
+            },
+            {
+              "title": "The Letter Held Back",
+              "opening": "The unsent letter stayed folded in the Sketch-Chooser's hand as lantern light moved across its sealed edge."
+            },
+            {
+              "title": "The Slot in the Bell Tower",
+              "opening": "The corrected letter stayed folded in the Sketch-Chooser's hand as Mira and the repaired Lantern climbed the stair inside Bell Tower."
+            }
+          ],
+          "resolvedThreads": [
+            "What lies at the end of the lantern-lit lane beyond the Blue Door?",
+            "What waits at the bottom of the narrow stair revealed by the Lantern?",
+            "What lies beyond the difficult turn Mira marked on the map?"
+          ]
+        }
+      },
+      "response": {
+        "title": "The Letter Sent, A New Page",
+        "scene": "The stone slot accepted the corrected letter with a soft, final click. Mira stepped back as the bronze bell above them hummed once, low and satisfied, and the repaired Lantern steadied its light across the empty space in the Sketch-Chooser's hand. No more folding, no more second thoughts. The page was sent, and the tower seemed to exhale. With the lane still glowing beyond the Blue Door, the Sketch-Chooser turned toward the stair, already imagining the blank page waiting at the bottom.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Sketch-Chooser placed the corrected letter in the Bell Tower collection slot beneath the bronze bell and sent it. With Mira and the repaired Lantern nearby, the Sketch-Chooser now feels ready to start a new page.",
+          "thread": null,
+          "resolvesPreviousThread": true
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Sketch-Chooser",
+        "bookTitle": "The Lantern Routes",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Sketch-Chooser tapped once on the Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Sketch-Chooser repaired the small Lantern, and it stayed lit in the lane beyond the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Inside Bell Tower, the Sketch-Chooser found 1 collection slot in the stone beside the door beneath the bronze bell."
+          }
+        ],
+        "recap": "The Sketch-Chooser placed the corrected letter in the Bell Tower collection slot beneath the bronze bell and sent it. With Mira and the repaired Lantern nearby, the Sketch-Chooser now feels ready to start a new page.",
+        "thread": null,
+        "resolvedThreads": [
+          "What waits at the bottom of the narrow stair revealed by the Lantern?",
+          "What lies beyond the difficult turn Mira marked on the map?",
+          "Will the Sketch-Chooser place the corrected letter in the Bell Tower collection slot?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": null,
+  "continuityMemory": true,
+  "modelDigest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+  "manualResumptions": [
+    {
+      "completedChapters": 0,
+      "requestsSoFar": 1,
+      "priorFailure": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET)."
+    },
+    {
+      "completedChapters": 0,
+      "requestsSoFar": 2,
+      "priorFailure": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET)."
+    }
+  ]
+}

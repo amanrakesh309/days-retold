@@ -10,6 +10,7 @@ import com.twisteddiary.story.StoryFailure;
 import com.twisteddiary.story.StoryGenerator;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
@@ -92,6 +93,33 @@ class LocalStoryTest {
             JsonNode data = mapper.readTree(payload.at("/messages/1/content").stringValue());
             assertThat(data.propertyNames()).containsExactlyInAnyOrder("excerpt", "style", "language");
             assertThat(data.toString()).doesNotContain("Floating letters.", "\"facts\"", "\"recap\"");
+        });
+    }
+    @Test void explicitApprovedModelUsesItsOwnRequestAndResponseMetadataWithoutFallback() {
+        String selected = "muse-glimmer-1.5:30b";
+        body.set(envelope(CORE, "stop").replace("qwen3:8b", selected));
+        runner().withPropertyValues("twisted-diary.ollama.model=" + selected).run(context -> {
+            assertThat(context.getBean(LocalOllamaSettings.class).model()).isEqualTo(selected);
+            assertThat(context.getBean(StoryGenerator.class).generate(fantasy()).title()).isEqualTo("A Lantern");
+            assertThat(mapper.readTree(sent.get()).get("model").stringValue()).isEqualTo(selected);
+            body.set(envelope(CORE, "stop"));
+            assertThatThrownBy(() -> context.getBean(StoryGenerator.class).generate(fantasy()))
+                    .isInstanceOfSatisfying(StoryFailure.class, failure -> assertThat(failure.status()).isEqualTo(502));
+            assertThat(requests).hasValue(2);
+        });
+    }
+    @Test void forwardsOnlyReviewedBoundedOpeningAndResolvedHistoryInTheContinuationSchema() {
+        body.set(envelope(CORE, "stop"));
+        var history = new StoryContracts.Context("A fictional city.", "Traveller", List.of(), "A gate was chosen.", "What waits?", null, null,
+                List.of(new StoryContracts.RecentChapter("The Gate", "A gate creaked beside the road.")), List.of("Which gate?"));
+        runner().run(context -> {
+            context.getBean(StoryGenerator.class).generate(new StoryContracts.Request("A fictional lamp.", StoryContracts.Style.FANTASY, StoryContracts.Language.EN_IN, history));
+            JsonNode payload = mapper.readTree(sent.get());
+            JsonNode data = mapper.readTree(payload.at("/messages/1/content").stringValue());
+            assertThat(data.at("/context/recentChapters/0/opening").asString()).isEqualTo("A gate creaked beside the road.");
+            assertThat(data.at("/context/resolvedThreads/0").asString()).isEqualTo("Which gate?");
+            assertThat(payload.at("/response_format/json_schema/schema/properties/proposal/required").toString()).contains("resolvesPreviousThread");
+            assertThat(requests).hasValue(1);
         });
     }
     @Test void invalidOrTruncatedOutputNeverBecomesAStoryAndNeverRetries() {

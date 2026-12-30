@@ -1,0 +1,79 @@
+{
+  "status": "blocked",
+  "model": "qwen3:8b",
+  "fictionalOnly": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "storyRequests": 2,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 12.74,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The City of Dusk Doors",
+        "scene": "At the edge of the city, where the lanterns first flicker to life, a traveler stood before three sketches etched into the stone. Each depicted a different path through the unseen streets. With a steady hand, they traced the lines of the first, choosing the route that felt most right. As the dusk deepened, the air shimmered, and the chosen path took form. Before them, the Blue Door emerged from the mist, its surface cool and smooth, marked with faint runes that pulsed like a heartbeat. The traveler stepped forward, the door creaking open with a sound like distant thunder, revealing a passage that led into the unknown.",
+        "cues": [
+          {
+            "sentence": 0,
+            "emotion": "confused",
+            "soundAfter": "SIGH"
+          },
+          {
+            "sentence": 3,
+            "emotion": "fear",
+            "soundAfter": "LAUGH"
+          }
+        ],
+        "proposal": {
+          "bookTitle": "The City of Dusk Doors",
+          "alias": "The Wanderer",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door emerged from the mist at dusk, its surface cool and smooth, marked with faint runes that pulsed like a heartbeat."
+          },
+          "recap": "The traveler chose the Blue Door from three sketches, and it appeared at dusk, revealing a passage into the unknown.",
+          "thread": "What lies beyond the Blue Door?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Wanderer",
+        "bookTitle": "The City of Dusk Doors",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door emerged from the mist at dusk, its surface cool and smooth, marked with faint runes that pulsed like a heartbeat."
+          }
+        ],
+        "recap": "The traveler chose the Blue Door from three sketches, and it appeared at dusk, revealing a passage into the unknown.",
+        "thread": "What lies beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET).",
+  "modelDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+}

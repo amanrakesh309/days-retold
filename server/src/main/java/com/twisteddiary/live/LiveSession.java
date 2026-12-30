@@ -28,7 +28,7 @@ import tools.jackson.databind.json.JsonMapper;
 /** Owner-created private session metadata. Loading it never reads a key or makes a network request. */
 public final class LiveSession {
     private static final Set<String> FIELDS = Set.of("schemaVersion", "approved", "sessionId", "issuedAt", "expiresAt", "allowance",
-        "databaseBase", "anchor", "ledgerId", "baselineReservedSubunits", "sessionLimitSubunits", "baselineOperationCount", "operationLimit", "services", "pricesConfirmed", "priceReview", "rates", "narration", "writerTranscription");
+        "databaseBase", "anchor", "ledgerId", "baselineReservedSubunits", "sessionLimitSubunits", "baselineOperationCount", "operationLimit", "services", "pricesConfirmed", "priceReview", "rates", "narration", "writerTranscription", "storyComparison");
     private static final Set<Service> SUPPORTED = Set.of(Service.STORY, Service.TRANSCRIPTION, Service.TRANSLATION, Service.NARRATION);
     private static final int MAX_BYTES = 16_384;
     private final Path file, databaseBase, anchor;
@@ -43,6 +43,7 @@ public final class LiveSession {
     private final Set<VoicePair> narrationVoices;
     private final PriceBounds prices;
     private final boolean writerTranscription;
+    private final boolean storyComparison;
     private final Clock clock;
 
     private LiveSession(Path file, byte[] bytes, JsonNode node, Clock clock) {
@@ -80,6 +81,8 @@ public final class LiveSession {
                 if (!allowed.add(service)) throw fail("LIVE_SERVICES_INVALID");
             }
             services = Set.copyOf(allowed);
+            if (node.has("storyComparison") && (!node.get("storyComparison").isBoolean() || !services.contains(Service.STORY))) throw fail("LIVE_SESSION_INVALID");
+            storyComparison = node.path("storyComparison").asBoolean(false);
             if (writerTranscription && (!services.equals(Set.of(Service.TRANSCRIPTION)) || operations > 1_000)) throw fail("LIVE_SERVICES_INVALID");
             if(services.contains(Service.NARRATION)) {
                 JsonNode narration=node.get("narration");requireObject(narration,Set.of("model","catalogueRevision","voices"));
@@ -149,6 +152,7 @@ public final class LiveSession {
     }
     public Set<Service> services() { return services; }
     public boolean writerTranscription() { return writerTranscription; }
+    public boolean storyComparison() { return storyComparison; }
     public String narrationModel() { return narrationModel; }
     public Set<VoicePair> narrationVoices() { return narrationVoices; }
     public PriceBounds prices() { return prices; }

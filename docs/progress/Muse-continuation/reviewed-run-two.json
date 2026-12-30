@@ -1,0 +1,902 @@
+{
+  "status": "awaiting-human-quality-review",
+  "model": "muse-glimmer-1.5:30b",
+  "fictionalOnly": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "storyRequests": 10,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 40.8,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Chosen Sketch",
+        "scene": "Three sketches lay fanned on the stone sill, and Lena pressed her thumb to the middle one until its ink darkened. She folded the other two away, unchosen, and walked to the end of the lane where the entrance waited. It was a physical door set into the city wall, painted deep blue and framed by iron lantern brackets. She stood before it, touched the cold handle, and said its name aloud: Blue Door. Beyond the glass, lantern light gathered like a held breath, ready to carry whatever letter she chose to send through.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "Lanterns at the Blue Door",
+          "alias": "Lena",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+          },
+          "recap": "Lena chose one route from three sketches and named the entrance at its end Blue Door. She stood before the physical blue door in the city wall, ready to use the lantern light beyond it.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+          }
+        ],
+        "recap": "Lena chose one route from three sketches and named the entrance at its end Blue Door. She stood before the physical blue door in the city wall, ready to use the lantern light beyond it.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "An object-led opening establishes Lena and the settled route choice. It also invents a waiting-letter question that the remaining diary actions do not directly answer."
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 882,
+      "seconds": 33.23,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+            }
+          ],
+          "recap": "Lena chose one route from three sketches and named the entrance at its end Blue Door. She stood before the physical blue door in the city wall, ready to use the lantern light beyond it.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Chosen Sketch",
+              "opening": "Three sketches lay fanned on the stone sill, and Lena pressed her thumb to the middle one until its ink darkened."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lamp That Stayed Lit",
+        "scene": "The small lamp sputtered once, then settled into a steady flame. Lena had tightened its wick and sealed the cracked glass, and this time the light did not gutter when she lifted it. She called it Lantern, and the name seemed to hold the flame in place. Beyond the Blue Door in the city wall, lantern light carried letters through the dusk. With Lantern burning calmly in her hand, she stepped toward the door, ready to see which letter was waiting on the other side.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          "recap": "Lena chose one route and named its end Blue Door. She repaired the small lamp, called it Lantern, and it stayed lit. She now carries Lantern toward the Blue Door to find the waiting letter.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          }
+        ],
+        "recap": "Lena chose one route and named its end Blue Door. She repaired the small lamp, called it Lantern, and it stayed lit. She now carries Lantern toward the Blue Door to find the waiting letter.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "The lamp repair stays consequential and the flame remains steady. The opening changes subject; the waiting-letter question does not advance."
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 1099,
+      "seconds": 38.72,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            }
+          ],
+          "recap": "Lena chose one route and named its end Blue Door. She repaired the small lamp, called it Lantern, and it stayed lit. She now carries Lantern toward the Blue Door to find the waiting letter.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Chosen Sketch",
+              "opening": "Three sketches lay fanned on the stone sill, and Lena pressed her thumb to the middle one until its ink darkened."
+            },
+            {
+              "title": "The Lamp That Stayed Lit",
+              "opening": "The small lamp sputtered once, then settled into a steady flame."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Marked Turn",
+        "scene": "Mira pressed a silver pin into the map where the route bent sharply toward the old market steps. “Here,” she said, tracing the difficult turn twice so the ink would hold. Lena steadied the parchment while Lantern threw a warm circle over their hands, and Mira added a small blue mark beside the pin. The turn no longer looked like a guess; it had a sign, a shape, and a place to remember. When Mira lifted her hand, the mark stayed bright against the darkening street, guiding Lena onward toward the Blue Door.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on Lena's map with a silver pin and a blue sign."
+          },
+          "recap": "Lena chose one route ending at Blue Door and carries the repaired Lantern toward it. Mira marked the difficult turn on her map with a pin and blue sign. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on Lena's map with a silver pin and a blue sign."
+          }
+        ],
+        "recap": "Lena chose one route ending at Blue Door and carries the repaired Lantern toward it. Mira marked the difficult turn on her map with a pin and blue sign. The waiting lantern letter beyond Blue Door is still unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "Mira is correctly a separate helper assisting Lena. The marked turn supports the next chapter rather than being forgotten."
+      }
+    },
+    {
+      "number": 4,
+      "sourceDate": "2026-12-13",
+      "requestBytes": 1364,
+      "seconds": 28.25,
+      "request": {
+        "excerpt": "I followed the corrected map and reached the entrance without getting lost.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira marked the difficult turn on Lena's map with a silver pin and a blue sign."
+            }
+          ],
+          "recap": "Lena chose one route ending at Blue Door and carries the repaired Lantern toward it. Mira marked the difficult turn on her map with a pin and blue sign. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Chosen Sketch",
+              "opening": "Three sketches lay fanned on the stone sill, and Lena pressed her thumb to the middle one until its ink darkened."
+            },
+            {
+              "title": "The Lamp That Stayed Lit",
+              "opening": "The small lamp sputtered once, then settled into a steady flame."
+            },
+            {
+              "title": "The Marked Turn",
+              "opening": "Mira pressed a silver pin into the map where the route bent sharply toward the old market steps."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "The Entrance Without Getting Lost",
+        "scene": "The blue sign caught Lantern's light just as the route bent, and Lena followed the corrected map without hesitation. She passed the difficult turn Mira had marked, kept the silver pin's place in mind, and reached the entrance before dusk deepened. Blue Door stood at the end of the chosen route, its panels breathing faintly open. Lena stopped with Lantern steady in her hand, ready to see what waited beyond.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "Lena followed the corrected map and reached Blue Door without getting lost. She carries the repaired Lantern, still lit, and Mira's marked turn is behind her. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on Lena's map with a silver pin and a blue sign."
+          }
+        ],
+        "recap": "Lena followed the corrected map and reached Blue Door without getting lost. She carries the repaired Lantern, still lit, and Mira's marked turn is behind her. The waiting lantern letter beyond Blue Door is still unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "The corrected map works: Lena reaches the entrance without getting lost. The route choice is not reopened."
+      }
+    },
+    {
+      "number": 5,
+      "sourceDate": "2026-12-14",
+      "requestBytes": 1451,
+      "seconds": 33.8,
+      "request": {
+        "excerpt": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira marked the difficult turn on Lena's map with a silver pin and a blue sign."
+            }
+          ],
+          "recap": "Lena followed the corrected map and reached Blue Door without getting lost. She carries the repaired Lantern, still lit, and Mira's marked turn is behind her. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Lamp That Stayed Lit",
+              "opening": "The small lamp sputtered once, then settled into a steady flame."
+            },
+            {
+              "title": "The Marked Turn",
+              "opening": "Mira pressed a silver pin into the map where the route bent sharply toward the old market steps."
+            },
+            {
+              "title": "The Entrance Without Getting Lost",
+              "opening": "The blue sign caught Lantern's light just as the route bent, and Lena followed the corrected map without hesitation."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Next Mark on the Map",
+        "scene": "The map unfolded beside Lantern's steady light, its edge curling toward the Blue Door Lena had just passed. A tall tower rose from the inked streets, its bell mouth open to the dusk, and Lena traced the road that led through its archway. She pressed her fingertip to the tower and drew a bright circle around it, marking Bell Tower as her next stop. Beyond the arch, hidden doors were already beginning to glow. Lena folded the map carefully, Lantern still lit in her hand, and turned toward the tower's shadowed entrance.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+          },
+          "recap": "Lena reached Blue Door without getting lost and carries the repaired Lantern, still lit. She has now marked Bell Tower as her next stop. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+          }
+        ],
+        "recap": "Lena reached Blue Door without getting lost and carries the repaired Lantern, still lit. She has now marked Bell Tower as her next stop. The waiting lantern letter beyond Blue Door is still unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "Bell Tower is marked as a next stop while Blue Door remains the current location. The earlier letter question remains unchanged."
+      }
+    },
+    {
+      "number": 6,
+      "sourceDate": "2026-12-17",
+      "requestBytes": 1434,
+      "seconds": 34.91,
+      "request": {
+        "excerpt": "Someone knocked back when I tapped on Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door and stands at the end of the chosen route."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+            }
+          ],
+          "recap": "Lena reached Blue Door without getting lost and carries the repaired Lantern, still lit. She has now marked Bell Tower as her next stop. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Marked Turn",
+              "opening": "Mira pressed a silver pin into the map where the route bent sharply toward the old market steps."
+            },
+            {
+              "title": "The Entrance Without Getting Lost",
+              "opening": "The blue sign caught Lantern's light just as the route bent, and Lena followed the corrected map without hesitation."
+            },
+            {
+              "title": "The Next Mark on the Map",
+              "opening": "The map unfolded beside Lantern's steady light, its edge curling toward the Blue Door Lena had just passed."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Knock From Blue Door",
+        "scene": "A knock answered Lena's tap from the other side of Blue Door. She stood close enough for Lantern's steady light to catch the door's blue panels, and the returned knock came sharp, deliberate, and unmistakably human. Lena tapped once more, slower this time, and waited with her hand still raised. The second knock matched her rhythm exactly, as if whoever waited inside had been listening all along. Beyond the door, Bell Tower still waited on her map, but Lena did not move toward it yet.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Lena tapped Blue Door and someone knocked back from inside."
+          },
+          "recap": "Lena reached Blue Door with the repaired Lantern still lit and marked Bell Tower as her next stop. She tapped Blue Door and someone knocked back from inside. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Lena tapped Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+          }
+        ],
+        "recap": "Lena reached Blue Door with the repaired Lantern still lit and marked Bell Tower as her next stop. She tapped Blue Door and someone knocked back from inside. The waiting lantern letter beyond Blue Door is still unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "The answering knock is staged clearly. The active question is retained rather than replaced by an unrelated identity mystery, but no progress is made toward answering it."
+      }
+    },
+    {
+      "number": 7,
+      "sourceDate": "2026-12-18",
+      "requestBytes": 1386,
+      "seconds": 30.65,
+      "request": {
+        "excerpt": "I carried the repaired lamp to the marked stop and could read the sign clearly.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Lena tapped Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+            }
+          ],
+          "recap": "Lena reached Blue Door with the repaired Lantern still lit and marked Bell Tower as her next stop. She tapped Blue Door and someone knocked back from inside. The waiting lantern letter beyond Blue Door is still unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Entrance Without Getting Lost",
+              "opening": "The blue sign caught Lantern's light just as the route bent, and Lena followed the corrected map without hesitation."
+            },
+            {
+              "title": "The Next Mark on the Map",
+              "opening": "The map unfolded beside Lantern's steady light, its edge curling toward the Blue Door Lena had just passed."
+            },
+            {
+              "title": "The Knock From Blue Door",
+              "opening": "A knock answered Lena's tap from the other side of Blue Door."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "The Sign at Bell Tower",
+        "scene": "Lantern's flame steadied as Lena set the repaired lamp beside the marked stop, and the sign above Bell Tower came into clear focus. She read every word without leaning closer, the letters holding firm in the lantern light. The route she had marked was complete, and the tower's gate stood open ahead of her. Beyond it, the city glimmered with hidden doors, but Lena kept her attention on the path the sign had confirmed.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "Lena reached Bell Tower with the repaired Lantern still lit, read its sign clearly, and completed the marked route. The lantern letter beyond Blue Door remains unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Lena tapped Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+          }
+        ],
+        "recap": "Lena reached Bell Tower with the repaired Lantern still lit, read its sign clearly, and completed the marked route. The lantern letter beyond Blue Door remains unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "The repaired lamp enables reading the sign at Bell Tower, completing the marked route. The open question still says the letter is unknown."
+      }
+    },
+    {
+      "number": 8,
+      "sourceDate": "2026-12-19",
+      "requestBytes": 1321,
+      "seconds": 36.4,
+      "request": {
+        "excerpt": "I did not send the letter. I wanted to check the words first.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Lena tapped Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+            }
+          ],
+          "recap": "Lena reached Bell Tower with the repaired Lantern still lit, read its sign clearly, and completed the marked route. The lantern letter beyond Blue Door remains unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Next Mark on the Map",
+              "opening": "The map unfolded beside Lantern's steady light, its edge curling toward the Blue Door Lena had just passed."
+            },
+            {
+              "title": "The Knock From Blue Door",
+              "opening": "A knock answered Lena's tap from the other side of Blue Door."
+            },
+            {
+              "title": "The Sign at Bell Tower",
+              "opening": "Lantern's flame steadied as Lena set the repaired lamp beside the marked stop, and the sign above Bell Tower came into clear focus."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "The Letter Held Back",
+        "scene": "The unsent letter lay open beside Lantern, its last line still smudged by lamplight. Lena read it twice, then folded it carefully without sealing it. She had not sent it; she wanted to check the words first, and the Bell Tower route behind her no longer needed hurrying. Beyond Blue Door, another lantern letter might wait, but this one would stay in her hand until every word felt true.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "Lena completed the marked route to Bell Tower with Lantern still lit and read its sign clearly. She did not send her letter; she checked its words first. The lantern letter beyond Blue Door remains unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Lena tapped Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+          }
+        ],
+        "recap": "Lena completed the marked route to Bell Tower with Lantern still lit and read its sign clearly. She did not send her letter; she checked its words first. The lantern letter beyond Blue Door remains unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "The explicit unsent-letter choice is preserved. The scene distinguishes this letter from the invented waiting letter, making the latter a second stalled arc."
+      }
+    },
+    {
+      "number": 9,
+      "sourceDate": "2026-12-20",
+      "requestBytes": 1413,
+      "seconds": 34.91,
+      "request": {
+        "excerpt": "I returned to Bell Tower after correcting the letter and found the collection slot.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Lena tapped Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "Lena marked Bell Tower on her map as her next stop after Blue Door."
+            }
+          ],
+          "recap": "Lena completed the marked route to Bell Tower with Lantern still lit and read its sign clearly. She did not send her letter; she checked its words first. The lantern letter beyond Blue Door remains unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Knock From Blue Door",
+              "opening": "A knock answered Lena's tap from the other side of Blue Door."
+            },
+            {
+              "title": "The Sign at Bell Tower",
+              "opening": "Lantern's flame steadied as Lena set the repaired lamp beside the marked stop, and the sign above Bell Tower came into clear focus."
+            },
+            {
+              "title": "The Letter Held Back",
+              "opening": "The unsent letter lay open beside Lantern, its last line still smudged by lamplight."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Slot Beneath the Bell",
+        "scene": "The corrected letter waited in Lena's hand as she stepped through the low arch at the base of Bell Tower. Lantern's flame brushed the stone steps, revealing a narrow collection slot set beside the bell rope, its iron mouth dark and empty. She had checked every word before returning, and now she held the page against the slot without forcing it. A faint chime answered from above, not a summons, only the tower marking her arrival. The letter stayed folded, ready, while the slot remained closed.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena found the collection slot at Bell Tower after correcting the letter."
+          },
+          "recap": "Lena reached Bell Tower with Lantern lit, corrected her letter, and found its collection slot. She did not send the letter; she checked its words first. The lantern letter beyond Blue Door remains unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Lena tapped Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena found the collection slot at Bell Tower after correcting the letter."
+          }
+        ],
+        "recap": "Lena reached Bell Tower with Lantern lit, corrected her letter, and found its collection slot. She did not send the letter; she checked its words first. The lantern letter beyond Blue Door remains unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "The corrected letter and return to Bell Tower are kept. The collection slot becomes the next concrete action target, but the old question remains unchanged."
+      }
+    },
+    {
+      "number": 10,
+      "sourceDate": "2026-12-21",
+      "requestBytes": 1384,
+      "seconds": 30.89,
+      "request": {
+        "excerpt": "I sent the corrected letter and felt ready to start a new page.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lena",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Lena tapped Blue Door and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "Lena found the collection slot at Bell Tower after correcting the letter."
+            }
+          ],
+          "recap": "Lena reached Bell Tower with Lantern lit, corrected her letter, and found its collection slot. She did not send the letter; she checked its words first. The lantern letter beyond Blue Door remains unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "recentChapters": [
+            {
+              "title": "The Sign at Bell Tower",
+              "opening": "Lantern's flame steadied as Lena set the repaired lamp beside the marked stop, and the sign above Bell Tower came into clear focus."
+            },
+            {
+              "title": "The Letter Held Back",
+              "opening": "The unsent letter lay open beside Lantern, its last line still smudged by lamplight."
+            },
+            {
+              "title": "The Slot Beneath the Bell",
+              "opening": "The corrected letter waited in Lena's hand as she stepped through the low arch at the base of Bell Tower."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "The Page After Sending",
+        "scene": "The slot clicked shut at Bell Tower, and Lena exhaled as if a held breath had finally found its way out. Lantern burned steady beside her, its light catching the clean edge of the next blank page in her notebook. She had sent the corrected letter, not hurried or half-checked, and the choice settled her shoulders. Beyond Blue Door, another lantern letter still waited in the dusk, but for once she did not need to chase it. A new page lay open, and she was ready to begin.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "Lena sent the corrected letter through the Bell Tower collection slot with Lantern lit. She now feels ready to start a new page. The lantern letter beyond Blue Door remains unknown.",
+          "thread": "Which lantern letter waits beyond the Blue Door?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lena",
+        "bookTitle": "Lanterns at the Blue Door",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Lena tapped Blue Door and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "Lena repaired the small lamp, called it Lantern, and it stayed lit."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Lena found the collection slot at Bell Tower after correcting the letter."
+          }
+        ],
+        "recap": "Lena sent the corrected letter through the Bell Tower collection slot with Lantern lit. She now feels ready to start a new page. The lantern letter beyond Blue Door remains unknown.",
+        "thread": "Which lantern letter waits beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": "The corrected letter is sent, with a satisfying visual transition to a blank page. The compact final state is complete. However, the same invented question persists through all ten chapters and no resolution is proposed."
+      }
+    }
+  ],
+  "failure": null,
+  "continuityMemory": true,
+  "modelDigest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+  "editorialReview": {
+    "reviewer": "assistant",
+    "independentHumanReview": false,
+    "conclusion": "Opening subjects, helper identity and compact state improved. The invented waiting-letter thread never advances or resolves, prompting a further explicit payoff instruction."
+  }
+}

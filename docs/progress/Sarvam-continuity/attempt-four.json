@@ -1,0 +1,439 @@
+{
+  "status": "blocked",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 6,
+  "paidProviderRequests": 6,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 1.29,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern's Echo",
+        "scene": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight. Beyond lay a corridor of floating lanterns that pulsed with amber light, each one carrying a sealed letter toward an unseen tower. Kaelen needed to intercept the next courier before it reached the spire's summit.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Veiled Archive",
+          "alias": "Kaelen, the Lantern-Warden",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+          },
+          "recap": "Kaelen pushed through the rusted Blue Door into the violet twilight. The floating lanterns still pulsed with amber light, carrying sealed letters toward an unseen tower. Kaelen still needed to intercept the next courier before it reached.",
+          "thread": ":{",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen, the Lantern-Warden",
+        "bookTitle": "The Veiled Archive",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+          }
+        ],
+        "recap": "Kaelen pushed through the rusted Blue Door into the violet twilight. The floating lanterns still pulsed with amber light, carrying sealed letters toward an unseen tower. Kaelen still needed to intercept the next courier before it reached.",
+        "thread": ":{"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 1006,
+      "seconds": 0.99,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen, the Lantern-Warden",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+            }
+          ],
+          "recap": "Kaelen pushed through the rusted Blue Door into the violet twilight. The floating lanterns still pulsed with amber light, carrying sealed letters toward an unseen tower. Kaelen still needed to intercept the next courier before it reached.",
+          "thread": ":{",
+          "lastSceneEnding": "Kaelen needed to intercept the next courier before it reached the spire's summit.",
+          "recentChapters": [
+            {
+              "title": "The Lantern's Echo",
+              "opening": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern's Echo",
+        "scene": "I repaired the small lamp and called it Lantern. It finally stayed lit.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+          },
+          "recap": "Kaelen repaired the small lamp and called it Lantern, and it finally stayed lit. Kaelen still needed to intercept the next courier before it reached the spire's summit.",
+          "thread": ":{",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen, the Lantern-Warden",
+        "bookTitle": "The Veiled Archive",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+          }
+        ],
+        "recap": "Kaelen repaired the small lamp and called it Lantern, and it finally stayed lit. Kaelen still needed to intercept the next courier before it reached the spire's summit.",
+        "thread": ":{"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 1081,
+      "seconds": 1.24,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen, the Lantern-Warden",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+            }
+          ],
+          "recap": "Kaelen repaired the small lamp and called it Lantern, and it finally stayed lit. Kaelen still needed to intercept the next courier before it reached the spire's summit.",
+          "thread": ":{",
+          "lastSceneEnding": "It finally stayed lit.",
+          "recentChapters": [
+            {
+              "title": "The Lantern's Echo",
+              "opening": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+            },
+            {
+              "title": "The Lantern's Echo",
+              "opening": "I repaired the small lamp and called it Lantern."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern's Echo",
+        "scene": "Kaelen shouted, 'I have marked the difficult turn!' and turned to face Mira near the Blue Door. The violet twilight pressed against the rusted hinges as Mira studied the inked parchment, her fingers tracing the crease where the difficult turn had been noted. Kaelen still needed to intercept the next courier before it reached the summit of the spire.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira is a cartographer who studies inked parchment with her fingers tracing creases."
+          },
+          "recap": "Kaelen marked the difficult turn on the map with Mira's help and the Blue Door's rusted hinges still groaned. Kaelen still needed to intercept the next courier before it reached the language:en-IN, so the output must be in English but with ",
+          "thread": ":{",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen, the Lantern-Warden",
+        "bookTitle": "The Veiled Archive",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira is a cartographer who studies inked parchment with her fingers tracing creases."
+          }
+        ],
+        "recap": "Kaelen marked the difficult turn on the map with Mira's help and the Blue Door's rusted hinges still groaned. Kaelen still needed to intercept the next courier before it reached the language:en-IN, so the output must be in English but with ",
+        "thread": ":{"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 4,
+      "sourceDate": "2026-12-13",
+      "requestBytes": 1426,
+      "seconds": 1.03,
+      "request": {
+        "excerpt": "I followed the corrected map and reached the entrance without getting lost.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen, the Lantern-Warden",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira is a cartographer who studies inked parchment with her fingers tracing creases."
+            }
+          ],
+          "recap": "Kaelen marked the difficult turn on the map with Mira's help and the Blue Door's rusted hinges still groaned. Kaelen still needed to intercept the next courier before it reached the language:en-IN, so the output must be in English but with ",
+          "thread": ":{",
+          "lastSceneEnding": "Kaelen still needed to intercept the next courier before it reached the summit of the spire.",
+          "recentChapters": [
+            {
+              "title": "The Lantern's Echo",
+              "opening": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+            },
+            {
+              "title": "The Lantern's Echo",
+              "opening": "I repaired the small lamp and called it Lantern."
+            },
+            {
+              "title": "The Lantern's Echo",
+              "opening": "Kaelen shouted, 'I have marked the difficult turn!'"
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "The Lantern's Echo",
+        "scene": "I have marked the turn, Kaelen said, stepping through the Blue Door into the violet twilight. The rusted hinges groaned behind him as the small lamp now called Lantern cast its steady glow across the cobblestones. He scanned the darkening alley for the courier, but the lantern light revealed only empty shadows where the next message should have appeared.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+          },
+          "recap": "Kaelen stepped through the Blue Door into the violet twilight with the repaired Lantern in hand, yet the next courier had not arrived at the alley.",
+          "thread": ":{",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen, the Lantern-Warden",
+        "bookTitle": "The Veiled Archive",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira is a cartographer who studies inked parchment with her fingers tracing creases."
+          }
+        ],
+        "recap": "Kaelen stepped through the Blue Door into the violet twilight with the repaired Lantern in hand, yet the next courier had not arrived at the alley.",
+        "thread": ":{"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 5,
+      "sourceDate": "2026-12-14",
+      "requestBytes": 1449,
+      "seconds": 1.28,
+      "request": {
+        "excerpt": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen, the Lantern-Warden",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira is a cartographer who studies inked parchment with her fingers tracing creases."
+            }
+          ],
+          "recap": "Kaelen stepped through the Blue Door into the violet twilight with the repaired Lantern in hand, yet the next courier had not arrived at the alley.",
+          "thread": ":{",
+          "lastSceneEnding": "He scanned the darkening alley for the courier, but the lantern light revealed only empty shadows where the next message should have appeared.",
+          "recentChapters": [
+            {
+              "title": "The Lantern's Echo",
+              "opening": "I repaired the small lamp and called it Lantern."
+            },
+            {
+              "title": "The Lantern's Echo",
+              "opening": "Kaelen shouted, 'I have marked the difficult turn!'"
+            },
+            {
+              "title": "The Lantern's Echo",
+              "opening": "I have marked the turn, Kaelen said, stepping through the Blue Door into the violet twilight."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern's Echo",
+        "scene": "I marked Bell Tower as the next stop, Kaelen announced, standing at the threshold of the crumbling Bell Tower. The stone arches overhead dripped with moss, and the air smelled of old rain. He climbed the spiral stairs, but the bell remained silent, its bronze tongue still unmoving.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The stone arches overhead dripped with moss, and the spiral stairs led upward into darkness."
+          },
+          "recap": "Kaelen marked Bell Tower as the next stop and climbed its spiral stairs, yet the bell remained silent with its bronze tongue unmoving.",
+          "thread": ":{",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen, the Lantern-Warden",
+        "bookTitle": "The Veiled Archive",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The rusted hinges of Blue Door groaned as Kaelen pushed through into the violet twilight."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, emitted a steady glow after Kaelen's repair."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The stone arches overhead dripped with moss, and the spiral stairs led upward into darkness."
+          }
+        ],
+        "recap": "Kaelen marked Bell Tower as the next stop and climbed its spiral stairs, yet the bell remained silent with its bronze tongue unmoving.",
+        "thread": ":{"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET).",
+  "settings": {
+    "temperature": 0.2,
+    "reasoningEffort": null,
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 0
+}

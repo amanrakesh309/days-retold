@@ -27,4 +27,20 @@ describe('approved memory decisions', () => {
     expect(() => previewMemory(take, null, { ...proposeMemory(take, null), recap: '<whisper>Secret' })).toThrow('INVALID_MEMORY');
     expect(() => previewMemory(take, memory, { ...proposeMemory(take, memory), replaceFactId: 'unapproved-id' })).toThrow('INVALID_MEMORY');
   });
+  it('archives a reviewed resolution without mutating the accepted snapshot and caps closed history at three', () => {
+    const earlier = { ...memory, resolvedThreads: ['Where is the key?', 'Which route?', 'Where is the gate?'] };
+    const resolved = { ...take, reviewedContext: { setting: 'A city.', thread: memory.thread! }, proposal: { ...take.proposal!, resolvesPreviousThread: true } };
+    const decision = proposeMemory(resolved, earlier);
+    expect(decision.resolvePreviousThread).toBe(true);
+    expect(previewMemory(resolved, earlier, decision).resolvedThreads).toEqual(['Which route?', 'Where is the gate?', 'Who waits?']);
+    expect(earlier.resolvedThreads).toEqual(['Where is the key?', 'Which route?', 'Where is the gate?']);
+    expect(previewMemory(resolved, earlier, { ...decision, resolvePreviousThread: false }).resolvedThreads).toEqual(earlier.resolvedThreads);
+  });
+  it('does not infer resolution when the previous thread was omitted and rejects a closed active question', () => {
+    const resolved = { ...take, proposal: { ...take.proposal!, resolvesPreviousThread: true } };
+    expect(proposeMemory(resolved, memory).resolvePreviousThread).toBe(false);
+    expect(() => previewMemory(resolved, memory, { ...proposeMemory(resolved, memory), thread: memory.thread, resolvePreviousThread: true })).toThrow('INVALID_MEMORY');
+    expect(() => previewMemory(take, { ...memory, resolvedThreads: ['Where is the key?'] }, { ...proposeMemory(take, memory), thread: 'WHERE IS THE   KEY?' })).toThrow('INVALID_MEMORY');
+    expect(() => previewMemory(take, null, { ...proposeMemory(take, null), resolvePreviousThread: true })).toThrow('INVALID_MEMORY');
+  });
 });

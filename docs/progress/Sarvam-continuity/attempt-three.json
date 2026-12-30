@@ -1,0 +1,530 @@
+{
+  "status": "blocked",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 7,
+  "paidProviderRequests": 7,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 1.38,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern Courier",
+        "scene": "The copper hinges of the Blue Door sang a low note as Kaelen stepped through into the amber glow of a lantern-lit avenue. Three charcoal sketches lay scattered on the threshold, each depicting a different passage, and he had already committed to one by choosing it from the trio. The chosen path wound upward through a district of floating lanterns that drifted like slow embers, carrying sealed letters in their glass cages. Kaelen moved through the corridors of light, the chosen sketch’s route now real beneath his boots, while the two rejected sk",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Lantern Courier",
+          "alias": "Kaelen",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+          },
+          "recap": "Kaelen chose one route from three sketches and entered through the Blue Door into a lantern-lit avenue.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen",
+        "bookTitle": "The Lantern Courier",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+          }
+        ],
+        "recap": "Kaelen chose one route from three sketches and entered through the Blue Door into a lantern-lit avenue.",
+        "thread": null
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 887,
+      "seconds": 1.16,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+            }
+          ],
+          "recap": "Kaelen chose one route from three sketches and entered through the Blue Door into a lantern-lit avenue.",
+          "lastSceneEnding": "Kaelen moved through the corridors of light, the chosen sketch’s route now real beneath his boots, while the two rejected sk",
+          "recentChapters": [
+            {
+              "title": "The Lantern Courier",
+              "opening": "The copper hinges of the Blue Door sang a low note as Kaelen stepped through into the amber glow of a lantern-lit avenue."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern Courier",
+        "scene": "“It finally stayed lit,” Kaelen murmured, setting the small lamp on a stone ledge near the Blue Door. The copper hinges sang again as he stepped through into the avenue where hidden doors flickered at dusk. He raised the Lantern, and its flame cast a steady beam along the chosen sketch’s route, guiding his boots past the two rejected paths. The light did not waver; it held, steady and true, as if the avenue itself acknowledged the repair.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+          },
+          "recap": "Kaelen repaired the small lamp and named it Lantern, then stepped through the Blue Door into the avenue where its steady flame guided him along the chosen route.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen",
+        "bookTitle": "The Lantern Courier",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+          }
+        ],
+        "recap": "Kaelen repaired the small lamp and named it Lantern, then stepped through the Blue Door into the avenue where its steady flame guided him along the chosen route.",
+        "thread": null
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 1200,
+      "seconds": 1.53,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+            }
+          ],
+          "recap": "Kaelen repaired the small lamp and named it Lantern, then stepped through the Blue Door into the avenue where its steady flame guided him along the chosen route.",
+          "lastSceneEnding": "The light did not waver; it held, steady and true, as if the avenue itself acknowledged the repair.",
+          "recentChapters": [
+            {
+              "title": "The Lantern Courier",
+              "opening": "The copper hinges of the Blue Door sang a low note as Kaelen stepped through into the amber glow of a lantern-lit avenue."
+            },
+            {
+              "title": "The Lantern Courier",
+              "opening": "“It finally stayed lit,” Kaelen murmured, setting the small lamp on a stone ledge near the Blue Door."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern Courier",
+        "scene": "Because the avenue had accepted the fixed glow, Kaelen moved forward with renewed purpose, his boots finding the rhythm of the hidden path. Mira stood at the threshold where the dusk-born door had settled, her fingers tracing the air as though reading the shifting geometry of the threshold. She extended her hand, and the difficult turn on the map shimmered into view above her palm, a silver line coiling like a serpent against the violet dusk. Kaelen took the map from her, his gaze locking with hers for a moment before he folded the marked route",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the air at the threshold and the difficult turn on the map shimmered into view above her palm."
+          },
+          "recap": "Kaelen took the marked map from Mira at the Blue Door threshold, the difficult turn now clearly shown above her palm before he folded the route.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen",
+        "bookTitle": "The Lantern Courier",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the air at the threshold and the difficult turn on the map shimmered into view above her palm."
+          }
+        ],
+        "recap": "Kaelen took the marked map from Mira at the Blue Door threshold, the difficult turn now clearly shown above her palm before he folded the route.",
+        "thread": null
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 4,
+      "sourceDate": "2026-12-13",
+      "requestBytes": 1501,
+      "seconds": 1.01,
+      "request": {
+        "excerpt": "I followed the corrected map and reached the entrance without getting lost.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira traced the air at the threshold and the difficult turn on the map shimmered into view above her palm."
+            }
+          ],
+          "recap": "Kaelen took the marked map from Mira at the Blue Door threshold, the difficult turn now clearly shown above her palm before he folded the route.",
+          "lastSceneEnding": "Kaelen took the map from her, his gaze locking with hers for a moment before he folded the marked route",
+          "recentChapters": [
+            {
+              "title": "The Lantern Courier",
+              "opening": "The copper hinges of the Blue Door sang a low note as Kaelen stepped through into the amber glow of a lantern-lit avenue."
+            },
+            {
+              "title": "The Lantern Courier",
+              "opening": "“It finally stayed lit,” Kaelen murmured, setting the small lamp on a stone ledge near the Blue Door."
+            },
+            {
+              "title": "The Lantern Courier",
+              "opening": "Because the avenue had accepted the fixed glow, Kaelen moved forward with renewed purpose, his boots finding the rhythm of the hidden path."
+            }
+          ]
+        }
+      },
+      "response": {
+        "title": "The Lantern Courier",
+        "scene": "Kaelen did not hesitate at the threshold; he pressed his palm against the Blue Door and the corrected route flared in silver across his skin. The avenue beyond breathed with the same amber light, and the small lamp in his hand answered by brightening its glow. He walked until the path split, then chose the narrower fork where the stones hummed beneath his boots. At the junction, Mira waited with her fingers still curled in the air where the turn had shimmered, her eyes tracking his approach. He handed her the folded map, and the silver lines on",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "Kaelen followed the corrected map to the Blue Door entrance without getting lost. He handed the folded map to Mira at the junction where the Lantern stayed lit and the path split.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen",
+        "bookTitle": "The Lantern Courier",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the air at the threshold and the difficult turn on the map shimmered into view above her palm."
+          }
+        ],
+        "recap": "Kaelen followed the corrected map to the Blue Door entrance without getting lost. He handed the folded map to Mira at the junction where the Lantern stayed lit and the path split.",
+        "thread": null
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 5,
+      "sourceDate": "2026-12-14",
+      "requestBytes": 1568,
+      "seconds": 1.2,
+      "request": {
+        "excerpt": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira traced the air at the threshold and the difficult turn on the map shimmered into view above her palm."
+            }
+          ],
+          "recap": "Kaelen followed the corrected map to the Blue Door entrance without getting lost. He handed the folded map to Mira at the junction where the Lantern stayed lit and the path split.",
+          "lastSceneEnding": "He handed her the folded map, and the silver lines on",
+          "recentChapters": [
+            {
+              "title": "The Lantern Courier",
+              "opening": "“It finally stayed lit,” Kaelen murmured, setting the small lamp on a stone ledge near the Blue Door."
+            },
+            {
+              "title": "The Lantern Courier",
+              "opening": "Because the avenue had accepted the fixed glow, Kaelen moved forward with renewed purpose, his boots finding the rhythm of the hidden path."
+            },
+            {
+              "title": "The Lantern Courier",
+              "opening": "Kaelen did not hesitate at the threshold; he pressed his palm against the Blue Door and the corrected route flared in silver across his skin."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern Courier",
+        "scene": "The silver lines on the map faded as Kaelen stepped back from the junction, leaving the folded parchment in Mira’s hands. The avenue beyond the Blue Door pulsed with a softer glow, and the repaired Lantern cast a steady beam toward the distant silhouette of the Bell Tower. Kaelen adjusted his cloak and began the final stretch, each footfall echoing against the unseen walls of the city. At the base of the towering structure, he paused to study the carved stone steps that spiraled upward into the darkness. A low hum resonated from within the Bell",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Kaelen stood at the base of the towering Bell Tower and studied the carved stone steps that spiraled upward into the darkness."
+          },
+          "recap": "Kaelen handed the folded map to Mira at the Blue Door junction and now stands at the base of the Bell Tower, studying the stone steps.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen",
+        "bookTitle": "The Lantern Courier",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Kaelen stood at the base of the towering Bell Tower and studied the carved stone steps that spiraled upward into the darkness."
+          }
+        ],
+        "recap": "Kaelen handed the folded map to Mira at the Blue Door junction and now stands at the base of the Bell Tower, studying the stone steps.",
+        "thread": null
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 6,
+      "sourceDate": "2026-12-17",
+      "requestBytes": 1522,
+      "seconds": 1.05,
+      "request": {
+        "excerpt": "Someone knocked back when I tapped on Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Kaelen",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "Kaelen stepped through the Blue Door into a lantern-lit avenue."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "Kaelen stood at the base of the towering Bell Tower and studied the carved stone steps that spiraled upward into the darkness."
+            }
+          ],
+          "recap": "Kaelen handed the folded map to Mira at the Blue Door junction and now stands at the base of the Bell Tower, studying the stone steps.",
+          "lastSceneEnding": "A low hum resonated from within the Bell",
+          "recentChapters": [
+            {
+              "title": "The Lantern Courier",
+              "opening": "Because the avenue had accepted the fixed glow, Kaelen moved forward with renewed purpose, his boots finding the rhythm of the hidden path."
+            },
+            {
+              "title": "The Lantern Courier",
+              "opening": "Kaelen did not hesitate at the threshold; he pressed his palm against the Blue Door and the corrected route flared in silver across his skin."
+            },
+            {
+              "title": "The Lantern Courier",
+              "opening": "The silver lines on the map faded as Kaelen stepped back from the junction, leaving the folded parchment in Mira’s hands."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern Courier",
+        "scene": "Kaelen heard a sharp rap echo from behind the Blue Door. He turned and saw the wood shudder as someone knocked back from the other side. The avenue beyond remained silent, its lantern-lit path offering no clue to the identity of the intruder. Kaelen tightened his grip on the repaired Lantern and stepped closer to the receding timber, wondering if the summons had been meant for him or for the stranger now retreating into the shadows.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stood at the base of the Bell Tower after hearing a knock from behind the Blue Door."
+          },
+          "recap": "Kaelen heard a knock from behind the Blue Door while standing at the Bell Tower base; the avenue beyond stayed silent and the stranger retreated into shadows.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Kaelen",
+        "bookTitle": "The Lantern Courier",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "Kaelen stood at the base of the Bell Tower after hearing a knock from behind the Blue Door."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp, now called Lantern, was repaired by Kaelen and stayed lit when raised in the avenue."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "Kaelen stood at the base of the towering Bell Tower and studied the carved stone steps that spiraled upward into the darkness."
+          }
+        ],
+        "recap": "Kaelen heard a knock from behind the Blue Door while standing at the Bell Tower base; the avenue beyond stayed silent and the stranger retreated into shadows.",
+        "thread": null
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": "Local application returned HTTP 502 (STORY_THREAD_RESOLUTION_INVALID).",
+  "settings": {
+    "temperature": 0.2,
+    "reasoningEffort": null,
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 0
+}

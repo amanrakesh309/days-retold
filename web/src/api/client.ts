@@ -1,4 +1,5 @@
 import { isLanguage, isSpeechLanguage } from '../../../contracts/languages';
+import { isLocalStoryModel } from '../../../contracts/local-story-models';
 import type { Capabilities, ApiError as ApiErrorResponse } from '../../../contracts/api';
 
 export class ApiRequestError extends Error {
@@ -55,6 +56,7 @@ function isCapabilities(value: unknown): value is Capabilities {
         && story.provider === 'disabled' && story.available === false && narration.paidAvailable === false))))
     && typeof story.provider === 'string' && ['fixture', 'ollama', 'sarvam', 'disabled'].includes(story.provider)
     && typeof story.model === 'string' && typeof story.available === 'boolean'
+    && (value.serverProfile !== 'local' || (story.provider === 'ollama' && isLocalStoryModel(story.model)))
     && narration.capabilitiesVersion === 1 && typeof narration.model === 'string' && narration.model.length > 0 && narration.model.length <= 100
     && (narration.provider === undefined || ['fixture', 'disabled', 'sarvam'].includes(narration.provider as string))
     && (narration.fixtureAvailable === undefined || typeof narration.fixtureAvailable === 'boolean')

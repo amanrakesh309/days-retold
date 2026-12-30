@@ -1,0 +1,332 @@
+[
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 26.4,
+    "responseBytes": 2377,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 1050,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 17,
+      "scene": 466,
+      "bookTitle": 18,
+      "alias": 18,
+      "recap": 182,
+      "thread": 66,
+      "detailName": 9,
+      "detailFact": 91
+    },
+    "requiredDetailChecks": {
+      "kindMatches": true,
+      "nameMatches": true,
+      "sceneContainsName": true,
+      "factHasLettersOrNumbers": true
+    },
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 45.81,
+    "responseBytes": 3725,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 1090,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 24,
+      "scene": 518,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 187,
+      "thread": 69,
+      "detailName": 7,
+      "detailFact": 98
+    },
+    "requiredDetailChecks": {
+      "kindMatches": true,
+      "nameMatches": true,
+      "sceneContainsName": true,
+      "factHasLettersOrNumbers": true
+    },
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 44.46,
+    "responseBytes": 3017,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 1029,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 15,
+      "scene": 511,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 169,
+      "thread": 59,
+      "detailName": 4,
+      "detailFact": 83
+    },
+    "requiredDetailChecks": {
+      "kindMatches": true,
+      "nameMatches": true,
+      "sceneContainsName": true,
+      "factHasLettersOrNumbers": true
+    },
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 29.72,
+    "responseBytes": 2473,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 817,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 30,
+      "scene": 437,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 199,
+      "thread": null,
+      "detailName": null,
+      "detailFact": null
+    },
+    "requiredDetailChecks": null,
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 23.44,
+    "responseBytes": 2034,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 1043,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 19,
+      "scene": 547,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 176,
+      "thread": null,
+      "detailName": 10,
+      "detailFact": 102
+    },
+    "requiredDetailChecks": {
+      "kindMatches": true,
+      "nameMatches": true,
+      "sceneContainsName": true,
+      "factHasLettersOrNumbers": true
+    },
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 31.21,
+    "responseBytes": 2542,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 1107,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 23,
+      "scene": 638,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 163,
+      "thread": null,
+      "detailName": 9,
+      "detailFact": 85
+    },
+    "requiredDetailChecks": {
+      "kindMatches": true,
+      "nameMatches": true,
+      "sceneContainsName": true,
+      "factHasLettersOrNumbers": true
+    },
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 33.25,
+    "responseBytes": 2290,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 785,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 27,
+      "scene": 435,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 171,
+      "thread": null,
+      "detailName": null,
+      "detailFact": null
+    },
+    "requiredDetailChecks": null,
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 35.21,
+    "responseBytes": 2866,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 836,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 20,
+      "scene": 474,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 190,
+      "thread": null,
+      "detailName": null,
+      "detailFact": null
+    },
+    "requiredDetailChecks": null,
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 39.79,
+    "responseBytes": 3563,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 1036,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 26,
+      "scene": 415,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 197,
+      "thread": 85,
+      "detailName": 10,
+      "detailFact": 115
+    },
+    "requiredDetailChecks": {
+      "kindMatches": true,
+      "nameMatches": true,
+      "sceneContainsName": true,
+      "factHasLettersOrNumbers": true
+    },
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "upstreamStatus": 200,
+    "seconds": 27.43,
+    "responseBytes": 2251,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 885,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 27,
+      "scene": 490,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 216,
+      "thread": null,
+      "detailName": null,
+      "detailFact": null
+    },
+    "requiredDetailChecks": null,
+    "inlineMarkupPresent": false
+  }
+]

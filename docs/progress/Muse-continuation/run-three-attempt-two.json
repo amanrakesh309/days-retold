@@ -1,0 +1,21 @@
+{
+  "status": "blocked",
+  "model": "muse-glimmer-1.5:30b",
+  "fictionalOnly": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "storyRequests": 2,
+  "qualityVerified": false,
+  "chapters": [],
+  "failure": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET).",
+  "continuityMemory": true,
+  "modelDigest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+  "manualResumptions": [
+    {
+      "completedChapters": 0,
+      "requestsSoFar": 1,
+      "priorFailure": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET)."
+    }
+  ]
+}

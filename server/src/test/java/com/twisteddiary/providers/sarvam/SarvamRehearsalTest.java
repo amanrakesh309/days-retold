@@ -157,6 +157,30 @@ class SarvamRehearsalTest {
         }
         assertEquals(0, calls.get());
     }
+    @Test void explicitComparisonMatchesMuseSamplingWithoutChangingProductionDefaultsOrUnderreserving() {
+        var request = new Request("A fictional choice.", Style.FANTASY, Language.EN_IN,
+            new Context("A fictional city.", null, List.of(), null, null, null));
+        var standard = mapper.readTree(SarvamPrompt.body(request));
+        byte[] compared = SarvamPrompt.body(request, true); var comparison = mapper.readTree(compared);
+        assertEquals(0.45, standard.get("temperature").doubleValue()); assertEquals("low", standard.get("reasoning_effort").asString());
+        assertEquals(0.2, comparison.get("temperature").doubleValue()); assertTrue(comparison.get("reasoning_effort").isNull());
+        assertEquals(768, comparison.get("max_tokens").intValue());
+        assertEquals(standard.get("messages"), comparison.get("messages"));
+        assertTrue(SarvamRehearsal.storyBound(request) >= compared.length + 1024L);
+        assertEquals(0, calls.get());
+    }
+    @Test void completeReservationIncludesReviewedOpeningAndResolvedHistoryWithoutCreatingARequest() {
+        var request = new Request("A fictional choice.", Style.FANTASY, Language.EN_IN,
+            new Context("A fictional city.", "Traveller", List.of(), "A gate was chosen.", "What waits?", null, null,
+                List.of(new RecentChapter("The Gate", "A gate creaked beside the road.")), List.of("Which gate?"), "The gate stayed open."));
+        byte[] body = SarvamPrompt.body(request);
+        var data = mapper.readTree(mapper.readTree(body).at("/messages/1/content").asString());
+        assertEquals("A gate creaked beside the road.", data.at("/context/recentChapters/0/opening").asString());
+        assertEquals("Which gate?", data.at("/context/resolvedThreads/0").asString());
+        assertEquals("The gate stayed open.", data.at("/context/lastSceneEnding").asString());
+        assertEquals(body.length + 1024L, SarvamRehearsal.storyBound(request));
+        assertEquals(0, calls.get());
+    }
     @Test void truncatedOrWrongModelStoryNeverReturnsProse() {
         for (String model : List.of("sarvam-105b", "unrequested-model")) {
             response = mapper.writeValueAsString(Map.of("model", model, "choices", List.of(Map.of(
@@ -235,7 +259,7 @@ class SarvamRehearsalTest {
         assertTrue(sent.at("/messages/0/content").asString().contains("context.requiredDetail is mandatory"));
         // Wire evidence only: the loopback reply above does not prove a model follows these instructions.
         String instructions = sent.at("/messages/0/content").asString();
-        for (String guidance : List.of("Transpose the reviewed everyday event", "not approved history", "physical location", "spatial action", "scene-grounded fact")) {
+        for (String guidance : List.of("Only the reviewed data establishes story facts", "not approved history", "physical location", "spatial action", "scene-grounded fact")) {
             assertTrue(instructions.contains(guidance), guidance);
         }
         assertFalse(instructions.contains("Use only the reviewed setting and continuity"));

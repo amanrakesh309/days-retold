@@ -1,0 +1,160 @@
+{
+  "status": "blocked",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 4,
+  "paidProviderRequests": 3,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 1.01,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern-Lit Archives",
+        "scene": "Kaelen, the Cartographer of Veils, stood before the Blue Door etched into the twilight wall of the Obsidian Quarter. Three sketches lay crumpled at his boots—only one had been chosen. He pushed the oak panel inward, and the corridor beyond breathed with amber lantern-glow. A sealed letter rested on a stone ledge inside, its wax seal unbroken, waiting for the courier who would carry it by light through the hidden arteries of the city.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Lantern-Lit Archives",
+          "alias": "the Cartographer of Veils",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door."
+          },
+          "recap": "Kaelen chose one route from three sketches and named the entrance Blue Door; he now stands before it in the Obsidian Quarter, having pushed it open to find a sealed letter on a stone ledge.",
+          "thread": "Will the sealed letter reach its destination by lantern light?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Veils",
+        "bookTitle": "The Lantern-Lit Archives",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door."
+          }
+        ],
+        "recap": "Kaelen chose one route from three sketches and named the entrance Blue Door; he now stands before it in the Obsidian Quarter, having pushed it open to find a sealed letter on a stone ledge.",
+        "thread": "Will the sealed letter reach its destination by lantern light?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 886,
+      "seconds": 7.17,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Veils",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is the Blue Door."
+            }
+          ],
+          "recap": "Kaelen chose one route from three sketches and named the entrance Blue Door; he now stands before it in the Obsidian Quarter, having pushed it open to find a sealed letter on a stone ledge.",
+          "thread": "Will the sealed letter reach its destination by lantern light?",
+          "recentChapters": [
+            {
+              "title": "The Lantern-Lit Archives",
+              "opening": "Kaelen, the Cartographer of Veils, stood before the Blue Door etched into the twilight wall of the Obsidian Quarter."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer's Lantern",
+        "scene": "The Cartographer of Veils lifted the small lamp from the workbench, its cracked casing now mended with silver filigree that caught the dying glow of the dusk. He whispered a name into the wick and called it Lantern. For a long moment the flame flickered, as if uncertain of its new purpose, then steadied into a steady amber pulse that banished the shadows pooling at his feet. At last it stayed lit, casting a warm corridor through the gloom ahead.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer's Lantern",
+          "alias": "the Cartographer of Veils",
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp was repaired and named Lantern, and it finally stayed lit."
+          },
+          "recap": "Kaelen named the entrance Blue Door and chose one route from three sketches; he now stands before it in the Obsidian Quarter, having pushed it open to find a sealed letter on a stone ledge. The Cartographer of Veils repaired a small lamp, m",
+          "thread": "Will the sealed letter reach its destination by lantern light?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Veils",
+        "bookTitle": "The Lantern-Lit Archives",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp was repaired and named Lantern, and it finally stayed lit."
+          }
+        ],
+        "recap": "Kaelen named the entrance Blue Door and chose one route from three sketches; he now stands before it in the Obsidian Quarter, having pushed it open to find a sealed letter on a stone ledge. The Cartographer of Veils repaired a small lamp, m",
+        "thread": "Will the sealed letter reach its destination by lantern light?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": "Local application returned HTTP 502 (INVALID_PROVIDER_RESPONSE).",
+  "settings": {
+    "temperature": 0.45,
+    "reasoningEffort": "low",
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 1,
+  "manualResumptions": [
+    {
+      "completedChapters": 1,
+      "requestsSoFar": 2,
+      "priorFailure": "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET).",
+      "allReservationsRetained": true,
+      "originalFiveCreditCeilingUnchanged": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "dateUtc": "2026-12-30T20:10:56.053Z",
+  "versions": {
+    "java": "21.0.13.0.3",
+    "gradle": "9.8.2",
+    "springBoot": "4.2.1",
+    "node": "26.12.1",
+    "npm": "11.20.0",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "dexie": "4.4.7",
+    "@playwright/test": "1.66.1"
+  },
+  "frontend": {
+    "passed": 446,
+    "files": 60
+  },
+  "junit": {
+    "tests": 276,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "packagedStartupCases": 13,
+  "browser": {
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "pythonEvaluationGuardTests": 4,
+  "artifactSha256": "4b174ba3d111d0f17fd33a16ca30461addfbbc107b43bddc23a018a75a75f0e3",
+  "artifactBytes": 46521194,
+  "sarvamCredits": 0,
+  "paidProviderRequests": 0,
+  "realModelQuality": "blocked: qwen3:8b absent; zero story requests",
+  "publication": "not performed"
+}

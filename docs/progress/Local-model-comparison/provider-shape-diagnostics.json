@@ -1,0 +1,60 @@
+[
+  {
+    "selectedModel": "nemotron-3.5-lightning:30b-mlx",
+    "upstreamStatus": 200,
+    "seconds": 33.25,
+    "responseBytes": 1199,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 773,
+    "reasoningPresent": false,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 13,
+      "scene": 401,
+      "bookTitle": null,
+      "alias": null,
+      "recap": 102,
+      "thread": null,
+      "detailName": 9,
+      "detailFact": 33
+    },
+    "inlineMarkupPresent": false
+  },
+  {
+    "selectedModel": "huihui_ai/gpt-oss-abliterated:20b",
+    "upstreamStatus": 200,
+    "seconds": 20.04,
+    "responseBytes": 2289,
+    "providerModelMatches": true,
+    "finishReason": "stop",
+    "messageRole": "assistant",
+    "contentType": "str",
+    "contentCodePoints": 651,
+    "reasoningPresent": true,
+    "toolCallsPresent": false,
+    "coreFields": {
+      "title": "str",
+      "scene": "str",
+      "proposal": "dict"
+    },
+    "fieldLengths": {
+      "title": 17,
+      "scene": 243,
+      "bookTitle": 17,
+      "alias": 6,
+      "recap": 124,
+      "thread": null,
+      "detailName": 9,
+      "detailFact": 88
+    },
+    "inlineMarkupPresent": false
+  }
+]

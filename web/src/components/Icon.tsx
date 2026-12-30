@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 
-type IconName = 'plus' | 'book' | 'pen' | 'diary' | 'arrow' | 'sound' | 'leaf' | 'calendar' | 'settings' | 'home' | 'files' | 'user' | 'search' | 'filter' | 'sort' | 'close' | 'gallery' | 'list' | 'eye';
+type IconName = 'plus' | 'book' | 'pen' | 'diary' | 'arrow' | 'sound' | 'leaf' | 'calendar' | 'settings' | 'home' | 'files' | 'user' | 'search' | 'filter' | 'sort' | 'close' | 'gallery' | 'list' | 'eye' | 'feedback';
 
 export function Icon({ name, className = '' }: { name: IconName; className?: string }) {
   const paths: Record<IconName, ReactNode> = {
     plus: <path d="M12 4v16M4 12h16"/>,
+    feedback: <><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></>,
     gallery: <><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,
     list: <><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></>,
     eye: <><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></>,

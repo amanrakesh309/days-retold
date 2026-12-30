@@ -156,6 +156,9 @@ public final class PaidProcessing implements AutoCloseable {
             if (context.thread() != null) fields.put("thread", context.thread());
             if (context.nameHint() != null) fields.put("nameHint", context.nameHint());
             if (context.requiredDetail() != null) fields.put("requiredDetail", context.requiredDetail());
+            if (context.recentChapters() != null) fields.put("recentChapters", context.recentChapters());
+            if (context.resolvedThreads() != null) fields.put("resolvedThreads", context.resolvedThreads());
+            if (context.lastSceneEnding() != null) fields.put("lastSceneEnding", context.lastSceneEnding());
             // Keep an illegal comedy context visible to strict validation rather than silently dropping it.
             input.put("context", fields);
         }

@@ -8,6 +8,7 @@ import { useWorkspace } from '../app/WorkspaceContext';
 import { ApiRequestError, getCapabilities } from '../api/client';
 import { createStory } from '../api/stories';
 import { reviewedRequest } from '../domain/story/review';
+import { approvedFantasyContext } from '../domain/story/context';
 import type { StorySnapshot } from '../storage';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Icon } from '../components/Icon';
@@ -77,7 +78,7 @@ export function StoryFlow({ entryId }: { entryId: string }) {
           const existing = value.takes.find(item => item.style === from) ?? value.takes.find(item => item.style === style);
           setExcerpt(existing?.reviewedExcerpt ?? value.entry.originalText ?? ''); setLanguage(existing?.language ?? 'en-IN');
           const memory = value.memory;
-          setContext({ setting: value.diary.setting ?? '', ...(memory ? { alias: memory.alias, facts: memory.facts.map(({ kind, name, fact }) => ({ kind, name, fact })), recap: memory.recap, ...(memory.thread ? { thread: memory.thread } : {}) } : {}) });
+          setContext(approvedFantasyContext(value.diary.setting ?? '', memory, value.recentChapters, value.lastSceneEnding));
           setIncludeAlias(true); setIncludedFacts(memory?.facts.map(fact => fact.id) ?? []); setKeepNamedDetail(false); setRequiredDetailName(''); setRequiredDetailKind('place'); initial.current = true; initializedKey.current = reviewKey;
         }
       },
@@ -104,7 +105,7 @@ export function StoryFlow({ entryId }: { entryId: string }) {
   try { request = reviewedRequest(excerpt, style, language, outgoingContext, withheldNames); }
   catch (caught) { reviewError = caught instanceof ApiRequestError ? caught.message : caught instanceof Error ? caught.message : 'Review the outgoing material.'; }
   const enabled = Boolean(!stale && caps && snapshot && snapshot.guard.style === style && caps.serverProfile === snapshot.diary.profile && caps.mode !== 'restricted' && caps.story.available && caps.languages.includes(language) && caps.allowedOperations.includes('stories') && purpose !== 'sample');
-  function omitMemory(update: () => void) { update(); setContext(previous => { const next = { ...previous }; delete next.recap; delete next.thread; return next; }); }
+  function omitMemory(update: () => void) { update(); setContext(previous => { const next = { ...previous }; delete next.recap; delete next.thread; delete next.recentChapters; delete next.resolvedThreads; delete next.lastSceneEnding; return next; }); }
   async function generate() {
     if (busyRef.current || !request || !caps || !snapshot || !enabled) return;
     busyRef.current = true; setBusy(true); setReplace(false); setError('');
@@ -117,7 +118,7 @@ export function StoryFlow({ entryId }: { entryId: string }) {
       const latest = await repository.getStorySnapshot(guard.diaryId, guard.entryId, guard.style);
       if (latest.guard.sourceRevision !== guard.sourceRevision || latest.guard.draftRevision !== guard.draftRevision || latest.guard.bookRevision !== guard.bookRevision || latest.guard.expectedTakeId !== guard.expectedTakeId) { setStale(true); throw new Error('Review changed'); }
       if (operation.current !== action || action.controller.signal.aborted) return;
-      const result = await createStory(payload, reviewedCaps.mode, action.id, action.controller.signal);
+      const result = await createStory(payload, reviewedCaps.mode, action.id, action.controller.signal, reviewedCaps.story.model);
       if (operation.current !== action || action.controller.signal.aborted) return;
       await repository.commitTake(guard, payload.excerpt, payload.language, result, action.controller.signal, payload.style === 'fantasy' ? payload.context : undefined);
       if (operation.current !== action) return;
@@ -172,6 +173,10 @@ export function StoryFlow({ entryId }: { entryId: string }) {
       {includeAlias && <label className="field-label memory-text">{t("Alias")}<input value={context.alias ?? ''} disabled={busy} onChange={event => setContext(previous => ({ ...previous, alias: event.target.value }))}/></label>}
       {memory.facts.map((fact, index) => <div key={fact.id}><label className="memory-option"><input type="checkbox" checked={includedFacts.includes(fact.id)} disabled={busy} onChange={event => omitMemory(() => setIncludedFacts(previous => event.target.checked ? [...previous, fact.id] : previous.filter(id => id !== fact.id)))}/>{t("Include ")}{fact.name}</label>{includedFacts.includes(fact.id) && <p className="review-fact">{context.facts?.[index]?.name}: {context.facts?.[index]?.fact}</p>}</div>)}
       <label className="field-label memory-text">{t("Recap")}<textarea value={context.recap ?? ''} disabled={busy} onChange={event => setContext(previous => ({ ...previous, recap: event.target.value }))} rows={2}/></label><label className="field-label memory-text">{t("Unfinished thread")}<textarea value={context.thread ?? ''} disabled={busy} onChange={event => setContext(previous => ({ ...previous, thread: event.target.value }))} rows={2}/></label>
+      <p className="field-help">{t('The recap keeps the current story state: completed choices, the next goal and changed objects. It is not the whole book.')}</p>
+      {context.lastSceneEnding && <section className="review-fact"><h3>{t('Last accepted scene ending')}</h3><p className="field-help">{t('This exact excerpt helps preserve the current scene state.')}</p><p>{context.lastSceneEnding}</p><button type="button" className="quiet-button" disabled={busy} onClick={() => setContext(previous => { const next = { ...previous }; delete next.lastSceneEnding; return next; })}>{t('Leave scene ending out')}</button></section>}
+      {Boolean(context.recentChapters?.length) && <section className="review-fact"><h3>{t('Recent accepted openings')}</h3><p className="field-help">{t('Up to three title and opening excerpts help the next scene begin differently.')}</p><ul>{context.recentChapters!.map((chapter, index) => <li key={index}><strong>{chapter.title}</strong><p>{chapter.opening}</p></li>)}</ul><button type="button" className="quiet-button" disabled={busy} onClick={() => setContext(previous => { const next = { ...previous }; delete next.recentChapters; return next; })}>{t('Leave recent openings out')}</button></section>}
+      {Boolean(context.resolvedThreads?.length) && <section className="review-fact"><h3>{t('Resolved threads')}</h3><ul>{context.resolvedThreads!.map((thread, index) => <li key={index}>{thread}</li>)}</ul><button type="button" className="quiet-button" disabled={busy} onClick={() => setContext(previous => { const next = { ...previous }; delete next.resolvedThreads; return next; })}>{t('Leave resolved threads out')}</button></section>}
     </> : <p className="field-help">{t("Your book is empty. No alias, sample character or past chapter will be sent.")}</p>}</div></details>
     <details ref={advancedOptions} className="advanced-story-options"><summary>{t("Advanced story options")}</summary><div className="review-disclosure-content"><p className="field-help">{t("Optional requests for this fantasy take. They do not change your saved entry or approve book memory.")}</p><label className="field-label memory-text">{t("Optional name correction")}<input id="review-name-hint" aria-describedby="review-name-help" value={context.nameHint ?? ''} disabled={busy} onChange={event => setContext(previous => { const next = { ...previous }; if (event.target.value) next.nameHint = event.target.value; else delete next.nameHint; return next; })}/></label><p id="review-name-help" className="field-help">{t("Suggest the spelling you want the next take to use, for example “Meera”. Review it before creating the story.")}</p>
       <label className="memory-option"><input type="checkbox" checked={keepNamedDetail} disabled={busy} onChange={event => setKeepNamedDetail(event.target.checked)}/>{t("Keep a named detail in this story")}</label>

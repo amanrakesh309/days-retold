@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "model": "muse-glimmer-1.5:30b",
+      "chapters": 10,
+      "exactSceneMatches": 10,
+      "viewportWidths": [
+        320,
+        390,
+        768,
+        1440
+      ]
+    },
+    {
+      "model": "orcarouter/Qwen3.8-27B-Uncensored:mlx-4bit",
+      "chapters": 10,
+      "exactSceneMatches": 10,
+      "viewportWidths": [
+        320,
+        390,
+        768,
+        1440
+      ]
+    }
+  ],
+  "externalRequests": 0
+}

@@ -1,0 +1,19 @@
+{
+  "run": "run-two",
+  "continuityMemory": true,
+  "model": "muse-glimmer-1.5:30b",
+  "temperature": 0.2,
+  "maxCompletionTokens": 768,
+  "hashes": {
+    "runtime/muse-continuation/application-refined.jar": "985929969575bffe1fe499b39cd40a3daf6023462aa3337c91b6372d4e0fafaa",
+    "server/src/main/java/com/twisteddiary/story/MemoryProposalInstructions.java": "3ca6ec281f3a8fc13d4d63dbabdc57f089f3f64d107bab12e0e523227bf651ff",
+    "fixtures/ten-day-book.json": "d4205c3106e125c83db9132630ac33e4389deda397e793894b5c8de45ff6695b"
+  },
+  "memorySelection": "Only the fixture-selected detail is approved; other proposals are retained in the response but omitted from simulated memory. Resolution flags are simulated approvals, not writer acceptance.",
+  "changesFromRunOne": [
+    "Vary grammatical subject and sentence shape rather than only the action verb.",
+    "Retain the active question core until resolved.",
+    "Target a complete 160\u2013200 character working state; omit irrelevant past events.",
+    "Do not add unreviewed mistakes, recipients, counts or off-page preparations."
+  ]
+}

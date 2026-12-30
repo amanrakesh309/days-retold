@@ -1,0 +1,12 @@
+{
+  "status": "blocked",
+  "model": "qwen3:8b",
+  "fictionalOnly": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "storyRequests": 0,
+  "qualityVerified": false,
+  "chapters": [],
+  "failure": "The required local qwen3:8b model is not installed. No story was requested."
+}

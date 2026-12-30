@@ -1,0 +1,39 @@
+{
+  "method": "Chromium on self-contained local HTML",
+  "report": "docs/progress/Muse-continuation/reviewed-run-two.json",
+  "checks": [
+    {
+      "width": 320,
+      "exactScenes": 10,
+      "exactFictionalEntries": 10,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 390,
+      "exactScenes": 10,
+      "exactFictionalEntries": 10,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 430,
+      "exactScenes": 10,
+      "exactFictionalEntries": 10,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 768,
+      "exactScenes": 10,
+      "exactFictionalEntries": 10,
+      "noHorizontalOverflow": true
+    },
+    {
+      "width": 1440,
+      "exactScenes": 10,
+      "exactFictionalEntries": 10,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "networkRequests": 0,
+  "providerRequests": 0,
+  "independentHumanQualityReview": false
+}

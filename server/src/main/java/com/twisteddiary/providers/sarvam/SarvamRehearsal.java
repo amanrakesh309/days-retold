@@ -1,5 +1,7 @@
 package com.twisteddiary.providers.sarvam;
 
+import tools.jackson.databind.JsonNode;
+
 import com.twisteddiary.speech.Narrator;
 import com.twisteddiary.speech.Transcriber;
 import com.twisteddiary.story.StoryContracts;
@@ -47,7 +49,7 @@ public final class SarvamRehearsal {
                 new SarvamNarrator(flash, voices, "bulbul:v4-flash"));
     }
     public static long storyBound(StoryContracts.Request request) {
-        return SarvamPrompt.body(request).length + 1024L;
+        return Math.max(SarvamPrompt.body(request).length, SarvamPrompt.body(request, true).length) + 1024L;
     }
     static void validateEndpoint(URI endpoint) {
         if (endpoint == null || !"http".equals(endpoint.getScheme())
@@ -67,22 +69,42 @@ public final class SarvamRehearsal {
         return override != null && override.compareTo(normal) < 0 ? override : normal;
     }
     static StoryContracts.Response story(SarvamTransport transport, StoryContracts.Request request) {
-        byte[] payload = SarvamPrompt.body(request);
+        return story(transport, request, false);
+    }
+    static StoryContracts.Response story(SarvamTransport transport, StoryContracts.Request request, boolean comparison) {
+        byte[] payload = SarvamPrompt.body(request, comparison);
         var result = transport.post("/v2/chat/completions", payload, "application/json", 65536);
-        if (!"sarvam-105b".equals(result.path("model").asString(""))) throw SarvamTransport.invalid();
+        if (!"sarvam-105b".equals(result.path("model").asString(""))) throw rejectedStory(result);
         var choices = result.get("choices");
-        if (choices == null || !choices.isArray() || choices.size() != 1) throw SarvamTransport.invalid();
+        if (choices == null || !choices.isArray() || choices.size() != 1) throw rejectedStory(result);
         var choice = choices.get(0);
         var message = choice.get("message");
         if (!"stop".equals(choice.path("finish_reason").asString("")) || message == null || !message.isObject()
                 || !"assistant".equals(message.path("role").asString("")) || !message.path("content").isString()
                 || message.hasNonNull("tool_calls") || message.hasNonNull("function_call") || message.hasNonNull("refusal"))
-            throw SarvamTransport.invalid();
+            throw rejectedStory(result);
         try { return new StoryPayloadValidator().response(message.get("content").stringValue().getBytes(StandardCharsets.UTF_8), request); }
         catch (StoryFailure failure) {
-            if (Set.of("STORY_REQUIREMENT_UNMET", "STORY_RECAP_UNCHANGED", "STORY_CUE_TEXT_UNEXPECTED", "STORY_UNREVIEWED_DETAIL", "STORY_LANGUAGE_MISMATCH", "STORY_MEANING_CHANGED").contains(failure.code())) throw failure;
-            throw SarvamTransport.invalid();
+            if (Set.of("STORY_REQUIREMENT_UNMET", "STORY_RECAP_UNCHANGED", "STORY_CUE_TEXT_UNEXPECTED", "STORY_UNREVIEWED_DETAIL", "STORY_LANGUAGE_MISMATCH", "STORY_MEANING_CHANGED",
+                    "STORY_OPENING_REPEATED", "STORY_THREAD_REOPENED", "STORY_THREAD_RESOLUTION_INVALID", "STORY_MEMORY_UNUSABLE").contains(failure.code())) throw failure;
+            throw rejectedStory(result);
         }
+    }
+    private static ProviderFailure rejectedStory(JsonNode result) {
+        var choice = result.path("choices").path(0); var message = choice.path("message");
+        String finish = choice.path("finish_reason").asString("");
+        String category = Set.of("stop", "length", "tool_calls").contains(finish) ? finish : "other";
+        String content = message.path("content").asString(""); int scene = -1, recap = -1;
+        try {
+            var core = new StoryPayloadValidator().json(content.getBytes(StandardCharsets.UTF_8), true);
+            scene = core.path("scene").isString() ? core.path("scene").asString().codePointCount(0, core.path("scene").asString().length()) : -1;
+            recap = core.path("proposal").path("recap").isString() ? core.path("proposal").path("recap").asString().codePointCount(0, core.path("proposal").path("recap").asString().length()) : -1;
+        } catch (RuntimeException ignored) { }
+        org.slf4j.LoggerFactory.getLogger(SarvamRehearsal.class).warn(
+            "Story response rejected: finishReason={}, contentCharacters={}, sceneCharacters={}, recapCharacters={}, reasoningPresent={}",
+            category, content.codePointCount(0, content.length()), scene, recap,
+            message.hasNonNull("reasoning_content") || message.hasNonNull("reasoning"));
+        return SarvamTransport.invalid();
     }
     static Transcriber.Response transcribe(SarvamTransport transport, Transcriber.Request request) {
         if (request == null || request.wav() == null || request.mode() == null || !com.twisteddiary.language.LanguageSupport.inputSpeech(request.languageCode())) throw invalidInput("INVALID_TRANSCRIPTION_REQUEST");

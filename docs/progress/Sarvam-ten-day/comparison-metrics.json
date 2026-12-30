@@ -1,0 +1,125 @@
+{
+  "method": "One fixture and run per model; assistant editorial review, not an independent blind benchmark. Latencies are application round trips on local versus hosted hardware.",
+  "models": {
+    "Muse": {
+      "model": "muse-glimmer-1.5:30b",
+      "usableResponses": 10,
+      "storyRequests": 12,
+      "rejectedResponses": 2,
+      "meanValidSeconds": 33.7,
+      "meanSceneCharacters": 493.1,
+      "aliasLedOpenings": 0,
+      "laterNonNullBookTitleProposals": 0,
+      "resolutionFlags": [
+        2,
+        3,
+        4,
+        10
+      ],
+      "finalThread": null,
+      "sceneLengths": [
+        {
+          "day": 1,
+          "characters": 466
+        },
+        {
+          "day": 2,
+          "characters": 518
+        },
+        {
+          "day": 3,
+          "characters": 511
+        },
+        {
+          "day": 4,
+          "characters": 437
+        },
+        {
+          "day": 5,
+          "characters": 547
+        },
+        {
+          "day": 6,
+          "characters": 638
+        },
+        {
+          "day": 7,
+          "characters": 435
+        },
+        {
+          "day": 8,
+          "characters": 474
+        },
+        {
+          "day": 9,
+          "characters": 415
+        },
+        {
+          "day": 10,
+          "characters": 490
+        }
+      ]
+    },
+    "Sarvam": {
+      "model": "sarvam-105b",
+      "usableResponses": 9,
+      "storyRequests": 10,
+      "rejectedResponses": 1,
+      "meanValidSeconds": 1.12,
+      "meanSceneCharacters": 511.6,
+      "aliasLedOpenings": 8,
+      "laterNonNullBookTitleProposals": 8,
+      "resolutionFlags": [
+        6
+      ],
+      "finalThread": "Can the Cartographer of Dusk use Lantern to reach the Blue Door before the dusk seals the corridor?",
+      "sceneLengths": [
+        {
+          "day": 1,
+          "characters": 547
+        },
+        {
+          "day": 2,
+          "characters": 476
+        },
+        {
+          "day": 3,
+          "characters": 561
+        },
+        {
+          "day": 5,
+          "characters": 601
+        },
+        {
+          "day": 6,
+          "characters": 606
+        },
+        {
+          "day": 7,
+          "characters": 665
+        },
+        {
+          "day": 8,
+          "characters": 626
+        },
+        {
+          "day": 9,
+          "characters": 110
+        },
+        {
+          "day": 10,
+          "characters": 412
+        }
+      ]
+    }
+  },
+  "spending": {
+    "reservedCredits": 4.32344,
+    "ceilingCredits": 5,
+    "paidStoryDispatches": 14,
+    "nativeDispatches": 4,
+    "controlledDispatches": 10,
+    "invoiceDebitVerified": false,
+    "allEarlierReservationsRetained": true
+  }
+}

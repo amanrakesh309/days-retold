@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 1,
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [],
+  "failure": "Local application returned HTTP 502 (INVALID_PROVIDER_RESPONSE).",
+  "settings": {
+    "temperature": 0.2,
+    "reasoningEffort": null,
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 1
+}

@@ -1,9 +1,10 @@
 import { nativeTitle } from '../../../../contracts/languages';
 import type { StoryRequest, StoryResponse } from '../../../../contracts/api';
 
-export type StoryQualityIssue = 'STORY_RECAP_UNCHANGED' | 'STORY_CUE_TEXT_UNEXPECTED' | 'STORY_UNREVIEWED_DETAIL' | 'STORY_LANGUAGE_MISMATCH' | 'STORY_MEANING_CHANGED';
+export type StoryQualityIssue = 'STORY_RECAP_UNCHANGED' | 'STORY_CUE_TEXT_UNEXPECTED' | 'STORY_UNREVIEWED_DETAIL' | 'STORY_LANGUAGE_MISMATCH' | 'STORY_MEANING_CHANGED' | 'STORY_OPENING_REPEATED' | 'STORY_THREAD_REOPENED' | 'STORY_THREAD_RESOLUTION_INVALID' | 'STORY_MEMORY_UNUSABLE';
 const sounds = /(?<![\p{L}\p{N}_])(?:LAUGH|CRY|SIGH|COUGH)(?![\p{L}\p{N}_])/gu;
 const normalized = (text: string) => text.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLowerCase();
+const openingKey = (text: string) => normalized(text).match(/[\p{L}\p{M}\p{N}]+/gu)?.slice(0, 5).join(' ') ?? '';
 const numbers: Record<string, string> = { पांच: '5' };
 ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'].forEach((word, i) => { numbers[word] = String(i); });
 ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस'].forEach((word, i) => { numbers[word] = String(i); });
@@ -37,11 +38,21 @@ function reviewedPastProposalNotSent(text: string): boolean {
 /** Reject a new result without modifying it or requesting a repair. */
 export function storyQualityIssue(response: StoryResponse, request: StoryRequest): StoryQualityIssue | null {
   const context = request.style === 'fantasy' ? request.context : null;
+  if (request.style === 'fantasy' && (!/[\p{L}\p{Nd}]/u.test(response.proposal!.recap) || response.proposal!.thread !== null && !/[\p{L}\p{Nd}]/u.test(response.proposal!.thread))) return 'STORY_MEMORY_UNUSABLE';
   if (context?.recap?.trim() && normalized(response.proposal!.recap) === normalized(context.recap)) return 'STORY_RECAP_UNCHANGED';
+  if (context) {
+    const nextThread = response.proposal!.thread;
+    if (nextThread && context.resolvedThreads?.some(thread => normalized(thread) === normalized(nextThread))) return 'STORY_THREAD_REOPENED';
+    if (response.proposal!.resolvesPreviousThread && (!context.thread?.trim() || (nextThread && normalized(nextThread) === normalized(context.thread)))) return 'STORY_THREAD_RESOLUTION_INVALID';
+    const key = openingKey(response.scene);
+    if (key.split(' ').length >= 5 && context.recentChapters?.some(chapter => openingKey(chapter.opening) === key)) return 'STORY_OPENING_REPEATED';
+  }
   const reviewed = [request.excerpt];
   if (context) {
-    reviewed.push(context.setting, context.alias ?? '', context.recap ?? '', context.thread ?? '', context.nameHint ?? '', context.requiredDetail?.name ?? '');
+    reviewed.push(context.setting, context.alias ?? '', context.recap ?? '', context.thread ?? '', context.nameHint ?? '', context.requiredDetail?.name ?? '', context.lastSceneEnding ?? '');
     for (const fact of context.facts ?? []) reviewed.push(fact.name, fact.fact);
+    for (const chapter of context.recentChapters ?? []) reviewed.push(chapter.title, chapter.opening);
+    reviewed.push(...(context.resolvedThreads ?? []));
   }
   const core = [response.title, response.scene];
   if (response.proposal) {

@@ -25,6 +25,9 @@ public final class StoryResponseSchema {
             properties.set("proposal", MAPPER.valueToTree(Map.of("type", "null")));
         } else {
             ObjectNode proposal = (ObjectNode) properties.path("proposal").path("oneOf").get(1).deepCopy();
+            if (request.context() != null && request.context().recentChapters() != null) {
+                ((tools.jackson.databind.node.ArrayNode) proposal.get("required")).add("resolvesPreviousThread");
+            }
             RequiredDetail required = request.context() == null ? null : request.context().requiredDetail();
             if (required != null) {
                 ((ObjectNode) proposal.get("properties")).set("detail", MAPPER.valueToTree(Map.of(

@@ -1,0 +1,10 @@
+{
+  "defaultModel": "qwen3:8b",
+  "models": [
+    "qwen3:8b",
+    "muse-glimmer-1.5:30b",
+    "orcarouter/Qwen3.8-27B-Uncensored:mlx-4bit",
+    "nemotron-3.5-lightning:30b-mlx",
+    "huihui_ai/gpt-oss-abliterated:20b"
+  ]
+}

@@ -1,6 +1,7 @@
 package com.twisteddiary.api;
 
 import com.twisteddiary.config.RuntimeMode;
+import com.twisteddiary.config.LocalOllamaSettings;
 import com.twisteddiary.access.PaidProcessing;
 import com.twisteddiary.access.ProcessingMode;
 import com.twisteddiary.story.StoryContracts;
@@ -23,9 +24,11 @@ public final class StoryController {
     private final StoryService service;
     private final PaidProcessing paid;
     private final ProcessingMode mode;
-    public StoryController(RuntimeMode runtime, StoryPayloadValidator validator, StoryService service, PaidProcessing paid, ProcessingMode mode) {
+    private final LocalOllamaSettings local;
+    public StoryController(RuntimeMode runtime, StoryPayloadValidator validator, StoryService service, PaidProcessing paid, ProcessingMode mode, LocalOllamaSettings local) {
         this.runtime = runtime; this.validator = validator; this.service = service;
         this.paid=paid; this.mode=mode;
+        this.local=local;
     }
     @PostMapping(value="/api/v1/stories", consumes=MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<StoryContracts.Response> generate(HttpServletRequest request) throws IOException {
@@ -36,7 +39,7 @@ public final class StoryController {
         var result = runtime.profile().equals("sarvam") ? paid.story(operation,body) : service.generate(operation,body);
         return ResponseEntity.ok().contentType(MediaType.APPLICATION_JSON).header("Cache-Control", "no-store")
                 .header("X-Provider", runtime.profile().equals("sarvam") ? "sarvam" : runtime.profile().equals("mock") ? "fixture" : "ollama")
-                .header("X-Model", runtime.profile().equals("sarvam") ? "sarvam-105b" : runtime.profile().equals("mock") ? "fixture-v1" : "qwen3:8b")
+                .header("X-Model", runtime.profile().equals("sarvam") ? "sarvam-105b" : runtime.profile().equals("mock") ? "fixture-v1" : local.model())
                 .header("X-Operation-Id", operation.toString()).body(result);
     }
 }

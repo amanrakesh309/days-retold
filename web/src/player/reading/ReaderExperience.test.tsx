@@ -59,7 +59,7 @@ describe('reader control and translation', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Hindi translation' }), { target: { value: 'यात्री ने वह प्रस्ताव नहीं भेजा।' } });
     await userEvent.click(screen.getByRole('button', { name: 'Save local changes' }));
     expect(await screen.findByText('Translation changes saved in this browser. No credits used.')).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Edit saved translation' })).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Edit saved translation' })).toHaveFocus());
     await userEvent.click(screen.getByText('About this translation · edited locally'));
     expect(screen.getByText(/Translated with Sarvam.*Edited locally/)).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Show original story' }));

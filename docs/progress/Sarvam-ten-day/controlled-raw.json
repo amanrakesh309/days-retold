@@ -1,0 +1,864 @@
+{
+  "status": "awaiting-human-quality-review",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 10,
+  "paidProviderRequests": 9,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 2.26,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lanternbearer's Path",
+        "scene": "The scribe knelt before the threshold where three sketches had once hung, and now only the Blue Door remained, its wood still warm from the dusk-birth. He had chosen this route, sealing the other two sketches into silence, and the door swung inward at his touch. Beyond lay a corridor of lantern-lit mail slots where letters traveled by glow, each slot humming with a different frequency. He stepped through, carrying the weight of the chosen path, and felt the corridor shift behind him as the unchosen sketches crumbled to ash in the outer dark.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Lanternbearer's Path",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          },
+          "recap": "The Cartographer of Dusk chose one route from three sketches and named the entrance Blue Door. The Blue Door now stands open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Which frequency will guide the first letter through the corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          }
+        ],
+        "recap": "The Cartographer of Dusk chose one route from three sketches and named the entrance Blue Door. The Blue Door now stands open, leading into a lantern-lit corridor of mail slots.",
+        "thread": "Which frequency will guide the first letter through the corridor?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 960,
+      "seconds": 0.92,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+            }
+          ],
+          "recap": "The Cartographer of Dusk chose one route from three sketches and named the entrance Blue Door. The Blue Door now stands open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Which frequency will guide the first letter through the corridor?",
+          "recentChapters": [
+            {
+              "title": "The Lanternbearer's Path",
+              "opening": "The scribe knelt before the threshold where three sketches had once hung, and now only the Blue Door remained, its wood still warm from the dusk-birth."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Lantern",
+        "scene": "The Cartographer of Dusk knelt beside the workbench where the small lamp had waited, its glass shade cracked but the wick intact. With careful hands he mended the fracture and set the repaired vessel upon the sill. He named it Lantern, and when the dusk-wind stirred the wick, a steady flame bloomed, refusing to gutter. The flame cast long shadows across the open Blue Door, and through that light a single envelope drifted inward, guided by the frequency of the steady glow.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Dusk and the Lantern",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Will the frequency of the steady glow guide the first letter safely through the corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          }
+        ],
+        "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a lantern-lit corridor of mail slots.",
+        "thread": "Will the frequency of the steady glow guide the first letter safely through the corridor?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 1279,
+      "seconds": 1.02,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            }
+          ],
+          "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Will the frequency of the steady glow guide the first letter safely through the corridor?",
+          "recentChapters": [
+            {
+              "title": "The Lanternbearer's Path",
+              "opening": "The scribe knelt before the threshold where three sketches had once hung, and now only the Blue Door remained, its wood still warm from the dusk-birth."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Lantern",
+              "opening": "The Cartographer of Dusk knelt beside the workbench where the small lamp had waited, its glass shade cracked but the wick intact."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Lanternbearer",
+        "scene": "The Cartographer of Dusk spread the vellum across the stone sill, its edges curling in the damp dusk air. A faint, rhythmic pulse of amber light drifted from the corridor beyond the Blue Door, steady as a heartbeat. From the shadows stepped Mira, her fingers tracing the inked ridge of the difficult turn that threatened to send any missive astray. She pressed a sigil into the parchment, sealing the route against error. The Cartographer of Dusk nodded, watching the sigil flare once before the amber glow outside deepened, as if acknowledging the marked path.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Dusk and the Lanternbearer",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the difficult turn on the map and pressed a sigil to seal the route."
+          },
+          "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a corridor where Mira marked the difficult turn and sealed it with a sigil. The steady amber glow outside is",
+          "thread": "Will the steady amber glow guide the first letter safely through the sealed corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the difficult turn on the map and pressed a sigil to seal the route."
+          }
+        ],
+        "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a corridor where Mira marked the difficult turn and sealed it with a sigil. The steady amber glow outside is",
+        "thread": "Will the steady amber glow guide the first letter safely through the sealed corridor?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 5,
+      "sourceDate": "2026-12-14",
+      "requestBytes": 1689,
+      "seconds": 1.12,
+      "request": {
+        "excerpt": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira traced the difficult turn on the map and pressed a sigil to seal the route."
+            }
+          ],
+          "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a corridor where Mira marked the difficult turn and sealed it with a sigil. The steady amber glow outside is",
+          "thread": "Will the steady amber glow guide the first letter safely through the sealed corridor?",
+          "recentChapters": [
+            {
+              "title": "The Lanternbearer's Path",
+              "opening": "The scribe knelt before the threshold where three sketches had once hung, and now only the Blue Door remained, its wood still warm from the dusk-birth."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Lantern",
+              "opening": "The Cartographer of Dusk knelt beside the workbench where the small lamp had waited, its glass shade cracked but the wick intact."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Lanternbearer",
+              "opening": "The Cartographer of Dusk spread the vellum across the stone sill, its edges curling in the damp dusk air."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Bell Tower",
+        "scene": "The Cartographer of Dusk unrolled the vellum upon the sill, the ink still damp from the sigil-seal. Across the avenue, the Bell Tower rose against the violet sky, its stone ribs catching the last lantern-glow. He marked the spire with a crimson pin, committing the next stop to the route. A courier in grey passed below, bearing a sealed envelope toward the corridor where the Blue Door stood open, its amber light spilling onto the cobblestones. The Cartographer of Dusk did not call out; he simply watched the flame of Lantern flicker once and hold steady, as if acknowledging the sealed turn ahead.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "बेल टॉवर की राह",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Bell Tower is marked as the next stop on the mapped route."
+          },
+          "recap": "The Cartographer of Dusk marked the Bell Tower as the next stop on the map; the Blue Door stays open and Lantern's flame holds steady.",
+          "thread": "Will the courier reach the Blue Door before the dusk seals the corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Bell Tower is marked as the next stop on the mapped route."
+          }
+        ],
+        "recap": "The Cartographer of Dusk marked the Bell Tower as the next stop on the map; the Blue Door stays open and Lantern's flame holds steady.",
+        "thread": "Will the courier reach the Blue Door before the dusk seals the corridor?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 6,
+      "sourceDate": "2026-12-17",
+      "requestBytes": 1493,
+      "seconds": 1.11,
+      "request": {
+        "excerpt": "Someone knocked back when I tapped on Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Bell Tower is marked as the next stop on the mapped route."
+            }
+          ],
+          "recap": "The Cartographer of Dusk marked the Bell Tower as the next stop on the map; the Blue Door stays open and Lantern's flame holds steady.",
+          "thread": "Will the courier reach the Blue Door before the dusk seals the corridor?",
+          "recentChapters": [
+            {
+              "title": "The Cartographer of Dusk and the Lantern",
+              "opening": "The Cartographer of Dusk knelt beside the workbench where the small lamp had waited, its glass shade cracked but the wick intact."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Lanternbearer",
+              "opening": "The Cartographer of Dusk spread the vellum across the stone sill, its edges curling in the damp dusk air."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Bell Tower",
+              "opening": "The Cartographer of Dusk unrolled the vellum upon the sill, the ink still damp from the sigil-seal."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Silent Knock",
+        "scene": "The Cartographer of Dusk pressed an ear to the Blue Door, listening to the hollow knock that answered from within. The draft from the corridor carried the scent of old parchment and distant rain, yet the threshold remained stubbornly shut against entry. A figure emerged from the shadow of the adjoining archway, its face obscured by a cowl of woven night, and offered a single lantern-light signal before retreating into the gloom. The Cartographer of Dusk stepped back, realizing the knock had been a refusal, not an invitation, and the corridor beyond would not yield its secrets to an unsummoned guest.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Dusk and the Silent Knock",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+          },
+          "recap": "The Cartographer of Dusk marked the Bell Tower as the next stop, the Blue Door stays open and Lantern's flame holds steady; now the knock from within signals refusal and the corridor remains shut.",
+          "thread": "Can the Cartographer of Dusk find another way past the sealed corridor?",
+          "resolvesPreviousThread": true
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Bell Tower is marked as the next stop on the mapped route."
+          }
+        ],
+        "recap": "The Cartographer of Dusk marked the Bell Tower as the next stop, the Blue Door stays open and Lantern's flame holds steady; now the knock from within signals refusal and the corridor remains shut.",
+        "thread": "Can the Cartographer of Dusk find another way past the sealed corridor?",
+        "resolvedThreads": [
+          "Will the courier reach the Blue Door before the dusk seals the corridor?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 7,
+      "sourceDate": "2026-12-18",
+      "requestBytes": 1691,
+      "seconds": 0.95,
+      "request": {
+        "excerpt": "I carried the repaired lamp to the marked stop and could read the sign clearly.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Bell Tower is marked as the next stop on the mapped route."
+            }
+          ],
+          "recap": "The Cartographer of Dusk marked the Bell Tower as the next stop, the Blue Door stays open and Lantern's flame holds steady; now the knock from within signals refusal and the corridor remains shut.",
+          "thread": "Can the Cartographer of Dusk find another way past the sealed corridor?",
+          "recentChapters": [
+            {
+              "title": "The Cartographer of Dusk and the Lanternbearer",
+              "opening": "The Cartographer of Dusk spread the vellum across the stone sill, its edges curling in the damp dusk air."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Bell Tower",
+              "opening": "The Cartographer of Dusk unrolled the vellum upon the sill, the ink still damp from the sigil-seal."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Silent Knock",
+              "opening": "The Cartographer of Dusk pressed an ear to the Blue Door, listening to the hollow knock that answered from within."
+            }
+          ],
+          "resolvedThreads": [
+            "Will the courier reach the Blue Door before the dusk seals the corridor?"
+          ]
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Sign at Bell Tower",
+        "scene": "The Cartographer of Dusk climbed the spiral stairs of the Bell Tower, each step echoing against the stone. At the summit, the marked stop waited beneath a rusted iron bracket. The repaired lamp, now named Lantern, cast its steady glow across the bracket, and the Cartographer of Dusk lifted the frame to read the sign etched there. The letters resolved into a single warning: the corridor beyond the Blue Door would remain sealed until the lantern’s flame was offered as tribute to the threshold. The Cartographer of Dusk studied the flame, then looked back toward the unseen corridor, understanding that the sealed path would stay shut unless the tribute was paid.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Dusk and the Sign at Bell Tower",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "place",
+            "name": "Sign at Bell Tower",
+            "fact": "The sign at the Bell Tower warns that the corridor beyond the Blue Door stays sealed until the lantern’s flame is offered as tribute."
+          },
+          "recap": "The Cartographer of Dusk read the sign at the Bell Tower, learning the corridor beyond the Blue Door stays sealed until the lantern’s flame is offered as tribute; Lantern's flame still holds steady.",
+          "thread": "Can the Cartographer of Dusk find a way to offer the flame without extinguishing it?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Bell Tower is marked as the next stop on the mapped route."
+          }
+        ],
+        "recap": "The Cartographer of Dusk read the sign at the Bell Tower, learning the corridor beyond the Blue Door stays sealed until the lantern’s flame is offered as tribute; Lantern's flame still holds steady.",
+        "thread": "Can the Cartographer of Dusk find a way to offer the flame without extinguishing it?",
+        "resolvedThreads": [
+          "Will the courier reach the Blue Door before the dusk seals the corridor?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 8,
+      "sourceDate": "2026-12-19",
+      "requestBytes": 1696,
+      "seconds": 1.07,
+      "request": {
+        "excerpt": "I did not send the letter. I wanted to check the words first.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Bell Tower is marked as the next stop on the mapped route."
+            }
+          ],
+          "recap": "The Cartographer of Dusk read the sign at the Bell Tower, learning the corridor beyond the Blue Door stays sealed until the lantern’s flame is offered as tribute; Lantern's flame still holds steady.",
+          "thread": "Can the Cartographer of Dusk find a way to offer the flame without extinguishing it?",
+          "recentChapters": [
+            {
+              "title": "The Cartographer of Dusk and the Bell Tower",
+              "opening": "The Cartographer of Dusk unrolled the vellum upon the sill, the ink still damp from the sigil-seal."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Silent Knock",
+              "opening": "The Cartographer of Dusk pressed an ear to the Blue Door, listening to the hollow knock that answered from within."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Sign at Bell Tower",
+              "opening": "The Cartographer of Dusk climbed the spiral stairs of the Bell Tower, each step echoing against the stone."
+            }
+          ],
+          "resolvedThreads": [
+            "Will the courier reach the Blue Door before the dusk seals the corridor?"
+          ]
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Unsent Letter",
+        "scene": "The Cartographer of Dusk stood in the threshold of the alley where the dusk-born hinges groaned, the unsent letter clutched in one hand while the other hovered over the parchment’s edge. He had not sent the missive, for the words still felt raw, untested by any voice but his own. A draft from the Bell Tower’s direction stirred the soot on the stones, and he wondered if the corridor beyond the Blue Door would remain sealed until the flame of Lantern was offered. He traced the sigil once more, then folded the sheet and tucked it inside his coat, deciding to seek the mapped route’s next mark before committing ink to fate.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Drafts",
+          "alias": "the Cartographer of Dusk",
+          "detail": null,
+          "recap": "The Cartographer of Dusk withheld the letter and chose to follow the Bell Tower route; Lantern's flame still holds steady.",
+          "thread": "Can the Cartographer of Dusk find a way to offer the flame without extinguishing it?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Bell Tower is marked as the next stop on the mapped route."
+          }
+        ],
+        "recap": "The Cartographer of Dusk withheld the letter and chose to follow the Bell Tower route; Lantern's flame still holds steady.",
+        "thread": "Can the Cartographer of Dusk find a way to offer the flame without extinguishing it?",
+        "resolvedThreads": [
+          "Will the courier reach the Blue Door before the dusk seals the corridor?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 9,
+      "sourceDate": "2026-12-20",
+      "requestBytes": 1763,
+      "seconds": 0.65,
+      "request": {
+        "excerpt": "I returned to Bell Tower after correcting the letter and found the collection slot.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Bell Tower is marked as the next stop on the mapped route."
+            }
+          ],
+          "recap": "The Cartographer of Dusk withheld the letter and chose to follow the Bell Tower route; Lantern's flame still holds steady.",
+          "thread": "Can the Cartographer of Dusk find a way to offer the flame without extinguishing it?",
+          "recentChapters": [
+            {
+              "title": "The Cartographer of Dusk and the Silent Knock",
+              "opening": "The Cartographer of Dusk pressed an ear to the Blue Door, listening to the hollow knock that answered from within."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Sign at Bell Tower",
+              "opening": "The Cartographer of Dusk climbed the spiral stairs of the Bell Tower, each step echoing against the stone."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Unsent Letter",
+              "opening": "The Cartographer of Dusk stood in the threshold of the alley where the dusk-born hinges groaned, the unsent letter clutched in one hand while the other hovered "
+            }
+          ],
+          "resolvedThreads": [
+            "Will the courier reach the Blue Door before the dusk seals the corridor?"
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Collection Slot",
+        "scene": "The Cartographer of Dusk returned to the Bell Tower after correcting the letter and found the collection slot.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Fantasy",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The collection slot is located inside the Bell Tower."
+          },
+          "recap": "The Cartographer of Dusk returned to the Bell Tower and located the collection slot inside it; the letter was corrected and the route to Bell Tower remains marked.",
+          "thread": "Can the Cartographer of Dusk deliver the corrected letter through the slot without losing the flame?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The collection slot is located inside the Bell Tower."
+          }
+        ],
+        "recap": "The Cartographer of Dusk returned to the Bell Tower and located the collection slot inside it; the letter was corrected and the route to Bell Tower remains marked.",
+        "thread": "Can the Cartographer of Dusk deliver the corrected letter through the slot without losing the flame?",
+        "resolvedThreads": [
+          "Will the courier reach the Blue Door before the dusk seals the corridor?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 10,
+      "sourceDate": "2026-12-21",
+      "requestBytes": 1731,
+      "seconds": 1.0,
+      "request": {
+        "excerpt": "I sent the corrected letter and felt ready to start a new page.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The collection slot is located inside the Bell Tower."
+            }
+          ],
+          "recap": "The Cartographer of Dusk returned to the Bell Tower and located the collection slot inside it; the letter was corrected and the route to Bell Tower remains marked.",
+          "thread": "Can the Cartographer of Dusk deliver the corrected letter through the slot without losing the flame?",
+          "recentChapters": [
+            {
+              "title": "The Cartographer of Dusk and the Sign at Bell Tower",
+              "opening": "The Cartographer of Dusk climbed the spiral stairs of the Bell Tower, each step echoing against the stone."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Unsent Letter",
+              "opening": "The Cartographer of Dusk stood in the threshold of the alley where the dusk-born hinges groaned, the unsent letter clutched in one hand while the other hovered "
+            },
+            {
+              "title": "The Cartographer of Dusk and the Collection Slot",
+              "opening": "The Cartographer of Dusk returned to the Bell Tower after correcting the letter and found the collection slot."
+            }
+          ],
+          "resolvedThreads": [
+            "Will the courier reach the Blue Door before the dusk seals the corridor?"
+          ]
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Lantern's Promise",
+        "scene": "The Cartographer of Dusk pressed the corrected letter into the narrow slot carved into the Bell Tower's inner wall, watching the paper vanish into shadow. The flame of Lantern flickered once, then steadied, its light spilling across the brass rim without dimming. A soft chime rang from above as the slot sealed shut, and the Cartographer exhaled, knowing the route to the Blue Door still waited beyond the dusk.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Dusk and the Lantern's Promise",
+          "alias": "the Cartographer of Dusk",
+          "detail": null,
+          "recap": "The Cartographer of Dusk delivered the corrected letter through the slot in the Bell Tower; Lantern's flame stayed lit after the delivery, and the route to the Blue Door remains open.",
+          "thread": "Can the Cartographer of Dusk use Lantern to reach the Blue Door before the dusk seals the corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Blue Door answered with a knock from inside when the Cartographer of Dusk tapped on it, but the door remained closed and the corridor beyond stayed shut."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The collection slot is located inside the Bell Tower."
+          }
+        ],
+        "recap": "The Cartographer of Dusk delivered the corrected letter through the slot in the Bell Tower; Lantern's flame stayed lit after the delivery, and the route to the Blue Door remains open.",
+        "thread": "Can the Cartographer of Dusk use Lantern to reach the Blue Door before the dusk seals the corridor?",
+        "resolvedThreads": [
+          "Will the courier reach the Blue Door before the dusk seals the corridor?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": null,
+  "settings": {
+    "temperature": 0.2,
+    "reasoningEffort": null,
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 1,
+  "rejectedEntries": [
+    {
+      "number": 4,
+      "sourceDate": "2026-12-13",
+      "excerpt": "I followed the corrected map and reached the entrance without getting lost.",
+      "failure": "Local application returned HTTP 502 (STORY_RECAP_UNCHANGED).",
+      "accepted": false,
+      "proseRetained": false
+    }
+  ],
+  "manualContinuations": [
+    {
+      "nextEntryNumber": 5,
+      "rejectedEntryNumber": 4,
+      "lastAcceptedEntryNumber": 3,
+      "allReservationsRetained": true,
+      "sameFiveCreditTaskCeiling": true,
+      "retryRejectedEntry": false
+    }
+  ],
+  "allTenInputsAttempted": true,
+  "completeAcceptedBook": false
+}

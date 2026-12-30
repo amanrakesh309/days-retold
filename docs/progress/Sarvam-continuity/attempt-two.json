@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 1,
+  "paidProviderRequests": 1,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [],
+  "failure": "COMPARISON_STOPPED_WITHOUT_RETRY",
+  "settings": {
+    "temperature": 0.2,
+    "reasoningEffort": null,
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 0
+}

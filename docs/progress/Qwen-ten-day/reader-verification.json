@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "renderedChapters": 10,
+  "exactSceneAndOriginalMatches": 10,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "bodyCssZoom": "200% at 768 CSS px",
+  "externalRequests": 0,
+  "scope": "Standalone fictional evaluation reader only; no personal diary or provider calls."
+}

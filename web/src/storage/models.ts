@@ -72,6 +72,7 @@ export interface MemorySnapshot {
   facts: { id: string; kind: 'person' | 'place' | 'object'; name: string; fact: string }[];
   recap: string;
   thread: string | null;
+  resolvedThreads?: string[];
 }
 export interface Chapter {
   diaryId: string;

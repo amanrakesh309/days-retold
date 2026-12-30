@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-31 IST",
+  "sourceScope": "Local Muse prompt/memory follow-up; no deployment or paid traffic",
+  "artifact": "runtime/muse-continuation/application-payoff.jar",
+  "artifactSha256": "1feecc7adf9aeb25841570c25be9b7472bb07aab02cd720be38d39f36ccb6a1a",
+  "junit": {
+    "tests": 288,
+    "failures": 0,
+    "errors": 0
+  },
+  "vitest": {
+    "tests": 461,
+    "suites": 60,
+    "passed": true
+  },
+  "pythonEvaluationTests": {
+    "tests": 8,
+    "passed": true
+  },
+  "browserFixtureTests": {
+    "tests": 2,
+    "passed": true,
+    "widths": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "extraSampleWidths": [
+      1000
+    ],
+    "data": "authored fictional fixtures, not model quality evidence",
+    "additionalReviewOnlyEntries": 1,
+    "resolvedThreadOmissionVerified": true
+  },
+  "packagedRuntime": {
+    "scenarios": 13,
+    "passed": 13
+  },
+  "paidProviderRequests": 0,
+  "independentHumanQualityReview": false,
+  "versions": {
+    "java": "21.0.13.0.3",
+    "springBoot": "4.2.1",
+    "gradle": "9.8.2",
+    "node": "26.12.1",
+    "python": "3.15.2",
+    "react": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "dexie": "4.4.7",
+    "vitest": "5.1.2",
+    "playwright": "1.66.1"
+  },
+  "commands": {
+    "build": "JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home GRADLE_USER_HOME=\"$PWD/.gradle-user-home\" BETA_CONTINUITY_EVIDENCE_DIR=\"$PWD/docs/progress/Muse-continuation\" SARVAM_API_KEY=fictional-muse-continuation SPRING_PROFILES_ACTIVE=mock ./gradlew --offline --no-daemon check bootJar --console=plain",
+    "python": "python3 tools/evaluate-long-book.test.py",
+    "browser": "cd web && PLAYWRIGHT_BROWSERS_PATH=\"$PWD/.browsers\" PLAYWRIGHT_BASE_URL=http://127.0.0.1:18862 BETA_CONTINUITY_EVIDENCE_DIR=\"$PWD/../docs/progress/Muse-continuation/browser\" npm run test:e2e -- beta-continuity.spec.ts",
+    "packaged": "/usr/bin/env -i PATH=/usr/bin:/bin:/opt/homebrew/bin python3 tools/verify-packaged.py --java /opt/homebrew/opt/openjdk@21/bin/java --port 18864 --report docs/progress/Muse-continuation/packaged-runtime-final.json",
+    "mockServer": "/usr/bin/env -i PATH=/usr/bin:/bin:/opt/homebrew/bin /opt/homebrew/opt/openjdk@21/bin/java -jar runtime/muse-continuation/application-payoff.jar --spring.profiles.active=mock --server.address=127.0.0.1 --server.port=18862 --twisted-diary.accounts.database-base=\"$PWD/runtime/muse-continuation/accounts-mock/accounts\"",
+    "reader": "PLAYWRIGHT_BROWSERS_PATH=\"$PWD/web/.browsers\" node tools/inspect-book-evaluation.mjs docs/progress/Muse-continuation/reviewed-book.json docs/progress/Muse-continuation/book.html docs/progress/Muse-continuation/reading-final"
+  },
+  "readingArtifacts": {
+    "files": [
+      "first-reading.html",
+      "second-reading.html",
+      "book.html"
+    ],
+    "widths": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "exactSceneAndDiaryChecksPerArtifact": 10,
+    "networkRequests": 0
+  },
+  "modelFollowup": {
+    "completedChapters": 30,
+    "requests": 32,
+    "rejectedRequests": 2,
+    "automaticRetries": 0,
+    "finalRunExplicitResolutions": [
+      2,
+      3,
+      4,
+      10
+    ]
+  }
+}

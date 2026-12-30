@@ -42,6 +42,13 @@ class LiveSessionTest {
         fields.put("expiresAt", NOW.plus(Duration.ofDays(30)).toString());
         return fields;
     }
+    @Test void comparisonSamplingRequiresAnExplicitStoryGrantAndDefaultsOff() throws Exception {
+        var fields = draft(); assertFalse(LiveSession.load(write(fields), clock).storyComparison());
+        fields.put("storyComparison", true); assertTrue(LiveSession.load(write(fields), clock).storyComparison());
+        fields.put("storyComparison", "true"); assertThrows(LiveSessionFailure.class, () -> LiveSession.load(write(fields), clock));
+        var writer = writerDraft(); writer.put("storyComparison", true);
+        assertThrows(LiveSessionFailure.class, () -> LiveSession.load(write(writer), clock));
+    }
     @Test void hostedWriterGrantIsTranscriptionOnlyAndBoundedToTenCreditsAndThirtyDays() throws Exception {
         var fields = writerDraft(); var session = LiveSession.load(write(fields), clock);
         assertTrue(session.writerTranscription()); assertEquals(Set.of(Service.TRANSCRIPTION), session.services());

@@ -73,3 +73,7 @@
   .story-reader .reader-topbar { padding-inline: 16px; }
   .story-reader .reader-content > h1 { font-size: 30px; }
 }
+
+.chapter-original-link { margin: 12px 0; }
+.chapter-original-link .text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; }
+.chapter-original-link .icon { flex-shrink: 0; width: 18px; height: 18px; }

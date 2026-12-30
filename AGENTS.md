@@ -15,7 +15,7 @@ Read `docs/Twisted-Diary-Plan.md`, `docs/Twisted-Diary-Architecture.md`, `docs/T
 - Browser-owned originals, drafts, takes, chapters and audio. No diary CRUD or content persistence on the server. The separately authorised writer-account extension stores identity metadata and password hashes in its own H2 file; the live spending ledger remains separate. Writer registration or Google sign-in must never confer operator access or create a paid allowance. The owner-authorised hosted transcription grant may separately admit signed-in writers to Saaras only, with its durable shared cap; all other paid operations retain their existing access rules.
 - Keep UI separate from domain and API code. Four server interfaces: StoryGenerator, Transcriber, Translator and Narrator. No automatic provider fallback.
 - Local writes go through the Dexie repository. Keep staged drafts separate from committed originals; compare both original and draft revisions before writing. Reset only the selected profile/purpose workspace, rotate its ID, and reject late writes to removed IDs. Preserve the other workspace even when storage fails.
-- `mock` is default; `local` prepares loopback-only Ollama (`qwen3:8b`); `sarvam` fails closed for paid work. Reject conflicting and unknown profiles. Expose only verified voices.
+- `mock` is default; `local` prepares loopback-only Ollama (`qwen3:8b` by default, or an explicitly configured owner-authorised model from `contracts/local-story-models.json`); `sarvam` fails closed for paid work. No model fallback. Reject conflicting and unknown profiles and unapproved local models. Expose only verified voices.
 
 ## Privacy and zero credits
 

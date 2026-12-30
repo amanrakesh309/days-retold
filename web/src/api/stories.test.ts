@@ -1,9 +1,28 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createStory, validateStoryResponse, validateStoryRequest } from './stories';
 import type { StoryRequest } from '../../../contracts/api';
+import { localStoryModels } from '../../../contracts/local-story-models';
 const fantasy = { title: 'A Small Light', scene: 'The traveller carried a little light into the rain.', proposal: { bookTitle: 'The Lantern Road', alias: 'The Traveller', detail: null, recap: 'A light was carried.', thread: null } };
 afterEach(() => vi.unstubAllGlobals());
 describe('reviewed story API boundary', () => {
+  it.each(localStoryModels)('accepts only the exact reviewed local model %s without sending a model override', async selected => {
+    const action = crypto.randomUUID();
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      expect(JSON.parse(init.body as string)).not.toHaveProperty('model');
+      return new Response(JSON.stringify(fantasy), { headers: { 'X-Provider': 'ollama', 'X-Model': selected, 'X-Operation-Id': action } });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    const request: StoryRequest = { excerpt: 'A fictional light.', style: 'fantasy', language: 'en-IN', context: { setting: 'A quiet road.' } };
+    expect((await createStory(request, 'local', action, undefined, selected)).model).toBe(selected);
+    if (selected !== 'qwen3:8b') await expect(createStory(request, 'local', action)).rejects.toMatchObject({ response: { code: 'INVALID_RESPONSE' } });
+    expect(fetchMock).toHaveBeenCalledTimes(selected === 'qwen3:8b' ? 1 : 2);
+  });
+  it('blocks unknown local models before dispatch', async () => {
+    const fetchMock = vi.fn(); vi.stubGlobal('fetch', fetchMock);
+    await expect(createStory({ excerpt: 'A fictional day.', style: 'comedy', language: 'en-IN' }, 'local', crypto.randomUUID(), undefined, 'unknown:cloud'))
+      .rejects.toMatchObject({ response: { code: 'INVALID_RESPONSE' } });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
   it('sends only reviewed comedy fields with explicit mode and action headers', async () => {
     let outgoing: RequestInit | undefined;
     vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {

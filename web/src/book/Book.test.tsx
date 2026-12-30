@@ -70,6 +70,28 @@ describe('a book of accepted chapters', () => {
     expect(await screen.findByText(/This chapter is no longer in your book/)).toBeVisible();
     expect(screen.queryByText('The fictional Keeper chose the Blue Door.')).not.toBeInTheDocument();
   });
+  it('links each chapter to its exact original, including entries sharing a date, and retains the contents return', async () => {
+    const { repository, db, diary, takes } = await setup();
+    await db.entries.update([diary.diaryId, takes[1].entryId], { localDate: '2026-12-29' });
+    open(repository, '/book?chapter=2');
+    await screen.findByRole('heading', { name: 'The Returning Light' });
+    expect(screen.getByRole('link', { name: 'View original diary entry' })).toHaveAttribute('href', `/diary?entry=${takes[1].entryId}`);
+    expect(screen.getByRole('link', { name: 'Back to my book' })).toHaveAttribute('href', '/book');
+    fireEvent.click(screen.getByRole('link', { name: /Previous chapter/ }));
+    await screen.findByRole('heading', { name: 'A Knock in Reply' });
+    expect(screen.getByRole('link', { name: 'View original diary entry' })).toHaveAttribute('href', `/diary?entry=${takes[0].entryId}`);
+    expect(screen.queryByText(/PRIVATE_ORIGINAL|PRIVATE_EXCERPT/)).not.toBeInTheDocument();
+  });
+  it('keeps source-entry links inside the sample workspace', async () => {
+    const { repository } = await setup(0);
+    open(repository, '/book?workspace=sample&chapter=2');
+    await screen.findByRole('heading', { name: 'A Knock in Reply' });
+    const link = screen.getByRole('link', { name: 'View original diary entry' });
+    const url = new URL(link.getAttribute('href')!, 'http://localhost');
+    expect(url.searchParams.get('workspace')).toBe('sample');
+    const sampleBook = await repository.getBookSnapshot((await repository.openWorkspace('mock', 'sample')).diaryId);
+    expect(url.searchParams.get('entry')).toBe(sampleBook.chapters[1].chapter.entryId);
+  });
   it('keeps the empty state without inventing a title or past', async () => {
     const { repository } = await setup(0); open(repository);
     expect(await screen.findByRole('heading', { name: 'Your first chapter can begin with any entry.' })).toBeVisible();

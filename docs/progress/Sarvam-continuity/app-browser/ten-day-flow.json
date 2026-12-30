@@ -1,0 +1,70 @@
+{
+  "mode": "authored fixtures",
+  "modelQualityVerified": false,
+  "providerRequests": 0,
+  "chapters": 10,
+  "additionalReviewOnlyEntries": 1,
+  "resolvedThreadOmissionVerified": true,
+  "measurements": [
+    {
+      "chapter": 1,
+      "requestBytes": 224,
+      "facts": 0,
+      "sourceDate": "2026-12-10"
+    },
+    {
+      "chapter": 2,
+      "requestBytes": 664,
+      "facts": 1,
+      "sourceDate": "2026-12-11"
+    },
+    {
+      "chapter": 3,
+      "requestBytes": 891,
+      "facts": 2,
+      "sourceDate": "2026-12-12"
+    },
+    {
+      "chapter": 4,
+      "requestBytes": 1095,
+      "facts": 3,
+      "sourceDate": "2026-12-13"
+    },
+    {
+      "chapter": 5,
+      "requestBytes": 1141,
+      "facts": 3,
+      "sourceDate": "2026-12-14"
+    },
+    {
+      "chapter": 6,
+      "requestBytes": 1074,
+      "facts": 3,
+      "sourceDate": "2026-12-17"
+    },
+    {
+      "chapter": 7,
+      "requestBytes": 1112,
+      "facts": 3,
+      "sourceDate": "2026-12-18"
+    },
+    {
+      "chapter": 8,
+      "requestBytes": 1063,
+      "facts": 3,
+      "sourceDate": "2026-12-19"
+    },
+    {
+      "chapter": 9,
+      "requestBytes": 1099,
+      "facts": 3,
+      "sourceDate": "2026-12-20"
+    },
+    {
+      "chapter": 10,
+      "requestBytes": 1133,
+      "facts": 3,
+      "sourceDate": "2026-12-21"
+    }
+  ]
+}

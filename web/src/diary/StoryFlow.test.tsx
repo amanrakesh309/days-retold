@@ -5,13 +5,13 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { DiaryApp as App } from '../App';
 import { DiaryDatabase, DiaryRepository } from '../storage';
-import type { StoryRequest, StoryResponse } from '../../../contracts/api';
+import type { ServerProfile, StoryRequest, StoryResponse } from '../../../contracts/api';
 const databases: DiaryDatabase[] = [];
 afterEach(async () => { vi.unstubAllGlobals(); await Promise.all(databases.splice(0).map(db => db.delete())); });
 const capabilities = { schemaVersion: 1, serverProfile: 'mock', mode: 'mock', allowedOperations: ['stories'], languages: ['en-IN','hi-IN'], csrfToken: null, story: { provider: 'fixture', model: 'fixture-v1', available: true }, narration: { capabilitiesVersion: 1, model: 'bulbul:v4-pro', paidAvailable: false, cachedReplayAvailable: false, directionEnabled: false, rulesVersion: 1, codec: null, maxPartCharacters: 500, maxParts: 8, voices: [], defaults: { fantasy: null, comedy: null } } };
-async function setup() {
+async function setup(profile: ServerProfile = 'mock') {
   const db = new DiaryDatabase(`p2-story-ui-${crypto.randomUUID()}`); databases.push(db);
-  const repository = new DiaryRepository(db); const diary = await repository.openWorkspace('mock','personal'); await repository.completeSetup(diary.diaryId, 'A city of lanterns.');
+  const repository = new DiaryRepository(db); const diary = await repository.openWorkspace(profile,'personal'); await repository.completeSetup(diary.diaryId, 'A city of lanterns.');
   const draft = await repository.createDraft(diary.diaryId, '2026-12-25'); const entry = await repository.saveEntry(diary.diaryId, draft.entryId, 'A fictional afternoon. OMIT_MARKER in my original.', 0, 0);
   return { db, repository, diary, entry };
 }
@@ -20,6 +20,11 @@ function storyResponse(story: StoryResponse, init: RequestInit) {
   return new Response(JSON.stringify(story), { headers: { 'X-Provider': 'fixture', 'X-Model': 'fixture-v1', 'X-Operation-Id': (init.headers as Record<string, string>)['Idempotency-Key'] } });
 }
 function outgoingFields(): StoryRequest { return JSON.parse(screen.getByLabelText('Outgoing story fields').textContent!); }
+async function seedPriorTake(db: DiaryDatabase, diaryId: string) {
+  await db.takes.add({ diaryId, takeId: 'prior-fictional-take', entryId: 'prior-fictional-entry', sourceRevision: 1,
+    reviewedExcerpt: 'A fictional earlier afternoon.', reviewedContext: { setting: 'A city of lanterns.' },
+    style: 'fantasy', baseBookRevision: 0, language: 'en-IN', ...fantasyStory, provider: 'fixture', model: 'fixture-v1' });
+}
 async function requiredDetail() {
   const summary = await screen.findByText('Advanced story options', { exact: true });
   if (!summary.closest('details')!.open) await userEvent.click(summary);
@@ -34,6 +39,19 @@ function ReviewEntryLink({ entryId }: { entryId: string }) {
   return <button onClick={() => navigate(`/diary?entry=${entryId}&view=review&style=fantasy`)}>Review another entry</button>;
 }
 describe('explicit story review', () => {
+  it('uses the selected local model from reviewed capabilities and preserves its saved identity', async () => {
+    const { db, repository, entry } = await setup('local');
+    const selected = 'muse-glimmer-1.5:30b';
+    const local = { ...capabilities, serverProfile: 'local', mode: 'local', story: { provider: 'ollama', model: selected, available: true } };
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => url.endsWith('capabilities')
+      ? new Response(JSON.stringify(local))
+      : new Response(JSON.stringify(fantasyStory), { headers: { 'X-Provider': 'ollama', 'X-Model': selected, 'X-Operation-Id': (init!.headers as Record<string,string>)['Idempotency-Key'] } }));
+    render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=review&style=fantasy`]}><App repository={repository} initialProfile="local"/></MemoryRouter>);
+    await userEvent.click(await screen.findByRole('button', { name: 'Create story' }));
+    expect(await screen.findByRole('heading', { name: fantasyStory.title })).toBeVisible();
+    expect((await db.takes.toArray())[0]).toMatchObject({ provider: 'ollama', model: selected, scene: fantasyStory.scene });
+    expect((await repository.getEntry(entry.diaryId, entry.entryId))?.originalText).toBe(entry.originalText);
+  });
   it('keeps the original intact while creating comedy from the reviewed Hindi excerpt only', async () => {
     const { db, repository, entry } = await setup(); const sent: Record<string, unknown>[] = [];
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
@@ -201,6 +219,7 @@ describe('optional named detail review', () => {
 
   it('allows a selected approved name but blocks its requirement or correction after omission', async () => {
     const { db, repository, diary, entry } = await setup(); let stories = 0;
+    await seedPriorTake(db, diary.diaryId);
     await db.diaries.update(diary.diaryId, { latestChapterNumber: 1, bookRevision: 1 });
     await db.chapters.add({ diaryId: diary.diaryId, number: 1, entryId: 'prior-fictional-entry', takeId: 'prior-fictional-take', acceptedAt: '2026-12-25T00:00:00Z', memory: { bookTitle: 'The City', alias: 'The Architect', facts: [{ id: 'door', kind: 'place', name: 'Blue Door', fact: 'It opens at dusk.' }], recap: 'The Architect chose the Blue Door.', thread: 'Who waits behind the Blue Door?' } });
     vi.stubGlobal('fetch', async (url: string) => { if (url.endsWith('stories')) stories++; return new Response(JSON.stringify(capabilities)); });
@@ -250,13 +269,15 @@ describe('optional named detail review', () => {
 describe('approved continuity review', () => {
   it('clears recap and thread on omission and blocks a withheld name until the visible excerpt is corrected', async () => {
     const { db, repository, diary, entry } = await setup();
+    await seedPriorTake(db, diary.diaryId);
     await db.diaries.update(diary.diaryId, { latestChapterNumber: 1, bookRevision: 1 });
-    await db.chapters.add({ diaryId: diary.diaryId, number: 1, entryId: 'prior-fictional-entry', takeId: 'prior-fictional-take', acceptedAt: '2026-12-25T00:00:00Z', memory: { bookTitle: 'The City', alias: 'The Architect', facts: [{ id: 'door', kind: 'place', name: 'Blue Door', fact: 'It opens at dusk.' }], recap: 'The Architect chose the Blue Door.', thread: 'Who waits behind the Blue Door?' } });
+    await db.chapters.add({ diaryId: diary.diaryId, number: 1, entryId: 'prior-fictional-entry', takeId: 'prior-fictional-take', acceptedAt: '2026-12-25T00:00:00Z', memory: { bookTitle: 'The City', alias: 'The Architect', facts: [{ id: 'door', kind: 'place', name: 'Blue Door', fact: 'It opens at dusk.' }], recap: 'The Architect chose the Blue Door.', thread: 'Who waits behind the Blue Door?', resolvedThreads: ['What opens the Blue Door?'] } });
     let stories = 0;
     vi.stubGlobal('fetch', async (url: string) => { if (url.endsWith('stories')) stories++; return new Response(JSON.stringify(capabilities)); });
     render(<MemoryRouter initialEntries={[`/diary?entry=${entry.entryId}&view=review&style=fantasy`]}><App repository={repository} initialProfile="mock"/></MemoryRouter>);
     fireEvent.change(await screen.findByRole('textbox', { name: 'Words to retell' }), { target: { value: 'The Blue Door opened.' } });
     await openStorySettings();
+    expect(outgoingFields()).toMatchObject({ context: { lastSceneEnding: fantasyStory.scene, recentChapters: [{ title: fantasyStory.title, opening: fantasyStory.scene }], resolvedThreads: ['What opens the Blue Door?'] } });
     await userEvent.click(screen.getByRole('checkbox', { name: 'Include Blue Door' }));
     expect(screen.getByRole('textbox', { name: 'Recap' })).toHaveValue(''); expect(screen.getByRole('textbox', { name: 'Unfinished thread' })).toHaveValue('');
     expect(screen.getByRole('button', { name: 'Create story' })).toBeDisabled();
@@ -264,7 +285,10 @@ describe('approved continuity review', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Create story' })).toBeEnabled());
     await userEvent.click(screen.getByText('Sharing details'));
     expect(screen.getByLabelText('Outgoing story fields')).not.toHaveTextContent('Blue Door');
-    expect(screen.getByLabelText('Outgoing story fields')).not.toHaveTextContent('recap'); expect(stories).toBe(0);
+    expect(screen.getByLabelText('Outgoing story fields')).not.toHaveTextContent('recap');
+    expect(outgoingFields()).toMatchObject({ context: { setting: 'A city of lanterns.' } });
+    if (outgoingFields().style === 'fantasy') expect(Object.keys((outgoingFields() as Extract<StoryRequest, { style: 'fantasy' }>).context)).toEqual(['setting', 'alias', 'facts']);
+    expect((await db.chapters.toArray())[0].memory.resolvedThreads).toEqual(['What opens the Blue Door?']); expect(stories).toBe(0);
   });
 });
 

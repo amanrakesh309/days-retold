@@ -1,0 +1,19 @@
+{
+  "mode": "synthetic Dexie/fake-indexeddb check",
+  "providerRequests": 0,
+  "modelQualityVerified": false,
+  "measurements": [
+    {
+      "acceptedChapters": 5,
+      "requestBytes": 381
+    },
+    {
+      "acceptedChapters": 10,
+      "requestBytes": 382
+    },
+    {
+      "acceptedChapters": 100,
+      "requestBytes": 383
+    }
+  ]
+}

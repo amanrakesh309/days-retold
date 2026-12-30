@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "approved": true,
+  "authorisation": "Owner explicitly authorised a Sarvam 105B comparison of the same ten fictional diary entries using credits in the current conversation.",
+  "fictionalOnly": true,
+  "model": "sarvam-105b",
+  "services": [
+    "STORY"
+  ],
+  "entries": 10,
+  "maximumStoryRequests": 10,
+  "automaticRetries": 0,
+  "maximumNewReservedSubunits": 5000000,
+  "budgetSelection": "Original five-credit task ceiling unchanged; prior holds retained. Actual complete-prompt reservation before every dispatch may stop the sequence if remaining capacity is insufficient; worst-case future Unicode contexts do not guarantee all ten calls fit.",
+  "fixtureSha256": "d4205c3106e125c83db9132630ac33e4389deda397e793894b5c8de45ff6695b",
+  "memoryInstructionsSha256": "8ac6156563e2bbecd269b215234b32756721bcd6407518b65b022fc8f0dfc3ae",
+  "museReference": "docs/progress/Muse-continuation/run-three.json",
+  "maximumCompletionTokens": 768,
+  "temperature": 0.2,
+  "reasoningEffort": null,
+  "samplingNote": "Temperature 0.2, reasoning_effort null (Sarvam API meaning reasoning disabled), 768 billed output tokens. Muse used temperature 0.2 and reasoning_effort none. Shared memory/meaning instructions and context selection are unchanged; provider-specific prompt scaffolding remains.",
+  "rates": {
+    "storyInput": {
+      "numeratorSubunits": 20,
+      "denominatorUnits": 1,
+      "minimumSubunits": 0
+    },
+    "storyOutput": {
+      "numeratorSubunits": 50,
+      "denominatorUnits": 1,
+      "minimumSubunits": 0
+    }
+  },
+  "priceSource": "https://docs.sarvam.ai/api/getting-started/pricing",
+  "priceChecked": "2026-12-31 IST",
+  "priceReview": "Verified public INR token rates and retained account conversion; reserve twice public rates, including room for GST. Conservative reservations are not final invoiced debits.",
+  "artifactSha256": "820667b3b3859bb2becc73cf2cfa3e837a3a7a506cf493b37dc3f0086465f546",
+  "priorReservedSubunits": 1214500,
+  "remainingSessionReservedSubunits": 3785500,
+  "storyComparison": true,
+  "taskMaximumStoryRequests": 14,
+  "priorStoryRequests": 4
+}

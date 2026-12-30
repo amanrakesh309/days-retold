@@ -1,0 +1,107 @@
+[
+  {
+    "name": "qwen3:8b",
+    "size": 5225388164,
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  {
+    "name": "muse-glimmer-1.5:30b",
+    "size": 19300097401,
+    "digest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+    "details": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "",
+      "families": null,
+      "parameter_size": "",
+      "quantization_level": "nvfp4",
+      "runner": "mlx"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  },
+  {
+    "name": "huihui_ai/gpt-oss-abliterated:20b",
+    "size": 13792656623,
+    "digest": "81c701845c4945940852ba02e3fda8b919cd513da988eec9e3b4cd7bde243b4c",
+    "details": {
+      "parent_model": "C:\\Users\\admin\\.ollama\\models\\blobs\\sha256-db7fa5d5c20375b944426278dea2e10a0c41da5ab429b705b4ea29041831cd69",
+      "format": "gguf",
+      "family": "gpt-oss",
+      "families": [
+        "gpt-oss"
+      ],
+      "parameter_size": "20.9B",
+      "quantization_level": "F16",
+      "context_length": 131072,
+      "embedding_length": 2880,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  {
+    "name": "nemotron-3.5-lightning:30b-mlx",
+    "size": 19072744624,
+    "digest": "d1e17d7dabacb401dec6440b4ec987ea053b9568b01f89fb3d54f8b2e71397be",
+    "details": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "",
+      "families": null,
+      "parameter_size": "",
+      "quantization_level": "",
+      "runner": "mlx"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  {
+    "name": "orcarouter/Qwen3.8-27B-Uncensored:mlx-4bit",
+    "size": 16081299022,
+    "digest": "09a3d179f79db3be0585402073d3ac7fc61f0d5493e59cdeeb1650b6ed721231",
+    "details": {
+      "parent_model": "",
+      "format": "safetensors",
+      "family": "",
+      "families": null,
+      "parameter_size": "",
+      "quantization_level": "int4",
+      "runner": "mlx"
+    },
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ]
+  }
+]

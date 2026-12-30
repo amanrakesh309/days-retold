@@ -9,5 +9,6 @@ export function BookMemory({ memory }: { memory: MemorySnapshot }) {
     <p className="book-recap">{memory.recap}</p>
     {memory.facts.length ? <ul>{memory.facts.map(fact => <li key={fact.id}><strong>{fact.name}</strong><span>{fact.fact}</span></li>)}</ul> : <p>{t("No recurring details are saved.")}</p>}
     {memory.thread && <p><span className="note-label">{t("UNFINISHED THREAD")}</span><br/>{memory.thread}</p>}
+    {Boolean(memory.resolvedThreads?.length) && <details><summary>{t('Resolved threads')}</summary><ul>{memory.resolvedThreads!.map((thread, index) => <li key={index}>{thread}</li>)}</ul></details>}
   </details>;
 }

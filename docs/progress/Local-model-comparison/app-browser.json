@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "selectedModel": "muse-glimmer-1.5:30b",
+  "viewportWidths": [
+    320,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "sampleAndSourceNavigation": true,
+  "processingRequests": 0,
+  "externalRequests": 0,
+  "scope": "Actual packaged sample UI with alternate local capabilities; fresh generation separately tested through local API and simulated UI unit test."
+}

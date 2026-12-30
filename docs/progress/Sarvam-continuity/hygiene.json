@@ -1,0 +1,19 @@
+{
+  "applicationLogsChecked": 20,
+  "credentialAbsentFromApplicationLogs": true,
+  "fullFictionalOriginalsAndRetainedScenesAbsentFromApplicationLogs": true,
+  "credentialAbsentFromStagedApplicationAndCurrentReportFiles": true,
+  "oneUseGrantsClosed": 10,
+  "activeComparisonGrants": 0,
+  "allComparisonChildServersStopped": true,
+  "finalBrowserServerStopped": true,
+  "allEarlierReservationsRetained": true,
+  "newReservedSubunits": 6315520,
+  "taskCapSubunits": 6500000,
+  "paidRequests": 25,
+  "ledgerPausedAfterFinalRejection": true,
+  "invoiceDebitVerified": false,
+  "runtimeIgnored": true,
+  "ledgerPausedAfterExplicitFinalReview": false,
+  "finalReviewProviderRequests": 0
+}

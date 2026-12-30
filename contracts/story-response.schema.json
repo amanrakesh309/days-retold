@@ -35,7 +35,8 @@
             "alias": { "type": ["string", "null"], "minLength": 1, "maxLength": 80 },
             "detail": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/fact" }] },
             "recap": { "type": "string", "maxLength": 240 },
-            "thread": { "type": ["string", "null"], "maxLength": 160 }
+            "thread": { "type": ["string", "null"], "maxLength": 160 },
+            "resolvesPreviousThread": { "type": "boolean", "description": "True only when this scene answers or completes the supplied unfinished thread; propose a different next thread or null." }
           }
         }
       ]

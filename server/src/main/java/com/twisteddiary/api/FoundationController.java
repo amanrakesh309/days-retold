@@ -2,6 +2,7 @@ package com.twisteddiary.api;
 
 import com.twisteddiary.config.BulbulFoundation;
 import com.twisteddiary.config.RuntimeMode;
+import com.twisteddiary.config.LocalOllamaSettings;
 import com.twisteddiary.access.OperatorAccess;
 import com.twisteddiary.access.PaidProcessing;
 import com.twisteddiary.access.ProcessingMode;
@@ -21,12 +22,14 @@ public final class FoundationController {
     private final OperatorAccess operator;
     private final PaidProcessing paid;
     private final ProcessingMode processingMode;
+    private final LocalOllamaSettings local;
 
-    public FoundationController(RuntimeMode runtime, BulbulFoundation bulbul, OperatorAccess operator, PaidProcessing paid, ProcessingMode processingMode) {
+    public FoundationController(RuntimeMode runtime, BulbulFoundation bulbul, OperatorAccess operator, PaidProcessing paid, ProcessingMode processingMode, LocalOllamaSettings local) {
         this.runtime = runtime;
         this.bulbul = bulbul;
         this.operator = operator;
         this.paid=paid; this.processingMode=processingMode;
+        this.local=local;
     }
 
     public record Health(String status) {}
@@ -41,7 +44,7 @@ public final class FoundationController {
                 && com.twisteddiary.accounts.WriterSessions.account(request) != null;
         boolean storyActive=active && paid.supports(Service.STORY), narrationActive=active && paid.supports(Service.NARRATION) && !paid.voices().isEmpty();
         String provider = storyActive?"sarvam":switch (runtime.profile()) { case "mock" -> "fixture"; case "local" -> "ollama"; default -> "disabled"; };
-        String model = switch (runtime.profile()) { case "mock" -> "fixture-v1"; case "local" -> "qwen3:8b"; default -> "sarvam-105b"; };
+        String model = switch (runtime.profile()) { case "mock" -> "fixture-v1"; case "local" -> local.model(); default -> "sarvam-105b"; };
         var voices=narrationActive?paid.voices().stream().sorted(java.util.Comparator.comparing(v->v.speaker()+v.language().name()))
                 .map(v->new Capabilities.Voice(v.speaker(),com.twisteddiary.providers.sarvam.VerifiedFlashVoices.label(v.speaker()),v.language().code())).toList():List.<Capabilities.Voice>of();
         String defaultVoice=voices.isEmpty()?null:voices.getFirst().id();

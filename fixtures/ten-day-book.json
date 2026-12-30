@@ -1,0 +1,69 @@
+{
+  "label": "Authored fictional continuity fixtures, not model-quality evidence",
+  "world": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+  "bookTitle": "Letters at Dusk",
+  "alias": "The Keeper",
+  "entries": [
+    {
+      "date": "2026-12-10", "original": "I chose one route from three sketches and named the entrance Blue Door.",
+      "title": "The Chosen Entrance", "scene": "The Keeper spread three maps across the steps. Only one led to the Blue Door. As dusk reached its threshold, the Keeper folded the other two and waited for a sign.",
+      "detail": { "kind": "place", "name": "Blue Door", "fact": "The Keeper chose its route; the door appears at dusk." },
+      "recap": "The Keeper chose the route to the Blue Door.", "thread": "What will open the Blue Door?"
+    },
+    {
+      "date": "2026-12-11", "original": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+      "title": "A Steady Light", "scene": "At the Blue Door, the Keeper lifted Lantern. Its flame flickered once and steadied. A narrow line of light appeared beneath the door, answering the repaired lamp without opening the way.",
+      "detail": { "kind": "object", "name": "Lantern", "fact": "Its repaired flame stays lit and reveals light beneath the Blue Door." },
+      "recap": "Lantern stayed lit and revealed an answering light beneath the Blue Door.", "thread": "Whose light answers from inside?"
+    },
+    {
+      "date": "2026-12-12", "original": "Mira helped me mark the difficult turn on my map.",
+      "title": "A Mark on the Map", "scene": "Mira held the map beside Lantern and marked the turn the Keeper had missed. Beyond it stood the Blue Door. The mark made the route clear; whoever waited inside remained a mystery.",
+      "detail": { "kind": "person", "name": "Mira", "fact": "She helped the Keeper mark the difficult turn toward the Blue Door." },
+      "recap": "Mira marked the difficult turn toward the Blue Door.", "thread": "Who waits beyond the marked route?"
+    },
+    {
+      "date": "2026-12-13", "original": "I followed the corrected map and reached the entrance without getting lost.",
+      "title": "The Corrected Turn", "scene": "The Keeper followed Mira's mark with Lantern held low. At the corrected turn, the path opened onto the Blue Door. This time the Keeper arrived with light to spare and laid a blank envelope at the threshold.",
+      "detail": null,
+      "recap": "The Keeper followed the corrected map and reached the Blue Door.", "thread": "Will the threshold answer an envelope?"
+    },
+    {
+      "date": "2026-12-14", "original": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+      "title": "The Next Stop", "scene": "Beside the Blue Door, the Keeper unfolded the map under Lantern. Bell Tower stood at the edge of the paper, its narrow stair drawn in silver. The Keeper marked the stair as the next destination.",
+      "detail": { "kind": "place", "name": "Bell Tower", "fact": "Its silver stair is the Keeper's next marked destination." },
+      "replaceName": "Mira",
+      "recap": "The Keeper marked Bell Tower as the next destination.", "thread": "What signal will come from Bell Tower?"
+    },
+    {
+      "date": "2026-12-17", "original": "Someone knocked back when I tapped on Blue Door.",
+      "title": "An Answer at Last", "scene": "The Keeper tapped the Blue Door with one knuckle. A knock answered from the other side. Lantern stayed steady against the wood, while the mark for Bell Tower waited on the folded map.",
+      "detail": { "kind": "place", "name": "Blue Door", "fact": "A knock from within answered the Keeper's tap." },
+      "recap": "A knock inside the Blue Door answered the Keeper.", "thread": "Can the reply be carried to Bell Tower?"
+    },
+    {
+      "date": "2026-12-18", "original": "I carried the repaired lamp to the marked stop and could read the sign clearly.",
+      "title": "The Sign in the Light", "scene": "Lantern lit the silver stair at Bell Tower. The Keeper held it close to a sign: a drawn envelope, open at one end. The reply at the Blue Door had a destination after all.",
+      "detail": null,
+      "recap": "At Bell Tower, Lantern revealed a sign shaped like an open envelope.", "thread": "What message belongs in the envelope?"
+    },
+    {
+      "date": "2026-12-19", "original": "I did not send the letter. I wanted to check the words first.",
+      "title": "Words Kept Back", "scene": "At Bell Tower, the Keeper read the letter in Lantern's light and did not send it. The envelope stayed open on the stair. A reply deserved words the Keeper was ready to stand behind.",
+      "detail": null,
+      "recap": "The Keeper did not send the letter and checked its words instead.", "thread": "When will the letter be ready?"
+    },
+    {
+      "date": "2026-12-20", "original": "I returned to Bell Tower after correcting the letter and found the collection slot.",
+      "title": "The Collection Slot", "scene": "The Keeper returned to Bell Tower with the corrected letter. Beneath the envelope sign was a narrow collection slot. Lantern caught its brass edge; the Keeper now knew where the message could go.",
+      "detail": { "kind": "place", "name": "Bell Tower", "fact": "A collection slot beneath its envelope sign receives letters." },
+      "recap": "The Keeper found Bell Tower's collection slot with the corrected letter.", "thread": "Will the corrected letter finally be sent?"
+    },
+    {
+      "date": "2026-12-21", "original": "I sent the corrected letter and felt ready to start a new page.",
+      "title": "A New Page", "scene": "The Keeper slid the corrected letter into Bell Tower's slot. Lantern shone on the empty hands that remained. The Blue Door's answering knock had become a message; the next sheet of paper was still blank.",
+      "detail": null,
+      "recap": "The Keeper sent the corrected letter at Bell Tower and began a new page.", "thread": null
+    }
+  ]
+}

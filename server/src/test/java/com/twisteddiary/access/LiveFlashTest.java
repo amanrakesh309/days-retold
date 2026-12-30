@@ -74,7 +74,7 @@ class LiveFlashTest {
             (session,budget,key)->PaidProcessing.authorisedFixture(session,budget,SarvamRehearsal.create(URI.create("http://127.0.0.1:19559"),key,session.narrationVoices(),Duration.ofSeconds(1))),clock);
         try(var processing=result.processing()) {
             var env=new MockEnvironment();env.setActiveProfiles("sarvam");var runtime=new RuntimeMode(env);
-            var controller=new FoundationController(runtime,new BulbulFoundation(),new OperatorAccess(runtime,env),processing,new ProcessingMode(runtime,processing));
+            var controller=new FoundationController(runtime,new BulbulFoundation(),new OperatorAccess(runtime,env),processing,new ProcessingMode(runtime,processing),new com.twisteddiary.config.LocalOllamaSettings(env));
             var csrf=new DefaultCsrfToken("X-CSRF-TOKEN","_csrf","fictional-csrf");
             assertTrue(controller.capabilities(csrf,null,new org.springframework.mock.web.MockHttpServletRequest()).allowedOperations().isEmpty());
             assertTrue(controller.capabilities(csrf,null,new org.springframework.mock.web.MockHttpServletRequest()).narration().voices().isEmpty());

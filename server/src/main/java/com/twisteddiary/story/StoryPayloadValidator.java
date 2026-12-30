@@ -33,7 +33,7 @@ public final class StoryPayloadValidator {
         Context context = null;
         if (style == Style.FANTASY) {
             JsonNode c = n.get("context");
-            object(c, Set.of("setting", "alias", "facts", "recap", "thread", "nameHint", "requiredDetail"), false);
+            object(c, Set.of("setting", "alias", "facts", "recap", "thread", "nameHint", "requiredDetail", "recentChapters", "resolvedThreads", "lastSceneEnding"), false);
             String setting = text(c.get("setting"), 500, false, false);
             List<Fact> facts = new ArrayList<>();
             if (c.has("facts")) {
@@ -42,13 +42,30 @@ public final class StoryPayloadValidator {
                 for (JsonNode value : f) facts.add(fact(value, false));
             }
             String nameHint = optional(c, "nameHint", 80);
+            List<RecentChapter> recent = null;
+            if (c.has("recentChapters")) {
+                JsonNode rows = c.get("recentChapters");
+                if (!rows.isArray() || rows.size() > 3) throw failure(false, false);
+                recent = new ArrayList<>();
+                for (JsonNode row : rows) {
+                    object(row, Set.of("title", "opening"), false);
+                    recent.add(new RecentChapter(text(row.get("title"), 80, false, false), text(row.get("opening"), 160, false, false)));
+                }
+            }
+            List<String> resolved = null;
+            if (c.has("resolvedThreads")) {
+                JsonNode rows = c.get("resolvedThreads");
+                if (!rows.isArray() || rows.size() > 3) throw failure(false, false);
+                resolved = new ArrayList<>();
+                for (JsonNode row : rows) resolved.add(text(row, 160, false, false));
+            }
             RequiredDetail requiredDetail = c.has("requiredDetail") ? requiredDetail(c.get("requiredDetail")) : null;
             if (requiredDetail != null && ((!excerpt.contains(requiredDetail.name())
                     && facts.stream().noneMatch(f -> f.kind() == requiredDetail.kind() && f.name().equals(requiredDetail.name())))
                     || facts.stream().anyMatch(f -> f.name().equals(requiredDetail.name()) && f.kind() != requiredDetail.kind())
                     || nameHint != null && !nameHint.equals(requiredDetail.name()))) throw failure(false, false);
             context = new Context(setting, optional(c, "alias", 80), List.copyOf(facts), optional(c, "recap", 240),
-                    optional(c, "thread", 160), nameHint, requiredDetail);
+                    optional(c, "thread", 160), nameHint, requiredDetail, recent, resolved, optional(c, "lastSceneEnding", 160));
         }
         return new Request(excerpt, style, language, context);
     }
@@ -80,11 +97,12 @@ public final class StoryPayloadValidator {
         if (style == Style.COMEDY) {
             if (!p.isNull()) throw failure(true, false);
         } else {
-            object(p, Set.of("bookTitle", "alias", "detail", "recap", "thread"), true);
+            object(p, Set.of("bookTitle", "alias", "detail", "recap", "thread", "resolvesPreviousThread"), true);
             for (String field : List.of("bookTitle", "alias", "detail", "recap", "thread")) if (!p.has(field)) throw failure(true, false);
+            if (p.has("resolvesPreviousThread") && !p.get("resolvesPreviousThread").isBoolean()) throw failure(true, false);
             proposal = new Proposal(nullable(p.get("bookTitle"), 80, false), nullable(p.get("alias"), 80, false),
                     p.get("detail").isNull() ? null : fact(p.get("detail"), true),
-                    clean(text(p.get("recap"), 240, true, true)), nullable(p.get("thread"), 160, true));
+                    clean(text(p.get("recap"), 240, true, true)), nullable(p.get("thread"), 160, true), p.path("resolvesPreviousThread").asBoolean(false));
         }
         return new Response(title, scene, cues(n.get("cues"), scene), proposal);
     }
@@ -104,6 +122,11 @@ public final class StoryPayloadValidator {
                 || !detail.path("name").isString() || !detail.path("name").stringValue().equals(required.name())
                 || !n.path("scene").isString() || !n.path("scene").stringValue().contains(required.name())
                 || !fact.isString() || fact.stringValue().codePoints().noneMatch(StoryPayloadValidator::letterOrNumber)) {
+            org.slf4j.LoggerFactory.getLogger(StoryPayloadValidator.class).warn(
+                "Story requirement rejected: detailObject={}, kindMatches={}, nameMatches={}, sceneContainsName={}, factHasLettersOrNumbers={}",
+                detail.isObject(), detail.path("kind").asString("").equals(required.kind().name().toLowerCase(java.util.Locale.ROOT)),
+                detail.path("name").asString("").equals(required.name()), n.path("scene").asString("").contains(required.name()),
+                fact.isString() && fact.stringValue().codePoints().anyMatch(StoryPayloadValidator::letterOrNumber));
             throw new StoryFailure(502, "STORY_REQUIREMENT_UNMET", false);
         }
     }

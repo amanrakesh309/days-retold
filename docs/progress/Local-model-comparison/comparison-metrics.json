@@ -1,0 +1,90 @@
+{
+  "fictionalOnly": true,
+  "paidProviderRequests": 0,
+  "models": [
+    {
+      "key": "muse",
+      "model": "muse-glimmer-1.5:30b",
+      "modelDigest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+      "completedChapters": 10,
+      "storyRequests": 10,
+      "attempts": 1,
+      "status": "awaiting-human-quality-review",
+      "failures": [],
+      "meanSeconds": 32.14,
+      "firstChapterSeconds": 52.77,
+      "warmMeanSeconds": 29.85,
+      "requestBytesMax": 997,
+      "uniqueTitles": 10,
+      "duplicateTitles": {},
+      "laterNonNullBookTitleProposals": 0,
+      "sceneAt800Characters": []
+    },
+    {
+      "key": "qwen38",
+      "model": "orcarouter/Qwen3.8-27B-Uncensored:mlx-4bit",
+      "modelDigest": "09a3d179f79db3be0585402073d3ac7fc61f0d5493e59cdeeb1650b6ed721231",
+      "completedChapters": 10,
+      "storyRequests": 10,
+      "attempts": 1,
+      "status": "awaiting-human-quality-review",
+      "failures": [],
+      "meanSeconds": 30.87,
+      "firstChapterSeconds": 44.17,
+      "warmMeanSeconds": 29.4,
+      "requestBytesMax": 914,
+      "uniqueTitles": 9,
+      "duplicateTitles": {
+        "The Blue Door": 2
+      },
+      "laterNonNullBookTitleProposals": 8,
+      "sceneAt800Characters": [
+        10
+      ]
+    },
+    {
+      "key": "nemotron",
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "modelDigest": "d1e17d7dabacb401dec6440b4ec987ea053b9568b01f89fb3d54f8b2e71397be",
+      "completedChapters": 0,
+      "storyRequests": 2,
+      "attempts": 2,
+      "status": "blocked",
+      "failures": [
+        "Local application returned HTTP 502 (INVALID_PROVIDER_RESPONSE).",
+        "The first response lacked a usable identity. No identity was invented."
+      ],
+      "meanSeconds": null,
+      "firstChapterSeconds": null,
+      "warmMeanSeconds": null,
+      "requestBytesMax": null,
+      "uniqueTitles": 0,
+      "duplicateTitles": {},
+      "laterNonNullBookTitleProposals": 0,
+      "sceneAt800Characters": []
+    },
+    {
+      "key": "gptoss",
+      "model": "huihui_ai/gpt-oss-abliterated:20b",
+      "modelDigest": "81c701845c4945940852ba02e3fda8b919cd513da988eec9e3b4cd7bde243b4c",
+      "completedChapters": 0,
+      "storyRequests": 2,
+      "attempts": 2,
+      "status": "blocked",
+      "failures": [
+        "Local application returned HTTP 502 (INVALID_PROVIDER_RESPONSE).",
+        "Local application returned HTTP 502 (STORY_REQUIREMENT_UNMET)."
+      ],
+      "meanSeconds": null,
+      "firstChapterSeconds": null,
+      "warmMeanSeconds": null,
+      "requestBytesMax": null,
+      "uniqueTitles": 0,
+      "duplicateTitles": {},
+      "laterNonNullBookTitleProposals": 0,
+      "sceneAt800Characters": []
+    }
+  ],
+  "baseline": "../Qwen-ten-day/quality-metrics.json",
+  "literaryReviewer": "Codex assistant, subjective; no independent human ratings"
+}

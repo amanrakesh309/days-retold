@@ -1,0 +1,7 @@
+{
+  "status": "REVIEW_APPLIED_RETAINED_ALL_RESERVATIONS",
+  "allEarlierReservationsRetained": true,
+  "providerRequests": 0,
+  "newAllowance": false,
+  "originalComparisonCeilingSubunits": 5000000
+}

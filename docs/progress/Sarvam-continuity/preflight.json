@@ -1,0 +1,30 @@
+{
+  "requests": 10,
+  "maximumReservedSubunits": 4195880,
+  "perRequestUpperBounds": [
+    426860,
+    424500,
+    423980,
+    410100,
+    427040,
+    426400,
+    410180,
+    409820,
+    427140,
+    409860
+  ],
+  "providerRequests": 0,
+  "method": "Complete encoded prompt bound with maximum four-byte context characters; twice verified public token rates; 768 billed output tokens.",
+  "remainingRequestUpperBounds": [
+    409860
+  ],
+  "maximumRemainingReservedSubunits": 409860,
+  "worstCaseSequenceFitsRemainingCap": false,
+  "perRequestAdmissionStillRequired": true,
+  "retainedLedgerCopyVerified": true,
+  "originalLedgerUnchanged": true,
+  "sessionCapSubunits": 404900,
+  "comparisonCapSubunits": 6500000,
+  "maximumStoryRequests": 10,
+  "artifactSha256": "5b16d91f767b12961fc5871f8f74f68d7202b317e952b16cbbe22697416ecce2"
+}

@@ -1,0 +1,13 @@
+{
+  "reason": "Final response rejected for copied recap; explicit operator review completed after testing. All conservative reservations retained.",
+  "ledgerPaused": false,
+  "stopReason": "NONE",
+  "allReservationsRetained": true,
+  "newAllowanceCreated": false,
+  "newLiveGrantCreated": false,
+  "paidRequestsDuringFinalReview": 0,
+  "taskTotalPaidRequests": 25,
+  "taskReservedSubunits": 6315520,
+  "taskCapSubunits": 6500000,
+  "allGrantsClosed": true
+}

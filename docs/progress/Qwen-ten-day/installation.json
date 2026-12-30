@@ -1,0 +1,21 @@
+{
+  "name": "qwen3:8b",
+  "size": 5225388164,
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "modified_at": "2026-12-31T02:06:52.161495928+05:30",
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen3",
+    "families": [
+      "qwen3"
+    ],
+    "parameter_size": "8.2B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 40960,
+    "embedding_length": 4096,
+    "runner": "ggml"
+  },
+  "ollamaVersion": "0.40.26",
+  "evaluationJarSha256": "4b174ba3d111d0f17fd33a16ca30461addfbbc107b43bddc23a018a75a75f0e3"
+}

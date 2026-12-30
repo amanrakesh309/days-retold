@@ -1,0 +1,120 @@
+{
+  "pass": true,
+  "frontendTests": 453,
+  "frontendSuites": 60,
+  "junit": {
+    "tests": 279,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "pythonTests": 7,
+  "packagedCases": 13,
+  "modelStartup": {
+    "selectedModels": [
+      {
+        "model": "muse-glimmer-1.5:30b",
+        "profile": "local",
+        "capabilitiesMatch": true,
+        "paidNarrationAvailable": false
+      },
+      {
+        "model": "orcarouter/Qwen3.8-27B-Uncensored:mlx-4bit",
+        "profile": "local",
+        "capabilitiesMatch": true,
+        "paidNarrationAvailable": false
+      },
+      {
+        "model": "nemotron-3.5-lightning:30b-mlx",
+        "profile": "local",
+        "capabilitiesMatch": true,
+        "paidNarrationAvailable": false
+      },
+      {
+        "model": "huihui_ai/gpt-oss-abliterated:20b",
+        "profile": "local",
+        "capabilitiesMatch": true,
+        "paidNarrationAvailable": false
+      }
+    ],
+    "unknownModelStartupRejected": true,
+    "unknownModelProviderRequests": 0,
+    "paidProviderRequests": 0
+  },
+  "browser": {
+    "pass": true,
+    "selectedModel": "muse-glimmer-1.5:30b",
+    "viewportWidths": [
+      320,
+      390,
+      430,
+      768,
+      1440
+    ],
+    "sampleAndSourceNavigation": true,
+    "processingRequests": 0,
+    "externalRequests": 0,
+    "scope": "Actual packaged sample UI with alternate local capabilities; fresh generation separately tested through local API and simulated UI unit test."
+  },
+  "artifactSha256": "b273c0176b9f2b8e95f4ac2565058d638ac6a63ad151faa7d007afbf9fdb5a91",
+  "storyRequests": 24,
+  "completeTrajectoryChapters": 20,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "operationalLogFictionalMarkersAbsent": true,
+  "providerDiagnostics": "shape/length/status metadata only; no provider prose or reasoning retained in diagnostic log",
+  "readingBrowser": {
+    "pass": true,
+    "checks": [
+      {
+        "model": "muse-glimmer-1.5:30b",
+        "chapters": 10,
+        "exactSceneMatches": 10,
+        "viewportWidths": [
+          320,
+          390,
+          768,
+          1440
+        ]
+      },
+      {
+        "model": "orcarouter/Qwen3.8-27B-Uncensored:mlx-4bit",
+        "chapters": 10,
+        "exactSceneMatches": 10,
+        "viewportWidths": [
+          320,
+          390,
+          768,
+          1440
+        ]
+      }
+    ],
+    "externalRequests": 0
+  },
+  "cleanup": {
+    "stoppedComparisonApps": [
+      {
+        "model": "qwen38",
+        "port": 18852,
+        "pidVerified": true
+      },
+      {
+        "model": "nemotron",
+        "port": 18853,
+        "pidVerified": true
+      },
+      {
+        "model": "gptoss",
+        "port": 18854,
+        "pidVerified": true
+      }
+    ],
+    "retainedSelectedMusePort": 18851,
+    "priorPreviewProcessesPreserved": true
+  },
+  "retainedLocalPreview": {
+    "port": 18851,
+    "model": "muse-glimmer-1.5:30b",
+    "profile": "local"
+  }
+}

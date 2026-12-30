@@ -3,3 +3,8 @@
 *.png -text
 *.jpg -text
 *.jar -text
+
+# Preserve exact whitespace in historical generated prose exports; JSON remains canonical.
+docs/progress/Local-model-comparison/muse/book.md -whitespace
+docs/progress/Local-model-comparison/qwen38/book.md -whitespace
+docs/progress/Qwen-ten-day/The-City-of-Dusk-Doors.md -whitespace

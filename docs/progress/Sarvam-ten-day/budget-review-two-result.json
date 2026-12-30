@@ -1,0 +1,7 @@
+{
+  "status": "REVIEW_APPLIED_RETAINED_ALL_RESERVATIONS",
+  "allEarlierReservationsRetained": true,
+  "paidRequests": 0,
+  "originalComparisonCeilingSubunits": 5000000,
+  "reason": "Explicit review after a second provider rejection. Align sampling for a fresh ten-entry book while preserving native output and every hold; no automatic retry or new allowance."
+}

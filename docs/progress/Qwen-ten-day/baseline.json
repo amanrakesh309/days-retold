@@ -1,0 +1,13 @@
+{
+  "status": "blocked",
+  "model": "qwen3:8b",
+  "fictionalOnly": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "storyRequests": 1,
+  "qualityVerified": false,
+  "chapters": [],
+  "failure": "The local evaluation stopped. Check the isolated local application; no automatic retry was made.",
+  "modelDigest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+}

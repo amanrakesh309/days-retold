@@ -1,0 +1,392 @@
+{
+  "status": "blocked",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 7,
+  "paidProviderRequests": 6,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 1.32,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lantern-Keeper's Choice",
+        "scene": "The copper lamp near the threshold still glowed with a steady amber light, its recent repair holding firm against the evening breeze. Beyond the Blue Door, the cobblestones vanished into shadow, yet the chosen route ahead remained clear. She did not hesitate; the sketches had shown three paths, and she had already committed to one. A folded parchment, delivered by that same lantern-light courier, lay in her palm, its seal unbroken. She stepped through the opening, leaving the repaired lamp behind her in the threshold's glow.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Amber Passage",
+          "alias": "The Route-Binder",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+          },
+          "recap": "She chose one route from three sketches and named the entrance Blue Door. She stepped through the Blue Door, leaving the repaired lamp behind her. The lamp remains repaired and the door stays open.",
+          "thread": "What does the unbroken seal on the parchment reveal?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Route-Binder",
+        "bookTitle": "The Amber Passage",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+          }
+        ],
+        "recap": "She chose one route from three sketches and named the entrance Blue Door. She stepped through the Blue Door, leaving the repaired lamp behind her. The lamp remains repaired and the door stays open.",
+        "thread": "What does the unbroken seal on the parchment reveal?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 1068,
+      "seconds": 1.12,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Route-Binder",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+            }
+          ],
+          "recap": "She chose one route from three sketches and named the entrance Blue Door. She stepped through the Blue Door, leaving the repaired lamp behind her. The lamp remains repaired and the door stays open.",
+          "thread": "What does the unbroken seal on the parchment reveal?",
+          "lastSceneEnding": "She stepped through the opening, leaving the repaired lamp behind her in the threshold's glow.",
+          "recentChapters": [
+            {
+              "title": "The Lantern-Keeper's Choice",
+              "opening": "The copper lamp near the threshold still glowed with a steady amber light, its recent repair holding firm against the evening breeze."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Unlit Passage",
+        "scene": "A faint chime rang out as the threshold settled behind her. The Route-Binder paused, her breath catching at the sight of the Blue Door standing ajar in the unknown passage. From her satchel she withdrew the small object she had mended that morning, now called Lantern, and held it aloft. Its flame burned steady and unbroken, casting long shadows across the stone floor. She did not look back.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer's Shadow",
+          "alias": "The Route-Binder",
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp she repaired is now called Lantern and burns with a steady flame."
+          },
+          "recap": "She stepped through the Blue Door and left the repaired lamp behind, but now holds Lantern which burns steady.",
+          "thread": null,
+          "resolvesPreviousThread": true
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Route-Binder",
+        "bookTitle": "The Amber Passage",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp she repaired is now called Lantern and burns with a steady flame."
+          }
+        ],
+        "recap": "She stepped through the Blue Door and left the repaired lamp behind, but now holds Lantern which burns steady.",
+        "thread": null,
+        "resolvedThreads": [
+          "What does the unbroken seal on the parchment reveal?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 1134,
+      "seconds": 1.2,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Route-Binder",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp she repaired is now called Lantern and burns with a steady flame."
+            }
+          ],
+          "recap": "She stepped through the Blue Door and left the repaired lamp behind, but now holds Lantern which burns steady.",
+          "lastSceneEnding": "She did not look back.",
+          "recentChapters": [
+            {
+              "title": "The Lantern-Keeper's Choice",
+              "opening": "The copper lamp near the threshold still glowed with a steady amber light, its recent repair holding firm against the evening breeze."
+            },
+            {
+              "title": "The Unlit Passage",
+              "opening": "A faint chime rang out as the threshold settled behind her."
+            }
+          ],
+          "resolvedThreads": [
+            "What does the unbroken seal on the parchment reveal?"
+          ],
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer's Mark",
+        "scene": "The cartographer's table bore fresh ink stains across the parchment. Mira leaned over the edge, her finger tracing the jagged line where the path bent sharply. 'This turn is treacherous,' she said, her voice low against the table's edge. The Route-Binder nodded, pressing a seal into the dark wax beside the mark. The Blue Door stood ajar in the corner, its frame humming with the dusk-born hum, while the repaired lamp remained dark upon a distant shelf.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer's Mark",
+          "alias": "The Route-Binder",
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the treacherous turn on the map and pressed a seal into wax beside it."
+          },
+          "recap": "She stepped through the Blue Door and left the repaired lamp behind, but now holds Lantern which burns steady. She marked the difficult turn on the map with Mira's help and sealed it with wax.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Route-Binder",
+        "bookTitle": "The Amber Passage",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp she repaired is now called Lantern and burns with a steady flame."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the treacherous turn on the map and pressed a seal into wax beside it."
+          }
+        ],
+        "recap": "She stepped through the Blue Door and left the repaired lamp behind, but now holds Lantern which burns steady. She marked the difficult turn on the map with Mira's help and sealed it with wax.",
+        "thread": null,
+        "resolvedThreads": [
+          "What does the unbroken seal on the parchment reveal?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 6,
+      "sourceDate": "2026-12-17",
+      "requestBytes": 1589,
+      "seconds": 1.22,
+      "request": {
+        "excerpt": "Someone knocked back when I tapped on Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "The Route-Binder",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The small lamp she repaired is now called Lantern and burns with a steady flame."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira traced the treacherous turn on the map and pressed a seal into wax beside it."
+            }
+          ],
+          "recap": "She stepped through the Blue Door and left the repaired lamp behind, but now holds Lantern which burns steady. She marked the difficult turn on the map with Mira's help and sealed it with wax.",
+          "lastSceneEnding": "The Blue Door stood ajar in the corner, its frame humming with the dusk-born hum, while the repaired lamp remained dark upon a distant shelf.",
+          "recentChapters": [
+            {
+              "title": "The Lantern-Keeper's Choice",
+              "opening": "The copper lamp near the threshold still glowed with a steady amber light, its recent repair holding firm against the evening breeze."
+            },
+            {
+              "title": "The Unlit Passage",
+              "opening": "A faint chime rang out as the threshold settled behind her."
+            },
+            {
+              "title": "The Cartographer's Mark",
+              "opening": "The cartographer's table bore fresh ink stains across the parchment."
+            }
+          ],
+          "resolvedThreads": [
+            "What does the unbroken seal on the parchment reveal?"
+          ],
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer's Mark",
+        "scene": "Someone knocked back when I tapped on Blue Door. She stood at the threshold of the Blue Door, the dusk-born hum vibrating through the frame, and listened as the knock echoed from within. The repaired lamp remained dark upon a distant shelf, untouched since she had chosen the route. She tightened her grip on Lantern, its steady flame casting long shadows across the corridor, and waited for the answer that would decide whether to step through or retreat.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer's Mark",
+          "alias": "The Route-Binder",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+          },
+          "recap": "She stood at the Blue Door after knocking, but the door knocked back and stayed ajar; the repaired lamp is still dark on a distant shelf, and she still holds Lantern which burns steady.",
+          "thread": null,
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "The Route-Binder",
+        "bookTitle": "The Amber Passage",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is called Blue Door, and she stepped through it after choosing the route."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The small lamp she repaired is now called Lantern and burns with a steady flame."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the treacherous turn on the map and pressed a seal into wax beside it."
+          }
+        ],
+        "recap": "She stood at the Blue Door after knocking, but the door knocked back and stayed ajar; the repaired lamp is still dark on a distant shelf, and she still holds Lantern which burns steady.",
+        "thread": null,
+        "resolvedThreads": [
+          "What does the unbroken seal on the parchment reveal?"
+        ]
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": "Local application returned HTTP 502 (STORY_RECAP_UNCHANGED).",
+  "settings": {
+    "temperature": 0.2,
+    "reasoningEffort": null,
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 1,
+  "rejectedEntries": [
+    {
+      "number": 4,
+      "sourceDate": "2026-12-13",
+      "excerpt": "I followed the corrected map and reached the entrance without getting lost.",
+      "failure": "Local application returned HTTP 502 (STORY_RECAP_UNCHANGED).",
+      "accepted": false,
+      "proseRetained": false
+    },
+    {
+      "number": 5,
+      "sourceDate": "2026-12-14",
+      "excerpt": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+      "failure": "Local application returned HTTP 502 (INVALID_PROVIDER_RESPONSE).",
+      "accepted": false,
+      "proseRetained": false
+    }
+  ],
+  "manualContinuations": [
+    {
+      "nextEntryNumber": 5,
+      "rejectedEntryNumber": 4,
+      "lastAcceptedEntryNumber": 3,
+      "allReservationsRetained": true,
+      "sameFiveCreditTaskCeiling": true,
+      "retryRejectedEntry": false
+    },
+    {
+      "nextEntryNumber": 6,
+      "rejectedEntryNumber": 5,
+      "lastAcceptedEntryNumber": 3,
+      "allReservationsRetained": true,
+      "sameFiveCreditTaskCeiling": true,
+      "retryRejectedEntry": false
+    }
+  ]
+}

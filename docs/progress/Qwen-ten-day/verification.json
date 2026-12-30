@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "completedRealChapters": 10,
+  "retainedValidApplicationResponses": true,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0,
+  "pythonTests": 6,
+  "applicationLogFictionalMarkersAbsent": true,
+  "artifactSha256": "4b174ba3d111d0f17fd33a16ca30461addfbbc107b43bddc23a018a75a75f0e3",
+  "renderer": {
+    "pass": true,
+    "renderedChapters": 10,
+    "exactSceneAndOriginalMatches": 10,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "bodyCssZoom": "200% at 768 CSS px",
+    "externalRequests": 0,
+    "scope": "Standalone fictional evaluation reader only; no personal diary or provider calls."
+  },
+  "humanReviewPerformed": false,
+  "editorialReviewer": "Codex assistant",
+  "scope": "Real local story text and subjective review; no application source change, audio or hosted/device verification."
+}

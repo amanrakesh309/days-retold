@@ -1,0 +1,31 @@
+{
+  "selectedModels": [
+    {
+      "model": "muse-glimmer-1.5:30b",
+      "profile": "local",
+      "capabilitiesMatch": true,
+      "paidNarrationAvailable": false
+    },
+    {
+      "model": "orcarouter/Qwen3.8-27B-Uncensored:mlx-4bit",
+      "profile": "local",
+      "capabilitiesMatch": true,
+      "paidNarrationAvailable": false
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "profile": "local",
+      "capabilitiesMatch": true,
+      "paidNarrationAvailable": false
+    },
+    {
+      "model": "huihui_ai/gpt-oss-abliterated:20b",
+      "profile": "local",
+      "capabilitiesMatch": true,
+      "paidNarrationAvailable": false
+    }
+  ],
+  "unknownModelStartupRejected": true,
+  "unknownModelProviderRequests": 0,
+  "paidProviderRequests": 0
+}

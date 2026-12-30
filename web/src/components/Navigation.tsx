@@ -11,5 +11,6 @@ export function Navigation({ publicPage = false }: { publicPage?: boolean }) {
   const links = [{ route: '/home', label: 'Home', icon: 'home' as const }, { route: '/today', label: 'Today', icon: 'pen' as const }, { route: '/files', label: 'All files', icon: 'files' as const }, { route: '/diary', label: 'Diary', icon: 'diary' as const }, { route: '/book', label: 'My Book', icon: 'book' as const }];
   return <nav className="page-navigation product-navigation" aria-label={t('Your diary')}>
     {links.map(item => <Link key={item.route} className={pathname === item.route ? 'active' : undefined} aria-current={pathname === item.route ? 'page' : undefined} to={item.route === '/today' ? writingPath(path(item.route), Boolean(diary?.setupComplete)) : path(item.route)}><Icon name={item.icon}/><span>{t(item.label)}</span></Link>)}
+    <Link className="beta-feedback-link" to="/feedback"><Icon name="feedback"/><span>{t('Share feedback')}</span><small className="beta-feedback-badge">{t('Beta')}</small></Link>
   </nav>;
 }

@@ -1,0 +1,23 @@
+{
+  "completedChapters": 10,
+  "totalStoryRequestsIncludingInitialFailure": 12,
+  "failedStoryRequests": 2,
+  "automaticRetries": 0,
+  "manualResumptions": 1,
+  "separateInitialFailedRun": 1,
+  "distinctChapterTitles": 6,
+  "repeatedTitles": {
+    "The Lantern's Whisper": 4,
+    "The Wanderer's Map": 2
+  },
+  "meanSuccessfulChapterSeconds": 14.07,
+  "minSuccessfulChapterSeconds": 11.74,
+  "maxSuccessfulChapterSeconds": 16.65,
+  "successfulChapterSecondsTotal": 140.7,
+  "requestBytesMin": 290,
+  "requestBytesMax": 1152,
+  "aliasInEveryLaterScene": true,
+  "laterProposalsWithNonNullBookTitle": 9,
+  "paidProviderRequests": 0,
+  "sarvamCredits": 0
+}

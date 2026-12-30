@@ -1,0 +1,241 @@
+{
+  "status": "blocked",
+  "model": "sarvam-105b",
+  "fictionalOnly": true,
+  "continuityMemory": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "storyRequests": 4,
+  "paidProviderRequests": 3,
+  "automaticRetries": 0,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 2.26,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lanternbearer's Path",
+        "scene": "The scribe knelt before the threshold where three sketches had once hung, and now only the Blue Door remained, its wood still warm from the dusk-birth. He had chosen this route, sealing the other two sketches into silence, and the door swung inward at his touch. Beyond lay a corridor of lantern-lit mail slots where letters traveled by glow, each slot humming with a different frequency. He stepped through, carrying the weight of the chosen path, and felt the corridor shift behind him as the unchosen sketches crumbled to ash in the outer dark.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Lanternbearer's Path",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          },
+          "recap": "The Cartographer of Dusk chose one route from three sketches and named the entrance Blue Door. The Blue Door now stands open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Which frequency will guide the first letter through the corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          }
+        ],
+        "recap": "The Cartographer of Dusk chose one route from three sketches and named the entrance Blue Door. The Blue Door now stands open, leading into a lantern-lit corridor of mail slots.",
+        "thread": "Which frequency will guide the first letter through the corridor?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 960,
+      "seconds": 0.92,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+            }
+          ],
+          "recap": "The Cartographer of Dusk chose one route from three sketches and named the entrance Blue Door. The Blue Door now stands open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Which frequency will guide the first letter through the corridor?",
+          "recentChapters": [
+            {
+              "title": "The Lanternbearer's Path",
+              "opening": "The scribe knelt before the threshold where three sketches had once hung, and now only the Blue Door remained, its wood still warm from the dusk-birth."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Lantern",
+        "scene": "The Cartographer of Dusk knelt beside the workbench where the small lamp had waited, its glass shade cracked but the wick intact. With careful hands he mended the fracture and set the repaired vessel upon the sill. He named it Lantern, and when the dusk-wind stirred the wick, a steady flame bloomed, refusing to gutter. The flame cast long shadows across the open Blue Door, and through that light a single envelope drifted inward, guided by the frequency of the steady glow.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Dusk and the Lantern",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Will the frequency of the steady glow guide the first letter safely through the corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          }
+        ],
+        "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a lantern-lit corridor of mail slots.",
+        "thread": "Will the frequency of the steady glow guide the first letter safely through the corridor?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 1279,
+      "seconds": 1.02,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "the Cartographer of Dusk",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+            }
+          ],
+          "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a lantern-lit corridor of mail slots.",
+          "thread": "Will the frequency of the steady glow guide the first letter safely through the corridor?",
+          "recentChapters": [
+            {
+              "title": "The Lanternbearer's Path",
+              "opening": "The scribe knelt before the threshold where three sketches had once hung, and now only the Blue Door remained, its wood still warm from the dusk-birth."
+            },
+            {
+              "title": "The Cartographer of Dusk and the Lantern",
+              "opening": "The Cartographer of Dusk knelt beside the workbench where the small lamp had waited, its glass shade cracked but the wick intact."
+            }
+          ],
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Cartographer of Dusk and the Lanternbearer",
+        "scene": "The Cartographer of Dusk spread the vellum across the stone sill, its edges curling in the damp dusk air. A faint, rhythmic pulse of amber light drifted from the corridor beyond the Blue Door, steady as a heartbeat. From the shadows stepped Mira, her fingers tracing the inked ridge of the difficult turn that threatened to send any missive astray. She pressed a sigil into the parchment, sealing the route against error. The Cartographer of Dusk nodded, watching the sigil flare once before the amber glow outside deepened, as if acknowledging the marked path.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Cartographer of Dusk and the Lanternbearer",
+          "alias": "the Cartographer of Dusk",
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the difficult turn on the map and pressed a sigil to seal the route."
+          },
+          "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a corridor where Mira marked the difficult turn and sealed it with a sigil. The steady amber glow outside is",
+          "thread": "Will the steady amber glow guide the first letter safely through the sealed corridor?",
+          "resolvesPreviousThread": false
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "the Cartographer of Dusk",
+        "bookTitle": "The Lanternbearer's Path",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The entrance is the Blue Door, chosen from three sketches and now standing open."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The repaired lamp was named Lantern and its flame stayed lit after mending."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira traced the difficult turn on the map and pressed a sigil to seal the route."
+          }
+        ],
+        "recap": "The Cartographer of Dusk repaired a small lamp and named it Lantern; the flame stayed lit. The Blue Door remains open, leading into a corridor where Mira marked the difficult turn and sealed it with a sigil. The steady amber glow outside is",
+        "thread": "Will the steady amber glow guide the first letter safely through the sealed corridor?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": "Local application returned HTTP 502 (STORY_RECAP_UNCHANGED).",
+  "settings": {
+    "temperature": 0.2,
+    "reasoningEffort": null,
+    "maxCompletionTokens": 768
+  },
+  "unverifiedPaidAttempts": 1
+}

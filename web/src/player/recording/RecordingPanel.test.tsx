@@ -138,7 +138,7 @@ describe('explicit recording and transcript review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Transcribe' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/entry changed|entry is no longer/i); expect(sent).toEqual([]);
     view.unmount();
-    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => { sent.push({ url, init }); return new Response(JSON.stringify({ ...capabilities, serverProfile: 'local', mode: 'local' })); });
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => { sent.push({ url, init }); return new Response(JSON.stringify({ ...capabilities, serverProfile: 'local', mode: 'local', story: { provider: 'ollama', model: 'qwen3:8b', available: true } })); });
     render(<Harness/>); await record(); fireEvent.click(screen.getByRole('button', { name: 'Transcribe' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('mode changed'); expect(sent.filter(request => request.url.includes('transcriptions'))).toEqual([]);
   });

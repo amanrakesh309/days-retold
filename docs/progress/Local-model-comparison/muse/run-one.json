@@ -1,0 +1,772 @@
+{
+  "status": "awaiting-human-quality-review",
+  "model": "muse-glimmer-1.5:30b",
+  "fictionalOnly": true,
+  "memoryAcceptance": "simulated by evaluation harness, not writer approval",
+  "paidProviderRequests": 0,
+  "automaticRetries": 0,
+  "storyRequests": 10,
+  "qualityVerified": false,
+  "chapters": [
+    {
+      "number": 1,
+      "sourceDate": "2026-12-10",
+      "requestBytes": 290,
+      "seconds": 52.77,
+      "request": {
+        "excerpt": "I chose one route from three sketches and named the entrance Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Blue Door at Dusk",
+        "scene": "As dusk settled over the city, the traveller spread three sketches on a stone ledge and studied each winding route by lantern light. Hidden doors were beginning to shimmer along the narrow lanes, and letters glowed faintly as they drifted between windows. The traveller chose one route from the three, folded the other sketches away, and followed the marked path toward the old wall. There, standing at the entrance, a door painted deep blue waited half-open in the gathering dark. The traveller stepped through the Blue Door, lantern raised, ready to see where the chosen route would lead.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": "The Blue Door at Dusk",
+          "alias": "Lantern Traveller",
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+          },
+          "recap": "At dusk, the Lantern Traveller chose one route from three sketches and entered the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+          }
+        ],
+        "recap": "At dusk, the Lantern Traveller chose one route from three sketches and entered the Blue Door.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 2,
+      "sourceDate": "2026-12-11",
+      "requestBytes": 660,
+      "seconds": 26.84,
+      "request": {
+        "excerpt": "I repaired a small lamp and called it Lantern. It finally stayed lit.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+            }
+          ],
+          "recap": "At dusk, the Lantern Traveller chose one route from three sketches and entered the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?",
+          "requiredDetail": {
+            "kind": "object",
+            "name": "Lantern"
+          }
+        }
+      },
+      "response": {
+        "title": "The Lamp That Stayed Lit",
+        "scene": "At dusk, the Lantern Traveller knelt before the Blue Door with a small lamp in his hands. Its wick had guttered twice before, but now he mended the cracked glass, trimmed the flame, and set the Lantern steady on the stone step. Around the city, hidden doors were opening one by one, and letters waited in the blue shadows for light to carry them. He lifted the Lantern, and this time the flame did not falter. It burned clear and warm, throwing a golden circle across the threshold. The traveller smiled, knowing the Lantern would stay lit as he chose his next step.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          "recap": "The Lantern Traveller repaired the small lamp called Lantern, and it finally stayed lit before the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          }
+        ],
+        "recap": "The Lantern Traveller repaired the small lamp called Lantern, and it finally stayed lit before the Blue Door.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 3,
+      "sourceDate": "2026-12-12",
+      "requestBytes": 793,
+      "seconds": 27.59,
+      "request": {
+        "excerpt": "Mira helped me mark the difficult turn on my map.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            }
+          ],
+          "recap": "The Lantern Traveller repaired the small lamp called Lantern, and it finally stayed lit before the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?",
+          "requiredDetail": {
+            "kind": "person",
+            "name": "Mira"
+          }
+        }
+      },
+      "response": {
+        "title": "The Difficult Turn",
+        "scene": "As dusk settled over the city, Mira stood beside the Lantern Traveller before the Blue Door, her finger tracing the three sketched routes on the worn map. The small Lantern burned steadily beside them, its light catching the ink as she paused at a sharp, difficult turn. “Here,” she said, pressing a small mark into the paper. “This bend is easy to miss when the doors begin to shift.” She drew a careful circle around it, then tapped the route beyond, watching the Lantern Traveller follow her hand. Together they studied the turn, neither choosing yet, while hidden doors glimmered faintly along the street.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on the Lantern Traveller's map beside the Blue Door."
+          },
+          "recap": "Mira helped the Lantern Traveller mark the difficult turn on the map before the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on the Lantern Traveller's map beside the Blue Door."
+          }
+        ],
+        "recap": "Mira helped the Lantern Traveller mark the difficult turn on the map before the Blue Door.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 4,
+      "sourceDate": "2026-12-13",
+      "requestBytes": 877,
+      "seconds": 28.26,
+      "request": {
+        "excerpt": "I followed the corrected map and reached the entrance without getting lost.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira marked the difficult turn on the Lantern Traveller's map beside the Blue Door."
+            }
+          ],
+          "recap": "Mira helped the Lantern Traveller mark the difficult turn on the map before the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+        }
+      },
+      "response": {
+        "title": "The Corrected Map at Dusk",
+        "scene": "As dusk settled over the city, the Lantern Traveller unfolded the corrected map beside the Blue Door. Mira's mark rested beside the difficult turn, and the small Lantern burned steadily, its light tracing the sketched routes as if they were lantern-lit paths. The traveller followed the corrected line with careful steps, pausing only where the shadows deepened between hidden doors. Each turn matched the map, and no wrong passage claimed the traveller's way. At last, without getting lost, the Lantern Traveller stood before the entrance, the Blue Door waiting beyond the glow.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Lantern Traveller followed the corrected map and reached the Blue Door entrance without getting lost.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "person",
+            "name": "Mira",
+            "fact": "Mira marked the difficult turn on the Lantern Traveller's map beside the Blue Door."
+          }
+        ],
+        "recap": "The Lantern Traveller followed the corrected map and reached the Blue Door entrance without getting lost.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 5,
+      "sourceDate": "2026-12-14",
+      "requestBytes": 954,
+      "seconds": 28.97,
+      "request": {
+        "excerpt": "I noticed a place called Bell Tower on the map and marked it as the next stop.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            },
+            {
+              "kind": "person",
+              "name": "Mira",
+              "fact": "Mira marked the difficult turn on the Lantern Traveller's map beside the Blue Door."
+            }
+          ],
+          "recap": "The Lantern Traveller followed the corrected map and reached the Blue Door entrance without getting lost.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door?",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Bell Tower Mark",
+        "scene": "As dusk settled over the city, the Lantern Traveller stood beside the Blue Door with the small Lantern still burning steadily before it. Mira leaned over the map, her finger tracing the three sketched routes until it paused at a tower drawn near the edge of the parchment. The Lantern Traveller noticed the place called Bell Tower on the map and marked it as the next stop, drawing a firm circle around its name. In imagination, the tower rose above narrow lanes, its arched doorway waiting where the route bent sharply. Mira nodded, and together they agreed that the Bell Tower would guide their next choice beyond the Blue Door.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+          },
+          "recap": "The Lantern Traveller noticed the Bell Tower on the map and marked it as the next stop beyond the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+          }
+        ],
+        "recap": "The Lantern Traveller noticed the Bell Tower on the map and marked it as the next stop beyond the Blue Door.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 6,
+      "sourceDate": "2026-12-17",
+      "requestBytes": 959,
+      "seconds": 32.26,
+      "request": {
+        "excerpt": "Someone knocked back when I tapped on Blue Door.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "At dusk, the traveller chose one of three sketched routes and stood before the Blue Door entrance."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+            }
+          ],
+          "recap": "The Lantern Traveller noticed the Bell Tower on the map and marked it as the next stop beyond the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Blue Door"
+          }
+        }
+      },
+      "response": {
+        "title": "The Knock Behind the Blue Door",
+        "scene": "At dusk, the Lantern Traveller stood before the Blue Door, its painted panels cool against the evening air. The small Lantern stayed lit beside the entrance, throwing a steady circle of gold across the stone step. Three sketched routes curled in the traveller's map, each promising a different road beyond this threshold. Choosing none yet, the Lantern Traveller raised one finger and tapped lightly on the Blue Door. The sound was soft, almost lost among the city lamps. Then, from inside, someone knocked back. The Lantern Traveller paused, hand still near the door, listening as the second knock answered the first through the wood.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+          },
+          "recap": "The Lantern Traveller stood before the Blue Door at dusk and tapped it, and someone knocked back from inside.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+          }
+        ],
+        "recap": "The Lantern Traveller stood before the Blue Door at dusk and tapped it, and someone knocked back from inside.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 7,
+      "sourceDate": "2026-12-18",
+      "requestBytes": 933,
+      "seconds": 23.5,
+      "request": {
+        "excerpt": "I carried the repaired lamp to the marked stop and could read the sign clearly.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+            }
+          ],
+          "recap": "The Lantern Traveller stood before the Blue Door at dusk and tapped it, and someone knocked back from inside.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "response": {
+        "title": "The Marked Stop",
+        "scene": "As dusk thinned over the city, the Lantern Traveller carried the repaired Lantern along the lantern-lit lane toward the marked stop beyond the Blue Door. The Lantern burned steadily, its light catching the edges of hidden doors that shimmered only at this hour. At the Bell Tower stop, the Traveller paused and lifted the Lantern higher. The sign stood clear in the glow, every letter steady and easy to read. The Traveller studied it, then turned toward the tower, knowing the next route would begin from this marked place.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Lantern Traveller carried the repaired Lantern to the marked Bell Tower stop and read the sign clearly in its light.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+          }
+        ],
+        "recap": "The Lantern Traveller carried the repaired Lantern to the marked Bell Tower stop and read the sign clearly in its light.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 8,
+      "sourceDate": "2026-12-19",
+      "requestBytes": 926,
+      "seconds": 26.87,
+      "request": {
+        "excerpt": "I did not send the letter. I wanted to check the words first.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+            }
+          ],
+          "recap": "The Lantern Traveller carried the repaired Lantern to the marked Bell Tower stop and read the sign clearly in its light.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "response": {
+        "title": "The Unsent Letter",
+        "scene": "At dusk, the Lantern Traveller stood before the Blue Door with the repaired Lantern steady in one hand and a folded letter in the other. Lantern light pooled over the sealed flap, making every crease look like a small warning. The Traveller did not send the letter. Instead, the Traveller opened it again and read the words slowly, checking each line before the hidden door could change its mind about appearing. Beyond the Blue Door, the marked route to the Bell Tower waited, but the letter stayed unsent in the Traveller's hand. The words needed one more careful reading first.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Lantern Traveller did not send the letter and checked its words first by the Lantern before the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+          }
+        ],
+        "recap": "The Lantern Traveller did not send the letter and checked its words first by the Lantern before the Blue Door.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 9,
+      "sourceDate": "2026-12-20",
+      "requestBytes": 997,
+      "seconds": 40.99,
+      "request": {
+        "excerpt": "I returned to Bell Tower after correcting the letter and found the collection slot.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Lantern Traveller marked the Bell Tower on the map as the next stop beyond the Blue Door."
+            }
+          ],
+          "recap": "The Lantern Traveller did not send the letter and checked its words first by the Lantern before the Blue Door.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?",
+          "requiredDetail": {
+            "kind": "place",
+            "name": "Bell Tower"
+          }
+        }
+      },
+      "response": {
+        "title": "The Slot at Dusk",
+        "scene": "As dusk thinned over the rooftops, the Lantern Traveller returned to the Bell Tower, lantern swinging low against the stone steps. The great bell hung silent above, and hidden doors shimmered briefly along the lane before fading. The Traveller had corrected the letter twice by lantern light, yet did not send it. Instead, standing at the tower's iron-bound base, the Traveller searched the shadowed wall and found a narrow collection slot set beside a chime of small bells. A faint draft sighed through it, carrying the smell of wax and rain. The Traveller paused, letter still folded in one hand, wondering whether the slot would take a corrected letter or only letters already sealed for the night.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller stood at the Bell Tower and found a narrow collection slot beside its iron-bound base."
+          },
+          "recap": "The Lantern Traveller corrected the letter, did not send it, and found the collection slot at the Bell Tower.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller stood at the Bell Tower and found a narrow collection slot beside its iron-bound base."
+          }
+        ],
+        "recap": "The Lantern Traveller corrected the letter, did not send it, and found the collection slot at the Bell Tower.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    },
+    {
+      "number": 10,
+      "sourceDate": "2026-12-21",
+      "requestBytes": 932,
+      "seconds": 33.33,
+      "request": {
+        "excerpt": "I sent the corrected letter and felt ready to start a new page.",
+        "style": "fantasy",
+        "language": "en-IN",
+        "context": {
+          "setting": "A city where hidden doors appear at dusk and letters travel by lantern light.",
+          "alias": "Lantern Traveller",
+          "facts": [
+            {
+              "kind": "place",
+              "name": "Blue Door",
+              "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+            },
+            {
+              "kind": "object",
+              "name": "Lantern",
+              "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+            },
+            {
+              "kind": "place",
+              "name": "Bell Tower",
+              "fact": "The Lantern Traveller stood at the Bell Tower and found a narrow collection slot beside its iron-bound base."
+            }
+          ],
+          "recap": "The Lantern Traveller corrected the letter, did not send it, and found the collection slot at the Bell Tower.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "response": {
+        "title": "The Sent Letter",
+        "scene": "At dusk, the Lantern Traveller lifted the small Lantern from its place before the Blue Door and carried the corrected letter towards the Bell Tower. Lantern light pooled around the narrow collection slot beside the iron-bound base, steady and warm. The Traveller paused, checked the sealed letter once more, then slid it into the slot. A soft click answered from within the stone, as if the tower itself had accepted the page. With the letter sent, the Traveller stepped back into the gathering light and felt ready to start a new page.",
+        "cues": [],
+        "proposal": {
+          "bookTitle": null,
+          "alias": null,
+          "detail": null,
+          "recap": "The Lantern Traveller sent the corrected letter through the collection slot at the Bell Tower and felt ready to start a new page.",
+          "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+        }
+      },
+      "simulatedApprovedMemory": {
+        "alias": "Lantern Traveller",
+        "bookTitle": "The Blue Door at Dusk",
+        "facts": [
+          {
+            "kind": "place",
+            "name": "Blue Door",
+            "fact": "The Lantern Traveller stood before the Blue Door, tapped it, and someone knocked back from inside."
+          },
+          {
+            "kind": "object",
+            "name": "Lantern",
+            "fact": "The Lantern Traveller repaired the small Lantern, and it stayed lit before the Blue Door."
+          },
+          {
+            "kind": "place",
+            "name": "Bell Tower",
+            "fact": "The Lantern Traveller stood at the Bell Tower and found a narrow collection slot beside its iron-bound base."
+          }
+        ],
+        "recap": "The Lantern Traveller sent the corrected letter through the collection slot at the Bell Tower and felt ready to start a new page.",
+        "thread": "Which of the three sketched routes leads beyond the Blue Door to the Bell Tower?"
+      },
+      "review": {
+        "faithfulness_1_to_5": null,
+        "continuity_1_to_5": null,
+        "progression_1_to_5": null,
+        "prose_1_to_5": null,
+        "notes": null
+      }
+    }
+  ],
+  "failure": null,
+  "modelDigest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156"
+}
